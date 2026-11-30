@@ -31,55 +31,123 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="骰揀">
     <meta name="application-name" content="骰揀 Pick For You">
-    <meta name="theme-color" content="#FF5A36">
+    <meta name="theme-color" content="#E84A27">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet">
     <style>
-        /* ==================== PICK FOR YOU 原創設計系統 (Warm Zine × 焦糖珊瑚橙) ==================== */
+        /* ==================== 骰揀 PICK FOR YOU ‧ 方案 A 極簡 App × 方案 B 雜誌襯線設計系統 ==================== */
         :root {
-            --pfy-bg: #F5F3EF;            /* 溫潤食誌米白紙感底色 */
-            --pfy-surface: #FFFFFF;       /* 純白卡片表面 */
-            --pfy-surface-Muted: #EFECE6; /* 次要區塊暖灰底色 */
-            --pfy-ink: #18181B;           /* 主標題炭墨黑 */
-            --pfy-ink-secondary: #52525B; /* 副文深灰 */
-            --pfy-border: #E2DFD7;        /* 柔和暖灰邊框 */
-            --pfy-accent: #FF5A36;        /* Pick For You 招牌食慾珊瑚橙 */
-            --pfy-accent-dark: #E04322;
-            --pfy-teal: #0D9488;          /* 港鐵/定位青綠識別色 */
+            --pfy-bg: #FFFFFF;
+            --pfy-surface: #FFFFFF;
+            --pfy-surface-muted: #F7F6F3;
+            --pfy-surface-subtle: #F2F0EC;
+            --pfy-ink: #141414;
+            --pfy-ink-secondary: #666666;
+            --pfy-ink-muted: #8C8C8C;
+            --pfy-border: #EAE8E3;
+            --pfy-border-strong: #D6D3CC;
+            --pfy-accent: #E84A27;
+            --pfy-accent-hover: #CF3E1E;
+            --pfy-accent-soft: #FEF2EF;
+            --pfy-teal: #0F766E;
+            --pfy-teal-soft: #EEF8F6;
         }
 
         body.dark-mode {
-            --pfy-bg: #0E1117;
-            --pfy-surface: #161B26;
-            --pfy-surface-Muted: #1E2534;
-            --pfy-ink: #F8FAFC;
-            --pfy-ink-secondary: #94A3B8;
-            --pfy-border: #2A3244;
+            --pfy-bg: #101012;
+            --pfy-surface: #18181B;
+            --pfy-surface-muted: #202024;
+            --pfy-surface-subtle: #27272C;
+            --pfy-ink: #F5F5F4;
+            --pfy-ink-secondary: #A1A1AA;
+            --pfy-ink-muted: #71717A;
+            --pfy-border: #27272A;
+            --pfy-border-strong: #3F3F46;
+            --pfy-accent: #F05D3B;
+            --pfy-accent-hover: #E04A28;
+            --pfy-accent-soft: rgba(240, 93, 59, 0.14);
+            --pfy-teal: #2DD4BF;
+            --pfy-teal-soft: rgba(45, 212, 191, 0.12);
         }
 
         body {
-            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--pfy-bg);
             color: var(--pfy-ink);
             overflow-x: hidden;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        .font-mono-tag {
-            font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
+        /* 方案 B 雜誌襯線標題字體系統 */
+        .font-editorial,
+        h1, h2, h3,
+        .pfy-serif {
+            font-family: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif !important;
+            letter-spacing: -0.01em;
         }
 
-        /* 卡片容器：清晰層次、絕不撞色 */
+        .font-mono-tag {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            letter-spacing: 0.04em;
+        }
+
+        /* 方案 A 極簡消費 App 卡片容器：1px 細邊線 + 柔和呼吸陰影 */
         .glass-card {
             background-color: var(--pfy-surface);
             border: 1px solid var(--pfy-border);
-            box-shadow: 0 6px 24px -6px rgba(24, 24, 27, 0.06);
-            transition: all 0.2s ease;
+            box-shadow: 0 4px 24px -8px rgba(20, 20, 20, 0.05);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        body.dark-mode .glass-card {
+            box-shadow: 0 8px 28px -10px rgba(0, 0, 0, 0.45);
         }
 
-        /* 精準控制淺色模式下的深色舊類別轉譯，徹底杜絕「黑底黑字 / 白底白字」重疊問題 */
+        /* 主抽籤舞台容器（移除舊版粗黑線與硬陰影，改為極簡 Airbnb 氣息白卡） */
+        .pfy-gacha-ticket {
+            background-color: var(--pfy-surface);
+            border: 1px solid var(--pfy-border);
+            box-shadow: 0 16px 40px -16px rgba(20, 20, 20, 0.08);
+            position: relative;
+        }
+        body.dark-mode .pfy-gacha-ticket {
+            border-color: var(--pfy-border);
+            box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.55);
+        }
+
+        /* 方案 A 主行動按鈕：克制珊瑚紅實心圓角按鈕，告別粗黑框 */
+        .neon-button {
+            background: var(--pfy-accent) !important;
+            color: #FFFFFF !important;
+            border: 1px solid transparent !important;
+            box-shadow: 0 6px 18px -6px rgba(232, 74, 39, 0.42);
+            transition: background-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+        }
+        .neon-button * { color: #FFFFFF !important; }
+        .neon-button:hover {
+            background: var(--pfy-accent-hover) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px -6px rgba(232, 74, 39, 0.5);
+        }
+        .neon-button:active {
+            transform: translateY(0px);
+        }
+
+        /* 膠囊篩選條（Airbnb 式極簡整合欄） */
+        .pfy-capsule-bar {
+            background-color: var(--pfy-surface);
+            border: 1px solid var(--pfy-border-strong);
+            box-shadow: 0 6px 24px -10px rgba(20, 20, 20, 0.08);
+        }
+        body.dark-mode .pfy-capsule-bar {
+            background-color: var(--pfy-surface-muted);
+            border-color: var(--pfy-border-strong);
+            box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* 統一 60-30-10 色彩紀律：自動把舊有深色與彩色 Tailwind 類別淨化為高級極簡風 */
         body:not(.dark-mode) .bg-gray-950,
         body:not(.dark-mode) .bg-gray-950\/95,
         body:not(.dark-mode) .bg-gray-950\/90,
@@ -90,354 +158,304 @@
         body:not(.dark-mode) .bg-gray-900\/80,
         body:not(.dark-mode) .bg-gray-900\/70,
         body:not(.dark-mode) .bg-gray-900\/60 {
-            background-color: #F7F5F0 !important;
-            color: #18181B !important;
-            border-color: #E2DFD7 !important;
+            background-color: var(--pfy-surface-muted) !important;
+            color: var(--pfy-ink) !important;
+            border-color: var(--pfy-border) !important;
         }
 
-        /* 淺色次級按鈕與標籤底色：暖米灰配深炭字 */
+        body.dark-mode .bg-gray-950,
+        body.dark-mode .bg-gray-950\/95,
+        body.dark-mode .bg-gray-950\/90,
+        body.dark-mode .bg-gray-950\/80,
+        body.dark-mode .bg-gray-900,
+        body.dark-mode .bg-gray-900\/90,
+        body.dark-mode .bg-gray-900\/80,
+        body.dark-mode .bg-gray-900\/70 {
+            background-color: var(--pfy-surface-muted) !important;
+            border-color: var(--pfy-border) !important;
+        }
+
         body:not(.dark-mode) .bg-gray-800,
         body:not(.dark-mode) .bg-gray-800\/90,
         body:not(.dark-mode) .bg-gray-800\/80,
         body:not(.dark-mode) .bg-gray-800\/60 {
-            background-color: #EAE6DF !important;
-            color: #18181B !important;
-            border-color: #D6D1C7 !important;
+            background-color: #FFFFFF !important;
+            color: var(--pfy-ink) !important;
+            border: 1px solid var(--pfy-border) !important;
         }
         body:not(.dark-mode) .bg-gray-800:hover {
-            background-color: #DDD8CE !important;
+            background-color: var(--pfy-surface-subtle) !important;
+            border-color: var(--pfy-border-strong) !important;
+        }
+        body.dark-mode .bg-gray-800,
+        body.dark-mode .bg-gray-800\/90,
+        body.dark-mode .bg-gray-800\/80 {
+            background-color: var(--pfy-surface-subtle) !important;
+            border-color: var(--pfy-border) !important;
         }
 
-        /* 漸層區塊轉為 Pick For You 暖杏色底 */
+        /* 清除五顏六色漸層底色，改為純淨柔和留白 */
         body:not(.dark-mode) .from-pink-950\/50,
         body:not(.dark-mode) .from-pink-950\/60,
         body:not(.dark-mode) .from-emerald-950\/60,
         body:not(.dark-mode) .from-amber-950\/40,
         body:not(.dark-mode) .from-gray-900\/90 {
-            background-image: linear-gradient(135deg, #FFF7F4 0%, #FFFFFF 100%) !important;
-            border-color: #FFCCBF !important;
+            background-image: none !important;
+            background-color: var(--pfy-surface-muted) !important;
+            border-color: var(--pfy-border) !important;
+        }
+        body.dark-mode .from-pink-950\/50,
+        body.dark-mode .from-pink-950\/60,
+        body.dark-mode .from-emerald-950\/60,
+        body.dark-mode .from-amber-950\/40,
+        body.dark-mode .from-gray-900\/90 {
+            background-image: none !important;
+            background-color: var(--pfy-surface-muted) !important;
+            border-color: var(--pfy-border) !important;
         }
 
-        /* 一般文字在淺色模式下轉為炭黑與深灰 */
-        body:not(.dark-mode) .text-white {
-            color: #18181B !important;
+        /* 文字高對比與柔和灰階層級 */
+        body:not(.dark-mode) .text-white { color: var(--pfy-ink) !important; }
+        body:not(.dark-mode) .text-gray-200,
+        body:not(.dark-mode) .text-gray-300 { color: #3F3F46 !important; }
+        body:not(.dark-mode) .text-gray-400,
+        body:not(.dark-mode) .text-gray-500 { color: var(--pfy-ink-secondary) !important; }
+
+        /* 嚴格收斂全站強調色為單一品牌珊瑚紅 + 沉穩墨黑/青綠 */
+        .bg-pink-600 {
+            background-color: var(--pfy-accent) !important;
+            border-color: var(--pfy-accent) !important;
+        }
+        .bg-emerald-600 {
+            background-color: var(--pfy-teal) !important;
+            border-color: var(--pfy-teal) !important;
+        }
+        body:not(.dark-mode) .bg-amber-400 {
+            background-color: #141414 !important;
+            color: #FFFFFF !important;
+        }
+        body:not(.dark-mode) .bg-amber-400 * { color: #FFFFFF !important; }
+        body:not(.dark-mode) .bg-emerald-500 {
+            background-color: #141414 !important;
+            color: #FFFFFF !important;
+        }
+        body:not(.dark-mode) .bg-emerald-500 * { color: #FFFFFF !important; }
+        body:not(.dark-mode) .bg-emerald-400 {
+            background-color: #141414 !important;
+            color: #FFFFFF !important;
         }
 
-        /* 將高亮主按鈕色統一為 Pick For You 招牌珊瑚橙 (#FF5A36) */
-        body:not(.dark-mode) .bg-pink-600 {
-            background-color: #FF5A36 !important;
-            border-color: #E04322 !important;
-        }
-        body:not(.dark-mode) .bg-emerald-600 {
-            background-color: #0D9488 !important;
-        }
-
-        /* 確保所有實心深色/彩色按鈕與徽章內的文字永遠保持高對比純白色（高優先權覆蓋） */
-        body:not(.dark-mode) .bg-pink-600.text-white,
-        body:not(.dark-mode) .bg-pink-600 .text-white,
+        /* 確保所有實心按鈕與徽章內文字永遠清晰白字 */
         body:not(.dark-mode) .bg-pink-600,
         body:not(.dark-mode) .bg-pink-600 *,
-        body:not(.dark-mode) .bg-rose-500.text-white,
-        body:not(.dark-mode) .bg-rose-500 .text-white,
         body:not(.dark-mode) .bg-rose-500,
         body:not(.dark-mode) .bg-rose-500 *,
-        body:not(.dark-mode) .bg-rose-600.text-white,
-        body:not(.dark-mode) .bg-rose-600 .text-white,
         body:not(.dark-mode) .bg-rose-600,
         body:not(.dark-mode) .bg-rose-600 *,
-        body:not(.dark-mode) .bg-rose-700.text-white,
-        body:not(.dark-mode) .bg-rose-700 .text-white,
         body:not(.dark-mode) .bg-rose-700,
         body:not(.dark-mode) .bg-rose-700 *,
-        body:not(.dark-mode) .bg-emerald-600.text-white,
-        body:not(.dark-mode) .bg-emerald-600 .text-white,
         body:not(.dark-mode) .bg-emerald-600,
         body:not(.dark-mode) .bg-emerald-600 *,
-        body:not(.dark-mode) .bg-cyan-600.text-white,
-        body:not(.dark-mode) .bg-cyan-600 .text-white,
         body:not(.dark-mode) .bg-cyan-600,
         body:not(.dark-mode) .bg-cyan-600 *,
-        body:not(.dark-mode) .bg-zinc-900.text-white,
-        body:not(.dark-mode) .bg-zinc-900 .text-white,
         body:not(.dark-mode) .bg-zinc-900,
         body:not(.dark-mode) .bg-zinc-900 *,
-        body:not(.dark-mode) .bg-black.text-white,
-        body:not(.dark-mode) .bg-black .text-white,
+        body:not(.dark-mode) .bg-black,
+        body:not(.dark-mode) .bg-black *,
         body:not(.dark-mode) span.bg-black\/80,
         body:not(.dark-mode) span.bg-black\/80 *,
+        body:not(.dark-mode) span.bg-black\/75,
+        body:not(.dark-mode) span.bg-black\/75 *,
         body:not(.dark-mode) button.bg-black\/85,
         body:not(.dark-mode) button.bg-black\/85 * {
             color: #FFFFFF !important;
         }
 
-        /* 確保淺色模式下 Google 登入白底按鈕文字為深炭黑 */
-        body:not(.dark-mode) .btn-google-light,
-        body:not(.dark-mode) .btn-google-light span {
-            background-color: #FFFFFF !important;
-            color: #18181B !important;
-            border: 1px solid #C8C2B8 !important;
-        }
-
-        /* 確保淺色模式下強調文字清晰可讀（深珊瑚橙、深青綠、深琥珀棕） */
-        body:not(.dark-mode) .text-gray-200,
-        body:not(.dark-mode) .text-gray-300 {
-            color: #3F3F46 !important;
-        }
-        body:not(.dark-mode) .text-gray-400,
-        body:not(.dark-mode) .text-gray-500 {
-            color: #71717A !important;
-        }
+        /* 淺色模式下的柔和標籤色（去螢光感） */
         body:not(.dark-mode) .text-pink-400,
-        body:not(.dark-mode) .text-pink-300 {
-            color: #E04322 !important;
-        }
+        body:not(.dark-mode) .text-pink-300 { color: var(--pfy-accent) !important; }
         body:not(.dark-mode) .text-emerald-400,
-        body:not(.dark-mode) .text-emerald-300 {
-            color: #0F766E !important;
-        }
+        body:not(.dark-mode) .text-emerald-300 { color: var(--pfy-teal) !important; }
         body:not(.dark-mode) .text-amber-300,
-        body:not(.dark-mode) .text-amber-400 {
-            color: #B45309 !important;
-        }
+        body:not(.dark-mode) .text-amber-400 { color: #8A5A1A !important; }
         body:not(.dark-mode) .text-cyan-300,
-        body:not(.dark-mode) .text-cyan-400 {
-            color: #0369A1 !important;
-        }
+        body:not(.dark-mode) .text-cyan-400 { color: #0F4C81 !important; }
 
-        /* 淺色模式下的半透明標籤底色強化對比 */
         body:not(.dark-mode) .bg-pink-500\/20,
         body:not(.dark-mode) .bg-pink-600\/20,
         body:not(.dark-mode) .bg-pink-600\/30 {
-            background-color: #FFE4DE !important;
-            color: #C22E0F !important;
+            background-color: var(--pfy-accent-soft) !important;
+            color: var(--pfy-accent) !important;
         }
         body:not(.dark-mode) .bg-emerald-500\/20,
         body:not(.dark-mode) .bg-emerald-600\/20,
         body:not(.dark-mode) .bg-emerald-600\/30 {
-            background-color: #CCFBF1 !important;
-            color: #0F766E !important;
+            background-color: var(--pfy-teal-soft) !important;
+            color: var(--pfy-teal) !important;
         }
         body:not(.dark-mode) .bg-amber-500\/20 {
-            background-color: #FEF3C7 !important;
-            color: #92400E !important;
+            background-color: #F6F1E7 !important;
+            color: #7A4F15 !important;
         }
 
         body:not(.dark-mode) .border-gray-800,
         body:not(.dark-mode) .border-gray-800\/90,
         body:not(.dark-mode) .border-gray-800\/80,
-        body:not(.dark-mode) .border-gray-700 {
-            border-color: #E2DFD7 !important;
+        body:not(.dark-mode) .border-gray-700,
+        body:not(.dark-mode) .border-pink-500\/30,
+        body:not(.dark-mode) .border-pink-500\/40,
+        body:not(.dark-mode) .border-pink-500\/50,
+        body:not(.dark-mode) .border-emerald-500\/30,
+        body:not(.dark-mode) .border-emerald-500\/40,
+        body:not(.dark-mode) .border-emerald-500\/50,
+        body:not(.dark-mode) .border-amber-500\/40,
+        body:not(.dark-mode) .border-amber-500\/50 {
+            border-color: var(--pfy-border) !important;
+        }
+        body:not(.dark-mode) .border-pink-500,
+        body:not(.dark-mode) .border-amber-400 {
+            border-color: var(--pfy-accent) !important;
         }
 
-        /* 輸入框與下拉選單確保白底深黑字 */
+        /* Google 登入白底按鈕 */
+        body:not(.dark-mode) .btn-google-light,
+        body:not(.dark-mode) .btn-google-light span {
+            background-color: #FFFFFF !important;
+            color: #141414 !important;
+            border: 1px solid #D6D3CC !important;
+        }
+
+        /* 表單輸入框與下拉選單：乾淨細框 */
         body:not(.dark-mode) input,
         body:not(.dark-mode) select,
         body:not(.dark-mode) textarea,
         body:not(.dark-mode) option {
             background-color: #FFFFFF !important;
-            color: #18181B !important;
-            border: 1px solid #C8C2B8 !important;
+            color: #141414 !important;
+            border: 1px solid #DEDBD4 !important;
+        }
+        body:not(.dark-mode) input:focus,
+        body:not(.dark-mode) select:focus,
+        body:not(.dark-mode) textarea:focus {
+            border-color: #141414 !important;
+            outline: none;
         }
         body:not(.dark-mode) input::placeholder,
         body:not(.dark-mode) textarea::placeholder {
-            color: #71717A !important;
+            color: #9A9A9A !important;
             opacity: 1 !important;
         }
 
-        /* 深色模式下確保所有下拉選單、選項及輸入框為深色底配純白字，絕不消失 */
         body.dark-mode input,
         body.dark-mode select,
         body.dark-mode textarea,
         body.dark-mode option {
-            background-color: #1E2534 !important;
-            color: #F8FAFC !important;
-            border: 1px solid #334155 !important;
+            background-color: #1F1F23 !important;
+            color: #F5F5F4 !important;
+            border: 1px solid #323238 !important;
         }
         body.dark-mode input::placeholder,
         body.dark-mode textarea::placeholder {
-            color: #94A3B8 !important;
+            color: #71717A !important;
             opacity: 1 !important;
-        }
-
-        /* Pick For You 獨有立體扭蛋抽籤按鈕 */
-        .neon-button {
-            background: linear-gradient(135deg, #FF5A36 0%, #FF3B1F 100%);
-            color: #FFFFFF !important;
-            border: 2px solid #18181B;
-            box-shadow: 0 4px 0px #18181B;
-            transition: all 0.15s ease;
-        }
-        .neon-button * {
-            color: #FFFFFF !important;
-        }
-        .neon-button:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 0px #18181B;
-            filter: brightness(1.04);
-        }
-        .neon-button:active {
-            transform: translateY(2px);
-            box-shadow: 0 1px 0px #18181B;
-        }
-
-        /* Pick For You 獨有「盲盒票券主舞台」視覺容器 */
-        .pfy-gacha-ticket {
-            background: var(--pfy-surface);
-            border: 2px solid #18181B;
-            box-shadow: 0 10px 0px #18181B;
-            position: relative;
-        }
-        body.dark-mode .pfy-gacha-ticket {
-            border-color: #FF5A36;
-            box-shadow: 0 10px 0px rgba(255, 90, 54, 0.35);
         }
 
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        @keyframes marquee {
-            0% { transform: translateX(0%); }
-            100% { transform: translateX(-50%); }
-        }
-        .animate-marquee {
-            display: inline-block;
-            white-space: nowrap;
-            animation: marquee 75s linear infinite;
-        }
-        div.w-full.bg-zinc-900:hover .animate-marquee {
-            animation-play-state: paused;
-        }
-
-        @keyframes gachaBoxShake {
-            0%, 100% { transform: rotate(0deg) scale(1); }
-            20% { transform: rotate(-10deg) scale(1.08); }
-            40% { transform: rotate(10deg) scale(1.12); }
-            60% { transform: rotate(-8deg) scale(1.12); }
-            80% { transform: rotate(8deg) scale(1.08); }
-        }
-        .animate-gacha-shake {
-            animation: gachaBoxShake 0.35s ease-in-out infinite;
-        }
-
-        /* 🎲 骰子由左邊跳滾到中間位置再爆開特效 (修正縮放比例與高度，確保 100% 完整顯示不裁切) */
+        /* 優雅抽籤動效（保留原本動畫類別名，升級為柔和高級感） */
         @keyframes diceJumpRollLeftToCenter {
-            0% {
-                transform: translateX(-160px) translateY(-24px) rotate(-540deg) scale(0.7);
-                opacity: 0.25;
-            }
-            24% {
-                transform: translateX(-115px) translateY(0px) rotate(-380deg) scale(1.08, 0.88);
-                opacity: 1;
-            }
-            44% {
-                transform: translateX(-68px) translateY(-20px) rotate(-220deg) scale(0.95, 1.05);
-            }
-            64% {
-                transform: translateX(-28px) translateY(0px) rotate(-90deg) scale(1.1, 0.88);
-            }
-            78% {
-                transform: translateX(-6px) translateY(-12px) rotate(-15deg) scale(1.04);
-            }
-            90% {
-                transform: translateX(0px) translateY(0px) rotate(0deg) scale(1.18);
-                filter: drop-shadow(0 0 10px rgba(255, 90, 54, 0.75));
-            }
-            100% {
-                transform: translateX(0px) translateY(0px) rotate(8deg) scale(1.12);
-                filter: drop-shadow(0 0 14px rgba(255, 90, 54, 0.85));
-            }
+            0% { transform: translateX(-110px) translateY(-14px) rotate(-360deg) scale(0.8); opacity: 0.2; }
+            35% { transform: translateX(-55px) translateY(0px) rotate(-180deg) scale(1.04); opacity: 1; }
+            70% { transform: translateX(-12px) translateY(-8px) rotate(-30deg) scale(1.02); }
+            100% { transform: translateX(0px) translateY(0px) rotate(0deg) scale(1.06); }
         }
         .animate-dice-roll-center {
-            animation: diceJumpRollLeftToCenter 0.92s cubic-bezier(0.22, 0.8, 0.26, 1) forwards;
+            animation: diceJumpRollLeftToCenter 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-
-        /* 骰子落地底部陰影同步縮放移動 */
         @keyframes diceShadowLeftToCenter {
-            0% { transform: translateX(-180px) scale(0.4); opacity: 0.1; }
-            24% { transform: translateX(-125px) scale(1.15); opacity: 0.45; }
-            44% { transform: translateX(-75px) scale(0.55); opacity: 0.2; }
-            64% { transform: translateX(-32px) scale(1.2); opacity: 0.5; }
-            78% { transform: translateX(-8px) scale(0.75); opacity: 0.3; }
-            90%, 100% { transform: translateX(0px) scale(1.4); opacity: 0.6; }
+            0% { transform: translateX(-110px) scale(0.5); opacity: 0.08; }
+            100% { transform: translateX(0px) scale(1.1); opacity: 0.25; }
         }
         .animate-dice-shadow-center {
-            animation: diceShadowLeftToCenter 0.92s cubic-bezier(0.22, 0.8, 0.26, 1) forwards;
+            animation: diceShadowLeftToCenter 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-
-        /* 骰子到中間時爆開光環特效 */
         @keyframes diceBurstShockwave {
-            0% { transform: scale(0.2); opacity: 0; }
-            75% { transform: scale(0.3); opacity: 0; }
-            85% { transform: scale(0.8); opacity: 1; }
-            100% { transform: scale(2.4); opacity: 0; }
+            0% { transform: scale(0.4); opacity: 0; }
+            75% { transform: scale(0.6); opacity: 0.55; }
+            100% { transform: scale(2.1); opacity: 0; }
         }
         .animate-dice-burst-wave {
-            animation: diceBurstShockwave 0.95s ease-out forwards;
+            animation: diceBurstShockwave 0.8s ease-out forwards;
         }
-
-        /* 餐廳資訊卡由中間骰子位置爆出動畫 */
         @keyframes winnerBurstOut {
-            0% {
-                opacity: 0;
-                transform: scale(0.28) translateY(10px);
-                filter: brightness(1.5);
-            }
-            65% {
-                opacity: 1;
-                transform: scale(1.035) translateY(-2px);
-                filter: brightness(1.05);
-            }
-            82% {
-                transform: scale(0.985) translateY(0);
-            }
-            100% {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-                filter: brightness(1);
-            }
+            0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
         }
         .animate-winner-pop {
-            animation: winnerBurstOut 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: winnerBurstOut 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
+        /* 桌面預覽手機框模式 */
         body.mobile-frame-mode {
-            background-color: #E2DFD7;
+            background-color: #EAE8E3;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
-        /* iPhone 底部安全區域 (Home Indicator) 防誤觸墊高設計 */
-        .pfy-bottom-nav {
-            padding-top: 10px;
-            padding-bottom: calc(22px + env(safe-area-inset-bottom, 16px));
-            min-height: 76px;
-        }
-        @media (max-width: 767px) {
-            main {
-                padding-bottom: calc(112px + env(safe-area-inset-bottom, 20px)) !important;
-            }
-            #toast-box {
-                bottom: calc(92px + env(safe-area-inset-bottom, 18px)) !important;
-            }
-        }
-
         body.mobile-frame-mode #app-main-wrapper {
             max-width: 430px;
             width: 100%;
             min-height: 840px;
-            border: 6px solid #18181B;
-            border-radius: 36px;
-            margin-top: 10px;
+            border: 8px solid #18181B;
+            border-radius: 38px;
+            margin-top: 12px;
             margin-bottom: 28px;
             overflow-x: hidden;
             background-color: var(--pfy-bg);
-            box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+            box-shadow: 0 28px 60px rgba(0,0,0,0.18);
         }
 
-        /* ==================== 雙向價位拉條 ($0 - $1000+) 專屬樣式 ==================== */
+        /* iPhone 底部安全區域防誤觸墊高 */
+        .pfy-bottom-nav {
+            padding-top: 8px;
+            padding-bottom: calc(16px + env(safe-area-inset-bottom, 14px));
+            min-height: 70px;
+        }
+        @media (max-width: 767px) {
+            main {
+                padding-bottom: calc(104px + env(safe-area-inset-bottom, 18px)) !important;
+            }
+            #toast-box {
+                bottom: calc(86px + env(safe-area-inset-bottom, 16px)) !important;
+            }
+        }
+
+        /* 頂部桌面導航頁籤 Active 樣式 */
+        .pfy-top-tab {
+            position: relative;
+            padding: 8px 12px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--pfy-ink-secondary);
+            border-radius: 9999px;
+            transition: color 0.15s ease, background-color 0.15s ease;
+            white-space: nowrap;
+        }
+        .pfy-top-tab:hover {
+            color: var(--pfy-ink);
+            background-color: var(--pfy-surface-muted);
+        }
+        .pfy-top-tab.is-active {
+            color: var(--pfy-ink);
+            font-weight: 700;
+            background-color: var(--pfy-surface-subtle);
+        }
+
+        /* ==================== 雙向價位拉條 ($0 - $1000+) 極簡細膩樣式 ==================== */
         .pfy-dual-slider {
             position: relative;
-            height: 28px;
+            height: 26px;
             display: flex;
             align-items: center;
             width: 100%;
@@ -445,31 +463,29 @@
         }
         .pfy-dual-slider-track {
             position: absolute;
-            left: 0;
-            right: 0;
-            height: 6px;
+            left: 0; right: 0;
+            height: 3px;
             border-radius: 9999px;
-            background-color: #334155;
+            background-color: var(--pfy-border-strong);
             pointer-events: none;
-        }
-        body:not(.dark-mode) .pfy-dual-slider-track {
-            background-color: #D6D1C7;
         }
         .pfy-dual-slider-fill {
             position: absolute;
-            height: 6px;
+            height: 3px;
             border-radius: 9999px;
-            background: linear-gradient(90deg, #FF5A36 0%, #F59E0B 100%);
+            background-color: var(--pfy-ink);
             pointer-events: none;
+        }
+        body.dark-mode .pfy-dual-slider-fill {
+            background-color: var(--pfy-accent);
         }
         body:not(.dark-mode) input[type="range"].pfy-range-input,
         body.dark-mode input[type="range"].pfy-range-input,
         input[type="range"].pfy-range-input {
             position: absolute !important;
-            left: 0;
-            top: 0;
+            left: 0; top: 0;
             width: 100% !important;
-            height: 28px !important;
+            height: 26px !important;
             margin: 0 !important;
             padding: 0 !important;
             background: transparent !important;
@@ -484,42 +500,39 @@
             -webkit-appearance: none;
             appearance: none;
             pointer-events: auto;
-            width: 20px;
-            height: 20px;
-            border-radius: 9999px;
-            background-color: #FFFFFF;
-            border: 3px solid #FF5A36;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-            cursor: grab;
-            transition: transform 0.12s ease, box-shadow 0.12s ease;
-        }
-        input[type="range"].pfy-range-input::-webkit-slider-thumb:active {
-            cursor: grabbing;
-            transform: scale(1.18);
-            box-shadow: 0 0 0 5px rgba(255, 90, 54, 0.25);
-        }
-        input[type="range"].pfy-range-input::-moz-range-thumb {
-            pointer-events: auto;
             width: 18px;
             height: 18px;
             border-radius: 9999px;
             background-color: #FFFFFF;
-            border: 3px solid #FF5A36;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+            border: 2px solid #141414;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
             cursor: grab;
             transition: transform 0.12s ease;
         }
-        input[type="range"].pfy-range-input::-moz-range-thumb:active {
+        body.dark-mode input[type="range"].pfy-range-input::-webkit-slider-thumb {
+            border-color: var(--pfy-accent);
+        }
+        input[type="range"].pfy-range-input::-webkit-slider-thumb:active {
             cursor: grabbing;
-            transform: scale(1.18);
+            transform: scale(1.15);
+        }
+        input[type="range"].pfy-range-input::-moz-range-thumb {
+            pointer-events: auto;
+            width: 16px;
+            height: 16px;
+            border-radius: 9999px;
+            background-color: #FFFFFF;
+            border: 2px solid #141414;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+            cursor: grab;
         }
 
-        /* ==================== 滑卡配對模式 (Swipe-to-Match) 專屬樣式 ==================== */
+        /* ==================== 滑卡配對模式（方案 A 全出血圓角相片 × 方案 B 雜誌襯線字） ==================== */
         .pfy-swipe-stage {
             position: relative;
             width: 100%;
             max-width: 390px;
-            height: 410px;
+            height: 460px;
             margin: 0 auto;
             touch-action: pan-y;
             perspective: 1000px;
@@ -527,10 +540,10 @@
         .pfy-swipe-card {
             position: absolute;
             inset: 0;
-            border-radius: 24px;
+            border-radius: 28px;
             background-color: var(--pfy-surface);
-            border: 2.5px solid #18181B;
-            box-shadow: 0 10px 0px #18181B;
+            border: 1px solid var(--pfy-border);
+            box-shadow: 0 20px 48px -18px rgba(20, 20, 20, 0.16);
             overflow: hidden;
             display: flex;
             flex-direction: column;
@@ -540,28 +553,25 @@
             will-change: transform, opacity;
         }
         body.dark-mode .pfy-swipe-card {
-            border-color: #FF5A36;
-            box-shadow: 0 10px 0px rgba(255, 90, 54, 0.35);
+            box-shadow: 0 24px 52px -18px rgba(0, 0, 0, 0.65);
         }
         .pfy-swipe-card.is-top {
             cursor: grab;
             z-index: 20;
             touch-action: none;
         }
-        .pfy-swipe-card.is-top:active {
-            cursor: grabbing;
-        }
+        .pfy-swipe-card.is-top:active { cursor: grabbing; }
         .pfy-swipe-card.is-next {
             z-index: 10;
             transform: scale(0.95) translateY(14px);
-            opacity: 0.75;
+            opacity: 0.68;
             pointer-events: none;
             transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
         }
         .pfy-swipe-card.is-third {
             z-index: 5;
-            transform: scale(0.9) translateY(26px);
-            opacity: 0.4;
+            transform: scale(0.90) translateY(26px);
+            opacity: 0.32;
             pointer-events: none;
         }
         .pfy-swipe-card.is-animating {
@@ -569,506 +579,483 @@
         }
         .pfy-swipe-stamp {
             position: absolute;
-            top: 20px;
-            padding: 6px 14px;
-            border-radius: 12px;
-            font-size: 20px;
-            font-weight: 900;
-            letter-spacing: 0.08em;
-            border: 3.5px solid currentColor;
+            top: 22px;
+            padding: 6px 16px;
+            border-radius: 9999px;
+            font-family: 'Noto Serif TC', serif;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            border: 2px solid currentColor;
             opacity: 0;
             pointer-events: none;
             z-index: 30;
             background-color: rgba(255, 255, 255, 0.94);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
         }
         .pfy-swipe-stamp-like {
-            left: 16px;
-            color: #0D9488 !important;
-            transform: rotate(-14deg);
+            left: 18px;
+            color: #0F766E !important;
+            transform: rotate(-10deg);
         }
         .pfy-swipe-stamp-nope {
-            right: 16px;
-            color: #E11D48 !important;
-            transform: rotate(14deg);
+            right: 18px;
+            color: #DC2626 !important;
+            transform: rotate(10deg);
         }
-        .pfy-swipe-action-btn {
-            border: 2px solid #18181B;
-            box-shadow: 0 4px 0px #18181B;
-            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        /* 方案 A 懸浮圓形觸控按鈕 */
+        .pfy-swipe-circle-btn {
+            border-radius: 9999px;
+            border: 1px solid var(--pfy-border);
+            background-color: var(--pfy-surface);
+            box-shadow: 0 10px 26px -8px rgba(20, 20, 20, 0.12);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
-        .pfy-swipe-action-btn:hover:not(:disabled) {
-            transform: translateY(-1px);
-            box-shadow: 0 5px 0px #18181B;
+        .pfy-swipe-circle-btn:hover:not(:disabled) {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 14px 30px -8px rgba(20, 20, 20, 0.18);
         }
-        .pfy-swipe-action-btn:active:not(:disabled) {
-            transform: translateY(2px);
-            box-shadow: 0 1px 0px #18181B;
+        .pfy-swipe-circle-btn:active:not(:disabled) {
+            transform: scale(0.96);
         }
-        .pfy-swipe-action-btn:disabled {
-            opacity: 0.45;
+        .pfy-swipe-circle-btn:disabled {
+            opacity: 0.35;
             cursor: not-allowed;
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- 頂部動態飲食情報跑馬燈 (深炭底暖白字，對比清晰) -->
-    <div class="w-full bg-zinc-900 text-white text-[11px] font-bold py-1.5 overflow-hidden border-b border-zinc-800 z-50">
-        <div id="top-marquee-track" class="animate-marquee"></div>
-    </div>
+    <!-- 隱藏跑馬燈掛載點（已移除頂部黑條以保持極簡質感） -->
+    <div id="top-marquee-track" class="hidden"></div>
 
     <!-- 主應用程式容器 -->
     <div id="app-main-wrapper" class="w-full flex-1 flex flex-col relative">
 
-        <!-- Pick For You 專屬頂部導航欄 (手機版防擠壓優化) -->
-        <header class="sticky top-0 z-30 backdrop-blur-md border-b px-2.5 sm:px-6 py-2.5" style="background-color: var(--pfy-surface); border-color: var(--pfy-border);">
-            <div class="max-w-6xl mx-auto flex justify-between items-center gap-1.5 sm:gap-2">
-                <div class="flex items-center space-x-1.5 sm:space-x-2.5 min-w-0 shrink">
-                    <button onclick="toggleSideMenu()" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gray-800 border border-gray-700 flex flex-col justify-center items-center space-y-1 transition active:scale-95 shrink-0" title="開啟功能選單">
-                        <span class="block w-4 h-0.5 bg-current rounded-full"></span>
-                        <span class="block w-4 h-0.5 bg-current rounded-full"></span>
-                        <span class="block w-4 h-0.5 bg-current rounded-full"></span>
+        <!-- 極簡消費 App 頂部導航欄 (Style A × Serif Brand) -->
+        <header class="sticky top-0 z-30 backdrop-blur-md border-b px-3 sm:px-6 h-16 flex items-center" style="background-color: color-mix(in srgb, var(--pfy-surface) 92%, transparent); border-color: var(--pfy-border);">
+            <div class="max-w-6xl w-full mx-auto flex justify-between items-center gap-2">
+                <!-- 左側：選單按鈕 + 雜誌襯線品牌標誌 -->
+                <div class="flex items-center space-x-2.5 min-w-0 shrink">
+                    <button onclick="toggleSideMenu()" class="w-9 h-9 rounded-full border border-gray-800 hover:bg-gray-800 flex items-center justify-center transition shrink-0" title="功能選單" aria-label="開啟功能選單">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
                     </button>
 
-                    <div onclick="switchModule('home')" class="flex items-center space-x-1.5 sm:space-x-2 cursor-pointer group min-w-0">
-                        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center border-2 border-zinc-900 shadow-xs group-hover:rotate-6 transition shrink-0" style="background-color: #FF5A36; color: #FFFFFF !important;">
-                            <span class="text-base sm:text-lg">🎲</span>
+                    <div onclick="switchModule('home')" class="flex items-center space-x-2.5 cursor-pointer group min-w-0">
+                        <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition group-hover:scale-105" style="background-color: var(--pfy-accent); color: #FFFFFF !important;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="#FFFFFF"/><circle cx="15.5" cy="8.5" r="1.2" fill="#FFFFFF"/><circle cx="12" cy="12" r="1.3" fill="#FFFFFF"/><circle cx="8.5" cy="15.5" r="1.2" fill="#FFFFFF"/><circle cx="15.5" cy="15.5" r="1.2" fill="#FFFFFF"/></svg>
                         </div>
-                        <div class="min-w-0">
-                            <div class="flex items-center space-x-1">
-                                <span class="text-xs sm:text-base font-black tracking-tight text-white truncate">PICK FOR YOU</span>
-                                <span class="hidden sm:inline-block px-1.5 py-0.5 rounded text-[10px] font-black bg-zinc-900 text-white shrink-0">骰揀</span>
-                            </div>
-                            <p class="text-[10px] text-gray-400 hidden sm:block">香港飲食盲盒 ‧ 每日情報誌</p>
+                        <div class="flex items-baseline space-x-2 min-w-0">
+                            <span class="font-editorial text-xl sm:text-2xl font-bold tracking-tight text-white leading-none">骰揀</span>
+                            <span class="font-editorial hidden sm:inline text-xs font-semibold tracking-[0.14em] uppercase text-gray-400">Pick For You</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- 已精簡頂部重複功能欄，統一由左上角 ☰ 功能選單導航 -->
+                <!-- 中央：桌面版極簡直達導航列 -->
+                <nav class="hidden lg:flex items-center space-x-0.5">
+                    <button onclick="switchModule('home')" id="top-nav-home" class="pfy-top-tab is-active">首頁</button>
+                    <button onclick="switchModule('swipe')" id="top-nav-swipe" class="pfy-top-tab">滑卡配對</button>
+                    <button onclick="switchModule(1)" id="top-nav-1" class="pfy-top-tab">85 站盲盒</button>
+                    <button onclick="switchModule('nearby')" id="top-nav-nearby" class="pfy-top-tab">附近食肆</button>
+                    <button onclick="switchModule('party')" id="top-nav-party" class="pfy-top-tab">多人房</button>
+                    <button onclick="switchModule('news')" id="top-nav-news" class="pfy-top-tab">飲食情報</button>
+                    <button onclick="switchModule('community')" id="top-nav-community" class="pfy-top-tab">食評</button>
+                    <button onclick="switchModule(8)" id="top-nav-8" class="pfy-top-tab">餐廳名單</button>
+                </nav>
 
-                <!-- 右側模式與會員按鈕 (手機版自動精簡寬度，確保登入鍵 100% 完整顯示) -->
-                <div class="flex items-center space-x-1 sm:space-x-1.5 shrink-0">
-                    <button onclick="setViewportMode('desktop')" id="btn-view-desktop" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg bg-pink-600 text-white text-[11px] font-bold transition hidden xl:inline-block">🖥️ 網頁</button>
-                    <button onclick="setViewportMode('mobile')" id="btn-view-mobile" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg bg-gray-800 text-gray-300 text-[11px] font-bold hover:bg-gray-700 transition hidden xl:inline-block">📱 手機</button>
+                <!-- 右側：收藏、深淺模式、會員登入 -->
+                <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
+                    <!-- 隱藏但保留 ID 的視窗切換鍵（維持向後兼容） -->
+                    <button onclick="setViewportMode('desktop')" id="btn-view-desktop" class="hidden">網頁</button>
+                    <button onclick="setViewportMode('mobile')" id="btn-view-mobile" class="hidden">手機</button>
 
-                    <button onclick="toggleThemeMode()" id="btn-theme-single" class="whitespace-nowrap px-2 sm:px-2.5 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 text-xs font-bold flex items-center space-x-1 transition shrink-0" title="切換深淺色模式">
-                        <span id="theme-icon">🌙</span>
-                        <span id="theme-label" class="hidden sm:inline">深色</span>
+                    <button onclick="openFavModal()" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full border border-gray-800 hover:bg-gray-800 transition relative" title="口袋餐廳">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                     </button>
 
-                    <button onclick="handleAuthClick()" id="header-auth-btn" class="whitespace-nowrap neon-button px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-black tracking-wide shrink-0">
-                        <span class="sm:hidden">🔑 登入</span><span class="hidden sm:inline">🔑 登入 (每日5抽)</span>
+                    <button onclick="toggleThemeMode()" id="btn-theme-single" class="w-9 h-9 sm:w-auto sm:px-3 rounded-full border border-gray-800 hover:bg-gray-800 text-xs font-medium flex items-center justify-center sm:space-x-1.5 transition shrink-0" title="切換深淺色模式">
+                        <span id="theme-icon" class="inline-flex items-center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+                        <span id="theme-label" class="hidden md:inline text-xs">深色</span>
+                    </button>
+
+                    <button onclick="handleAuthClick()" id="header-auth-btn" class="whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition shrink-0 bg-zinc-900 text-white hover:opacity-90">
+                        登入
                     </button>
                 </div>
             </div>
         </header>
 
-        <!-- 左側完整滑出式選單 Drawer -->
-        <div id="side-menu-backdrop" onclick="toggleSideMenu()" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity duration-300"></div>
-        <aside id="side-menu-drawer" class="fixed top-0 left-0 bottom-0 w-72 border-r z-50 transform -translate-x-full transition-transform duration-300 flex flex-col justify-between p-4 overflow-y-auto" style="background-color: var(--pfy-surface); border-color: var(--pfy-border);">
-            <div class="space-y-4">
-                <div class="flex items-center justify-between border-b border-gray-800 pb-3">
-                    <div class="flex items-center space-x-2">
-                        <span class="text-lg">🎲</span>
-                        <span class="font-black text-sm text-white">PICK FOR YOU 選單</span>
+        <!-- 左側極簡滑出式選單 Drawer -->
+        <div id="side-menu-backdrop" onclick="toggleSideMenu()" class="fixed inset-0 bg-black/45 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity duration-300"></div>
+        <aside id="side-menu-drawer" class="fixed top-0 left-0 bottom-0 w-72 border-r z-50 transform -translate-x-full transition-transform duration-300 flex flex-col justify-between p-5 overflow-y-auto" style="background-color: var(--pfy-surface); border-color: var(--pfy-border);">
+            <div class="space-y-5">
+                <div class="flex items-center justify-between border-b border-gray-800 pb-4">
+                    <div class="flex items-baseline space-x-2">
+                        <span class="font-editorial text-xl font-bold text-white">骰揀</span>
+                        <span class="font-editorial text-[11px] uppercase tracking-[0.14em] text-gray-400">Pick For You</span>
                     </div>
-                    <button onclick="toggleSideMenu()" class="w-7 h-7 rounded-lg bg-gray-800 text-xs font-bold">✕</button>
+                    <button onclick="toggleSideMenu()" class="w-8 h-8 rounded-full border border-gray-800 hover:bg-gray-800 flex items-center justify-center text-xs transition" aria-label="關閉選單">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
                 </div>
 
                 <!-- 會員狀態卡 -->
-                <div class="p-3.5 rounded-xl bg-gray-900 border border-gray-800 space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span id="drawer-member-status" class="text-xs font-black text-white">👤 訪客模式 (每日1抽)</span>
-                        <span id="drawer-quota-badge" class="px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 text-[10px] font-mono-tag font-bold">剩餘 1/1</span>
+                <div class="p-4 rounded-2xl bg-gray-900 border border-gray-800 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="drawer-member-status" class="text-xs font-semibold text-white truncate">訪客模式（每日 1 抽）</span>
+                        <span id="drawer-quota-badge" class="px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300 text-[10px] font-semibold shrink-0">剩餘 1/1</span>
                     </div>
-                    <button onclick="toggleSideMenu(); handleAuthClick();" id="drawer-auth-action-btn" class="w-full py-1.5 rounded-lg bg-pink-600 text-white text-xs font-black transition">
-                        🔑 立即登入 / 免費註冊
+                    <button onclick="toggleSideMenu(); handleAuthClick();" id="drawer-auth-action-btn" class="w-full py-2 rounded-full bg-pink-600 text-white text-xs font-semibold transition">
+                        登入或免費註冊
                     </button>
-                    <button onclick="switchModule('news'); toggleSideMenu();" id="drawer-admin-cms-btn" class="hidden w-full py-1.5 rounded-lg bg-amber-400 text-black text-xs font-black transition">
-                        ➕ 發佈 / 管理美食快訊
+                    <button onclick="switchModule('news'); toggleSideMenu();" id="drawer-admin-cms-btn" class="hidden w-full py-2 rounded-full bg-zinc-900 text-white text-xs font-semibold transition">
+                        發佈及管理飲食情報
                     </button>
                 </div>
 
                 <!-- 選單列表 -->
                 <div class="space-y-1">
-                    <div class="text-[9px] font-mono-tag uppercase tracking-wider text-gray-500 px-2 mb-0.5">DISCOVERY & NEWS</div>
-                    <button onclick="switchModule('home'); toggleSideMenu();" id="nav-btn-home" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs font-bold bg-pink-600 text-white transition">
-                        <span>🏠 首頁</span>
+                    <div class="text-[10px] font-semibold uppercase tracking-[0.12em] text-gray-500 px-3 mb-1">探索</div>
+                    <button onclick="switchModule('home'); toggleSideMenu();" id="nav-btn-home" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs font-semibold bg-pink-600 text-white transition">
+                        <span>首頁</span>
                     </button>
-                    <button onclick="switchModule('news'); toggleSideMenu();" id="nav-btn-news" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs font-bold text-gray-300 hover:bg-gray-800 transition">
-                        <span>⚡ 每日最新飲食資訊</span>
-                        <span class="text-[9px] bg-pink-500/20 text-pink-300 px-1.5 py-0.5 rounded font-mono-tag">HOT</span>
+                    <button onclick="switchModule('news'); toggleSideMenu();" id="nav-btn-news" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs font-medium text-gray-300 hover:bg-gray-800 transition">
+                        <span>每日飲食情報</span>
+                        <span class="text-[10px] text-pink-400 font-semibold">精選</span>
                     </button>
-                    <button onclick="switchModule('community'); toggleSideMenu();" id="nav-btn-community" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs font-bold text-gray-300 hover:bg-gray-800 transition">
-                        <span>📸 食評討論專區</span>
-                        <span class="text-[9px] bg-pink-500/20 text-pink-300 px-1.5 py-0.5 rounded font-mono-tag">雙向互連</span>
-                    </button>
-
-                    <div class="text-[9px] font-mono-tag uppercase tracking-wider text-gray-500 px-2 mt-3 mb-0.5">GACHA & DIRECTORY</div>
-                    <button onclick="switchModule(1); toggleSideMenu();" id="nav-btn-1" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs font-bold text-gray-300 hover:bg-gray-800 transition">
-                        <span>🍴 餐廳盲盒 (全港85站)</span>
-                    </button>
-                    <button onclick="switchModule('nearby'); toggleSideMenu();" id="nav-btn-nearby" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs font-bold text-gray-300 hover:bg-gray-800 transition">
-                        <span>📍 附近餐廳 (100M-1KM)</span>
-                        <span class="text-[9px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded font-mono-tag">GPS</span>
-                    </button>
-                    <button onclick="switchModule('party'); toggleSideMenu();" id="nav-btn-party" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs font-bold text-gray-300 hover:bg-gray-800 transition">
-                        <span>👯 多人連線抽籤房</span>
-                        <span class="text-[9px] bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded font-mono-tag">LIVE</span>
-                    </button>
-                    <button onclick="switchModule('swipe'); toggleSideMenu();" id="nav-btn-swipe" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs font-bold text-gray-300 hover:bg-gray-800 transition">
-                        <span>🃏 滑卡配對 (單人/雙人)</span>
-                        <span class="text-[9px] bg-pink-500/20 text-pink-300 px-1.5 py-0.5 rounded font-mono-tag">NEW</span>
-                    </button>
-                    <button onclick="switchModule(8); toggleSideMenu();" id="nav-btn-8" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs font-bold text-gray-300 hover:bg-gray-800 transition">
-                        <span>📖 全港餐廳名單</span>
+                    <button onclick="switchModule('community'); toggleSideMenu();" id="nav-btn-community" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs font-medium text-gray-300 hover:bg-gray-800 transition">
+                        <span>街坊食評專區</span>
                     </button>
 
-                    <div class="text-[9px] font-mono-tag uppercase tracking-wider text-gray-500 px-2 mt-3 mb-0.5">MINI TOOLS</div>
-                    <button onclick="switchModule(2); toggleSideMenu();" id="nav-btn-2" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs font-bold text-gray-300 hover:bg-gray-800 transition"><span>🍳 三餐抽抽樂</span></button>
-                    <button onclick="switchModule(3); toggleSideMenu();" id="nav-btn-3" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs font-bold text-gray-300 hover:bg-gray-800 transition"><span>🪙 命運金幣</span></button>
-                    <button onclick="switchModule(4); toggleSideMenu();" id="nav-btn-4" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs font-bold text-gray-300 hover:bg-gray-800 transition"><span>🎡 自訂轉盤</span></button>
-                    <button onclick="toggleSideMenu(); openFavModal();" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs font-bold text-pink-400 hover:bg-gray-800 transition">
-                        <span>❤️ 我的口袋餐廳</span>
-                        <span id="fav-count-badge" class="text-[10px] bg-pink-500/20 text-pink-300 px-1.5 py-0.5 rounded font-mono-tag">0</span>
+                    <div class="text-[10px] font-semibold uppercase tracking-[0.12em] text-gray-500 px-3 mt-4 mb-1">搵食決策</div>
+                    <button onclick="switchModule('swipe'); toggleSideMenu();" id="nav-btn-swipe" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs font-medium text-gray-300 hover:bg-gray-800 transition">
+                        <span>滑卡配對（單人 / 雙人）</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-pink-500/20 text-pink-400 font-semibold">新功能</span>
+                    </button>
+                    <button onclick="switchModule(1); toggleSideMenu();" id="nav-btn-1" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs font-medium text-gray-300 hover:bg-gray-800 transition">
+                        <span>全港 85 站餐廳盲盒</span>
+                    </button>
+                    <button onclick="switchModule('nearby'); toggleSideMenu();" id="nav-btn-nearby" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs font-medium text-gray-300 hover:bg-gray-800 transition">
+                        <span>附近餐廳雷達（1KM）</span>
+                        <span class="text-[10px] text-emerald-400 font-semibold">GPS</span>
+                    </button>
+                    <button onclick="switchModule('party'); toggleSideMenu();" id="nav-btn-party" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs font-medium text-gray-300 hover:bg-gray-800 transition">
+                        <span>多人連線抽籤房</span>
+                        <span class="text-[10px] text-gray-400 font-semibold">同步</span>
+                    </button>
+                    <button onclick="switchModule(8); toggleSideMenu();" id="nav-btn-8" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs font-medium text-gray-300 hover:bg-gray-800 transition">
+                        <span>全港餐廳名單</span>
+                    </button>
+
+                    <div class="text-[10px] font-semibold uppercase tracking-[0.12em] text-gray-500 px-3 mt-4 mb-1">隨手小工具</div>
+                    <button onclick="switchModule(2); toggleSideMenu();" id="nav-btn-2" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs font-medium text-gray-300 hover:bg-gray-800 transition"><span>一日三餐抽抽樂</span></button>
+                    <button onclick="switchModule(3); toggleSideMenu();" id="nav-btn-3" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs font-medium text-gray-300 hover:bg-gray-800 transition"><span>二選一命運金幣</span></button>
+                    <button onclick="switchModule(4); toggleSideMenu();" id="nav-btn-4" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs font-medium text-gray-300 hover:bg-gray-800 transition"><span>自訂轉盤</span></button>
+                    <button onclick="toggleSideMenu(); openFavModal();" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-pink-400 hover:bg-gray-800 transition">
+                        <span>我的口袋餐廳</span>
+                        <span id="fav-count-badge" class="text-[10px] bg-pink-500/20 text-pink-400 px-2 py-0.5 rounded-full font-semibold">0</span>
                     </button>
                 </div>
             </div>
 
-            <div class="pt-3 border-t border-gray-800 text-[10px] text-gray-500 flex justify-between items-center">
-                <span>© 2026 Pick For You</span>
-                <button onclick="toggleSideMenu(); openPrivacyModal();" class="underline">條款</button>
+            <div class="pt-4 border-t border-gray-800 text-[11px] text-gray-500 flex justify-between items-center">
+                <span>© 2026 骰揀 Pick For You</span>
+                <button onclick="toggleSideMenu(); openPrivacyModal();" class="underline hover:text-white">私隱條款</button>
             </div>
         </aside>
 
         <!-- 主內容區 -->
-        <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-5 py-5 pb-24 md:pb-8 space-y-6">
+        <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24 md:pb-12 space-y-8">
 
-            <!-- 回首頁快捷導航 -->
-            <div id="step-back-bar" class="hidden flex items-center justify-end">
-                <button onclick="switchModule('home')" class="shrink-0 px-4 py-1.5 rounded-xl bg-gray-800 hover:bg-pink-600 border border-gray-700 text-xs font-black text-white shadow-xs transition">
-                    🏠 返回首頁
+            <!-- 子頁面返回首頁精簡列 -->
+            <div id="step-back-bar" class="hidden flex items-center justify-between">
+                <button onclick="switchModule('home')" class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full border border-gray-800 bg-gray-800 text-xs font-medium text-white transition">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                    <span>返回首頁</span>
                 </button>
             </div>
 
-            <!-- ==================== MODULE HOME: 首頁 (Pick For You 原創雙欄盲盒機 × 飲食情報誌) ==================== -->
-            <section id="module-home" class="space-y-7">
+            <!-- ==================== MODULE HOME: 首頁（方案 A 極簡 App 佈局 × 方案 B 雜誌襯線字） ==================== -->
+            <section id="module-home" class="space-y-12">
 
-                <!-- 1. Pick For You 獨有「盲盒票券抽籤主舞台」 (Tactile Ticket Machine) -->
-                <div class="pfy-gacha-ticket rounded-3xl p-5 sm:p-8">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <!-- 1. 極簡編輯風 Hero + Airbnb 式膠囊抽籤舞台 -->
+                <div class="space-y-7 pt-1 sm:pt-3">
+                    <!-- 頂部留白標題區（置中聚焦，徹底告別 AI 堆疊） -->
+                    <div class="max-w-2xl mx-auto text-center space-y-3">
+                        <div class="inline-flex items-center space-x-2 text-[11px] font-medium tracking-[0.18em] uppercase text-gray-400">
+                            <span id="cloud-live-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                            <span>香港飲食決策誌 · 全港 85 站精選</span>
+                        </div>
+                        <h1 class="font-editorial text-4xl sm:text-5xl font-bold text-white leading-[1.18] tracking-tight">
+                            今晚食咩好？<br class="sm:hidden">隨便、是但，不如<span style="color: var(--pfy-accent);">骰揀</span>。
+                        </h1>
+                        <p class="text-sm text-gray-400 max-w-lg mx-auto leading-relaxed">
+                            揀好港鐵站、菜式同預算，一秒為你拍板。亦可以約埋飯腳左右滑卡配對，或者開房同步投票。
+                        </p>
+                    </div>
 
-                        <!-- 左欄：超醒目主視覺標語 ＋ 精簡版四項進階工具列 -->
-                        <div class="lg:col-span-5 space-y-5">
-                            <div class="space-y-3">
-                                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-pink-500/20 text-pink-400 text-xs font-black font-mono-tag shadow-2xs">
-                                    <span>🎲 HK NO.1 FOOD DECISION ENGINE</span>
-                                </div>
-                                <h1 class="text-3xl sm:text-4xl xl:text-[44px] font-black tracking-tight text-white leading-[1.18]">
-                                    <span class="inline-block text-4xl sm:text-5xl xl:text-[52px] mb-1">隨便？是但？</span><br>
-                                    <span>交俾 <span class="px-2.5 py-0.5 rounded-xl border-2 border-zinc-900 shadow-xs inline-block transform -rotate-1" style="background-color: #FF5A36; color: #FFFFFF !important;">Pick For You</span></span><br>
-                                    <span class="text-pink-400 underline decoration-wavy decoration-4 underline-offset-8 mt-1 inline-block">一秒拍板！</span>
-                                </h1>
-                                <p class="text-xs sm:text-sm text-gray-300 leading-relaxed pt-1">
-                                    專為香港選擇困難症而設嘅飲食抽籤與第一手新餐情報誌。一撳即抽全港 85 站食肆、1KM 步行雷達與每日最新著數。
-                                </p>
+                    <!-- 管理員專屬雲端控制列（僅登入 Admin 後顯示，一般用戶 100% 不可見） -->
+                    <span id="home-public-ready-badge" class="hidden"></span>
+                    <div id="home-admin-cloud-bar" class="hidden max-w-4xl mx-auto flex-wrap items-center justify-center gap-2 p-3 rounded-2xl bg-gray-900 border border-gray-800 text-xs">
+                        <span id="home-today-date-badge" onclick="toggleSheetDiagnosticPanel()" class="cursor-pointer font-medium text-amber-400 hover:underline">正在連接 Google Sheet...</span>
+                        <button onclick="toggleSheetDiagnosticPanel()" class="px-3 py-1 rounded-full bg-gray-800 text-[11px] font-semibold text-emerald-400 transition">雲端診斷</button>
+                        <button onclick="exportBakedStandaloneHTML()" class="px-3 py-1 rounded-full bg-zinc-900 text-[11px] font-semibold text-white transition">封裝發佈版 HTML</button>
+                        <button onclick="syncAllDataFromGoogleSheetV4(true)" class="px-3 py-1 rounded-full bg-gray-800 text-[11px] font-semibold text-white transition">強制同步</button>
+                    </div>
+
+                    <!-- 管理員雲端診斷與匯出進度面板 -->
+                    <div id="sheet-diagnostic-panel" class="hidden max-w-4xl mx-auto p-5 rounded-3xl bg-gray-950 border border-gray-800 space-y-3 text-left">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-2.5">
+                            <span class="text-xs font-bold text-white">Google Sheet 雲端資料庫連線診斷</span>
+                            <button onclick="toggleSheetDiagnosticPanel()" class="text-xs text-gray-400 hover:text-white font-medium">收起</button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
+                            <div class="p-3 rounded-xl bg-gray-900 border border-gray-800">
+                                <div class="text-[10px] text-gray-400">試算表直連</div>
+                                <div id="diag-conn-status" class="font-bold text-amber-400 mt-0.5">檢測中...</div>
                             </div>
-
-                            <!-- 縮小版四項進階功能捷徑（紧凑膠囊按鈕，不搶主舞台焦點） -->
-                            <div class="pt-2 border-t border-gray-800/80 space-y-1.5">
-                                <div class="text-[10px] font-mono-tag font-bold text-gray-400 uppercase tracking-wider">MORE TOOLS // 進階搵食工具</div>
-                                <div class="grid grid-cols-2 gap-1.5">
-                                    <button onclick="switchModule(1)" class="px-2.5 py-2 rounded-xl bg-gray-900 hover:border-pink-500 border border-gray-800 flex items-center justify-between text-left transition group">
-                                        <div class="flex items-center space-x-1.5 min-w-0">
-                                            <span class="text-sm shrink-0">🍴</span>
-                                            <span class="font-bold text-xs text-white truncate">全港餐廳盲盒</span>
-                                        </div>
-                                        <span class="text-[10px] font-mono-tag text-gray-400 group-hover:text-pink-400 shrink-0">85站 ➔</span>
-                                    </button>
-
-                                    <button onclick="switchModule('nearby')" class="px-2.5 py-2 rounded-xl bg-gray-900 hover:border-emerald-500 border border-gray-800 flex items-center justify-between text-left transition group">
-                                        <div class="flex items-center space-x-1.5 min-w-0">
-                                            <span class="text-sm shrink-0">📍</span>
-                                            <span class="font-bold text-xs text-white truncate">附近餐廳雷達</span>
-                                        </div>
-                                        <span class="text-[10px] font-mono-tag text-emerald-400 shrink-0">GPS ➔</span>
-                                    </button>
-
-                                    <button onclick="switchModule(2)" class="px-2.5 py-2 rounded-xl bg-gray-900 hover:border-amber-500 border border-gray-800 flex items-center justify-between text-left transition group">
-                                        <div class="flex items-center space-x-1.5 min-w-0">
-                                            <span class="text-sm shrink-0">🍳</span>
-                                            <span class="font-bold text-xs text-white truncate">一日三餐抽抽樂</span>
-                                        </div>
-                                        <span class="text-[10px] font-mono-tag text-amber-400 shrink-0">三餐 ➔</span>
-                                    </button>
-
-                                    <button onclick="switchModule(8)" class="px-2.5 py-2 rounded-xl bg-gray-900 hover:border-pink-500 border border-gray-800 flex items-center justify-between text-left transition group">
-                                        <div class="flex items-center space-x-1.5 min-w-0">
-                                            <span class="text-sm shrink-0">📖</span>
-                                            <span class="font-bold text-xs text-white truncate">全港餐廳名單</span>
-                                        </div>
-                                        <span class="text-[10px] font-mono-tag text-gray-400 group-hover:text-pink-400 shrink-0">名單 ➔</span>
-                                    </button>
-
-                                    <button onclick="switchModule('party')" class="col-span-2 px-3 py-2.5 rounded-xl bg-gray-900 hover:border-amber-400 border border-amber-500/50 flex items-center justify-between text-left transition group">
-                                        <div class="flex items-center space-x-2 min-w-0">
-                                            <span class="text-base shrink-0">👯</span>
-                                            <span class="font-black text-xs text-white truncate">多人連線抽籤房（開房一齊提名／Ban ‧ 朋友免登入）</span>
-                                        </div>
-                                        <span class="px-1.5 py-0.5 rounded bg-amber-400 text-black text-[10px] font-mono-tag font-black shrink-0">LIVE ➔</span>
-                                    </button>
-
-                                    <button onclick="switchModule('swipe')" class="col-span-2 px-3 py-2.5 rounded-xl bg-gray-900 hover:border-pink-500 border border-pink-500/50 flex items-center justify-between text-left transition group">
-                                        <div class="flex items-center space-x-2 min-w-0">
-                                            <span class="text-base shrink-0">🃏</span>
-                                            <span class="font-black text-xs text-white truncate">滑卡速選／雙人配對（左滑 Ban ‧ 右滑留低）</span>
-                                        </div>
-                                        <span class="px-1.5 py-0.5 rounded bg-pink-600 text-white text-[10px] font-mono-tag font-black shrink-0">NEW ➔</span>
-                                    </button>
+                            <div class="p-3 rounded-xl bg-gray-900 border border-gray-800">
+                                <div class="text-[10px] text-gray-400">Apps Script 部署</div>
+                                <div id="diag-gas-exec-status" class="font-bold text-amber-400 mt-0.5">檢測部署中...</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-gray-900 border border-gray-800">
+                                <div class="text-[10px] text-gray-400">Sheet 餐廳數</div>
+                                <div id="diag-rest-count" class="font-bold text-white mt-0.5">尚未讀取</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-gray-900 border border-gray-800">
+                                <div class="text-[10px] text-gray-400">Sheet 快訊及食評</div>
+                                <div id="diag-rev-count" class="font-bold text-white mt-0.5">尚未讀取</div>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-gray-900 border border-gray-800 space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-1">
+                                <label class="text-[11px] font-semibold text-emerald-400">試算表直連通道：</label>
+                                <span class="text-[10px] text-emerald-400 font-medium">已鎖定</span>
+                            </div>
+                            <input id="diag-sheet-url-input" type="text" readonly value="https://docs.google.com/spreadsheets/d/1REcmrEQrp69tcVkqjAQZhOk5gdS-8AtqcO3yMAInDew/edit?gid=0#gid=0" class="w-full px-3 py-1.5 rounded-xl text-[11px]">
+                            <div class="pt-2 border-t border-gray-800 space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-1">
+                                    <label class="text-[11px] font-semibold text-gray-300">Apps Script 雙向讀寫端點：</label>
+                                    <button onclick="copyUniversalAppsScriptCode()" class="px-2.5 py-1 rounded-full bg-gray-800 text-[10px] font-semibold transition">複製 Apps Script 代碼</button>
+                                </div>
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    <input id="diag-gas-write-url-input" type="text" value="https://script.google.com/macros/s/AKfycbz9rCMQWMmOyDv9K1F7NtMi7PQbTQ4qdvm6-vkdp2A1UN_yHRvsUOSnQ0OO182PsseE/exec" placeholder="貼上 Apps Script 網址" class="flex-1 px-3 py-1.5 rounded-xl text-xs">
+                                    <button onclick="saveGasWriteUrlFromDiagPanel()" class="px-4 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-semibold shrink-0 transition">檢測並同步</button>
                                 </div>
                             </div>
                         </div>
+                        <div id="diag-latest-preview" class="p-3 rounded-xl bg-gray-900 border border-gray-800 text-[11px] text-gray-400 leading-relaxed max-h-36 overflow-y-auto">
+                            點擊下方按鈕可將餐廳名單及美食快訊寫入 Google Sheet 並自動驗證。
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="exportBakedStandaloneHTML()" class="px-3.5 py-2 rounded-full bg-zinc-900 text-white text-xs font-semibold">封裝發佈版 HTML</button>
+                                <button onclick="runLiveWriteTestToGoogleSheet()" class="px-3 py-2 rounded-full bg-gray-800 text-xs font-semibold">實測寫入</button>
+                                <button onclick="pushRestaurantsToGoogleSheet('curated')" class="px-3 py-2 rounded-full bg-emerald-600 text-white text-xs font-semibold">寫入餐廳至 Sheet</button>
+                                <button onclick="pushDailyNewsToGoogleSheet()" class="px-3 py-2 rounded-full bg-pink-600 text-white text-xs font-semibold">寫入快訊至 Sheet</button>
+                            </div>
+                            <button onclick="exportRestaurantsCSV('curated')" class="text-[11px] font-medium text-gray-400 hover:text-white underline">下載 CSV 備份</button>
+                        </div>
+                    </div>
 
-                        <!-- 右欄：Pick For You 互動抽籤機主面板 (1秒二選一極速拍板) -->
-                        <div class="lg:col-span-7 bg-gray-900 rounded-2xl p-5 sm:p-6 border-2 border-gray-800 space-y-5">
-                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-3.5">
-                                <div class="flex items-center space-x-2">
-                                    <span id="cloud-live-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                    <span class="text-xs font-mono-tag font-black uppercase tracking-wider text-white">INSTANT GACHA MACHINE // 1秒極速抽籤機</span>
-                                </div>
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    <!-- 一般用戶不顯示雲端同步或資料庫餐廳數量（僅管理員可見雲端控制列） -->
-                                    <span id="home-public-ready-badge" class="hidden"></span>
+                    <div id="sheet-export-progress-box" class="hidden max-w-4xl mx-auto p-4 rounded-2xl bg-gray-950 border border-gray-800 space-y-2">
+                        <div class="flex items-center justify-between text-xs">
+                            <span id="sheet-export-status-text" class="font-semibold text-emerald-400">正在寫入 Google Sheet...</span>
+                            <span id="sheet-export-Rest-count" class="font-semibold text-white">0 / 0</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-gray-800 overflow-hidden">
+                            <div id="sheet-export-progress-bar" class="h-full bg-emerald-600 transition-all duration-200" style="width: 0%"></div>
+                        </div>
+                    </div>
 
-                                    <!-- 🛡️ 管理員專屬雲端控制列（登入 Admin 後才顯示） -->
-                                    <div id="home-admin-cloud-bar" class="hidden flex-wrap items-center gap-1.5">
-                                        <span id="home-today-date-badge" onclick="toggleSheetDiagnosticPanel()" class="cursor-pointer text-[11px] font-mono-tag font-bold text-amber-400 hover:underline">🔄 正在連接 Google Sheet...</span>
-                                        <button onclick="toggleSheetDiagnosticPanel()" class="px-2.5 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-[10px] font-black text-emerald-400 border border-emerald-500/40 transition">📡 雲端診斷面板</button>
-                                        <button onclick="exportBakedStandaloneHTML()" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:brightness-105 text-[10px] font-black text-black shadow-xs transition" title="將目前所有餐廳名單與已更換的新圖片直接封裝寫入 HTML 檔案，給用戶試用 0 秒即開免讀雲端">📦 封裝『免雲端秒開』發佈版 HTML</button>
-                                        <button onclick="syncAllDataFromGoogleSheetV4(true)" class="px-2 py-1 rounded-lg bg-gray-800 hover:bg-pink-600 text-[10px] font-bold text-white border border-gray-700 transition" title="強制重新讀取 Google Sheet 網上最新資料">🔄 強制同步雲端</button>
-                                    </div>
-                                </div>
+                    <!-- 核心 Airbnb 式極簡決策舞台 -->
+                    <div class="pfy-gacha-ticket max-w-4xl mx-auto rounded-3xl p-5 sm:p-7 space-y-6">
+                        <!-- 頂部極簡切換列 -->
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div class="inline-flex p-1 rounded-full bg-gray-900 border border-gray-800">
+                                <button onclick="setHomeQuickDrawMode('restaurant')" id="home-qmode-restaurant" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-pink-600 text-white transition">
+                                    抽餐廳
+                                </button>
+                                <button onclick="setHomeQuickDrawMode('cuisine')" id="home-qmode-cuisine" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-gray-400 hover:text-white transition">
+                                    抽菜系
+                                </button>
                             </div>
 
-                            <!-- 📡 Google Sheet 實時連線檢測與雲端資料核對面板（僅限管理員可見） -->
-                            <div id="sheet-diagnostic-panel" class="hidden p-4 rounded-2xl bg-gray-950 border-2 border-emerald-500/60 space-y-3 text-left">
-                                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-2.5">
-                                    <div class="flex items-center space-x-2">
-                                        <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-mono-tag font-black">GOOGLE SHEET LIVE STATUS</span>
-                                        <span class="text-xs font-black text-white">雲端資料庫即時寫入與連線驗證</span>
-                                    </div>
-                                    <button onclick="toggleSheetDiagnosticPanel()" class="text-xs text-gray-400 hover:text-white font-bold">收起 ✕</button>
-                                </div>
-                                <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
-                                    <div class="p-2.5 rounded-xl bg-gray-900 border border-gray-800">
-                                        <div class="text-[10px] text-gray-400 font-mono-tag">試算表直連 (gviz)</div>
-                                        <div id="diag-conn-status" class="font-black text-amber-400 mt-0.5">檢測中...</div>
-                                    </div>
-                                    <div class="p-2.5 rounded-xl bg-gray-900 border border-gray-800">
-                                        <div class="text-[10px] text-gray-400 font-mono-tag">Apps Script 部署 (/exec)</div>
-                                        <div id="diag-gas-exec-status" class="font-black text-amber-400 mt-0.5">檢測部署中...</div>
-                                    </div>
-                                    <div class="p-2.5 rounded-xl bg-gray-900 border border-gray-800">
-                                        <div class="text-[10px] text-gray-400 font-mono-tag">Google Sheet 餐廳數 (restaurants)</div>
-                                        <div id="diag-rest-count" class="font-black text-white mt-0.5">尚未讀取</div>
-                                    </div>
-                                    <div class="p-2.5 rounded-xl bg-gray-900 border border-gray-800">
-                                        <div class="text-[10px] text-gray-400 font-mono-tag">Google Sheet 快訊及食評 (reviews)</div>
-                                        <div id="diag-rev-count" class="font-black text-white mt-0.5">尚未讀取</div>
-                                    </div>
-                                </div>
-
-                                <!-- 直接貼上 Google Sheet 試算表網址 或 Apps Script 網址 -->
-                                <div class="p-3 rounded-xl bg-gray-900 border border-gray-800 space-y-2.5">
-                                    <div class="flex flex-wrap items-center justify-between gap-1">
-                                        <label class="text-[11px] font-black text-emerald-400">📖 通道 1：試算表 ID 直連讀取通道（44 字元 ID）：</label>
-                                        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-mono-tag font-bold">🟢 已鎖定</span>
-                                    </div>
-                                    <input id="diag-sheet-url-input" type="text" readonly value="https://docs.google.com/spreadsheets/d/1REcmrEQrp69tcVkqjAQZhOk5gdS-8AtqcO3yMAInDew/edit?gid=0#gid=0" class="w-full px-3 py-1.5 rounded-lg bg-gray-800 border border-gray-700 text-[11px] text-gray-400 font-mono-tag">
-
-                                    <div class="pt-2 border-t border-gray-800 space-y-2">
-                                        <div class="flex flex-wrap items-center justify-between gap-1">
-                                            <label class="text-[11px] font-black text-amber-400">⚙️ 通道 2：已部署的 Google Apps Script 雙向讀寫端點 (`/exec`)：</label>
-                                            <button onclick="copyUniversalAppsScriptCode()" class="px-2.5 py-1 rounded bg-gray-800 hover:bg-amber-400 hover:text-black text-amber-300 border border-amber-400/40 text-[10px] font-black transition">
-                                                📋 複製升級版 Apps Script 代碼 (備用)
-                                            </button>
-                                        </div>
-                                        <div class="flex flex-col sm:flex-row gap-2">
-                                            <input id="diag-gas-write-url-input" type="text" value="https://script.google.com/macros/s/AKfycbz9rCMQWMmOyDv9K1F7NtMi7PQbTQ4qdvm6-vkdp2A1UN_yHRvsUOSnQ0OO182PsseE/exec" placeholder="貼上 https://script.google.com/macros/s/.../exec 寫入專用網址" class="flex-1 px-3 py-1.5 rounded-lg bg-gray-800 border border-gray-700 text-xs text-white font-mono-tag">
-                                            <button onclick="saveGasWriteUrlFromDiagPanel()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black shrink-0 transition">
-                                                🔍 檢測部署並立即同步
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div id="diag-latest-preview" class="p-3 rounded-xl bg-gray-900 border border-gray-800 text-[11px] text-gray-300 font-mono-tag leading-relaxed max-h-40 overflow-y-auto">
-                                    點擊下方按鈕即可將「現有 41 間餐廳」及「每日美食快訊」直接寫入 Google Sheet，並自動讀回驗證！
-                                </div>
-
-                                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                                    <div class="flex flex-wrap gap-1.5">
-                                        <button onclick="exportBakedStandaloneHTML()" class="px-3 py-2 rounded-xl bg-amber-400 hover:brightness-105 text-black text-xs font-black transition shadow">
-                                            📦 一鍵封裝『已內置最新餐廳＆圖片』發佈版 HTML (給用戶試用首選)
-                                        </button>
-                                        <button onclick="runLiveWriteTestToGoogleSheet()" class="px-3 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-amber-300 border border-amber-400/40 text-xs font-black transition">
-                                            🧪 1秒實測寫入驗證
-                                        </button>
-                                        <button onclick="pushRestaurantsToGoogleSheet('curated')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black transition shadow">
-                                            🏠 將現有餐廳寫入 Google Sheet
-                                        </button>
-                                        <button onclick="pushDailyNewsToGoogleSheet()" class="px-3 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-black transition shadow">
-                                            ⚡ 將每日美食快訊寫入 Google Sheet
-                                        </button>
-                                    </div>
-                                    <button onclick="exportRestaurantsCSV('curated')" class="text-[11px] font-bold text-gray-400 hover:text-white underline">📥 下載 CSV 備份</button>
-                                </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <select id="home-quick-station-select" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium outline-none cursor-pointer">
+                                    <option value="全港隨機">全港 85 站隨機</option>
+                                </select>
+                                <select id="home-quick-cuisine-select" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium outline-none cursor-pointer">
+                                    <option value="全部菜式">全部菜式</option>
+                                    <option value="港式茶記/冰室">港式茶記 / 冰室</option>
+                                    <option value="米線/粉麵">米線 / 粉麵</option>
+                                    <option value="日本料理">日本料理</option>
+                                    <option value="台灣菜/小食">台灣菜 / 小食</option>
+                                    <option value="西餐/Cafe">西餐 / Cafe</option>
+                                    <option value="火鍋/燒肉">火鍋 / 燒肉</option>
+                                    <option value="中菜/點心">中菜 / 點心</option>
+                                    <option value="東南亞菜">東南亞菜</option>
+                                </select>
                             </div>
+                        </div>
 
-                            <!-- 雲端匯出餐廳進度條 (預設隱藏，點擊匯出時顯示) -->
-                            <div id="sheet-export-progress-box" class="hidden p-3.5 rounded-xl bg-gray-950 border border-emerald-500/50 space-y-2">
+                        <!-- 預算拉條與飯腳場景（無多餘嵌套框，改用清爽分隔線） -->
+                        <div id="home-budget-occasion-wrap" class="grid grid-cols-1 md:grid-cols-12 gap-5 pt-4 border-t border-gray-800 items-center">
+                            <div class="md:col-span-6 space-y-1.5">
                                 <div class="flex items-center justify-between text-xs">
-                                    <span id="sheet-export-status-text" class="font-black text-emerald-400">☁️ 準備將餐廳名單寫入 Google Sheet...</span>
-                                    <span id="sheet-export-Rest-count" class="font-mono-tag font-bold text-white">0 / 0</span>
+                                    <span class="font-medium text-gray-400">人均預算</span>
+                                    <div class="flex items-center space-x-2">
+                                        <span id="home-budget-label" class="font-semibold text-white">不限 ($0 – $1000+)</span>
+                                        <button type="button" id="home-budget-reset" onclick="resetDualBudgetSlider('home')" class="hidden text-[11px] text-pink-400 underline font-medium">重設</button>
+                                    </div>
                                 </div>
-                                <div class="w-full h-2.5 rounded-full bg-gray-800 overflow-hidden">
-                                    <div id="sheet-export-progress-bar" class="h-full bg-emerald-500 transition-all duration-200" style="width: 0%"></div>
+                                <div class="pfy-dual-slider">
+                                    <div class="pfy-dual-slider-track"></div>
+                                    <div id="home-budget-fill" class="pfy-dual-slider-fill" style="left:0%;width:100%;"></div>
+                                    <input type="range" id="home-budget-min" min="0" max="1000" step="10" value="0" oninput="onDualBudgetSliderInput('home','min')" class="pfy-range-input" style="z-index:3;">
+                                    <input type="range" id="home-budget-max" min="0" max="1000" step="10" value="1000" oninput="onDualBudgetSliderInput('home','max')" class="pfy-range-input" style="z-index:4;">
+                                </div>
+                                <div class="flex justify-between text-[10px] text-gray-400">
+                                    <span>$0</span><span>$250</span><span>$500</span><span>$750</span><span>$1000+</span>
                                 </div>
                             </div>
 
-                            <!-- STEP 1: 二選一模式切換 (預設抽餐廳，並移除「真實食肆」字眼) -->
-                            <div class="space-y-2">
-                                <label class="block text-xs font-black text-gray-300">1️⃣ 先揀你想點樣抽（二選一）：</label>
-                                <div class="flex flex-wrap items-center gap-2.5">
-                                    <div class="inline-flex p-1 rounded-xl bg-gray-800 border border-gray-700">
-                                        <button onclick="setHomeQuickDrawMode('restaurant')" id="home-qmode-restaurant" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-black bg-pink-600 text-white transition shadow-xs">
-                                            🏠 抽餐廳
-                                        </button>
-                                        <button onclick="setHomeQuickDrawMode('cuisine')" id="home-qmode-cuisine" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-gray-300 hover:text-white transition">
-                                            🍜 抽菜色 (8大菜系)
-                                        </button>
-                                    </div>
-
-                                    <select id="home-quick-station-select" class="px-3 py-2 rounded-xl bg-gray-800 border border-gray-700 text-white text-xs sm:text-sm font-bold outline-none cursor-pointer">
-                                        <option value="全港隨機">🚇 全港隨機 (85站)</option>
-                                    </select>
-                                    <select id="home-quick-cuisine-select" class="px-3 py-2 rounded-xl bg-gray-800 border border-gray-700 text-white text-xs sm:text-sm font-bold outline-none cursor-pointer">
-                                        <option value="全部菜式">🍜 全部菜式 (不限)</option>
-                                        <option value="港式茶記/冰室">☕ 港式茶記/冰室</option>
-                                        <option value="米線/粉麵">🍜 米線/粉麵</option>
-                                        <option value="日本料理">🍣 日本料理</option>
-                                        <option value="台灣菜/小食">🧋 台灣菜/小食</option>
-                                        <option value="西餐/Cafe">🍔 西餐/Cafe</option>
-                                        <option value="火鍋/燒肉">🥩 火鍋/燒肉</option>
-                                        <option value="中菜/點心">🥟 中菜/點心</option>
-                                        <option value="東南亞菜">🍲 東南亞菜</option>
-                                    </select>
-                                </div>
-
-                                <!-- 預算價位雙向拉條 ($0 - $1000+) ＋ 飯腳場景篩選 -->
-                                <div id="home-budget-occasion-wrap" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-2">
-                                    <div class="sm:col-span-6 p-2.5 rounded-xl bg-gray-950/90 border border-gray-800 space-y-1">
-                                        <div class="flex items-center justify-between gap-1 text-[11px]">
-                                            <span class="font-black text-gray-300">💰 預算價位：</span>
-                                            <div class="flex items-center space-x-1.5">
-                                                <span id="home-budget-label" class="font-mono-tag font-black text-amber-300">不限 ($0 – $1000+)</span>
-                                                <button type="button" id="home-budget-reset" onclick="resetDualBudgetSlider('home')" class="hidden text-[10px] text-pink-400 underline font-bold">重設</button>
-                                            </div>
-                                        </div>
-                                        <div class="pfy-dual-slider">
-                                            <div class="pfy-dual-slider-track"></div>
-                                            <div id="home-budget-fill" class="pfy-dual-slider-fill" style="left:0%;width:100%;"></div>
-                                            <input type="range" id="home-budget-min" min="0" max="1000" step="10" value="0" oninput="onDualBudgetSliderInput('home','min')" class="pfy-range-input" style="z-index:3;">
-                                            <input type="range" id="home-budget-max" min="0" max="1000" step="10" value="1000" oninput="onDualBudgetSliderInput('home','max')" class="pfy-range-input" style="z-index:4;">
-                                        </div>
-                                        <div class="flex justify-between text-[9px] font-mono-tag text-gray-400 px-0.5">
-                                            <span>$0</span><span>$250</span><span>$500</span><span>$750</span><span>$1000+</span>
-                                        </div>
-                                    </div>
-                                    <div class="sm:col-span-6 p-2.5 rounded-xl bg-gray-950/90 border border-gray-800 space-y-1.5 flex flex-col justify-center">
-                                        <div class="text-[11px] font-black text-gray-300">👥 飯腳場景：</div>
-                                        <div id="home-occasion-pills" class="flex flex-wrap gap-1"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- STEP 2: 觸發抽籤按鈕組 (預設一鍵抽餐廳) -->
-                            <div class="space-y-2">
-                                <label class="block text-xs font-black text-gray-300">2️⃣ 撳掣即刻拍板：</label>
-                                <div class="flex flex-col sm:flex-row gap-2.5">
-                                    <button onclick="triggerHomeQuickDraw()" id="btn-home-quick-draw" class="neon-button flex-1 py-3.5 px-5 rounded-2xl text-base sm:text-lg font-black tracking-wide flex items-center justify-center space-x-2">
-                                        <span>🎲 立即一鍵抽餐廳！</span>
-                                    </button>
-                                    <button onclick="triggerHomeGroupPollDraw()" id="btn-home-group-poll" class="py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-xs sm:text-sm font-black text-white shadow transition flex items-center justify-center space-x-1.5">
-                                        <span>🗳️ 抽 3 間群組投票</span>
-                                    </button>
-                                    <button onclick="triggerHomeThreeMealsDraw()" id="btn-home-3meals-draw" class="py-3.5 px-4 rounded-2xl bg-gray-800 hover:bg-gray-700 border border-gray-700 text-xs sm:text-sm font-black text-white transition flex items-center justify-center space-x-1.5">
-                                        <span>🍳 抽齊三餐餐廳</span>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- 抽籤結果展示窗 -->
-                            <div id="home-quick-draw-stage" class="p-4 rounded-2xl bg-gray-950 border border-gray-800 text-center overflow-hidden">
-                                <div class="py-2 space-y-1">
-                                    <div class="text-2xl">🎲</div>
-                                    <div class="text-xs sm:text-sm font-black text-white">準備好未？揀好「抽菜色」或「抽餐廳」後撳上面粒掣！</div>
-                                </div>
+                            <div class="md:col-span-6 space-y-2">
+                                <div class="text-xs font-medium text-gray-400">飯腳場景</div>
+                                <div id="home-occasion-pills" class="flex flex-wrap gap-1.5"></div>
                             </div>
                         </div>
 
-                    </div>
-                </div>
+                        <!-- 行動按鈕列（一主兩副，層次分明） -->
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-2">
+                            <button onclick="triggerHomeQuickDraw()" id="btn-home-quick-draw" class="neon-button flex-1 py-3.5 px-6 rounded-full text-sm sm:text-base font-semibold tracking-wide flex items-center justify-center space-x-2">
+                                <span>立即抽餐廳</span>
+                            </button>
+                            <button onclick="triggerHomeGroupPollDraw()" id="btn-home-group-poll" class="py-3.5 px-5 rounded-full bg-gray-800 text-xs sm:text-sm font-semibold text-white transition flex items-center justify-center">
+                                <span>抽 3 間群組投票</span>
+                            </button>
+                            <button onclick="triggerHomeThreeMealsDraw()" id="btn-home-3meals-draw" class="py-3.5 px-5 rounded-full bg-gray-800 text-xs sm:text-sm font-semibold text-white transition flex items-center justify-center">
+                                <span>抽齊一日三餐</span>
+                            </button>
+                        </div>
 
-                <!-- 2. 首頁「美食快訊」專區 (Pick For You 飲食情報誌) -->
-                <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-800 pb-4">
-                        <div class="flex flex-wrap items-center gap-2.5">
+                        <!-- 抽籤結果展示舞台 -->
+                        <div id="home-quick-draw-stage" class="rounded-2xl bg-gray-900 border border-gray-800 p-5 text-center overflow-hidden">
+                            <div class="py-3 flex flex-col items-center justify-center space-y-2">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-gray-400"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+                                <div class="font-editorial text-base font-semibold text-white">設定條件後，點擊上方按鈕即可抽出今餐去處</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 個核心搵食模式極簡橫列（無 Emoji，純線條 Icon） -->
+                    <div class="max-w-4xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3">
+                        <button onclick="switchModule('swipe')" class="glass-card rounded-2xl p-4 text-left hover:border-pink-500 transition group space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="w-9 h-9 rounded-full bg-pink-500/20 text-pink-400 flex items-center justify-center">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="16" rx="2.5"/><path d="M17 8h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9"/></svg>
+                                </span>
+                                <span class="text-[10px] font-semibold text-pink-400">新登場</span>
+                            </div>
                             <div>
-                                <div class="text-[10px] font-mono-tag font-bold text-pink-400 uppercase tracking-widest">FIRST-HAND FOOD DROPS</div>
-                                <h2 class="text-xl sm:text-2xl font-black text-white">⚡ 每日最新美食快訊</h2>
+                                <div class="font-editorial text-base font-bold text-white group-hover:text-pink-400 transition">滑卡配對</div>
+                                <div class="text-[11px] text-gray-400 mt-0.5">單人速選 · 雙人同機配對</div>
                             </div>
-                            <button onclick="openNewsCMSDirectly()" id="home-admin-quick-btn" class="hidden px-3 py-1.5 rounded-xl bg-pink-600 text-white text-xs font-black transition">
-                                ➕ 新增 / 管理餐廳資訊
-                            </button>
-                            <button onclick="pushDailyNewsToGoogleSheet()" id="home-admin-push-news-btn" class="hidden px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black transition">
-                                ☁️ 同步快訊至 Google Sheet
-                            </button>
-                            <button onclick="exportNewsCSVForSheet()" id="home-admin-csv-news-btn" class="hidden px-3 py-1.5 rounded-xl bg-gray-800 hover:bg-gray-700 border border-gray-700 text-amber-300 text-xs font-black transition">
-                                📥 下載快訊 (.csv)
-                            </button>
-                        </div>
-                        <div class="flex flex-wrap gap-1.5">
-                            <button onclick="filterHomeDailyUpdates('all')" id="home-news-tab-all" class="px-3 py-1.5 rounded-xl text-xs font-black bg-pink-600 text-white transition">全部快訊</button>
-                            <button onclick="filterHomeDailyUpdates('new_item')" id="home-news-tab-new_item" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-gray-800 text-gray-300 transition">🆕 新推餐點</button>
-                            <button onclick="filterHomeDailyUpdates('promo')" id="home-news-tab-promo" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-gray-800 text-gray-300 transition">💰 著數優惠</button>
-                            <button onclick="filterHomeDailyUpdates('limited')" id="home-news-tab-limited" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-gray-800 text-gray-300 transition">🔥 期間限定</button>
-                        </div>
-                    </div>
+                        </button>
 
-                    <div id="home-daily-updates-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+                        <button onclick="switchModule(1)" class="glass-card rounded-2xl p-4 text-left hover:border-pink-500 transition group space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="w-9 h-9 rounded-full bg-gray-900 border border-gray-800 text-white flex items-center justify-center">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M3 12h18"/></svg>
+                                </span>
+                                <span class="text-[10px] font-medium text-gray-400">85 站</span>
+                            </div>
+                            <div>
+                                <div class="font-editorial text-base font-bold text-white group-hover:text-pink-400 transition">全港餐廳盲盒</div>
+                                <div class="text-[11px] text-gray-400 mt-0.5">按港鐵線與商場精細篩選</div>
+                            </div>
+                        </button>
 
-                    <div class="flex items-center justify-between pt-3 border-t border-gray-800 text-xs">
-                        <span class="text-gray-400">💡 點擊任何情報卡片均可放大檢視完整宣傳海報與全文</span>
-                        <button onclick="switchModule('news')" class="font-black text-pink-400 hover:underline">查看全部飲食情報 ➔</button>
+                        <button onclick="switchModule('nearby')" class="glass-card rounded-2xl p-4 text-left hover:border-pink-500 transition group space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="w-9 h-9 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                </span>
+                                <span class="text-[10px] font-medium text-emerald-400">GPS</span>
+                            </div>
+                            <div>
+                                <div class="font-editorial text-base font-bold text-white group-hover:text-pink-400 transition">附近 1KM 雷達</div>
+                                <div class="text-[11px] text-gray-400 mt-0.5">步行距離與實時地圖定位</div>
+                            </div>
+                        </button>
+
+                        <button onclick="switchModule('party')" class="glass-card rounded-2xl p-4 text-left hover:border-pink-500 transition group space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="w-9 h-9 rounded-full bg-gray-900 border border-gray-800 text-white flex items-center justify-center">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                </span>
+                                <span class="text-[10px] font-medium text-gray-400">免登入</span>
+                            </div>
+                            <div>
+                                <div class="font-editorial text-base font-bold text-white group-hover:text-pink-400 transition">多人連線抽籤房</div>
+                                <div class="text-[11px] text-gray-400 mt-0.5">4 位數房號一齊提名及 Ban</div>
+                            </div>
+                        </button>
                     </div>
                 </div>
 
-                <!-- 3. 全城熱話 ‧ 熱門食評討論 (自動同步最高讚及最多留言真實食評) -->
-                <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-gray-800 pb-4">
-                        <div>
-                            <div class="text-[10px] font-mono-tag font-bold text-pink-400 uppercase tracking-widest">TRENDING COMMUNITY REVIEWS // 街坊真實評分</div>
-                            <h2 class="text-xl sm:text-2xl font-black text-white">🔥 熱門食評討論</h2>
+                <!-- 2. 首頁「每日飲食情報」專區（雜誌式留白相片網格） -->
+                <div class="space-y-6 pt-4 border-t border-gray-800">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                        <div class="space-y-1">
+                            <div class="text-[11px] font-medium uppercase tracking-[0.16em] text-gray-400">Editorial Picks</div>
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-white">每日飲食情報</h2>
+                                <button onclick="openNewsCMSDirectly()" id="home-admin-quick-btn" class="hidden px-3 py-1 rounded-full bg-pink-600 text-white text-xs font-semibold transition">管理情報</button>
+                                <button onclick="pushDailyNewsToGoogleSheet()" id="home-admin-push-news-btn" class="hidden px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-semibold transition">同步 Sheet</button>
+                                <button onclick="exportNewsCSVForSheet()" id="home-admin-csv-news-btn" class="hidden px-3 py-1 rounded-full bg-gray-800 text-xs font-semibold transition">下載 CSV</button>
+                            </div>
                         </div>
-                        <div class="flex items-center space-x-2.5">
-                            <button onclick="switchModule('community')" class="px-3 py-1.5 rounded-xl bg-pink-600 text-xs font-black text-white hover:brightness-110 transition">✍️ 發表食評</button>
-                            <button onclick="switchModule('community')" class="text-xs font-black text-pink-400 hover:underline">查看全部討論 ➔</button>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button onclick="filterHomeDailyUpdates('all')" id="home-news-tab-all" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-pink-600 text-white transition">全部</button>
+                            <button onclick="filterHomeDailyUpdates('new_item')" id="home-news-tab-new_item" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-gray-800 text-gray-300 transition">新推餐點</button>
+                            <button onclick="filterHomeDailyUpdates('promo')" id="home-news-tab-promo" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-gray-800 text-gray-300 transition">著數優惠</button>
+                            <button onclick="filterHomeDailyUpdates('limited')" id="home-news-tab-limited" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-gray-800 text-gray-300 transition">期間限定</button>
                         </div>
                     </div>
 
-                    <div id="home-hot-reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+                    <div id="home-daily-updates-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+                    <div class="flex justify-end">
+                        <button onclick="switchModule('news')" class="inline-flex items-center space-x-1.5 text-xs font-semibold text-white hover:text-pink-400 transition">
+                            <span>瀏覽全部飲食情報</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. 首頁「街坊真實食評」專區 -->
+                <div class="space-y-6 pt-4 border-t border-gray-800">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="text-[11px] font-medium uppercase tracking-[0.16em] text-gray-400">Community Voices</div>
+                            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-white">熱門食評討論</h2>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button onclick="switchModule('community')" class="px-4 py-2 rounded-full bg-zinc-900 text-white text-xs font-semibold hover:opacity-90 transition">發表食評</button>
+                            <button onclick="switchModule('community')" class="inline-flex items-center space-x-1 text-xs font-semibold text-gray-400 hover:text-white transition">
+                                <span>全部討論</span>
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="home-hot-reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
                 </div>
             </section>
 
@@ -1077,8 +1064,8 @@
                 <div class="glass-card rounded-2xl p-4 sm:p-6 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-gray-800 pb-3">
                         <div>
-                            <span class="text-[10px] font-mono-tag font-bold text-pink-400">DAILY UPDATED // OFFICIAL EDITORIAL</span>
-                            <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">🔥 每日最新飲食資訊</h2>
+                            <span class="text-[10px] font-mono-tag font-bold text-pink-400">EDITORIAL PICKS</span>
+                            <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">每日飲食情報</h2>
                         </div>
                         <div class="flex items-center space-x-2 self-start">
                             <button onclick="switchModule('home')" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs font-bold text-gray-300 transition">← 返回首頁</button>
@@ -1182,15 +1169,15 @@
                 <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-gray-800 pb-3">
                         <div>
-                            <span class="text-[10px] font-mono-tag text-emerald-400 font-bold">NEARBY RADAR // 100M - 1KM</span>
-                            <h2 class="text-xl font-black text-white mt-0.5">📍 附近餐廳與 Google Map 地圖</h2>
+                            <span class="text-[10px] font-mono-tag text-emerald-400 font-bold">NEARBY · 100M – 1KM</span>
+                            <h2 class="text-xl font-black text-white mt-0.5">附近餐廳地圖</h2>
                         </div>
                         <div class="flex flex-wrap items-center gap-1.5">
                             <button onclick="scanMapRestaurantsIntoPool()" id="btn-scan-map-rests" class="px-3 py-2 rounded-xl bg-amber-400 hover:brightness-105 text-black text-xs font-black flex items-center space-x-1 shadow transition" title="自動掃描此港鐵站範圍內的真實地圖食肆並匯入候選池">
-                                <span>🗺️ 掃描地圖周邊食肆加入名單</span>
+                                <span>掃描周邊食肆</span>
                             </button>
                             <button onclick="detectUserGPS()" id="btn-gps-locate" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black flex items-center space-x-1 shadow transition">
-                                <span>📡 獲取即時 GPS 位置</span>
+                                <span>使用即時 GPS 定位</span>
                             </button>
                         </div>
                     </div>
@@ -1215,7 +1202,7 @@
                                 <span id="nearby-gps-status" class="font-mono-tag text-amber-400 text-[11px]">尚未開啟 GPS 定位</span>
                             </div>
                             <select id="nearby-station-select" onchange="onManualStationChange(this.value)" class="w-full px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-xs font-bold text-white"></select>
-                            <div id="nearby-coords-display" class="text-[10px] font-mono-tag text-gray-400">💡 點擊上方「📡 獲取即時 GPS 位置」自動偵測你所在地區，或直接手動切換車站</div>
+                            <div id="nearby-coords-display" class="text-[10px] font-mono-tag text-gray-400">💡 點擊上方「使用即時 GPS 定位」自動偵測你所在地區，或直接手動切換車站</div>
                         </div>
 
                         <div class="p-3.5 rounded-xl bg-gray-900/80 border border-gray-800 space-y-2.5">
@@ -1269,7 +1256,7 @@
                             🎲 正在掃描附近食肆...
                         </div>
                         <button onclick="spinNearbyRestaurant()" id="btn-spin-nearby" class="neon-button px-6 py-3 rounded-full text-sm font-black tracking-wide">
-                            🎲 立即抽出附近餐廳！
+                            抽出附近餐廳
                         </button>
                         <div id="nearby-winner-box" class="hidden mt-3 p-4 rounded-xl bg-gray-950/90 border-2 border-emerald-400 text-left max-w-xl mx-auto space-y-2"></div>
                     </div>
@@ -1296,8 +1283,8 @@
                 <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-800 pb-3">
                         <div>
-                            <span class="text-[10px] font-mono-tag text-pink-400 font-bold">FAIR GACHA</span>
-                            <h2 class="text-xl font-black text-white">🍴 全港 85 站餐廳盲盒</h2>
+                            <span class="text-[10px] font-mono-tag text-pink-400 font-bold">HONG KONG · 85 MTR STATIONS</span>
+                            <h2 class="text-xl font-black text-white">全港 85 站餐廳盲盒</h2>
                         </div>
                         <span id="gacha-quota-pill" class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-bold font-mono-tag">剩餘：1/1 抽</span>
                     </div>
@@ -1305,15 +1292,15 @@
                     <!-- 港鐵站與商場 1 秒快速智慧搜尋框 -->
                     <div class="p-3 rounded-xl bg-gray-950 border border-emerald-500/40 space-y-1.5">
                         <div class="flex items-center justify-between text-xs">
-                            <span class="font-black text-emerald-400">🔍 快速搜尋全港地鐵站 / 商場 / 街區：</span>
-                            <span class="text-[10px] text-gray-400 font-mono-tag">INSTANT SMART SEARCH</span>
+                            <span class="font-black text-emerald-400">搜尋港鐵站、商場或街區</span>
+                            <span class="text-[10px] text-gray-400 font-mono-tag">快速搜尋</span>
                         </div>
                         <input id="gacha-smart-search-input" type="text" oninput="onGachaSmartSearchInput(this.value)" placeholder="隨手輸入「葵芳」、「新都會」、「旺角」、「銅鑼灣」..." class="w-full px-3.5 py-2 rounded-lg bg-gray-900 border border-gray-700 text-xs text-white font-bold outline-none">
                     </div>
 
                     <div class="space-y-2">
                         <div class="flex items-center justify-between text-xs">
-                            <label class="font-black text-gray-300">1️⃣ 選擇港鐵車站：</label>
+                            <label class="font-black text-gray-300">選擇港鐵車站</label>
                             <button onclick="selectDistrict('全港隨機')" class="font-bold text-pink-400">🎲 全港隨機</button>
                         </div>
                         <div id="mtr-line-tabs" class="flex space-x-1 overflow-x-auto no-scrollbar pb-1"></div>
@@ -1321,19 +1308,19 @@
                     </div>
 
                     <div class="space-y-1.5">
-                        <label class="text-xs font-black text-gray-300">2️⃣ 篩選商場/食街：</label>
+                        <label class="text-xs font-black text-gray-300">商場或食街</label>
                         <div id="mall-buttons-container" class="flex flex-wrap gap-1"></div>
                     </div>
 
                     <div class="space-y-1.5">
-                        <label class="text-xs font-black text-gray-300">3️⃣ 篩選菜式：</label>
+                        <label class="text-xs font-black text-gray-300">菜式類型</label>
                         <div id="cuisine-buttons-container" class="flex flex-wrap gap-1"></div>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
                         <div class="p-3 rounded-xl bg-gray-900/70 border border-gray-800 space-y-1.5">
                             <div class="flex items-center justify-between text-xs">
-                                <label class="font-black text-gray-300">4️⃣ 預算價位（$0 – $1000+）：</label>
+                                <label class="font-black text-gray-300">人均預算</label>
                                 <div class="flex items-center space-x-2">
                                     <span id="gacha-budget-label" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-black font-mono-tag">不限 ($0 – $1000+)</span>
                                     <button type="button" id="gacha-budget-reset" onclick="resetDualBudgetSlider('gacha')" class="hidden text-[10px] text-pink-400 underline font-bold">重設</button>
@@ -1351,7 +1338,7 @@
                         </div>
 
                         <div class="p-3 rounded-xl bg-gray-900/70 border border-gray-800 space-y-2 flex flex-col justify-center">
-                            <label class="text-xs font-black text-gray-300">5️⃣ 飯腳場景：</label>
+                            <label class="text-xs font-black text-gray-300">飯腳場景</label>
                             <div id="gacha-occasion-pills" class="flex flex-wrap gap-1.5"></div>
                         </div>
                     </div>
@@ -1364,14 +1351,14 @@
                             </div>
                         </div>
                         <div id="gacha-rolling-display" class="py-2 px-4 rounded-xl bg-gray-950/90 border border-gray-800 text-lg sm:text-xl font-black text-white min-h-[2.75rem] flex items-center justify-center">
-                            準備好未？點擊下方開始擲骰抽籤！
+                            設定條件後點擊下方抽出餐廳
                         </div>
                         <div class="flex flex-wrap items-center justify-center gap-2.5">
                             <button onclick="spinRestaurantGacha()" id="btn-spin-gacha" class="neon-button px-7 py-3 rounded-full text-sm sm:text-base font-black tracking-wide">
-                                🎲 立即擲骰抽餐廳盲盒！
+                                立即抽出餐廳
                             </button>
                             <button onclick="spinGachaGroupPoll()" id="btn-spin-gacha-poll" class="px-5 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-black shadow transition">
-                                🗳️ 抽 3 間候選俾群組投票
+                                抽 3 間群組投票
                             </button>
                         </div>
                         <div id="gacha-result-card" class="hidden mt-3 p-4 sm:p-5 rounded-xl bg-gray-900 border-2 border-pink-500 text-left max-w-2xl mx-auto space-y-3"></div>
@@ -1385,8 +1372,8 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-gray-800 pb-3">
                         <div class="flex flex-wrap items-center gap-2">
                             <div>
-                                <span class="text-[10px] font-mono-tag text-pink-400 font-bold">COMMUNITY REVIEWS // SAME GOOGLE SHEET SYNC</span>
-                                <h2 class="text-xl font-black text-white">📸 食評討論專區</h2>
+                                <span class="text-[10px] font-mono-tag text-pink-400 font-bold">COMMUNITY REVIEWS</span>
+                                <h2 class="text-xl font-black text-white">街坊食評專區</h2>
                             </div>
                             <button onclick="pushCommunityPostsToGoogleSheet()" id="comm-admin-push-btn" class="hidden px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black transition shadow">
                                 ☁️ 同步食評至 Google Sheet
@@ -1405,7 +1392,7 @@
                     </div>
 
                     <div class="p-3.5 rounded-xl bg-gray-900/80 border border-gray-800 space-y-2.5">
-                        <h3 class="text-xs font-black text-amber-300">✍️ 發起新食評討論帖</h3>
+                        <h3 class="text-xs font-black text-amber-300">撰寫食評</h3>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                             <input id="post-author-input" type="text" placeholder="你嘅暱稱 (例：荃灣米線控)" class="px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-xs text-white">
                             <input id="post-rest-input" type="text" placeholder="餐廳名稱 (例：譚仔雲南米線)" class="px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-xs text-white">
@@ -1428,7 +1415,7 @@
                         </div>
                         <textarea id="post-content-input" rows="2" placeholder="分享真實食評心得，同大家一齊討論..." class="w-full px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-xs text-white"></textarea>
                         <div class="flex justify-end">
-                            <button onclick="submitCommunityPost()" class="neon-button px-4 py-2 rounded-lg text-xs font-black">🚀 立即發佈討論帖</button>
+                            <button onclick="submitCommunityPost()" class="neon-button px-4 py-2 rounded-lg text-xs font-black">發佈食評</button>
                         </div>
                     </div>
 
@@ -1439,17 +1426,17 @@
                 </div>
             </section>
 
-            <!-- ==================== MODULE 8: 📖 全港餐廳名單 ==================== -->
+            <!-- ==================== MODULE 8: 全港餐廳名單 ==================== -->
             <section id="module-8" class="hidden space-y-4">
                 <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3.5">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-gray-800 pb-3">
                         <div>
-                            <span class="text-[10px] font-mono-tag text-emerald-400 font-bold">VERIFIED DIRECTORY // 85 MTR STATIONS</span>
-                            <h2 class="text-xl font-black text-white">📖 全港餐廳名單</h2>
+                            <span class="text-[10px] font-mono-tag text-emerald-400 font-bold">RESTAURANT DIRECTORY</span>
+                            <h2 class="text-xl font-black text-white">全港餐廳名單</h2>
                         </div>
                         <div class="flex flex-wrap items-center gap-1.5">
                             <button onclick="scanMapRestaurantsIntoPool(dirStation)" class="px-2.5 py-1.5 rounded-lg bg-amber-400 hover:brightness-105 text-black text-[11px] font-black transition shadow-xs" title="自動從地圖抓取目前所選港鐵站周邊食肆並加入候選池">
-                                🗺️ 掃描此站地圖食肆
+                                掃描此站食肆
                             </button>
                             <span id="dir-admin-export-btns" class="hidden flex-wrap items-center gap-1.5">
                                 <button onclick="copyRestaurantsTSVForGoogleSheet('curated')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-black transition shadow-xs" title="一鍵複製精選及已掃描餐廳，直接在 Google Sheet 按 Ctrl+V 即可貼上">
@@ -1566,8 +1553,8 @@
                 <div class="glass-card rounded-2xl p-4 sm:p-6 space-y-5">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-gray-800 pb-3">
                         <div>
-                            <span class="text-[10px] font-mono-tag text-amber-400 font-bold">DAILY 3-MEAL PLANNER // SLOT MACHINE</span>
-                            <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">🍳 一日三餐抽抽樂（早・午・晚一鍵拍板）</h2>
+                            <span class="text-[10px] font-mono-tag text-amber-400 font-bold">DAILY MEAL PLANNER</span>
+                            <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">一日三餐抽抽樂</h2>
                         </div>
                         <button onclick="switchModule('home')" class="self-start px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs font-bold text-gray-300 transition">← 返回首頁</button>
                     </div>
@@ -1683,7 +1670,7 @@
             <!-- ==================== MODULE 3: 🪙 命運金幣 ==================== -->
             <section id="module-3" class="hidden">
                 <div class="glass-card rounded-2xl p-5 text-center space-y-4">
-                    <h2 class="text-xl font-black text-white">🪙 二選一命運金幣</h2>
+                    <h2 class="text-xl font-black text-white">二選一命運金幣</h2>
                     <div class="max-w-md mx-auto grid grid-cols-2 gap-2">
                         <input id="coin-opt-a" type="text" value="去食米線 🍜" class="px-3 py-2 rounded-lg bg-gray-800 text-xs text-center text-white font-bold">
                         <input id="coin-opt-b" type="text" value="去食燒肉 🥩" class="px-3 py-2 rounded-lg bg-gray-800 text-xs text-center text-white font-bold">
@@ -1698,7 +1685,7 @@
             <!-- ==================== MODULE 4: 🎡 自訂轉盤 ==================== -->
             <section id="module-4" class="hidden">
                 <div class="glass-card rounded-2xl p-5 text-center space-y-3">
-                    <h2 class="text-xl font-black text-white">🎡 自訂抽籤池</h2>
+                    <h2 class="text-xl font-black text-white">自訂抽籤轉盤</h2>
                     <input id="custom-wheel-input" type="text" value="壽司郎, 老闆娘雲南米線, 嘉樂冰廳, 牛角燒肉, 譚仔三哥" class="w-full max-w-lg mx-auto px-3 py-2 rounded-lg bg-gray-800 text-xs text-white">
                     <button onclick="spinCustomWheel()" class="neon-button px-6 py-2.5 rounded-full text-xs font-black">🎡 立即轉動！</button>
                     <div id="custom-wheel-result" class="p-4 rounded-xl bg-gray-900/80 border border-gray-800 text-base font-black text-pink-400">
@@ -1707,16 +1694,16 @@
                 </div>
             </section>
 
-            <!-- ==================== MODULE PARTY: 👯 多人連線抽籤房 ==================== -->
+            <!-- ==================== MODULE PARTY: 多人連線抽籤房 ==================== -->
             <section id="module-party" class="hidden space-y-4">
                 <div class="glass-card rounded-2xl p-4 sm:p-6 space-y-5">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-gray-800 pb-3.5">
                         <div>
                             <div class="flex items-center space-x-2">
-                                <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-mono-tag font-black">LIVE PARTY ROOM</span>
-                                <span class="text-[10px] font-mono-tag text-amber-400 font-bold">朋友免登入 ‧ 實時同步抽籤</span>
+                                <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-mono-tag font-black">SYNCED PARTY ROOM</span>
+                                <span class="text-[10px] font-mono-tag text-amber-400 font-bold">朋友免登入 · 實時同步</span>
                             </div>
-                            <h2 class="text-xl sm:text-2xl font-black text-white mt-1">👯 多人連線抽籤房</h2>
+                            <h2 class="text-xl sm:text-2xl font-black text-white mt-1">多人連線抽籤房</h2>
                         </div>
                         <button onclick="switchModule('home')" class="self-start px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs font-bold text-gray-300 transition">← 返回首頁</button>
                     </div>
@@ -1758,7 +1745,7 @@
                                     </div>
                                 </div>
                                 <button onclick="createPartyRoom()" id="btn-party-create" class="w-full neon-button py-3 rounded-xl text-sm font-black tracking-wide">
-                                    🚀 立即開房（產生 4 位數房號）
+                                    建立抽籤房
                                 </button>
                             </div>
 
@@ -1778,7 +1765,7 @@
                                     </div>
                                 </div>
                                 <button onclick="joinPartyRoom()" id="btn-party-join" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-black shadow-lg transition">
-                                    🚪 免費免登入入房
+                                    加入房間
                                 </button>
                             </div>
                         </div>
@@ -1831,7 +1818,7 @@
 
                             <div id="party-host-spin-wrap" class="hidden space-y-1.5">
                                 <button onclick="triggerPartyRoomSpin()" id="btn-party-spin" class="neon-button px-7 py-3.5 rounded-full text-sm sm:text-base font-black tracking-wide shadow-xl">
-                                    🎲 全員同步擲骰拍板！（房主扣 1 抽）
+                                    全員同步抽籤
                                 </button>
                                 <div id="party-spin-hint" class="text-[11px] text-gray-400">
                                     💡 只會從未被 Ban 嘅候選餐廳中公平隨機抽出 ‧ 每次抽籤冷卻 5 秒
@@ -1875,100 +1862,93 @@
             </section>
 
 
-            <!-- ==================== MODULE SWIPE: 🃏 滑卡速選／雙人配對 ==================== -->
-            <section id="module-swipe" class="hidden space-y-4">
-                <div class="glass-card rounded-2xl p-4 sm:p-6 space-y-5">
-                    <!-- 頂部標題列 -->
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-gray-800 pb-3.5">
-                        <div>
-                            <div class="flex items-center space-x-2">
-                                <span class="px-2 py-0.5 rounded bg-pink-600 text-white text-[10px] font-mono-tag font-black">SWIPE TO MATCH</span>
-                                <span class="text-[10px] font-mono-tag text-amber-400 font-bold">左滑 Ban ‧ 右滑留低 ‧ 單人／雙人皆可</span>
-                            </div>
-                            <h2 class="text-xl sm:text-2xl font-black text-white mt-1">🃏 滑卡揀食模式（單人速選 ‧ 雙人配對）</h2>
+            <!-- ==================== MODULE SWIPE: 滑卡速選／雙人配對 ==================== -->
+            <section id="module-swipe" class="hidden space-y-6">
+                <div class="max-w-3xl mx-auto space-y-6">
+                    <!-- 頂部極簡標題列 -->
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-gray-800 pb-4">
+                        <div class="space-y-1">
+                            <div class="text-[11px] font-medium uppercase tracking-[0.16em] text-gray-400">Swipe to Match</div>
+                            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-white">滑卡揀食配對</h2>
                         </div>
-                        <div class="flex items-center space-x-2 self-start">
-                            <button onclick="resetSwipeToSetup()" id="btn-swipe-back-setup" class="hidden px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs font-bold text-gray-300 transition">⚙️ 重設條件</button>
-                            <button onclick="switchModule('home')" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs font-bold text-gray-300 transition">← 返回首頁</button>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="resetSwipeToSetup()" id="btn-swipe-back-setup" class="hidden px-3.5 py-1.5 rounded-full bg-gray-800 text-xs font-semibold transition">重設條件</button>
                         </div>
                     </div>
 
-                    <!-- STEP 1: 開局設定畫面 -->
-                    <div id="swipe-setup-view" class="space-y-4">
-                        <!-- 玩法二選一 -->
+                    <!-- STEP 1: 極簡開局設定 -->
+                    <div id="swipe-setup-view" class="glass-card rounded-3xl p-5 sm:p-7 space-y-6">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <button type="button" onclick="setSwipeMode('solo')" id="swipe-mode-btn-solo" class="p-4 rounded-2xl border-2 border-pink-500 bg-gradient-to-br from-pink-950/50 via-gray-900 to-gray-950 text-left space-y-1.5 transition shadow">
+                            <button type="button" onclick="setSwipeMode('solo')" id="swipe-mode-btn-solo" class="p-4 rounded-2xl border-2 border-pink-500 bg-gray-900 text-left space-y-1.5 transition">
                                 <div class="flex items-center justify-between">
-                                    <span class="text-base sm:text-lg font-black text-white">🙋 單人速選模式</span>
-                                    <span id="swipe-mode-badge-solo" class="px-2 py-0.5 rounded-full bg-pink-600 text-white text-[10px] font-black">已選擇</span>
+                                    <span class="font-editorial text-lg font-bold text-white">單人速選</span>
+                                    <span id="swipe-mode-badge-solo" class="px-2.5 py-0.5 rounded-full bg-pink-600 text-white text-[10px] font-semibold">已選擇</span>
                                 </div>
-                                <p class="text-xs text-gray-300 leading-relaxed">自己極速滑卡篩走唔想食嘅餐廳，再從心水名單一鍵擲骰拍板！</p>
+                                <p class="text-xs text-gray-400 leading-relaxed">極速左滑篩走、右滑留低心水餐廳，再一鍵擲骰拍板。</p>
                             </button>
 
-                            <button type="button" onclick="setSwipeMode('duo')" id="swipe-mode-btn-duo" class="p-4 rounded-2xl border-2 border-gray-800 bg-gray-900/90 hover:border-emerald-500/60 text-left space-y-1.5 transition">
+                            <button type="button" onclick="setSwipeMode('duo')" id="swipe-mode-btn-duo" class="p-4 rounded-2xl border border-gray-800 bg-gray-900 text-left space-y-1.5 transition">
                                 <div class="flex items-center justify-between">
-                                    <span class="text-base sm:text-lg font-black text-white">💑 雙人同機配對</span>
-                                    <span id="swipe-mode-badge-duo" class="px-2 py-0.5 rounded-full bg-gray-800 text-gray-400 text-[10px] font-bold">Pass &amp; Play</span>
+                                    <span class="font-editorial text-lg font-bold text-white">雙人同機配對</span>
+                                    <span id="swipe-mode-badge-duo" class="px-2.5 py-0.5 rounded-full bg-gray-800 text-gray-400 text-[10px] font-medium">輪流滑卡</span>
                                 </div>
-                                <p class="text-xs text-gray-300 leading-relaxed">兩人輪流滑同一批餐廳（附防偷睇交棒頁），即時配對雙方共同心水！</p>
+                                <p class="text-xs text-gray-400 leading-relaxed">兩人輪流滑同一批餐廳（附防偷睇交棒頁），找出雙方共同心水。</p>
                             </button>
                         </div>
 
-                        <!-- 雙人暱稱輸入欄（雙人模式才顯示） -->
-                        <div id="swipe-duo-names-row" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-gray-900/90 border border-emerald-500/40">
+                        <!-- 雙人暱稱欄 -->
+                        <div id="swipe-duo-names-row" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-gray-800">
                             <div class="space-y-1">
-                                <label class="text-xs font-black text-pink-400">👤 第一位玩家暱稱：</label>
-                                <input id="swipe-p1-name" type="text" maxlength="12" value="飯腳 A" placeholder="例如：男朋友 / 阿明" class="w-full px-3 py-2 rounded-xl bg-gray-800 border border-gray-700 text-xs font-bold text-white">
+                                <label class="text-xs font-medium text-gray-400">第一位玩家暱稱</label>
+                                <input id="swipe-p1-name" type="text" maxlength="12" value="飯腳 A" placeholder="例如：阿明" class="w-full px-3.5 py-2 rounded-xl text-xs font-medium">
                             </div>
                             <div class="space-y-1">
-                                <label class="text-xs font-black text-emerald-400">👤 第二位玩家暱稱：</label>
-                                <input id="swipe-p2-name" type="text" maxlength="12" value="飯腳 B" placeholder="例如：女朋友 / 阿美" class="w-full px-3 py-2 rounded-xl bg-gray-800 border border-gray-700 text-xs font-bold text-white">
+                                <label class="text-xs font-medium text-gray-400">第二位玩家暱稱</label>
+                                <input id="swipe-p2-name" type="text" maxlength="12" value="飯腳 B" placeholder="例如：阿美" class="w-full px-3.5 py-2 rounded-xl text-xs font-medium">
                             </div>
                         </div>
 
-                        <!-- 地區、菜式與卡數篩選 -->
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                            <div class="p-3.5 rounded-xl bg-gray-900/80 border border-gray-800 space-y-1.5">
-                                <label class="block text-xs font-black text-gray-300">🚇 揀選港鐵站地區：</label>
-                                <select id="swipe-station-select" onchange="updateSwipePoolHint()" class="w-full px-3 py-2 rounded-xl bg-gray-800 border border-gray-700 text-xs sm:text-sm font-bold text-white cursor-pointer">
-                                    <option value="全港隨機">🚇 全港隨機 (85站)</option>
+                        <!-- 地區、菜式、卡數 -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-gray-800">
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-medium text-gray-400">港鐵站地區</label>
+                                <select id="swipe-station-select" onchange="updateSwipePoolHint()" class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium cursor-pointer">
+                                    <option value="全港隨機">全港 85 站隨機</option>
                                 </select>
                             </div>
-
-                            <div class="p-3.5 rounded-xl bg-gray-900/80 border border-gray-800 space-y-1.5">
-                                <label class="block text-xs font-black text-gray-300">🍜 篩選菜式：</label>
-                                <select id="swipe-cuisine-select" onchange="updateSwipePoolHint()" class="w-full px-3 py-2 rounded-xl bg-gray-800 border border-gray-700 text-xs sm:text-sm font-bold text-white cursor-pointer">
-                                    <option value="全部菜式">🍜 全部菜式 (不限)</option>
-                                    <option value="港式茶記/冰室">☕ 港式茶記/冰室</option>
-                                    <option value="米線/粉麵">🍜 米線/粉麵</option>
-                                    <option value="日本料理">🍣 日本料理</option>
-                                    <option value="台灣菜/小食">🧋 台灣菜/小食</option>
-                                    <option value="西餐/Cafe">🍔 西餐/Cafe</option>
-                                    <option value="火鍋/燒肉">🥩 火鍋/燒肉</option>
-                                    <option value="中菜/點心">🥟 中菜/點心</option>
-                                    <option value="東南亞菜">🍲 東南亞菜</option>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-medium text-gray-400">篩選菜式</label>
+                                <select id="swipe-cuisine-select" onchange="updateSwipePoolHint()" class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium cursor-pointer">
+                                    <option value="全部菜式">全部菜式</option>
+                                    <option value="港式茶記/冰室">港式茶記 / 冰室</option>
+                                    <option value="米線/粉麵">米線 / 粉麵</option>
+                                    <option value="日本料理">日本料理</option>
+                                    <option value="台灣菜/小食">台灣菜 / 小食</option>
+                                    <option value="西餐/Cafe">西餐 / Cafe</option>
+                                    <option value="火鍋/燒肉">火鍋 / 燒肉</option>
+                                    <option value="中菜/點心">中菜 / 點心</option>
+                                    <option value="東南亞菜">東南亞菜</option>
                                 </select>
                             </div>
-
-                            <div class="p-3.5 rounded-xl bg-gray-900/80 border border-gray-800 space-y-1.5">
-                                <label class="block text-xs font-black text-gray-300">🃏 每局滑卡張數：</label>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-medium text-gray-400">每局張數</label>
                                 <div class="grid grid-cols-4 gap-1.5 pt-0.5">
-                                    <button type="button" onclick="setSwipeDeckSize(6)" id="swipe-size-6" class="py-1.5 rounded-lg bg-gray-800 text-gray-300 text-xs font-bold transition">6張</button>
-                                    <button type="button" onclick="setSwipeDeckSize(8)" id="swipe-size-8" class="py-1.5 rounded-lg bg-pink-600 text-white text-xs font-black transition">8張</button>
-                                    <button type="button" onclick="setSwipeDeckSize(10)" id="swipe-size-10" class="py-1.5 rounded-lg bg-gray-800 text-gray-300 text-xs font-bold transition">10張</button>
-                                    <button type="button" onclick="setSwipeDeckSize(12)" id="swipe-size-12" class="py-1.5 rounded-lg bg-gray-800 text-gray-300 text-xs font-bold transition">12張</button>
+                                    <button type="button" onclick="setSwipeDeckSize(6)" id="swipe-size-6" class="py-2 rounded-xl bg-gray-800 text-gray-300 text-xs font-medium transition">6</button>
+                                    <button type="button" onclick="setSwipeDeckSize(8)" id="swipe-size-8" class="py-2 rounded-xl bg-pink-600 text-white text-xs font-semibold transition">8</button>
+                                    <button type="button" onclick="setSwipeDeckSize(10)" id="swipe-size-10" class="py-2 rounded-xl bg-gray-800 text-gray-300 text-xs font-medium transition">10</button>
+                                    <button type="button" onclick="setSwipeDeckSize(12)" id="swipe-size-12" class="py-2 rounded-xl bg-gray-800 text-gray-300 text-xs font-medium transition">12</button>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- 預算價位雙向拉條 ＋ 飯腳場景 -->
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            <div class="p-3.5 rounded-xl bg-gray-900/80 border border-gray-800 space-y-1.5">
+                        <!-- 預算與飯腳場景 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 border-t border-gray-800">
+                            <div class="space-y-1.5">
                                 <div class="flex items-center justify-between text-xs">
-                                    <span class="font-black text-gray-300">💰 預算價位（$0 – $1000+）：</span>
+                                    <span class="font-medium text-gray-400">人均預算</span>
                                     <div class="flex items-center space-x-2">
-                                        <span id="swipe-budget-label" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-black font-mono-tag">不限 ($0 – $1000+)</span>
-                                        <button type="button" id="swipe-budget-reset" onclick="resetDualBudgetSlider('swipe')" class="hidden text-[10px] text-pink-400 underline font-bold">重設</button>
+                                        <span id="swipe-budget-label" class="font-semibold text-white">不限 ($0 – $1000+)</span>
+                                        <button type="button" id="swipe-budget-reset" onclick="resetDualBudgetSlider('swipe')" class="hidden text-[11px] text-pink-400 underline font-medium">重設</button>
                                     </div>
                                 </div>
                                 <div class="pfy-dual-slider">
@@ -1977,121 +1957,110 @@
                                     <input type="range" id="swipe-budget-min" min="0" max="1000" step="10" value="0" oninput="onDualBudgetSliderInput('swipe','min')" class="pfy-range-input" style="z-index:3;">
                                     <input type="range" id="swipe-budget-max" min="0" max="1000" step="10" value="1000" oninput="onDualBudgetSliderInput('swipe','max')" class="pfy-range-input" style="z-index:4;">
                                 </div>
-                                <div class="flex justify-between text-[10px] font-mono-tag text-gray-400 px-0.5">
+                                <div class="flex justify-between text-[10px] text-gray-400">
                                     <span>$0</span><span>$250</span><span>$500</span><span>$750</span><span>$1000+</span>
                                 </div>
                             </div>
 
-                            <div class="p-3.5 rounded-xl bg-gray-900/80 border border-gray-800 space-y-2 flex flex-col justify-center">
-                                <span class="text-xs font-black text-gray-300">👥 飯腳場景：</span>
+                            <div class="space-y-2">
+                                <span class="text-xs font-medium text-gray-400">飯腳場景</span>
                                 <div id="swipe-occasion-pills" class="flex flex-wrap gap-1.5"></div>
                             </div>
                         </div>
 
-                        <!-- 開始滑卡 CTA -->
-                        <div class="p-4 rounded-2xl bg-gradient-to-br from-pink-950/50 via-gray-900 to-gray-950 border border-pink-500/40 text-center space-y-3">
-                            <div id="swipe-pool-hint" class="text-xs font-bold text-gray-300">🎯 條件已就緒，按下開始立即抽取 8 張候選餐廳卡！</div>
-                            <button type="button" onclick="startSwipeSession()" class="neon-button px-8 py-3.5 rounded-2xl text-sm sm:text-base font-black tracking-wide inline-flex items-center justify-center space-x-2">
-                                <span id="swipe-start-btn-label">🚀 開始單人速選滑卡！</span>
+                        <div class="pt-4 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+                            <div id="swipe-pool-hint" class="text-xs text-gray-400">條件已就緒，按下開始立即抽取候選餐廳卡。</div>
+                            <button type="button" onclick="startSwipeSession()" class="w-full sm:w-auto neon-button px-8 py-3 rounded-full text-sm font-semibold tracking-wide shrink-0">
+                                <span id="swipe-start-btn-label">開始單人速選</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- STEP 2: 主滑卡舞台 -->
-                    <div id="swipe-play-view" class="hidden space-y-4">
-                        <!-- 頂部進度條與狀態 -->
-                        <div class="max-w-md mx-auto space-y-2">
+                    <!-- STEP 2: 主滑卡舞台（全出血大圖卡片 + 懸浮圓形 SVG 按鈕） -->
+                    <div id="swipe-play-view" class="hidden space-y-5">
+                        <div class="max-w-sm mx-auto space-y-2.5">
                             <div class="flex items-center justify-between text-xs">
-                                <span id="swipe-turn-badge" class="px-2.5 py-1 rounded-full bg-pink-600 text-white font-black">🙋 單人速選</span>
-                                <span id="swipe-progress-text" class="font-mono-tag font-black text-white">第 1 / 8 張</span>
-                                <span id="swipe-liked-counter" class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-mono-tag font-black">♥ 留低: 0</span>
+                                <span id="swipe-turn-badge" class="px-3 py-1 rounded-full bg-pink-600 text-white font-semibold">單人速選</span>
+                                <span id="swipe-progress-text" class="font-medium text-gray-400">第 1 / 8 張</span>
+                                <span id="swipe-liked-counter" class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 font-semibold">已留低 0</span>
                             </div>
-                            <div class="w-full h-2.5 rounded-full bg-gray-800 overflow-hidden border border-gray-700">
-                                <div id="swipe-progress-bar" class="h-full transition-all duration-300 rounded-full" style="width: 0%; background: linear-gradient(90deg, #FF5A36, #F59E0B);"></div>
+                            <div class="w-full h-1.5 rounded-full bg-gray-800 overflow-hidden">
+                                <div id="swipe-progress-bar" class="h-full transition-all duration-300 rounded-full" style="width: 0%; background-color: var(--pfy-accent);"></div>
                             </div>
                         </div>
 
-                        <!-- 疊卡互動區 -->
+                        <!-- 疊卡互動舞台 -->
                         <div id="swipe-card-stack" class="pfy-swipe-stage"></div>
 
-                        <!-- 底部三大立體觸控按鈕 -->
-                        <div class="max-w-sm mx-auto flex items-center justify-center gap-3 pt-4">
-                            <button type="button" onclick="swipeCurrentCard('left')" class="pfy-swipe-action-btn flex-1 py-3 px-4 rounded-2xl bg-rose-600 text-white text-sm font-black flex items-center justify-center space-x-1.5">
-                                <span>✕</span>
-                                <span>唔食</span>
+                        <!-- 方案 A 懸浮圓形觸控按鈕（零 Emoji，純細線 SVG） -->
+                        <div class="flex items-center justify-center gap-6 pt-5">
+                            <button type="button" onclick="swipeCurrentCard('left')" class="pfy-swipe-circle-btn w-14 h-14 text-rose-500 hover:border-rose-500" title="唔食（左滑）" aria-label="唔食">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                             </button>
 
-                            <button type="button" onclick="undoLastSwipe()" id="btn-swipe-undo" class="pfy-swipe-action-btn px-3.5 py-3 rounded-2xl bg-gray-800 text-amber-300 text-xs font-black flex flex-col items-center justify-center leading-tight shrink-0" title="撤回上一張卡">
-                                <span>↩️ 撤回</span>
-                                <span id="swipe-undo-left-badge" class="text-[10px] font-mono-tag text-gray-400">剩2次</span>
+                            <button type="button" onclick="undoLastSwipe()" id="btn-swipe-undo" class="pfy-swipe-circle-btn w-11 h-11 flex-col text-gray-400" title="撤回上一張" aria-label="撤回">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                                <span id="swipe-undo-left-badge" class="text-[9px] leading-none mt-0.5">2</span>
                             </button>
 
-                            <button type="button" onclick="swipeCurrentCard('right')" class="pfy-swipe-action-btn flex-1 py-3 px-4 rounded-2xl bg-emerald-600 text-white text-sm font-black flex items-center justify-center space-x-1.5">
-                                <span>♥</span>
-                                <span>留低</span>
+                            <button type="button" onclick="swipeCurrentCard('right')" class="pfy-swipe-circle-btn w-14 h-14 text-emerald-500 hover:border-emerald-500" title="留低（右滑）" aria-label="留低">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="#0F766E" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                             </button>
                         </div>
 
                         <p class="text-center text-[11px] text-gray-400">
-                            💡 手指／滑鼠左右拖拉卡片，或直接撳掣 <span class="hidden sm:inline">‧ 電腦支援鍵盤 <kbd class="px-1.5 py-0.5 rounded bg-gray-800 border border-gray-700 font-mono-tag">←</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-gray-800 border border-gray-700 font-mono-tag">→</kbd></span>
+                            左右拖曳卡片或點擊按鈕 <span class="hidden sm:inline">· 支援鍵盤左右方向鍵</span>
                         </p>
                     </div>
 
                     <!-- STEP 3: 雙人防偷睇交棒遮罩 -->
-                    <div id="swipe-handoff-view" class="hidden py-8 px-4">
-                        <div class="max-w-md mx-auto p-6 rounded-3xl bg-gray-900 border-2 border-emerald-500 text-center space-y-5 shadow-xl">
-                            <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-3xl border-2 border-zinc-900 shadow">
-                                🤫
+                    <div id="swipe-handoff-view" class="hidden py-8">
+                        <div class="max-w-md mx-auto glass-card rounded-3xl p-8 text-center space-y-5">
+                            <div class="w-14 h-14 mx-auto rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                             </div>
                             <div class="space-y-2">
-                                <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-mono-tag font-black">PASS &amp; PLAY // 防偷睇保護</div>
-                                <h3 id="swipe-handoff-title" class="text-xl font-black text-white">飯腳 A 已經完成選擇！</h3>
-                                <p id="swipe-handoff-desc" class="text-xs sm:text-sm text-gray-300 leading-relaxed">
-                                    系統已保密鎖定心水名單。請將電話交俾下一位玩家，準備好先撳下面粒掣開始滑同一批餐廳！
+                                <div class="text-[11px] uppercase tracking-[0.16em] text-emerald-400 font-semibold">Pass &amp; Play · 保密交棒</div>
+                                <h3 id="swipe-handoff-title" class="font-editorial text-2xl font-bold text-white">飯腳 A 已完成選擇</h3>
+                                <p id="swipe-handoff-desc" class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                                    系統已保密鎖定心水名單。請將手機交給下一位飯腳，準備好後點擊下方按鈕開始。
                                 </p>
                             </div>
-                            <button type="button" onclick="startSecondPlayerSwipeTurn()" id="btn-swipe-start-p2" class="w-full neon-button py-3.5 px-6 rounded-2xl text-sm sm:text-base font-black">
-                                👉 我係飯腳 B，開始滑卡！
+                            <button type="button" onclick="startSecondPlayerSwipeTurn()" id="btn-swipe-start-p2" class="w-full neon-button py-3.5 px-6 rounded-full text-sm font-semibold">
+                                我係飯腳 B，開始滑卡
                             </button>
                         </div>
                     </div>
 
-                    <!-- STEP 4: 配對／速選結算頁 -->
-                    <div id="swipe-result-view" class="hidden space-y-5">
-                        <!-- 結算橫幅 -->
-                        <div id="swipe-result-banner" class="p-5 rounded-2xl bg-gradient-to-br from-pink-950/50 via-gray-900 to-gray-950 border-2 border-pink-500/60 text-center space-y-3"></div>
+                    <!-- STEP 4: 配對結算頁 -->
+                    <div id="swipe-result-view" class="hidden space-y-6">
+                        <div id="swipe-result-banner" class="glass-card rounded-3xl p-6 text-center space-y-3"></div>
+                        <div id="swipe-final-winner-stage" class="hidden glass-card rounded-3xl p-5 sm:p-6 border-2 border-pink-500 text-left overflow-hidden"></div>
 
-                        <!-- 擲骰最終拍板結果舞台（全寬上下分層排版，絕不壓字） -->
-                        <div id="swipe-final-winner-stage" class="hidden p-4 sm:p-5 rounded-2xl bg-gray-950 border-2 border-amber-400 text-left overflow-hidden"></div>
-
-                        <!-- 留低／共同配對餐廳清單 -->
-                        <div id="swipe-result-list-wrap" class="space-y-2.5">
+                        <div id="swipe-result-list-wrap" class="space-y-3">
                             <div class="flex items-center justify-between">
-                                <h3 id="swipe-result-list-title" class="text-xs sm:text-sm font-black text-white">❤️ 候選心水清單：</h3>
-                                <span class="text-[11px] text-gray-400">點擊「就食呢間」即時展開導航及分享</span>
+                                <h3 id="swipe-result-list-title" class="font-editorial text-lg font-bold text-white">候選心水清單</h3>
+                                <span class="text-[11px] text-gray-400">點選任何餐廳直接拍板</span>
                             </div>
-                            <div id="swipe-result-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                            <div id="swipe-result-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
                         </div>
 
-                        <!-- 雙人各自單方面留低參考區（僅雙人模式顯示） -->
-                        <div id="swipe-duo-extra-wrap" class="hidden p-4 rounded-2xl bg-gray-900/70 border border-gray-800 space-y-2.5">
-                            <div class="text-xs font-black text-amber-300">👀 雙方各自揀咗邊啲（單方面留低參考）：</div>
+                        <div id="swipe-duo-extra-wrap" class="hidden glass-card rounded-2xl p-4 space-y-2.5">
+                            <div class="text-xs font-semibold text-gray-400">雙方各自獨自留低的餐廳</div>
                             <div id="swipe-duo-extra-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
                         </div>
 
-                        <!-- 底部重玩按鈕列 -->
-                        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2 border-t border-gray-800">
-                            <button type="button" onclick="startSwipeSession(true)" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-black shadow transition">
-                                🔄 換過批新餐廳再滑一局
+                        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-3 border-t border-gray-800">
+                            <button type="button" onclick="startSwipeSession(true)" class="px-5 py-2.5 rounded-full bg-zinc-900 text-white text-xs sm:text-sm font-semibold transition">
+                                換批新餐廳再滑
                             </button>
-                            <button type="button" onclick="resetSwipeToSetup()" class="px-5 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 border border-gray-700 text-white text-xs sm:text-sm font-bold transition">
-                                ⚙️ 修改地區／模式再玩
+                            <button type="button" onclick="resetSwipeToSetup()" class="px-5 py-2.5 rounded-full bg-gray-800 text-xs sm:text-sm font-medium transition">
+                                修改條件或模式
                             </button>
                         </div>
                     </div>
                 </div>
             </section>
-
         </main>
     </div>
 
@@ -2099,7 +2068,7 @@
     <div id="auth-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="glass-card rounded-2xl max-w-sm w-full p-5 space-y-3.5 border-2 border-pink-500/50 shadow-2xl">
             <div class="flex justify-between items-center border-b border-gray-800 pb-2.5">
-                <h3 class="text-base font-black text-white">🔑 會員登入</h3>
+                <h3 class="text-base font-black text-white">會員登入</h3>
                 <button onclick="closeAuthModal()" class="w-7 h-7 rounded-full bg-gray-800 text-white text-xs font-black">✕</button>
             </div>
             <div class="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-gray-900 border border-gray-800">
@@ -2147,7 +2116,7 @@
     <div id="privacy-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="glass-card rounded-2xl max-w-md w-full p-5 space-y-3">
             <div class="flex justify-between items-center">
-                <h3 class="text-base font-black text-white">🛡️ 私隱政策及免責聲明</h3>
+                <h3 class="text-base font-black text-white">私隱政策及免責聲明</h3>
                 <button onclick="closePrivacyModal()" class="w-7 h-7 rounded-full bg-gray-800 text-gray-400 text-xs">✕</button>
             </div>
             <div class="text-xs text-gray-300 space-y-2 max-h-60 overflow-y-auto leading-relaxed">
@@ -2162,41 +2131,42 @@
     <div id="fav-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="glass-card rounded-2xl max-w-md w-full p-5 space-y-3.5 border-2 border-pink-500/50 shadow-2xl">
             <div class="flex justify-between items-center border-b border-gray-800 pb-2.5">
-                <h3 class="text-base font-black text-white">❤️ 我的口袋餐廳</h3>
+                <h3 class="text-base font-black text-white">我的口袋餐廳</h3>
                 <button onclick="closeFavModal()" class="w-7 h-7 rounded-full bg-gray-800 text-gray-400 text-xs font-black">✕</button>
             </div>
             <div id="fav-list-container" class="space-y-2 max-h-60 overflow-y-auto"></div>
             <div id="fav-random-winner-box" class="hidden p-3.5 rounded-xl bg-gray-950 border-2 border-amber-400 text-left space-y-1.5"></div>
             <div class="pt-2 border-t border-gray-800 flex gap-2">
                 <button onclick="spinFromFavorites()" class="neon-button flex-1 py-2.5 rounded-xl text-xs font-black flex items-center justify-center space-x-1.5">
-                    <span>🎲 喺我嘅口袋名單入面隨機抽一間！</span>
+                    <span>從口袋名單隨機抽一間</span>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- 📱 手機版專屬底部固定導航欄 (Bottom Tab Bar，已預留 iPhone 底部 Home Indicator 安全距離防誤觸) -->
-    <nav id="mobile-bottom-nav" class="pfy-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-40 border-t px-2 flex justify-around items-start backdrop-blur-md shadow-2xl" style="background-color: var(--pfy-surface); border-color: var(--pfy-border);">
-        <button onclick="switchModule('home')" id="bnav-home" class="flex flex-col items-center justify-center py-1.5 px-3 rounded-xl text-pink-400 font-black transition scale-105">
-            <span class="text-lg leading-none">🏠</span>
-            <span class="text-[11px] mt-1">首頁</span>
+    <!-- 手機版極簡底部固定導航欄 (純單色 SVG 圖示，已預留 iPhone 安全距離) -->
+    <nav id="mobile-bottom-nav" class="pfy-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-40 border-t px-2 flex justify-around items-start backdrop-blur-md" style="background-color: color-mix(in srgb, var(--pfy-surface) 95%, transparent); border-color: var(--pfy-border);">
+        <button onclick="switchModule('home')" id="bnav-home" class="flex flex-col items-center justify-center py-1 px-2.5 text-pink-400 font-semibold transition">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span class="text-[10px] mt-1">首頁</span>
         </button>
-        <button onclick="switchModule(1)" id="bnav-1" class="flex flex-col items-center justify-center py-1.5 px-3 rounded-xl text-gray-400 font-bold transition">
-            <span class="text-lg leading-none">🍴</span>
-            <span class="text-[11px] mt-1">85站盲盒</span>
+        <button onclick="switchModule('swipe')" id="bnav-swipe" class="flex flex-col items-center justify-center py-1 px-2.5 text-gray-400 font-medium transition">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="16" rx="2.5"/><path d="M17 8h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9"/></svg>
+            <span class="text-[10px] mt-1">滑卡</span>
         </button>
-        <button onclick="switchModule('nearby')" id="bnav-nearby" class="flex flex-col items-center justify-center py-1.5 px-3 rounded-xl text-gray-400 font-bold transition">
-            <span class="text-lg leading-none">📍</span>
-            <span class="text-[11px] mt-1">附近1KM</span>
+        <button onclick="switchModule(1)" id="bnav-1" class="flex flex-col items-center justify-center py-1 px-2.5 text-gray-400 font-medium transition">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+            <span class="text-[10px] mt-1">85 站</span>
         </button>
-        <button onclick="switchModule('community')" id="bnav-community" class="flex flex-col items-center justify-center py-1.5 px-3 rounded-xl text-gray-400 font-bold transition">
-            <span class="text-lg leading-none">📸</span>
-            <span class="text-[11px] mt-1">食評</span>
+        <button onclick="switchModule('nearby')" id="bnav-nearby" class="flex flex-col items-center justify-center py-1 px-2.5 text-gray-400 font-medium transition">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span class="text-[10px] mt-1">附近</span>
         </button>
-        <button onclick="openFavModal()" id="bnav-fav" class="relative flex-col items-center justify-center py-1.5 px-3 rounded-xl text-gray-400 font-bold flex transition">
-            <span class="text-lg leading-none">❤️</span>
-            <span class="text-[11px] mt-1">收藏</span>
+        <button onclick="switchModule('community')" id="bnav-community" class="flex flex-col items-center justify-center py-1 px-2.5 text-gray-400 font-medium transition">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span class="text-[10px] mt-1">食評</span>
         </button>
+        <button onclick="openFavModal()" id="bnav-fav" class="hidden"></button>
     </nav>
 
     <!-- 彈窗 4：App / Web App 開啟定位權限詢問視窗 -->
