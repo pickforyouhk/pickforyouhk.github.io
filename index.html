@@ -626,6 +626,25 @@
             opacity: 0.35;
             cursor: not-allowed;
         }
+
+        /* 首頁主焦點「一鍵抽餐廳」特大突出按鈕 */
+        .pfy-hero-cta {
+            background: linear-gradient(135deg, #F05A34 0%, #E24420 100%) !important;
+            color: #FFFFFF !important;
+            border: none !important;
+            box-shadow: 0 16px 36px -10px rgba(232, 74, 39, 0.58), 0 4px 12px -2px rgba(232, 74, 39, 0.28);
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.18s ease;
+        }
+        .pfy-hero-cta * { color: #FFFFFF !important; }
+        .pfy-hero-cta:hover {
+            transform: translateY(-2px) scale(1.012);
+            box-shadow: 0 22px 44px -10px rgba(232, 74, 39, 0.68), 0 6px 16px -2px rgba(232, 74, 39, 0.32);
+            filter: brightness(1.03);
+        }
+        .pfy-hero-cta:active {
+            transform: translateY(0px) scale(0.99);
+            box-shadow: 0 8px 20px -6px rgba(232, 74, 39, 0.5);
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -783,25 +802,21 @@
             <!-- ==================== MODULE HOME: 首頁（方案 A 極簡 App 佈局 × 方案 B 雜誌襯線字） ==================== -->
             <section id="module-home" class="space-y-12">
 
-                <!-- 1. 極簡編輯風 Hero + Airbnb 式膠囊抽籤舞台 -->
-                <div class="space-y-7 pt-1 sm:pt-3">
-                    <!-- 頂部留白標題區（置中聚焦，徹底告別 AI 堆疊） -->
-                    <div class="max-w-2xl mx-auto text-center space-y-3">
-                        <div class="inline-flex items-center space-x-2 text-[11px] font-medium tracking-[0.18em] uppercase text-gray-400">
-                            <span id="cloud-live-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                            <span>香港飲食決策誌 · 全港 85 站精選</span>
-                        </div>
-                        <h1 class="font-editorial text-4xl sm:text-5xl font-bold text-white leading-[1.18] tracking-tight">
-                            今晚食咩好？<br class="sm:hidden">隨便、是但，不如<span style="color: var(--pfy-accent);">骰揀</span>。
+                <!-- 1. 極簡聚焦主舞台：移走冗餘文字與次級選項，全面突出「一鍵抽餐廳」 -->
+                <div class="space-y-6 pt-2 sm:pt-5">
+                    <!-- 保留隱藏狀態燈供同步腳本更新 -->
+                    <span id="cloud-live-dot" class="hidden"></span>
+                    <span id="home-public-ready-badge" class="hidden"></span>
+
+                    <!-- 置中雜誌襯線主標題（極致乾淨，零雜訊） -->
+                    <div class="max-w-3xl mx-auto text-center">
+                        <h1 class="font-editorial text-3xl sm:text-5xl font-bold text-white leading-[1.22] tracking-tight">
+                            今晚食咩好？<br class="sm:hidden">隨便、是但，<span class="whitespace-nowrap">不如<span style="color: var(--pfy-accent);">骰揀</span>。</span>
                         </h1>
-                        <p class="text-sm text-gray-400 max-w-lg mx-auto leading-relaxed">
-                            揀好港鐵站、菜式同預算，一秒為你拍板。亦可以約埋飯腳左右滑卡配對，或者開房同步投票。
-                        </p>
                     </div>
 
                     <!-- 管理員專屬雲端控制列（僅登入 Admin 後顯示，一般用戶 100% 不可見） -->
-                    <span id="home-public-ready-badge" class="hidden"></span>
-                    <div id="home-admin-cloud-bar" class="hidden max-w-4xl mx-auto flex-wrap items-center justify-center gap-2 p-3 rounded-2xl bg-gray-900 border border-gray-800 text-xs">
+                    <div id="home-admin-cloud-bar" class="hidden max-w-3xl mx-auto flex-wrap items-center justify-center gap-2 p-3 rounded-2xl bg-gray-900 border border-gray-800 text-xs">
                         <span id="home-today-date-badge" onclick="toggleSheetDiagnosticPanel()" class="cursor-pointer font-medium text-amber-400 hover:underline">正在連接 Google Sheet...</span>
                         <button onclick="toggleSheetDiagnosticPanel()" class="px-3 py-1 rounded-full bg-gray-800 text-[11px] font-semibold text-emerald-400 transition">雲端診斷</button>
                         <button onclick="exportBakedStandaloneHTML()" class="px-3 py-1 rounded-full bg-zinc-900 text-[11px] font-semibold text-white transition">封裝發佈版 HTML</button>
@@ -809,7 +824,7 @@
                     </div>
 
                     <!-- 管理員雲端診斷與匯出進度面板 -->
-                    <div id="sheet-diagnostic-panel" class="hidden max-w-4xl mx-auto p-5 rounded-3xl bg-gray-950 border border-gray-800 space-y-3 text-left">
+                    <div id="sheet-diagnostic-panel" class="hidden max-w-3xl mx-auto p-5 rounded-3xl bg-gray-950 border border-gray-800 space-y-3 text-left">
                         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-2.5">
                             <span class="text-xs font-bold text-white">Google Sheet 雲端資料庫連線診斷</span>
                             <button onclick="toggleSheetDiagnosticPanel()" class="text-xs text-gray-400 hover:text-white font-medium">收起</button>
@@ -863,7 +878,7 @@
                         </div>
                     </div>
 
-                    <div id="sheet-export-progress-box" class="hidden max-w-4xl mx-auto p-4 rounded-2xl bg-gray-950 border border-gray-800 space-y-2">
+                    <div id="sheet-export-progress-box" class="hidden max-w-3xl mx-auto p-4 rounded-2xl bg-gray-950 border border-gray-800 space-y-2">
                         <div class="flex items-center justify-between text-xs">
                             <span id="sheet-export-status-text" class="font-semibold text-emerald-400">正在寫入 Google Sheet...</span>
                             <span id="sheet-export-Rest-count" class="font-semibold text-white">0 / 0</span>
@@ -873,9 +888,9 @@
                         </div>
                     </div>
 
-                    <!-- 核心 Airbnb 式極簡決策舞台 -->
-                    <div class="pfy-gacha-ticket max-w-4xl mx-auto rounded-3xl p-5 sm:p-7 space-y-6">
-                        <!-- 頂部極簡切換列 -->
+                    <!-- 核心極簡決策卡片（聚焦單一「一鍵抽餐廳」主角） -->
+                    <div class="pfy-gacha-ticket max-w-3xl mx-auto rounded-[28px] p-5 sm:p-8 space-y-6">
+                        <!-- 條件篩選頂列 -->
                         <div class="flex flex-wrap items-center justify-between gap-3">
                             <div class="inline-flex p-1 rounded-full bg-gray-900 border border-gray-800">
                                 <button onclick="setHomeQuickDrawMode('restaurant')" id="home-qmode-restaurant" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-pink-600 text-white transition">
@@ -887,10 +902,10 @@
                             </div>
 
                             <div class="flex flex-wrap items-center gap-2">
-                                <select id="home-quick-station-select" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium outline-none cursor-pointer">
+                                <select id="home-quick-station-select" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium outline-none cursor-pointer">
                                     <option value="全港隨機">全港 85 站隨機</option>
                                 </select>
-                                <select id="home-quick-cuisine-select" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium outline-none cursor-pointer">
+                                <select id="home-quick-cuisine-select" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium outline-none cursor-pointer">
                                     <option value="全部菜式">全部菜式</option>
                                     <option value="港式茶記/冰室">港式茶記 / 冰室</option>
                                     <option value="米線/粉麵">米線 / 粉麵</option>
@@ -904,7 +919,7 @@
                             </div>
                         </div>
 
-                        <!-- 預算拉條與飯腳場景（無多餘嵌套框，改用清爽分隔線） -->
+                        <!-- 預算拉條與飯腳場景 -->
                         <div id="home-budget-occasion-wrap" class="grid grid-cols-1 md:grid-cols-12 gap-5 pt-4 border-t border-gray-800 items-center">
                             <div class="md:col-span-6 space-y-1.5">
                                 <div class="flex items-center justify-between text-xs">
@@ -931,81 +946,20 @@
                             </div>
                         </div>
 
-                        <!-- 行動按鈕列（一主兩副，層次分明） -->
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-2">
-                            <button onclick="triggerHomeQuickDraw()" id="btn-home-quick-draw" class="neon-button flex-1 py-3.5 px-6 rounded-full text-sm sm:text-base font-semibold tracking-wide flex items-center justify-center space-x-2">
-                                <span>立即抽餐廳</span>
-                            </button>
-                            <button onclick="triggerHomeGroupPollDraw()" id="btn-home-group-poll" class="py-3.5 px-5 rounded-full bg-gray-800 text-xs sm:text-sm font-semibold text-white transition flex items-center justify-center">
-                                <span>抽 3 間群組投票</span>
-                            </button>
-                            <button onclick="triggerHomeThreeMealsDraw()" id="btn-home-3meals-draw" class="py-3.5 px-5 rounded-full bg-gray-800 text-xs sm:text-sm font-semibold text-white transition flex items-center justify-center">
-                                <span>抽齊一日三餐</span>
+                        <!-- 唯一核心主角按鈕：特大突出「一鍵抽餐廳」 -->
+                        <div class="pt-3 flex justify-center">
+                            <button onclick="triggerHomeQuickDraw()" id="btn-home-quick-draw" class="pfy-hero-cta w-full py-4 sm:py-5 px-8 rounded-full text-lg sm:text-xl font-bold tracking-wider flex items-center justify-center space-x-3">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="#FFFFFF"/><circle cx="15.5" cy="8.5" r="1.2" fill="#FFFFFF"/><circle cx="12" cy="12" r="1.3" fill="#FFFFFF"/><circle cx="8.5" cy="15.5" r="1.2" fill="#FFFFFF"/><circle cx="15.5" cy="15.5" r="1.2" fill="#FFFFFF"/></svg>
+                                <span class="font-editorial text-xl sm:text-2xl font-bold tracking-wide">一鍵抽餐廳</span>
                             </button>
                         </div>
 
                         <!-- 抽籤結果展示舞台 -->
                         <div id="home-quick-draw-stage" class="rounded-2xl bg-gray-900 border border-gray-800 p-5 text-center overflow-hidden">
-                            <div class="py-3 flex flex-col items-center justify-center space-y-2">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-gray-400"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
-                                <div class="font-editorial text-base font-semibold text-white">設定條件後，點擊上方按鈕即可抽出今餐去處</div>
+                            <div class="py-2 flex flex-col items-center justify-center space-y-1.5">
+                                <div class="font-editorial text-sm sm:text-base font-medium text-gray-400">點擊上方「一鍵抽餐廳」，立即為你拍板今餐去處</div>
                             </div>
                         </div>
-                    </div>
-
-                    <!-- 4 個核心搵食模式極簡橫列（無 Emoji，純線條 Icon） -->
-                    <div class="max-w-4xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3">
-                        <button onclick="switchModule('swipe')" class="glass-card rounded-2xl p-4 text-left hover:border-pink-500 transition group space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="w-9 h-9 rounded-full bg-pink-500/20 text-pink-400 flex items-center justify-center">
-                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="16" rx="2.5"/><path d="M17 8h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9"/></svg>
-                                </span>
-                                <span class="text-[10px] font-semibold text-pink-400">新登場</span>
-                            </div>
-                            <div>
-                                <div class="font-editorial text-base font-bold text-white group-hover:text-pink-400 transition">滑卡配對</div>
-                                <div class="text-[11px] text-gray-400 mt-0.5">單人速選 · 雙人同機配對</div>
-                            </div>
-                        </button>
-
-                        <button onclick="switchModule(1)" class="glass-card rounded-2xl p-4 text-left hover:border-pink-500 transition group space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="w-9 h-9 rounded-full bg-gray-900 border border-gray-800 text-white flex items-center justify-center">
-                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M3 12h18"/></svg>
-                                </span>
-                                <span class="text-[10px] font-medium text-gray-400">85 站</span>
-                            </div>
-                            <div>
-                                <div class="font-editorial text-base font-bold text-white group-hover:text-pink-400 transition">全港餐廳盲盒</div>
-                                <div class="text-[11px] text-gray-400 mt-0.5">按港鐵線與商場精細篩選</div>
-                            </div>
-                        </button>
-
-                        <button onclick="switchModule('nearby')" class="glass-card rounded-2xl p-4 text-left hover:border-pink-500 transition group space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="w-9 h-9 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
-                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                                </span>
-                                <span class="text-[10px] font-medium text-emerald-400">GPS</span>
-                            </div>
-                            <div>
-                                <div class="font-editorial text-base font-bold text-white group-hover:text-pink-400 transition">附近 1KM 雷達</div>
-                                <div class="text-[11px] text-gray-400 mt-0.5">步行距離與實時地圖定位</div>
-                            </div>
-                        </button>
-
-                        <button onclick="switchModule('party')" class="glass-card rounded-2xl p-4 text-left hover:border-pink-500 transition group space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="w-9 h-9 rounded-full bg-gray-900 border border-gray-800 text-white flex items-center justify-center">
-                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                                </span>
-                                <span class="text-[10px] font-medium text-gray-400">免登入</span>
-                            </div>
-                            <div>
-                                <div class="font-editorial text-base font-bold text-white group-hover:text-pink-400 transition">多人連線抽籤房</div>
-                                <div class="text-[11px] text-gray-400 mt-0.5">4 位數房號一齊提名及 Ban</div>
-                            </div>
-                        </button>
                     </div>
                 </div>
 
@@ -2656,7 +2610,7 @@
             if (!box || !st) return;
             box.innerHTML = ALL_OCCASIONS.map(o => {
                 const active = st.occasion === o.id;
-                return `<button type="button" onclick="selectOccasionFilter('${ctx}', '${o.id}')" class="px-2 py-1 rounded-lg text-[11px] font-bold transition ${active ? 'bg-pink-600 text-white font-black shadow-2xs' : 'bg-gray-800 text-gray-300 hover:bg-gray-700'}">${o.icon} ${o.label}</button>`;
+                return `<button type="button" onclick="selectOccasionFilter('${ctx}', '${o.id}')" class="px-3 py-1 rounded-full text-xs font-medium transition ${active ? 'bg-pink-600 text-white font-semibold' : 'bg-gray-800 text-gray-300 hover:bg-gray-700'}">${o.label}</button>`;
             }).join('');
         }
 
@@ -3438,8 +3392,8 @@
             Object.values(mtrLines).forEach(arr => arr.forEach(s => {
                 if (!stations.includes(s)) stations.push(s);
             }));
-            const optionsHtml = `<option value="全港隨機">🚇 全港隨機 (85站)</option>` +
-                stations.map(s => `<option value="${s}">📍 ${s}站</option>`).join('');
+            const optionsHtml = `<option value="全港隨機">全港 85 站隨機</option>` +
+                stations.map(s => `<option value="${s}">${s}站</option>`).join('');
             if (sel) sel.innerHTML = optionsHtml;
             if (mealSel) mealSel.innerHTML = optionsHtml;
             const partyStSel = document.getElementById('party-create-station-select');
@@ -3460,57 +3414,27 @@
             const btnRest = document.getElementById('home-qmode-restaurant');
             const stationSel = document.getElementById('home-quick-station-select');
             const drawBtn = document.getElementById('btn-home-quick-draw');
-            const mealsBtn = document.getElementById('btn-home-3meals-draw');
-
             const cuisineSel = document.getElementById('home-quick-cuisine-select');
+            const diceSvg = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="#FFFFFF"/><circle cx="15.5" cy="8.5" r="1.2" fill="#FFFFFF"/><circle cx="12" cy="12" r="1.3" fill="#FFFFFF"/><circle cx="8.5" cy="15.5" r="1.2" fill="#FFFFFF"/><circle cx="15.5" cy="15.5" r="1.2" fill="#FFFFFF"/></svg>';
+
             if (mode === 'cuisine') {
-                if (btnCuisine) btnCuisine.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-black bg-pink-600 text-white transition shadow-xs';
-                if (btnRest) btnRest.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-gray-300 hover:text-white transition';
+                if (btnCuisine) btnCuisine.className = 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-pink-600 text-white transition';
+                if (btnRest) btnRest.className = 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-gray-400 hover:text-white transition';
                 if (stationSel) stationSel.classList.add('hidden');
                 if (cuisineSel) cuisineSel.classList.add('hidden');
                 const boWrap1 = document.getElementById('home-budget-occasion-wrap');
                 if (boWrap1) boWrap1.classList.add('hidden');
-                if (drawBtn) drawBtn.innerHTML = '<span>🎲 立即一鍵抽菜色！</span>';
-                if (mealsBtn) mealsBtn.innerHTML = '<span>🍳 抽齊早午晚三餐</span>';
+                if (drawBtn) drawBtn.innerHTML = diceSvg + '<span class="font-editorial text-xl sm:text-2xl font-bold tracking-wide">一鍵抽菜系</span>';
             } else {
-                if (btnRest) btnRest.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-black bg-pink-600 text-white transition shadow-xs';
-                if (btnCuisine) btnCuisine.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-gray-300 hover:text-white transition';
+                if (btnRest) btnRest.className = 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-pink-600 text-white transition';
+                if (btnCuisine) btnCuisine.className = 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-gray-400 hover:text-white transition';
                 if (stationSel) stationSel.classList.remove('hidden');
                 if (cuisineSel) cuisineSel.classList.remove('hidden');
                 const boWrap2 = document.getElementById('home-budget-occasion-wrap');
                 if (boWrap2) boWrap2.classList.remove('hidden');
-                if (drawBtn) drawBtn.innerHTML = '<span>🎲 立即一鍵抽餐廳！</span>';
-                if (mealsBtn) mealsBtn.innerHTML = '<span>🍳 抽齊三餐餐廳</span>';
+                if (drawBtn) drawBtn.innerHTML = diceSvg + '<span class="font-editorial text-xl sm:text-2xl font-bold tracking-wide">一鍵抽餐廳</span>';
             }
         }
-
-        // 預設全域額度守衛（確保在任何網速下非會員抽1次即鎖定並彈出登入視窗）
-        window.checkAndConsumeQuota = function(featureKey) {
-            if (isAdminLoggedIn) return true;
-            const todayStr = new Date().toISOString().slice(0, 10);
-            if (isMemberLoggedIn) {
-                if (typeof dailyRemainingQuota !== 'number') dailyRemainingQuota = 5;
-                if (dailyRemainingQuota <= 0) {
-                    showToast('🔒 今日會員 5 次抽籤額度已用完！明日請早');
-                    return false;
-                }
-                dailyRemainingQuota--;
-                updateQuotaUI();
-                localStorage.setItem('pfy_member_quota_' + todayStr, dailyRemainingQuota);
-                return true;
-            } else {
-                const guestKey = `pfy_guest_used_${featureKey}_${todayStr}`;
-                if (localStorage.getItem(guestKey) === 'true') {
-                    showToast('🔒 非會員每日免費抽 1 次！請先登入會員享每日 5 抽');
-                    handleAuthClick();
-                    return false;
-                }
-                localStorage.setItem(guestKey, 'true');
-                dailyRemainingQuota = 0;
-                updateQuotaUI();
-                return true;
-            }
-        };
 
         function triggerHomeThreeMealsDraw() {
             if (!checkAndConsumeQuota('home_3meals')) return;
@@ -6162,7 +6086,7 @@
                 }
                 const topBtn = document.getElementById(`top-nav-${m}`);
                 if (topBtn) {
-                    topBtn.className = 'whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-bold text-gray-300 hover:bg-gray-800 transition';
+                    topBtn.className = 'pfy-top-tab';
                 }
             });
 
@@ -6175,7 +6099,7 @@
             }
             const activeTopBtn = document.getElementById(`top-nav-${mod}`);
             if (activeTopBtn) {
-                activeTopBtn.className = 'whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-black bg-pink-600 text-white transition';
+                activeTopBtn.className = 'pfy-top-tab is-active';
             }
 
             const backBar = document.getElementById('step-back-bar');
@@ -6183,7 +6107,7 @@
                 if (mod === 'home') backBar.classList.add('hidden');
                 else backBar.classList.remove('hidden');
             }
-            ['home', 1, 'nearby', 'community'].forEach(bm => {
+            ['home', 'swipe', 1, 'nearby', 'community'].forEach(bm => {
                 const bBtn = document.getElementById(`bnav-${bm}`);
                 if (bBtn) {
                     bBtn.className = (String(bm) === String(mod))
@@ -6214,8 +6138,14 @@
         function toggleThemeMode() {
             document.body.classList.toggle('dark-mode');
             const isDark = document.body.classList.contains('dark-mode');
-            document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
-            document.getElementById('theme-label').textContent = isDark ? '淺色' : '深色';
+            const iconEl = document.getElementById('theme-icon');
+            const labelEl = document.getElementById('theme-label');
+            if (iconEl) {
+                iconEl.innerHTML = isDark
+                    ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
+                    : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+            }
+            if (labelEl) labelEl.textContent = isDark ? '淺色' : '深色';
         }
 
         function setViewportMode(mode) {
