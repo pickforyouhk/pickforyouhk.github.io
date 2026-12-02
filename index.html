@@ -627,23 +627,92 @@
             cursor: not-allowed;
         }
 
-        /* 首頁主焦點「一鍵抽餐廳」特大突出按鈕 */
+        /* 首頁主焦點「一鍵抽餐廳」：克制質感赤陶珊瑚按鈕（配合極簡 App × 雜誌襯線風格） */
         .pfy-hero-cta {
-            background: linear-gradient(135deg, #F05A34 0%, #E24420 100%) !important;
+            background-color: #D94826 !important;
             color: #FFFFFF !important;
-            border: none !important;
-            box-shadow: 0 16px 36px -10px rgba(232, 74, 39, 0.58), 0 4px 12px -2px rgba(232, 74, 39, 0.28);
-            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.18s ease;
+            border: 1px solid rgba(20, 20, 20, 0.06) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 24px -10px rgba(217, 72, 38, 0.42), 0 2px 6px rgba(20, 20, 20, 0.06);
+            transition: background-color 0.2s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+        }
+        body.dark-mode .pfy-hero-cta {
+            background-color: #E35634 !important;
+            border-color: rgba(255, 255, 255, 0.08) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 28px -10px rgba(227, 86, 52, 0.45);
         }
         .pfy-hero-cta * { color: #FFFFFF !important; }
         .pfy-hero-cta:hover {
-            transform: translateY(-2px) scale(1.012);
-            box-shadow: 0 22px 44px -10px rgba(232, 74, 39, 0.68), 0 6px 16px -2px rgba(232, 74, 39, 0.32);
-            filter: brightness(1.03);
+            background-color: #C53D1E !important;
+            transform: translateY(-1.5px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 16px 32px -10px rgba(197, 61, 30, 0.48), 0 4px 10px rgba(20, 20, 20, 0.08);
+        }
+        .pfy-hero-cta:hover .pfy-cta-die {
+            transform: rotate(90deg);
+        }
+        .pfy-hero-cta:hover .pfy-cta-arrow {
+            transform: translateX(3px);
         }
         .pfy-hero-cta:active {
             transform: translateY(0px) scale(0.99);
-            box-shadow: 0 8px 20px -6px rgba(232, 74, 39, 0.5);
+            box-shadow: 0 6px 14px -6px rgba(197, 61, 30, 0.42);
+        }
+        .pfy-cta-die, .pfy-cta-arrow {
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .pfy-hero-cta.is-rolling .pfy-cta-die {
+            animation: pfyMinimalSpin 0.72s linear infinite;
+        }
+
+        /* 極簡編輯風抽籤動效（平滑旋轉幾何骰 + 細緻進度條 + 襯線翻頁字） */
+        @keyframes pfyMinimalSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes pfySweepLine {
+            0% { transform: scaleX(0); opacity: 0.5; }
+            100% { transform: scaleX(1); opacity: 1; }
+        }
+        @keyframes pfyTickerPulse {
+            0% { opacity: 0.45; transform: translateY(4px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .pfy-spin-die {
+            animation: pfyMinimalSpin 0.85s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        }
+        .pfy-sweep-bar {
+            transform-origin: left center;
+            animation: pfySweepLine 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .pfy-ticker-step {
+            animation: pfyTickerPulse 0.11s ease-out;
+        }
+
+        /* 結果卡極簡按鈕系統（嚴格 60-30-10：1 實心墨黑主掣 + 純淨白底細框副掣） */
+        .pfy-btn-primary {
+            background-color: #141414 !important;
+            color: #FFFFFF !important;
+            border: 1px solid #141414 !important;
+            transition: opacity 0.16s ease, transform 0.14s ease;
+        }
+        .pfy-btn-primary * { color: #FFFFFF !important; }
+        .pfy-btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+        body.dark-mode .pfy-btn-primary {
+            background-color: #F5F5F4 !important;
+            color: #141414 !important;
+            border-color: #F5F5F4 !important;
+        }
+        body.dark-mode .pfy-btn-primary * { color: #141414 !important; }
+
+        .pfy-btn-ghost {
+            background-color: var(--pfy-surface) !important;
+            color: var(--pfy-ink) !important;
+            border: 1px solid var(--pfy-border-strong) !important;
+            transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+        }
+        .pfy-btn-ghost:hover {
+            background-color: var(--pfy-surface-subtle) !important;
+            border-color: var(--pfy-ink) !important;
+            transform: translateY(-1px);
         }
     </style>
 </head>
@@ -946,18 +1015,19 @@
                             </div>
                         </div>
 
-                        <!-- 唯一核心主角按鈕：特大突出「一鍵抽餐廳」 -->
-                        <div class="pt-3 flex justify-center">
-                            <button onclick="triggerHomeQuickDraw()" id="btn-home-quick-draw" class="pfy-hero-cta w-full py-4 sm:py-5 px-8 rounded-full text-lg sm:text-xl font-bold tracking-wider flex items-center justify-center space-x-3">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="#FFFFFF"/><circle cx="15.5" cy="8.5" r="1.2" fill="#FFFFFF"/><circle cx="12" cy="12" r="1.3" fill="#FFFFFF"/><circle cx="8.5" cy="15.5" r="1.2" fill="#FFFFFF"/><circle cx="15.5" cy="15.5" r="1.2" fill="#FFFFFF"/></svg>
-                                <span class="font-editorial text-xl sm:text-2xl font-bold tracking-wide">一鍵抽餐廳</span>
+                        <!-- 唯一核心主角按鈕：克制精緻、居中聚光「一鍵抽餐廳」 -->
+                        <div class="pt-2 flex justify-center">
+                            <button onclick="triggerHomeQuickDraw()" id="btn-home-quick-draw" class="pfy-hero-cta w-full sm:w-auto sm:min-w-[300px] py-3.5 px-9 rounded-full flex items-center justify-center space-x-3 cursor-pointer">
+                                <svg class="pfy-cta-die shrink-0" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.15" fill="#FFFFFF"/><circle cx="15.5" cy="8.5" r="1.15" fill="#FFFFFF"/><circle cx="12" cy="12" r="1.2" fill="#FFFFFF"/><circle cx="8.5" cy="15.5" r="1.15" fill="#FFFFFF"/><circle cx="15.5" cy="15.5" r="1.15" fill="#FFFFFF"/></svg>
+                                <span class="font-editorial text-lg sm:text-[21px] font-bold tracking-[0.08em]">一鍵抽餐廳</span>
+                                <svg class="pfy-cta-arrow shrink-0 opacity-85" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                             </button>
                         </div>
 
                         <!-- 抽籤結果展示舞台 -->
-                        <div id="home-quick-draw-stage" class="rounded-2xl bg-gray-900 border border-gray-800 p-5 text-center overflow-hidden">
-                            <div class="py-2 flex flex-col items-center justify-center space-y-1.5">
-                                <div class="font-editorial text-sm sm:text-base font-medium text-gray-400">點擊上方「一鍵抽餐廳」，立即為你拍板今餐去處</div>
+                        <div id="home-quick-draw-stage" class="rounded-2xl bg-gray-900 border border-gray-800 px-5 py-6 sm:px-7 sm:py-6 text-center overflow-hidden transition-all">
+                            <div class="py-1 flex flex-col items-center justify-center">
+                                <div class="font-editorial text-sm sm:text-base font-medium text-gray-400">設定心水條件，按上方按鈕立即拍板</div>
                             </div>
                         </div>
                     </div>
@@ -2313,7 +2383,7 @@
         function renderPromoBadgeHTML(r) {
             if (!r || !r.promoBadge || !String(r.promoBadge).trim()) return '';
             const text = String(r.promoBadge).trim().replace(/^🎟️\s*/, '');
-            return `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-400 text-black text-[10px] font-black shadow-2xs">🎟️ ${text}</span>`;
+            return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-pink-500/20 text-pink-400 text-[11px] font-semibold">獨家著數 · ${text}</span>`;
         }
 
 
@@ -2528,10 +2598,10 @@
             const occs = getRestaurantOccasions(r);
             const shownOccs = compact ? occs.slice(0, 2) : occs.slice(0, 3);
             const occHtml = shownOccs.map(o =>
-                `<span class="px-1.5 py-0.5 rounded bg-gray-800 border border-gray-700 text-gray-300 text-[10px] font-bold">${OCCASION_ICON_MAP[o] || '👥'} ${o}</span>`
+                `<span class="px-2.5 py-0.5 rounded-full border border-gray-800 text-gray-400 text-[11px] font-medium" style="background-color: var(--pfy-surface);">${o}</span>`
             ).join('');
             return `
-                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-mono-tag font-black">💵 ${priceText}</span>
+                <span class="px-2.5 py-0.5 rounded-full border border-gray-800 text-white text-[11px] font-semibold" style="background-color: var(--pfy-surface);">人均 ${priceText}</span>
                 ${occHtml}
             `;
         }
@@ -3353,21 +3423,23 @@
 
         // 產生「🎲 骰子由左邊跳滾到中間 + 爆開光環」舞台 HTML（已移除紅圈提示字）
         function getDiceJumpRollStageHTML(statusTitle, rollingCandidateText) {
+            const cleanStatus = String(statusTitle || '正在為你挑選')
+                .replace(/[🎲💥🗳️🎉✨⚡📍🔥]/g, '')
+                .replace(/.*?\/\/\s*/g, '')
+                .replace(/骰子由左跳滾至中央/g, '正在抽選')
+                .trim() || '正在為你挑選';
             return `
-                <div class="relative py-4 px-2 overflow-visible flex flex-col items-center justify-center">
-                    <!-- 骰子跳躍軌跡虛線 (左至中) -->
-                    <div class="relative w-full max-w-md h-24 flex items-center justify-center">
-                        <div class="absolute left-6 right-1/2 top-1/2 border-b-2 border-dashed border-pink-500/35 pointer-events-none"></div>
-                        <!-- 中央爆開光環 -->
-                        <div class="w-14 h-14 rounded-full border-4 border-pink-500 animate-dice-burst-wave absolute pointer-events-none"></div>
-                        <!-- 由左邊跳滾到中間的立體骰子 -->
-                        <div class="w-12 h-12 rounded-2xl border-2 border-zinc-900 flex items-center justify-center text-2xl shadow-md animate-dice-roll-center z-10" style="background-color: #FF5A36; color: #FFFFFF !important;">
-                            🎲
-                        </div>
+                <div class="py-5 px-2 flex flex-col items-center justify-center space-y-4">
+                    <div class="flex items-center space-x-2.5">
+                        <span class="w-8 h-8 rounded-xl flex items-center justify-center border border-gray-800" style="background-color: var(--pfy-surface);">
+                            <svg class="pfy-spin-die" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--pfy-accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.15" fill="var(--pfy-accent)"/><circle cx="15.5" cy="15.5" r="1.15" fill="var(--pfy-accent)"/><circle cx="12" cy="12" r="1.2" fill="var(--pfy-accent)"/></svg>
+                        </span>
+                        <span class="text-xs font-medium tracking-[0.14em] uppercase text-gray-400">${cleanStatus}</span>
                     </div>
-                    <!-- 骰子底部彈跳陰影 -->
-                    <div class="w-8 h-1.5 rounded-full bg-black/25 animate-dice-shadow-center mb-2"></div>
-                    <div id="dice-rolling-candidate-label" class="text-sm sm:text-base font-black text-white mt-0.5 truncate max-w-full">${rollingCandidateText}</div>
+                    <div id="dice-rolling-candidate-label" class="font-editorial text-2xl sm:text-3xl font-bold text-white tracking-tight min-h-[2.25rem] flex items-center justify-center truncate max-w-full px-2">${rollingCandidateText}</div>
+                    <div class="w-44 h-[2px] rounded-full overflow-hidden" style="background-color: var(--pfy-border);">
+                        <div class="h-full w-full pfy-sweep-bar rounded-full" style="background-color: var(--pfy-accent);"></div>
+                    </div>
                 </div>
             `;
         }
@@ -3415,7 +3487,8 @@
             const stationSel = document.getElementById('home-quick-station-select');
             const drawBtn = document.getElementById('btn-home-quick-draw');
             const cuisineSel = document.getElementById('home-quick-cuisine-select');
-            const diceSvg = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="#FFFFFF"/><circle cx="15.5" cy="8.5" r="1.2" fill="#FFFFFF"/><circle cx="12" cy="12" r="1.3" fill="#FFFFFF"/><circle cx="8.5" cy="15.5" r="1.2" fill="#FFFFFF"/><circle cx="15.5" cy="15.5" r="1.2" fill="#FFFFFF"/></svg>';
+            const diceSvg = '<svg class="pfy-cta-die shrink-0" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.15" fill="#FFFFFF"/><circle cx="15.5" cy="8.5" r="1.15" fill="#FFFFFF"/><circle cx="12" cy="12" r="1.2" fill="#FFFFFF"/><circle cx="8.5" cy="15.5" r="1.15" fill="#FFFFFF"/><circle cx="15.5" cy="15.5" r="1.15" fill="#FFFFFF"/></svg>';
+            const arrowSvg = '<svg class="pfy-cta-arrow shrink-0 opacity-85" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
 
             if (mode === 'cuisine') {
                 if (btnCuisine) btnCuisine.className = 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-pink-600 text-white transition';
@@ -3424,7 +3497,7 @@
                 if (cuisineSel) cuisineSel.classList.add('hidden');
                 const boWrap1 = document.getElementById('home-budget-occasion-wrap');
                 if (boWrap1) boWrap1.classList.add('hidden');
-                if (drawBtn) drawBtn.innerHTML = diceSvg + '<span class="font-editorial text-xl sm:text-2xl font-bold tracking-wide">一鍵抽菜系</span>';
+                if (drawBtn) drawBtn.innerHTML = diceSvg + '<span class="font-editorial text-lg sm:text-[21px] font-bold tracking-[0.08em]">一鍵抽菜系</span>' + arrowSvg;
             } else {
                 if (btnRest) btnRest.className = 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-pink-600 text-white transition';
                 if (btnCuisine) btnCuisine.className = 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-gray-400 hover:text-white transition';
@@ -3432,7 +3505,7 @@
                 if (cuisineSel) cuisineSel.classList.remove('hidden');
                 const boWrap2 = document.getElementById('home-budget-occasion-wrap');
                 if (boWrap2) boWrap2.classList.remove('hidden');
-                if (drawBtn) drawBtn.innerHTML = diceSvg + '<span class="font-editorial text-xl sm:text-2xl font-bold tracking-wide">一鍵抽餐廳</span>';
+                if (drawBtn) drawBtn.innerHTML = diceSvg + '<span class="font-editorial text-lg sm:text-[21px] font-bold tracking-[0.08em]">一鍵抽餐廳</span>' + arrowSvg;
             }
         }
 
@@ -3544,15 +3617,25 @@
             if (!checkAndConsumeQuota('home_gacha')) return;
             if (homeQuickDrawRolling) return;
             const stage = document.getElementById('home-quick-draw-stage');
+            const drawBtn = document.getElementById('btn-home-quick-draw');
             if (!stage) return;
             stage.classList.remove('hidden');
             homeQuickDrawRolling = true;
+            if (drawBtn) drawBtn.classList.add('is-rolling');
 
             const modeToRun = forcedCuisine ? 'restaurant' : homeQuickDrawMode;
             stage.innerHTML = getDiceJumpRollStageHTML(
-                modeToRun === 'cuisine' ? '🎲 骰子由左跳滾至中央 // 正在決定今餐菜色...' : '🎲 骰子由左跳滾至中央 // 正在鎖定命運餐廳...',
-                '準備爆出結果...'
+                modeToRun === 'cuisine' ? '正在挑選菜系' : '正在為你挑選餐廳',
+                '篩選中…'
             );
+
+            // 依現時篩選條件建立動畫預覽池，令滾動過程更真實貼合所選地區
+            const stationSelPreview = document.getElementById('home-quick-station-select');
+            const targetStationPreview = stationSelPreview ? stationSelPreview.value : '全港隨機';
+            let previewPool = targetStationPreview !== '全港隨機'
+                ? restaurantsDB.filter(r => r.station === targetStationPreview)
+                : restaurantsDB;
+            if (!previewPool || previewPool.length === 0) previewPool = restaurantsDB;
 
             let ticks = 0;
             const maxTicks = 13;
@@ -3563,42 +3646,52 @@
                 if (labelEl) {
                     if (modeToRun === 'cuisine') {
                         const temp = quickCuisineShowcase[Math.floor(Math.random() * quickCuisineShowcase.length)];
-                        labelEl.textContent = `${temp.icon} ${temp.name}`;
+                        labelEl.innerHTML = `<span>${temp.name}</span>`;
                     } else {
-                        const tempR = restaurantsDB[Math.floor(Math.random() * restaurantsDB.length)];
-                        labelEl.textContent = `🏠 ${tempR.name} (${tempR.station})`;
+                        const tempR = previewPool[Math.floor(Math.random() * previewPool.length)];
+                        labelEl.innerHTML = `<span class="truncate">${tempR.name}</span><span class="font-sans text-xs sm:text-sm font-medium text-gray-400 ml-2.5 shrink-0">${tempR.station}</span>`;
                     }
+                    labelEl.classList.remove('pfy-ticker-step');
+                    void labelEl.offsetWidth;
+                    labelEl.classList.add('pfy-ticker-step');
                 }
 
                 if (ticks >= maxTicks) {
                     clearInterval(timer);
                     homeQuickDrawRolling = false;
+                    if (drawBtn) drawBtn.classList.remove('is-rolling');
 
                     if (modeToRun === 'cuisine') {
                         const winC = quickCuisineShowcase[Math.floor(Math.random() * quickCuisineShowcase.length)];
                         stage.innerHTML = `
-                            <div class="animate-winner-pop space-y-3 text-left w-full">
-                                <div class="space-y-1.5 w-full min-w-0">
-                                    <div class="inline-flex items-center space-x-1.5">
-                                        <span class="px-2 py-0.5 rounded bg-pink-600 text-white text-[10px] font-black">💥 骰子爆出菜式結果</span>
+                            <div class="animate-winner-pop space-y-5 text-left w-full">
+                                <div class="space-y-2 w-full min-w-0">
+                                    <div class="flex items-center space-x-2 text-[11px] font-medium tracking-[0.14em] uppercase text-gray-400">
+                                        <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--pfy-accent);"></span>
+                                        <span>今餐推薦菜系</span>
                                     </div>
-                                    <div class="text-xl sm:text-2xl font-black text-white">${winC.icon} ${winC.name}</div>
-                                    <div class="text-xs text-gray-300">💡 推薦美食：${winC.desc}</div>
+                                    <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-white tracking-tight leading-snug">${winC.name}</h3>
+                                    <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">${winC.desc}</p>
                                 </div>
-                                <div class="flex flex-wrap gap-2 pt-2.5 border-t border-gray-800">
-                                    <button onclick="triggerHomeQuickDraw('${winC.name}')" class="neon-button px-3.5 py-2 rounded-xl text-xs font-black">
-                                        🎲 擲骰抽埋呢款菜式嘅餐廳！
-                                    </button>
-                                    <button onclick="shareCuisineToWhatsApp('${winC.icon}', '${winC.name}', '${winC.desc.replace(/'/g, "\'")}')" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black flex items-center space-x-1 shadow transition">
-                                        <span>🟢 WhatsApp 拍板分享</span>
-                                    </button>
-                                    <button onclick="triggerHomeQuickDraw()" class="px-3 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-xs font-bold text-gray-200">
-                                        🔄 再擲一次
+                                <div class="flex flex-wrap items-center justify-between gap-2.5 pt-4 border-t border-gray-800">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <button onclick="triggerHomeQuickDraw('${winC.name}')" class="pfy-btn-primary px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center space-x-1.5">
+                                            <span>順便抽一間餐廳</span>
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                        </button>
+                                        <button onclick="shareCuisineToWhatsApp('${winC.icon}', '${winC.name}', '${winC.desc.replace(/'/g, "\'")}')" class="pfy-btn-ghost px-4 py-2 rounded-full text-xs font-medium inline-flex items-center space-x-1.5">
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                                            <span>分享給飯腳</span>
+                                        </button>
+                                    </div>
+                                    <button onclick="triggerHomeQuickDraw()" class="px-3 py-1.5 rounded-full text-xs font-medium text-gray-400 hover:text-white inline-flex items-center space-x-1.5 transition">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                                        <span>再抽一次</span>
                                     </button>
                                 </div>
                             </div>
                         `;
-                        showToast(`🎲 骰子爆出菜式：【${winC.name}】！`);
+                        showToast(`已抽出菜系：${winC.name}`);
                     } else {
                         const stationSel = document.getElementById('home-quick-station-select');
                         const cuisineSel = document.getElementById('home-quick-cuisine-select');
@@ -3621,59 +3714,112 @@
                                 return p >= hState.min && (hState.max >= 1000 || p <= hState.max);
                             });
                             if (byPrice.length > 0) pool = byPrice;
-                            else relaxedMsg = '（此價位範圍暫無完全吻合，已自動放寬價位抽選）';
+                            else relaxedMsg = '（已放寬預算範圍）';
                         }
                         if (hState.occasion && hState.occasion !== '全部場景') {
                             const byOcc = pool.filter(r => getRestaurantOccasions(r).includes(hState.occasion));
                             if (byOcc.length > 0) pool = byOcc;
-                            else if (!relaxedMsg) relaxedMsg = '（此場景暫無完全吻合，已自動放寬場景抽選）';
+                            else if (!relaxedMsg) relaxedMsg = '（已放寬場景條件）';
                         }
                         if (pool.length === 0) pool = restaurantsDB;
                         const winR = pool[Math.floor(Math.random() * pool.length)];
                         _lastHomeWinnerForRoute = winR;
                         autoRefreshGrantedGPS();
 
+                        const esc = (v) => String(v || '').split('\\').join('\\\\').split("'").join("\\'");
+                        const safeName = esc(winR.name);
+                        const safeMall = esc(winR.mall);
+                        const safeAddr = esc(winR.address);
+                        const avgP = getRestaurantAvgPrice(winR);
+                        const priceDisplay = avgP >= 1000 ? `$${avgP}+` : `約 $${avgP}`;
+                        const occs = getRestaurantOccasions(winR).slice(0, 3);
+                        const hasRealPhone = winR.phone && !/待核實|暫無|未提供|N\/A/i.test(String(winR.phone).trim());
+                        const isFav = favoritesList.some(f => f.name === winR.name);
+
                         stage.innerHTML = `
-                            <div class="animate-winner-pop space-y-3 text-left w-full">
-                                <div class="space-y-1.5 w-full min-w-0">
-                                    <div class="flex flex-wrap items-center gap-1.5">
-                                        <span class="px-2 py-0.5 rounded bg-amber-400 text-black text-[10px] font-black">💥 骰子爆出命運餐廳</span>
-                                        <span class="px-2 py-0.5 rounded bg-gray-800 text-pink-300 text-[10px] font-bold">🚇 ${winR.station} • ${winR.cuisine}</span>
-                                        ${renderPriceAndOccasionBadgesHTML(winR, true)}
+                            <div class="animate-winner-pop space-y-4 text-left w-full">
+                                <!-- 頂部極簡資訊眉標（零 Emoji，只用一個細紅點 + 乾淨文字） -->
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div class="inline-flex items-center space-x-2 text-[11px] font-medium text-gray-400">
+                                        <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--pfy-accent);"></span>
+                                        <span class="tracking-[0.12em] uppercase">今餐拍板</span>
+                                        <span class="text-gray-500">·</span>
+                                        <span class="text-white font-semibold">${winR.station}</span>
+                                        <span class="text-gray-500">·</span>
+                                        <span>${winR.cuisine}</span>
+                                        <span class="text-gray-500">·</span>
+                                        <span>人均 ${priceDisplay}</span>
+                                    </div>
+                                    <div class="flex items-center space-x-1.5">
                                         ${renderPromoBadgeHTML(winR)}
+                                        <button onclick="toggleFavorite('${safeName}', '${winR.station}', '${safeMall}', '${winR.cuisine}', '${safeAddr}', '${winR.phone || ''}')" class="w-8 h-8 rounded-full border border-gray-800 hover:border-pink-500 inline-flex items-center justify-center transition" style="background-color: var(--pfy-surface);" title="收藏至口袋餐廳">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="${isFav ? 'var(--pfy-accent)' : 'none'}" stroke="${isFav ? 'var(--pfy-accent)' : 'currentColor'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                                        </button>
                                     </div>
-                                    <div onclick="jumpToDirectoryRestaurant('${winR.name.replace(/'/g, "\\'")}', '${winR.station}')" class="text-lg sm:text-xl font-black text-white hover:text-pink-400 cursor-pointer transition leading-snug">
-                                        🏠 ${winR.name}
-                                    </div>
-                                    <div class="text-xs text-gray-300 leading-relaxed">📍 ${winR.address} | 📞 ${winR.phone}</div>
-                                    <div id="home-live-route-box" class="w-full">${renderLiveRouteBoxHTML(winR, true)}</div>
                                 </div>
-                                <div class="flex flex-wrap gap-2 pt-2.5 border-t border-gray-800">
-                                    <button onclick="jumpToDirectoryRestaurant('${winR.name.replace(/'/g, "\'")}', '${winR.station}')" class="px-3 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-black">
-                                        📖 餐廳名單
-                                    </button>
-                                    <a id="home-transit-nav-btn" href="${buildTransitMapsUrl(winR)}" target="_blank" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black">
-                                        🚌 公共交通導航
-                                    </a>
-                                    <a href="https://www.openrice.com/zh/hongkong/restaurants?what=${encodeURIComponent(winR.name + ' ' + winR.station)}" target="_blank" class="px-3 py-2 rounded-xl bg-amber-400 hover:brightness-105 text-black text-xs font-black">
-                                        🥣 OpenRice 睇相
-                                    </a>
-                                    <button onclick="shareResultToWhatsApp('${winR.name.replace(/'/g, "\'")}', '${winR.station}', '${winR.mall.replace(/'/g, "\'")}', '${winR.cuisine}', '${winR.address.replace(/'/g, "\'")}', '${winR.phone}')" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black flex items-center space-x-1 shadow transition">
-                                        <span>🟢 WhatsApp 拍板分享</span>
-                                    </button>
-                                    <button onclick="triggerHomeQuickDraw()" class="px-3 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-bold">
-                                        🎲 重擲
+
+                                <!-- 主標題（方案 B 雜誌襯線大字） + 場景細標籤 -->
+                                <div class="space-y-2.5">
+                                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                                        <h3 onclick="jumpToDirectoryRestaurant('${safeName}', '${winR.station}')" class="font-editorial text-2xl sm:text-[30px] font-bold text-white hover:text-pink-400 cursor-pointer transition leading-tight tracking-tight">
+                                            ${winR.name}
+                                        </h3>
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            ${occs.map(o => `<span class="px-2.5 py-0.5 rounded-full border border-gray-800 text-[11px] font-medium text-gray-400" style="background-color: var(--pfy-surface);">${o}</span>`).join('')}
+                                        </div>
+                                    </div>
+
+                                    <!-- 地址與電話（純單色 SVG 圖示，自動隱藏「待核實」） -->
+                                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-400 leading-relaxed">
+                                        <span class="inline-flex items-center space-x-1.5">
+                                            <svg class="shrink-0 opacity-70" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                            <span>${winR.address}</span>
+                                        </span>
+                                        ${hasRealPhone ? `
+                                            <span class="inline-flex items-center space-x-1.5">
+                                                <svg class="shrink-0 opacity-70" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                                <span>${winR.phone}</span>
+                                            </span>
+                                        ` : ''}
+                                    </div>
+                                </div>
+
+                                <!-- 交通路線輕量資訊條 -->
+                                <div id="home-live-route-box" class="w-full">${renderLiveRouteBoxHTML(winR, true)}</div>
+
+                                <!-- 底部極簡行動列（1 主 3 副 + 右側文字重抽，告別五顏六色按鈕） -->
+                                <div class="flex flex-wrap items-center justify-between gap-2.5 pt-4 border-t border-gray-800">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <a id="home-transit-nav-btn" href="${buildTransitMapsUrl(winR)}" target="_blank" class="pfy-btn-primary px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center space-x-1.5">
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                                            <span>地圖導航</span>
+                                        </a>
+                                        <a href="https://www.openrice.com/zh/hongkong/restaurants?what=${encodeURIComponent(winR.name + ' ' + winR.station)}" target="_blank" class="pfy-btn-ghost px-3.5 py-2 rounded-full text-xs font-medium inline-flex items-center space-x-1.5">
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                            <span>OpenRice 睇相</span>
+                                        </a>
+                                        <button onclick="shareResultToWhatsApp('${safeName}', '${winR.station}', '${safeMall}', '${winR.cuisine}', '${safeAddr}', '${winR.phone || ''}')" class="pfy-btn-ghost px-3.5 py-2 rounded-full text-xs font-medium inline-flex items-center space-x-1.5">
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                                            <span>WhatsApp 分享</span>
+                                        </button>
+                                        <button onclick="jumpToDirectoryRestaurant('${safeName}', '${winR.station}')" class="pfy-btn-ghost px-3.5 py-2 rounded-full text-xs font-medium inline-flex items-center space-x-1.5">
+                                            <span>餐廳詳情</span>
+                                        </button>
+                                    </div>
+                                    <button onclick="triggerHomeQuickDraw()" class="px-2.5 py-1.5 rounded-full text-xs font-medium text-gray-400 hover:text-white inline-flex items-center space-x-1.5 transition">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                                        <span>再抽一次</span>
                                     </button>
                                 </div>
                             </div>
                         `;
-                        showToast(`🎲 骰子爆出餐廳：【${winR.name}】！${relaxedMsg}`);
+                        showToast(`已抽出：${winR.name}${relaxedMsg}`);
                     }
                 }
-            }, 70);
+            }, 72);
         }
 
-                // ==================== 5B. 多人飯局神器：抽出 3 間候選 ➔ 一鍵複製 WhatsApp 投票清單 ====================
+        // ==================== 5B. 多人飯局神器：抽出 3 間候選 ➔ 一鍵複製 WhatsApp 投票清單 ====================
         let lastGroupPollText = '';
 
         function pickThreeDiverseRestaurants(pool) {
@@ -5009,32 +5155,40 @@
             const endWalkMins = Math.max(2, Math.round(endWalkMeters / 75));
             const transitUrl = buildTransitMapsUrl(winner);
             const loc = window.userLiveLocation;
+            const navPinSvg = '<svg class="shrink-0 opacity-75" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>';
 
             if (!loc) {
                 if (compact) {
                     return `
-                        <div class="mt-2 p-2.5 rounded-xl bg-gray-900/90 border border-emerald-500/40 flex flex-wrap items-center justify-between gap-2 text-[11px] w-full">
-                            <span class="text-gray-300 font-bold">🚇 鄰近 <strong class="text-emerald-400">${destStation}站</strong>（出站行約 ${endWalkMins} 分鐘）</span>
-                            <div class="flex flex-wrap items-center gap-1.5">
-                                <button onclick="requestLiveGPSForRoute('home')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-black transition">📍 讀取位置計路線</button>
-                                <a href="${transitUrl}" target="_blank" class="px-2.5 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-amber-300 font-bold transition">🚌 查巴士/小巴路線 ➔</a>
+                        <div class="px-3.5 py-2.5 rounded-xl border border-gray-800 flex flex-wrap items-center justify-between gap-2 text-xs w-full" style="background-color: var(--pfy-surface);">
+                            <span class="inline-flex items-center space-x-2 text-gray-400">
+                                ${navPinSvg}
+                                <span>鄰近 <strong class="text-white font-semibold">${destStation}站</strong> · 出站步行約 ${endWalkMins} 分鐘</span>
+                            </span>
+                            <div class="flex flex-wrap items-center gap-3 text-[11px]">
+                                <button onclick="requestLiveGPSForRoute('home')" class="font-semibold text-white hover:text-pink-400 underline underline-offset-4 transition">讀取位置計路線</button>
+                                <span class="text-gray-500">·</span>
+                                <a href="${transitUrl}" target="_blank" class="font-medium text-gray-400 hover:text-white inline-flex items-center space-x-0.5 transition">
+                                    <span>查巴士 / 小巴</span>
+                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                </a>
                             </div>
                         </div>
                     `;
                 }
                 return `
-                    <div class="space-y-2">
+                    <div class="space-y-2.5">
                         <div class="flex items-center justify-between gap-1">
-                            <span class="font-black text-emerald-400 text-xs">🚌 建議公共交通路線</span>
-                            <span class="text-[10px] font-mono-tag text-gray-400">GPS / 港鐵</span>
+                            <span class="font-semibold text-white text-xs">建議公共交通路線</span>
+                            <span class="text-[10px] uppercase tracking-wider text-gray-400">GPS / MTR</span>
                         </div>
-                        <div class="text-[11px] text-gray-300 leading-relaxed">
-                            目的地鄰近 <strong class="text-white">${destStation}站</strong>（出站步行約 ${endWalkMins} 分鐘）。開啟定位即自動計算你目前位置前往的步行／港鐵轉乘路線！
+                        <div class="text-xs text-gray-400 leading-relaxed">
+                            鄰近 <strong class="text-white font-semibold">${destStation}站</strong>（出站步行約 ${endWalkMins} 分鐘）。開啟定位即可計算步行或港鐵路線。
                         </div>
-                        <button onclick="requestLiveGPSForRoute('gacha')" class="w-full py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black shadow transition flex items-center justify-center space-x-1.5">
-                            <span>📍 讀取我的位置・即計路線</span>
+                        <button onclick="requestLiveGPSForRoute('gacha')" class="pfy-btn-primary w-full py-2 px-3 rounded-full text-xs font-semibold flex items-center justify-center space-x-1.5">
+                            <span>讀取位置計算路線</span>
                         </button>
-                        <select onchange="if(this.value) setManualOriginForRoute(this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-gray-800 border border-gray-700 text-[11px] font-bold text-white">
+                        <select onchange="if(this.value) setManualOriginForRoute(this.value)" class="w-full px-3 py-1.5 rounded-full text-[11px] font-medium">
                             ${getManualOriginSelectOptionsHTML('')}
                         </select>
                     </div>
@@ -5050,7 +5204,7 @@
             }
 
             const isSameOrVeryClose = (originStation === destStation) || (directKm !== null && directKm <= 1.1);
-            const originLabel = loc.source === 'gps' ? `你目前位置（${originStation}附近）` : `${originStation}站`;
+            const originLabel = loc.source === 'gps' ? `目前位置（${originStation}一帶）` : `${originStation}站`;
 
             let routeBodyHTML = '';
             if (isSameOrVeryClose) {
@@ -5059,9 +5213,8 @@
                     : Math.max(150, Math.round((directKm || 0.4) * 1000));
                 const walkMins = Math.max(2, Math.round(estMeters / 75));
                 routeBodyHTML = `
-                    <div class="p-2 rounded-lg bg-emerald-500/15 border border-emerald-500/40 space-y-0.5">
-                        <div class="font-black text-emerald-400 text-xs sm:text-sm">🚶 步行直達 ‧ 約 ${estMeters} 米（約 ${walkMins} 分鐘）</div>
-                        <div class="text-[11px] text-gray-300">就喺你附近（${destStation}站區），直接行過去最快！</div>
+                    <div class="text-xs text-white font-medium">
+                        步行直達 · 約 ${estMeters} 米（步行約 ${walkMins} 分鐘）<span class="text-gray-400 font-normal"> — 位於你附近 ${destStation}站區</span>
                     </div>
                 `;
             } else {
@@ -5069,28 +5222,28 @@
                 if (mtrRoute && mtrRoute.legs && mtrRoute.legs.length > 0) {
                     const transfers = mtrRoute.legs.length - 1;
                     const legsBadgesHTML = mtrRoute.legs.map((lg, idx) => {
-                        const bg = MTR_LINE_COLORS[lg.line] || '#FF5A36';
+                        const bg = MTR_LINE_COLORS[lg.line] || '#141414';
                         return `
-                            <span class="inline-flex items-center flex-wrap gap-1">
-                                <span style="background-color:${bg};color:#FFFFFF;" class="px-1.5 py-0.5 rounded text-[10px] font-black">${lg.line}</span>
-                                <span class="font-bold text-white text-[11px]">${lg.from}→${lg.to}</span>
-                                ${idx < mtrRoute.legs.length - 1 ? '<span class="text-amber-400 font-black">➔ 轉</span>' : ''}
+                            <span class="inline-flex items-center flex-wrap gap-1.5">
+                                <span style="background-color:${bg};color:#FFFFFF;" class="px-2 py-0.5 rounded-full text-[10px] font-semibold">${lg.line}</span>
+                                <span class="font-medium text-white text-xs">${lg.from} → ${lg.to}</span>
+                                ${idx < mtrRoute.legs.length - 1 ? '<span class="text-gray-400 text-[11px]">轉乘</span>' : ''}
                             </span>
                         `;
                     }).join(' ');
-                    const distTag = directKm !== null ? `直線約 ${directKm.toFixed(1)} km ‧ ` : '';
+                    const distTag = directKm !== null ? `直線約 ${directKm.toFixed(1)} km · ` : '';
                     routeBodyHTML = `
                         <div class="space-y-1.5">
-                            <div class="flex flex-wrap items-center gap-1 leading-snug">${legsBadgesHTML}</div>
-                            <div class="text-[11px] text-gray-300">
-                                ⏱️ ${distTag}港鐵約 <strong class="text-amber-300">${mtrRoute.mins} 分鐘</strong>（${mtrRoute.stops}站・${transfers === 0 ? '直達免轉線' : '轉線 ' + transfers + ' 次'}）＋ 出站行約 ${endWalkMins} 分鐘
+                            <div class="flex flex-wrap items-center gap-1.5 leading-snug">${legsBadgesHTML}</div>
+                            <div class="text-[11px] text-gray-400">
+                                ${distTag}車程約 <strong class="text-white font-semibold">${mtrRoute.mins} 分鐘</strong>（${mtrRoute.stops} 站 · ${transfers === 0 ? '直達' : '轉線 ' + transfers + ' 次'}）＋ 出站步行約 ${endWalkMins} 分鐘
                             </div>
                         </div>
                     `;
                 } else {
                     routeBodyHTML = `
-                        <div class="text-[11px] text-gray-300">
-                            🚌 建議由 <strong class="text-white">${originStation}</strong> 乘公共交通前往 <strong class="text-white">${destStation}</strong>（點擊下方查看實時巴士／小巴路線）
+                        <div class="text-xs text-gray-400">
+                            建議由 <strong class="text-white font-semibold">${originStation}</strong> 乘公共交通前往 <strong class="text-white font-semibold">${destStation}</strong>
                         </div>
                     `;
                 }
@@ -5098,12 +5251,13 @@
 
             if (compact) {
                 return `
-                    <div class="mt-2 p-2.5 rounded-xl bg-gray-900/90 border border-emerald-500/40 space-y-1.5 text-left">
-                        <div class="flex flex-wrap items-center justify-between gap-1 text-[10px]">
-                            <span class="font-black text-emerald-400">🚇 建議路線（由 ${originLabel} 出發）</span>
-                            <div class="flex items-center space-x-2">
-                                <button onclick="requestLiveGPSForRoute('home')" class="text-gray-400 hover:text-emerald-400 font-bold underline">🔄 重新定位</button>
-                                <a href="${transitUrl}" target="_blank" class="text-amber-300 hover:underline font-black">🚌 巴士/小巴實時路線 ➔</a>
+                    <div class="px-3.5 py-3 rounded-xl border border-gray-800 space-y-2 text-left" style="background-color: var(--pfy-surface);">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                            <span class="font-semibold text-emerald-400">建議路線 · 由${originLabel}出發</span>
+                            <div class="flex items-center space-x-2.5">
+                                <button onclick="requestLiveGPSForRoute('home')" class="text-gray-400 hover:text-white underline underline-offset-4 transition">重新定位</button>
+                                <span class="text-gray-500">·</span>
+                                <a href="${transitUrl}" target="_blank" class="font-medium text-white hover:text-pink-400 transition">查巴士 / 小巴 →</a>
                             </div>
                         </div>
                         ${routeBodyHTML}
@@ -5114,16 +5268,16 @@
             return `
                 <div class="space-y-2">
                     <div class="flex items-center justify-between gap-1">
-                        <span class="font-black text-emerald-400 text-xs">🚇 建議交通路線</span>
-                        <button onclick="requestLiveGPSForRoute('gacha')" class="text-[10px] font-bold text-gray-400 hover:text-emerald-400 underline">📍 更新定位</button>
+                        <span class="font-semibold text-white text-xs">建議交通路線</span>
+                        <button onclick="requestLiveGPSForRoute('gacha')" class="text-[11px] text-gray-400 hover:text-white underline underline-offset-4">更新定位</button>
                     </div>
-                    <div class="text-[10px] text-gray-400">出發：${originLabel} ➔ 目的：${destStation}站</div>
+                    <div class="text-[11px] text-gray-400">出發：${originLabel} → 目的地：${destStation}站</div>
                     ${routeBodyHTML}
-                    <div class="pt-1.5 border-t border-gray-800/80 flex flex-wrap items-center justify-between gap-1.5">
-                        <a href="${transitUrl}" target="_blank" class="text-[11px] font-black text-amber-300 hover:underline">
-                            🚌 Google Maps 睇巴士 / 小巴實時班次 ➔
+                    <div class="pt-2 border-t border-gray-800 flex flex-wrap items-center justify-between gap-2">
+                        <a href="${transitUrl}" target="_blank" class="text-[11px] font-semibold text-white hover:text-pink-400 transition">
+                            查看巴士 / 小巴實時班次 →
                         </a>
-                        <select onchange="if(this.value) setManualOriginForRoute(this.value)" class="px-1.5 py-0.5 rounded bg-gray-800 border border-gray-700 text-[10px] font-bold text-gray-300 max-w-[125px]">
+                        <select onchange="if(this.value) setManualOriginForRoute(this.value)" class="px-2.5 py-1 rounded-full text-[11px] max-w-[135px]">
                             ${getManualOriginSelectOptionsHTML(originStation)}
                         </select>
                     </div>
@@ -5343,12 +5497,12 @@
 
             if (boxStage) {
                 boxStage.innerHTML = `
-                    <div class="absolute left-8 right-1/2 top-1/2 border-b-2 border-dashed border-pink-500/40 pointer-events-none"></div>
-                    <div class="w-16 h-16 rounded-full border-4 border-pink-500 animate-dice-burst-wave absolute pointer-events-none"></div>
-                    <div id="gacha-box-visual" class="w-14 h-14 mx-auto rounded-2xl border-2 border-zinc-900 flex items-center justify-center text-3xl shadow-lg animate-dice-roll-center z-10" style="background-color: #FF5A36; color: #FFFFFF !important;">
-                        🎲
+                    <div id="gacha-box-visual" class="w-12 h-12 mx-auto rounded-2xl border border-gray-800 flex items-center justify-center shadow-sm" style="background-color: var(--pfy-surface);">
+                        <svg class="pfy-spin-die" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--pfy-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.15" fill="var(--pfy-accent)"/><circle cx="15.5" cy="15.5" r="1.15" fill="var(--pfy-accent)"/><circle cx="12" cy="12" r="1.2" fill="var(--pfy-accent)"/></svg>
                     </div>
-                    <div class="w-9 h-1.5 rounded-full bg-black/25 animate-dice-shadow-center mt-1"></div>
+                    <div class="w-40 h-[2px] rounded-full overflow-hidden mt-3" style="background-color: var(--pfy-border);">
+                        <div class="h-full w-full pfy-sweep-bar rounded-full" style="background-color: var(--pfy-accent);"></div>
+                    </div>
                 `;
             }
             if (resultCard) resultCard.classList.add('hidden');
@@ -5359,7 +5513,7 @@
                 step++;
                 const temp = pool[Math.floor(Math.random() * pool.length)];
                 if (rollDisplay) {
-                    rollDisplay.textContent = `🎲 骰子滾動鎖定中：${temp.name} (${temp.station})...`;
+                    rollDisplay.textContent = `${temp.name} · ${temp.station}`;
                 }
                 if (step >= totalSteps) {
                     clearInterval(interval);
@@ -5368,7 +5522,7 @@
                     const winner = pool[Math.floor(Math.random() * pool.length)];
                     _lastGachaWinnerForRoute = winner;
                     if (rollDisplay) {
-                        rollDisplay.textContent = `💥 骰子爆出：${winner.name}！`;
+                        rollDisplay.textContent = `今餐拍板：${winner.name}`;
                     }
                     if (resultCard) {
                         const escG = (v) => String(v || '').split('\\').join('\\\\').split("'").join("\\'");
