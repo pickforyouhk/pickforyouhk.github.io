@@ -2233,6 +2233,7 @@
     <!-- 管理員卡片一鍵直接換圖隱藏上傳器 -->
     <input type="file" id="quick-card-img-upload" accept="image/*" class="hidden" onchange="handleQuickCardImageUpload(event)">
 
+    <script src="restaurants-data.js"></script>
     <script>
         // ==================== 1. 全港 85 個港鐵站與座標資料庫 ====================
         const mtrLines = {
@@ -2363,6 +2364,20 @@
             { name: "華嫂冰室 (屏山總店)", station: "元朗", mall: "屏山坑頭村", cuisine: "港式茶記/冰室", address: "元朗屏山坑頭村", phone: "2617 2232", dist: 650 },
             { name: "壽司郎 (屯門市廣場店)", station: "屯門", mall: "屯門市廣場", cuisine: "日本料理", address: "屯門屯順街1號屯門市廣場1期2樓2192號舖", phone: "2450 1188", dist: 240 }
         ];
+
+        // 載入全港港鐵站持牌真實餐廳高速數據庫 (restaurants-data.js) 並與內置精選名單無縫去重合併
+        (function hydrateFullHKRestaurantsBundle() {
+            if (!Array.isArray(window.PFY_FULL_HK_RESTAURANTS) || window.PFY_FULL_HK_RESTAURANTS.length === 0) return;
+            const seenBuiltin = new Set(restaurantsDB.map(r => `${r.station}__${String(r.name || '').trim().toLowerCase()}`));
+            for (let i = 0; i < window.PFY_FULL_HK_RESTAURANTS.length; i++) {
+                const item = window.PFY_FULL_HK_RESTAURANTS[i];
+                if (!item || !item.name || !item.station) continue;
+                const sig = `${item.station}__${String(item.name).trim().toLowerCase()}`;
+                if (seenBuiltin.has(sig)) continue;
+                seenBuiltin.add(sig);
+                restaurantsDB.push({ ...item, _isStaticHKBundle: true });
+            }
+        })();
 
         // 已移除 16 間重複連鎖店保底填充機制（只顯示真實餐廳，未收錄車站支援一鍵從地圖即時抓取真實食肆）
         const CUISINE_VISUAL_MAP = {
@@ -4809,12 +4824,27 @@
             renderNearbyCandidates();
         }
 
-        function renderNearbyCandidates() {
+        let nearbyVisibleLimit = 60;
+        let _lastNearbyFilterKey = '';
+
+        function loadMoreNearbyCandidates() {
+            nearbyVisibleLimit += 60;
+            renderNearbyCandidates(true);
+        }
+
+        function renderNearbyCandidates(keepLimit = false) {
             const listEl = document.getElementById('nearby-candidates-list');
             const chipsEl = document.getElementById('nearby-map-pin-chips');
             const stEl = document.getElementById('nearby-summary-station');
             const distEl = document.getElementById('nearby-summary-dist');
             const countEl = document.getElementById('nearby-summary-count');
+
+            const nSt = filterBudgetOccasionState.nearby;
+            const filterKey = `${currentNearbyStation}__${currentNearbyDistance}__${nSt.min}__${nSt.max}__${nSt.occasion}`;
+            if (!keepLimit && filterKey !== _lastNearbyFilterKey) {
+                nearbyVisibleLimit = 60;
+                _lastNearbyFilterKey = filterKey;
+            }
 
             const candidates = restaurantsDB.filter(r => r.station === currentNearbyStation && (r.dist || 350) <= currentNearbyDistance && matchesBudgetAndOccasion(r, 'nearby'));
 
@@ -4827,9 +4857,11 @@
                 else nearbyAdminWrap.classList.add('hidden');
             }
 
+            const escJs = (v) => String(v || '').split('\\').join('\\\\').split("'").join("\\'");
+
             if (chipsEl) {
-                chipsEl.innerHTML = candidates.map(r => `
-                    <button onclick="jumpToDirectoryRestaurant('${r.name}', '${r.station}')" class="shrink-0 px-3 py-1.5 rounded-full bg-gray-800 hover:bg-pink-600 border border-gray-700 text-xs font-black text-white flex items-center space-x-1.5 shadow-2xs transition">
+                chipsEl.innerHTML = candidates.slice(0, 45).map(r => `
+                    <button onclick="jumpToDirectoryRestaurant('${escJs(r.name)}', '${escJs(r.station)}')" class="shrink-0 px-3 py-1.5 rounded-full bg-gray-800 hover:bg-pink-600 border border-gray-700 text-xs font-black text-white flex items-center space-x-1.5 shadow-2xs transition">
                         <span>🔴</span>
                         <span>${r.name}</span>
                     </button>
@@ -4837,8 +4869,9 @@
             }
 
             if (listEl) {
-                listEl.innerHTML = candidates.map(r => `
-                    <div onclick="jumpToDirectoryRestaurant('${r.name}', '${r.station}')" class="p-3 rounded-xl bg-gray-900/90 border border-gray-800 hover:border-emerald-500 flex items-center justify-between cursor-pointer transition">
+                const shown = candidates.slice(0, nearbyVisibleLimit);
+                const cardsHtml = shown.map(r => `
+                    <div onclick="jumpToDirectoryRestaurant('${escJs(r.name)}', '${escJs(r.station)}')" class="p-3 rounded-xl bg-gray-900/90 border border-gray-800 hover:border-emerald-500 flex items-center justify-between cursor-pointer transition">
                         <div class="pr-2 space-y-0.5">
                             <div class="flex flex-wrap items-center gap-1.5">
                                 <span class="font-black text-xs sm:text-sm text-white hover:text-pink-400">${r.name}</span>
@@ -4849,12 +4882,16 @@
                         <div class="text-right shrink-0 space-y-1">
                             <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-mono-tag font-bold">${r.dist || 300}m</span>
                             <div class="flex space-x-1 mt-1">
-                                <button onclick="event.stopPropagation(); jumpToDirectoryRestaurant('${r.name}', '${r.station}')" class="px-2 py-0.5 rounded bg-pink-600/30 text-pink-300 text-[10px] font-bold">📖 名單</button>
+                                <button onclick="event.stopPropagation(); jumpToDirectoryRestaurant('${escJs(r.name)}', '${escJs(r.station)}')" class="px-2 py-0.5 rounded bg-pink-600/30 text-pink-300 text-[10px] font-bold">📖 名單</button>
                                 <a onclick="event.stopPropagation()" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name + ' ' + r.address)}" target="_blank" class="px-2 py-0.5 rounded bg-emerald-600/30 text-emerald-300 text-[10px] font-bold">🗺️ 導航</a>
                             </div>
                         </div>
                     </div>
                 `).join('');
+                const moreBtnHtml = candidates.length > nearbyVisibleLimit
+                    ? `<button onclick="loadMoreNearbyCandidates()" class="w-full py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 border border-gray-700 text-xs font-bold text-gray-300 transition">顯示更多附近餐廳（尚有 ${candidates.length - nearbyVisibleLimit} 間）</button>`
+                    : '';
+                listEl.innerHTML = cardsHtml + moreBtnHtml;
             }
         }
 
@@ -4891,6 +4928,8 @@
                         iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(winner.name + ' ' + winner.address)}&output=embed`;
                     }
                     if (winBox) {
+                        const escW = (v) => String(v || '').split('\\').join('\\\\').split("'").join("\\'");
+                        const hasPhone = winner.phone && !/待核實|暫無|未提供|N\/A/i.test(String(winner.phone).trim());
                         winBox.classList.remove('hidden');
                         winBox.innerHTML = `
                             <div class="animate-winner-pop space-y-2">
@@ -4898,13 +4937,13 @@
                                     <span class="px-2 py-0.5 rounded bg-emerald-500 text-black text-[10px] font-black">💥 骰子爆出附近餐廳</span>
                                     <span class="text-xs font-mono-tag text-emerald-300 font-bold">距離約 ${winner.dist}m</span>
                                 </div>
-                                <div onclick="jumpToDirectoryRestaurant('${winner.name}', '${winner.station}')" class="text-lg font-black text-white hover:text-pink-400 cursor-pointer">${winner.name}</div>
+                                <div onclick="jumpToDirectoryRestaurant('${escW(winner.name)}', '${escW(winner.station)}')" class="text-lg font-black text-white hover:text-pink-400 cursor-pointer">${winner.name}</div>
                                 <div class="flex flex-wrap items-center gap-1">${renderPriceAndOccasionBadgesHTML(winner, false)}</div>
-                                <div class="text-xs text-gray-300">📍 ${winner.address} | 📞 ${winner.phone}</div>
+                                <div class="text-xs text-gray-300">📍 ${winner.address}${hasPhone ? ' | 📞 ' + winner.phone : ''}</div>
                                 <div class="flex flex-wrap gap-2 pt-1">
-                                    <button onclick="jumpToDirectoryRestaurant('${winner.name.replace(/'/g, "\'")}', '${winner.station}')" class="px-3 py-1.5 rounded-lg bg-pink-600 text-white text-xs font-black">📖 打開餐廳名單</button>
+                                    <button onclick="jumpToDirectoryRestaurant('${escW(winner.name)}', '${escW(winner.station)}')" class="px-3 py-1.5 rounded-lg bg-pink-600 text-white text-xs font-black">📖 打開餐廳名單</button>
                                     <a href="${buildTransitMapsUrl(winner)}" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-black">🚌 Google Map 公共交通導航</a>
-                                    <button onclick="shareResultToWhatsApp('${winner.name.replace(/'/g, "\'")}', '${winner.station}', '${winner.mall.replace(/'/g, "\'")}', '${winner.cuisine}', '${winner.address.replace(/'/g, "\'")}', '${winner.phone}')" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black flex items-center space-x-1 shadow transition"><span>🟢 WhatsApp 拍板分享</span></button>
+                                    <button onclick="shareResultToWhatsApp('${escW(winner.name)}', '${escW(winner.station)}', '${escW(winner.mall)}', '${winner.cuisine}', '${escW(winner.address)}', '${escW(winner.phone || '')}')" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black flex items-center space-x-1 shadow transition"><span>🟢 WhatsApp 拍板分享</span></button>
                                 </div>
                             </div>
                         `;
@@ -5551,7 +5590,7 @@
                                         <div class="text-xs text-gray-300 space-y-1">
                                             <div>🏬 商場/街區：${winner.mall}</div>
                                             <div>📍 地址：${winner.address}</div>
-                                            <div>📞 電話：${winner.phone}</div>
+                                            ${(winner.phone && !/待核實|暫無|未提供|N\/A/i.test(String(winner.phone).trim())) ? `<div>📞 電話：${winner.phone}</div>` : ''}
                                         </div>
                                     </div>
                                     <div id="gacha-live-route-box" class="sm:col-span-6 p-3 rounded-xl bg-gray-950 border border-emerald-500/40 flex flex-col justify-center">
@@ -5562,7 +5601,7 @@
                                 <div class="flex flex-wrap gap-2 pt-2 border-t border-gray-800">
                                     <button onclick="jumpToDirectoryRestaurant('${wNameJs}', '${winner.station}')" class="px-3.5 py-1.5 rounded-xl bg-pink-600 text-white text-xs font-black">📖 餐廳名單詳情</button>
                                     <a id="gacha-transit-nav-btn" href="${transitNavUrl}" target="_blank" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-black">🚌 Google Map 公共交通導航</a>
-                                    <button onclick="shareResultToWhatsApp('${wNameJs}', '${winner.station}', '${wMallJs}', '${winner.cuisine}', '${wAddrJs}', '${winner.phone}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black flex items-center space-x-1 shadow transition"><span>🟢 WhatsApp 拍板分享</span></button>
+                                    <button onclick="shareResultToWhatsApp('${wNameJs}', '${winner.station}', '${wMallJs}', '${winner.cuisine}', '${wAddrJs}', '${escG(winner.phone || '')}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black flex items-center space-x-1 shadow transition"><span>🟢 WhatsApp 拍板分享</span></button>
                                     <button onclick="toggleFavorite('${wNameJs}', '${winner.station}', '${wAddrJs}')" class="px-3.5 py-1.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-pink-400 text-xs font-bold">❤️ 收藏</button>
                                 </div>
                             </div>
@@ -5573,9 +5612,10 @@
             }, 70);
         }
 
-                function shareResultToWhatsApp(name, station, mall, cuisine, address, phone) {
+        function shareResultToWhatsApp(name, station, mall, cuisine, address, phone) {
             const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name + ' ' + address);
-            const text = `【Pick For You 一秒拍板結果】\n🏠 ${name}\n🚇 地鐵站：${station}站 (${mall})\n🍜 菜式：${cuisine}\n📍 地址：${address}\n📞 電話：${phone}\n🗺️ Google Map：${mapUrl}\n🎲 一齊抽盲盒：https://pickforyouhk.github.io/`;
+            const cleanPhone = (phone && !/待核實|暫無|未提供|N\/A/i.test(String(phone).trim())) ? `\n📞 電話：${phone}` : '';
+            const text = `【Pick For You 一秒拍板結果】\n🏠 ${name}\n🚇 地鐵站：${station}站 (${mall})\n🍜 菜式：${cuisine}\n📍 地址：${address}${cleanPhone}\n🗺️ Google Map：${mapUrl}\n🎲 一齊抽盲盒：https://pickforyouhk.github.io/`;
             window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(text), '_blank');
         }
 
@@ -5623,6 +5663,13 @@
         let dirLine = '荃灣線';
         let dirStation = '荃灣';
         let dirCuisine = '全部菜式';
+        let dirVisibleLimit = 60;
+        let _lastDirFilterKey = '';
+
+        function loadMoreDirectoryRestaurants() {
+            dirVisibleLimit += 60;
+            renderDirectoryListOnly(true);
+        }
 
         function initDirectoryUI() {
             const lineTabs = document.getElementById('dir-line-tabs');
@@ -5663,11 +5710,18 @@
             `).join('');
         }
 
-        function renderDirectoryListOnly() {
+        function renderDirectoryListOnly(keepLimit = false) {
             const container = document.getElementById('directory-list-container');
             const summary = document.getElementById('dir-count-summary');
             const kwInput = document.getElementById('dir-search-input');
             const kw = kwInput ? kwInput.value.trim().toLowerCase() : '';
+
+            const dStState = filterBudgetOccasionState.dir;
+            const curKey = `${dirStation}__${dirCuisine}__${kw}__${dStState.min}__${dStState.max}__${dStState.occasion}`;
+            if (!keepLimit && curKey !== _lastDirFilterKey) {
+                dirVisibleLimit = 60;
+                _lastDirFilterKey = curKey;
+            }
 
             let list = restaurantsDB.filter(r => {
                 if (!matchesBudgetAndOccasion(r, 'dir')) return false;
@@ -5712,10 +5766,13 @@
                 return;
             }
 
-            container.innerHTML = list.map(r => {
+            const escD = (v) => String(v || '').split('\\').join('\\\\').split("'").join("\\'");
+            const shownList = list.slice(0, dirVisibleLimit);
+            const cardsHtml = shownList.map(r => {
                 const vis = getCuisineVisual(r.cuisine);
                 const walkMins = Math.max(1, Math.round((r.dist || 300) / 75));
                 const isFav = favoritesList.some(f => f.name === r.name);
+                const hasPhone = r.phone && !/待核實|暫無|未提供|N\/A/i.test(String(r.phone).trim());
                 return `
                     <div class="p-4 rounded-2xl bg-gray-900/90 border border-gray-800 hover:border-pink-500 flex flex-col justify-between space-y-3 transition group">
                         <div class="flex items-start space-x-3.5">
@@ -5730,7 +5787,7 @@
                                 <h3 class="text-base font-black text-white truncate">${r.name}</h3>
                                 <p class="text-xs text-gray-400 line-clamp-1">📍 ${r.address}</p>
                                 <div class="flex flex-wrap items-center justify-between gap-1 pt-0.5">
-                                    <span class="text-xs text-emerald-400 font-mono-tag font-bold">📞 ${r.phone}</span>
+                                    <span class="text-xs text-emerald-400 font-mono-tag font-bold">${hasPhone ? '📞 ' + r.phone : ''}</span>
                                     <div class="flex flex-wrap items-center gap-1">
                                         ${renderPromoBadgeHTML(r)}
                                         <span class="px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 text-[10px] font-bold">${r.cuisine}</span>
@@ -5747,13 +5804,17 @@
                                 <a href="https://www.openrice.com/zh/hongkong/restaurants?what=${encodeURIComponent(r.name + ' ' + r.station)}" target="_blank" class="px-2.5 py-1 rounded-lg bg-amber-400 text-black font-black hover:brightness-105 transition">🥣 OpenRice 睇相</a>
                             </div>
                             <div class="flex space-x-1.5 shrink-0">
-                                <button onclick="openCommunityForRestaurant('${r.name.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-pink-600/20 text-pink-300 font-bold hover:bg-pink-600 hover:text-white transition">📸 食評</button>
-                                <button onclick="toggleFavorite('${r.name.replace(/'/g, "\\'")}', '${r.station}', '${r.address.replace(/'/g, "\\'")}'); renderDirectoryListOnly();" class="px-2.5 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 font-bold">${isFav ? '❤️ 已收藏' : '🤍 收藏'}</button>
+                                <button onclick="openCommunityForRestaurant('${escD(r.name)}')" class="px-2.5 py-1 rounded-lg bg-pink-600/20 text-pink-300 font-bold hover:bg-pink-600 hover:text-white transition">📸 食評</button>
+                                <button onclick="toggleFavorite('${escD(r.name)}', '${escD(r.station)}', '${escD(r.address)}'); renderDirectoryListOnly(true);" class="px-2.5 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 font-bold">${isFav ? '❤️ 已收藏' : '🤍 收藏'}</button>
                             </div>
                         </div>
                     </div>
                 `;
             }).join('');
+            const moreDirHtml = list.length > dirVisibleLimit
+                ? `<div class="col-span-full pt-2"><button onclick="loadMoreDirectoryRestaurants()" class="w-full py-3 rounded-2xl bg-gray-900 hover:bg-gray-800 border border-gray-800 text-xs font-bold text-gray-300 transition">顯示更多餐廳（目前顯示 ${shownList.length} / 共 ${list.length} 間）</button></div>`
+                : '';
+            container.innerHTML = cardsHtml + moreDirHtml;
         }
 
         function jumpToDirectoryRestaurant(restName, station) {
@@ -6379,14 +6440,25 @@
         }));
         const sortedStationsByLength = [...all85StationsFlatList].sort((a, b) => b.length - a.length);
 
+        const NEIGHBORHOOD_TO_MTR_ALIAS = {
+            '石蔭': '葵興', '石籬': '葵興', '葵涌': '大窩口',
+            '新蒲崗': '啟德', '九龍城': '宋皇臺', '大角咀': '奧運',
+            '西環': '西營盤', '香港仔': '黃竹坑', '慈雲山': '黃大仙',
+            '秀茂坪': '觀塘', '科學園': '大學', '大坑': '天后'
+        };
+
         function resolveMtrStationName(raw) {
             if (!raw) return '';
             const clean = String(raw).trim();
             if (all85StationsFlatList.includes(clean)) return clean;
             const stripped = clean.replace(/^香港|^九龍|^新界/, '').replace(/^港鐵/, '').replace(/港鐵站$|地鐵站$|車站$|站$|區$/g, '').trim();
             if (all85StationsFlatList.includes(stripped)) return stripped;
+            if (NEIGHBORHOOD_TO_MTR_ALIAS[stripped]) return NEIGHBORHOOD_TO_MTR_ALIAS[stripped];
             for (const st of sortedStationsByLength) {
                 if (clean.includes(st)) return st;
+            }
+            for (const [nb, mtrSt] of Object.entries(NEIGHBORHOOD_TO_MTR_ALIAS)) {
+                if (clean.includes(nb)) return mtrSt;
             }
             return stripped;
         }
@@ -6403,7 +6475,7 @@
             LAST_SYNC_COUNT: 'pfy_v5_last_cloud_rest_count'
         };
 
-        const curatedRealRestaurantsList = restaurantsDB.filter(r => !r._isTemplateFallback).map(r => ({ ...r }));
+        const curatedRealRestaurantsList = restaurantsDB.filter(r => !r._isTemplateFallback && !r._isStaticHKBundle).map(r => ({ ...r }));
         let isPushingRestaurantsToSheet = false;
 
         let lastCloudSyncReport = {
@@ -7568,13 +7640,14 @@ function doPost(e) {
             const parsedAvgPrice = parseRawPriceValue(rawPriceCell);
             const parsedOccs = parseRawOccasionsValue(rawOccCell);
 
+            const cleanCloudPhone = (rawPhone && !/待核實|暫無|未提供|N\/A|2388\s*8888/i.test(rawPhone)) ? rawPhone : '';
             const parsedObj = {
                 name: rawName,
                 station: rawStation,
                 mall: rawMall,
                 cuisine: inferCuisineV4(rawName, rawCuisine),
                 address: rawAddr || `${rawStation}港鐵站附近`,
-                phone: rawPhone || '2388 8888',
+                phone: cleanCloudPhone,
                 dist: rawDist || 250,
                 promoBadge: rawPromo.replace(/^🎟️\s*/, '').trim()
             };
@@ -8052,7 +8125,7 @@ function doPost(e) {
 
             if (syncSuccess) {
                 if (statusBadge) {
-                    statusBadge.textContent = `🟢 Google Sheet 已連線 (${lastCloudSyncReport.restRowsCount}間餐廳)`;
+                    statusBadge.textContent = `🟢 Google Sheet 已連線 (雲端 ${lastCloudSyncReport.restRowsCount} 間 ‧ 全庫共 ${restaurantsDB.length} 間)`;
                     statusBadge.className = 'cursor-pointer text-[11px] font-mono-tag font-bold text-emerald-400 hover:underline';
                 }
                 if (publicBadge) {
@@ -8061,7 +8134,7 @@ function doPost(e) {
                 if (liveDot) {
                     liveDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse';
                 }
-                if (isManualClick) showToast(`☁️ Google Sheet 同步成功！共讀取 ${lastCloudSyncReport.restRowsCount} 間雲端餐廳`);
+                if (isManualClick) showToast(`☁️ Google Sheet 同步成功！雲端 ${lastCloudSyncReport.restRowsCount} 間已合併（全港總庫共 ${restaurantsDB.length} 間）`);
             } else {
                 if (statusBadge) {
                     statusBadge.textContent = `🟠 請貼上完整 Google Sheet 網址`;
@@ -8070,37 +8143,46 @@ function doPost(e) {
             }
         }
 
-        // 將雲端讀取到的餐廳名單完整合併入記憶體（支援同站不同商場/分店地址，不會互相吃掉數量）
+        // 將雲端讀取到的餐廳名單以 O(1) Map 高速合併入 14,000+ 全港餐廳庫（你在 Google Sheet 新增/修改都 1:1 優先覆蓋或置頂）
         function mergeCloudRestaurantsIntoMemory(cloudList) {
             if (!Array.isArray(cloudList) || cloudList.length === 0) return;
-            // 先為內置 41 間精選餐廳標記 _isBuiltinCurated
-            restaurantsDB.forEach((r, idx) => {
-                if (idx < 41 && r._isCloudRow === undefined) r._isBuiltinCurated = true;
-            });
 
-            // 清除舊一輪的純雲端附加項目，再按最新雲端清單完整重建，確保你在 Google Sheet 新增/修改都 1:1 即時反映
             for (let i = restaurantsDB.length - 1; i >= 0; i--) {
                 if (restaurantsDB[i]._isCloudAdded) {
                     restaurantsDB.splice(i, 1);
                 }
             }
 
+            const builtinIndexMap = new Map();
+            for (let i = 0; i < restaurantsDB.length; i++) {
+                const item = restaurantsDB[i];
+                if (!item || item._isCloudAdded) continue;
+                const key = `${item.station}__${String(item.name || '').trim().toLowerCase()}`;
+                if (!builtinIndexMap.has(key)) {
+                    builtinIndexMap.set(key, i);
+                }
+            }
+
             const matchedBuiltinIndices = new Set();
             const toUnshift = [];
+            const seenCloudAddedKeys = new Set();
 
             cloudList.forEach(parsed => {
                 if (!parsed || !parsed.name || !parsed.station) return;
-                // 尋找是否對應內置餐廳（尚未被配對過的同名同站項目）
-                const existIdx = restaurantsDB.findIndex((x, idx) =>
-                    !x._isCloudAdded &&
-                    !matchedBuiltinIndices.has(idx) &&
-                    x.name === parsed.name &&
-                    x.station === parsed.station
-                );
-                if (existIdx !== -1) {
+                const key = `${parsed.station}__${String(parsed.name).trim().toLowerCase()}`;
+                const existIdx = builtinIndexMap.get(key);
+                if (existIdx !== undefined && !matchedBuiltinIndices.has(existIdx)) {
                     matchedBuiltinIndices.add(existIdx);
-                    restaurantsDB[existIdx] = { ...restaurantsDB[existIdx], ...parsed, _isCloudSynced: true };
-                } else {
+                    const prev = restaurantsDB[existIdx];
+                    restaurantsDB[existIdx] = {
+                        ...prev,
+                        ...parsed,
+                        phone: parsed.phone || prev.phone || '',
+                        promoBadge: parsed.promoBadge || prev.promoBadge || '',
+                        _isCloudSynced: true
+                    };
+                } else if (!seenCloudAddedKeys.has(key)) {
+                    seenCloudAddedKeys.add(key);
                     toUnshift.push({ ...parsed, _isCloudAdded: true, _isCloudSynced: true });
                 }
             });
