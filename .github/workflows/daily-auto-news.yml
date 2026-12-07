@@ -1,0 +1,48 @@
+name: Daily Auto HK Food News
+
+on:
+  schedule:
+    # Twice daily in Hong Kong Time (UTC+8): 08:30 HKT and 16:30 HKT
+    - cron: '30 0 * * *'
+    - cron: '30 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pfy-auto-news
+  cancel-in-progress: false
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch latest HK food news
+        run: python3 scripts/fetch_auto_news.py
+
+      - name: Validate generated auto-news.js
+        run: node -e "const fs=require('fs'),vm=require('vm');const c={window:{}};vm.runInNewContext(fs.readFileSync('auto-news.js','utf8'),c);if(!Array.isArray(c.window.PFY_AUTO_NEWS)||c.window.PFY_AUTO_NEWS.length===0){throw new Error('Empty auto-news.js');}console.log('Validated',c.window.PFY_AUTO_NEWS.length,'articles');"
+
+      - name: Commit and push updated news
+        run: |
+          git config user.name "Pick For You Bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add auto-news.js
+          if git diff --cached --quiet; then
+            echo "No news changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(auto): daily HK food news update"
+          git pull --rebase origin main
+          git push origin main

@@ -2245,6 +2245,7 @@
     <input type="file" id="quick-card-img-upload" accept="image/*" class="hidden" onchange="handleQuickCardImageUpload(event)">
 
     <script src="restaurants-data.js"></script>
+    <script src="auto-news.js"></script>
     <script>
         // ==================== 1. 全港 85 個港鐵站與座標資料庫 ====================
         const mtrLines = {
@@ -2923,7 +2924,71 @@
             }
         ];
 
+        const DEFAULT_NEWS_IDS = new Set(defaultDailyUpdatesDB.map(d => d.id));
         let dailyUpdatesDB = [...defaultDailyUpdatesDB];
+
+        // 合併每日自動更新飲食情報 (auto-news.js)，並確保：
+        // 1. 管理員手動新發佈的情報永遠置頂；2. 每日自動最新香港飲食情報緊接顯示；3. 自動清理已過期舊自動情報
+        function mergeAndSortAutoNewsIntoDB() {
+            let deletedIds = new Set();
+            try {
+                const rawDel = (typeof readLSv3 === 'function')
+                    ? readLSv3('pfy_v6_deleted_news_ids', [])
+                    : JSON.parse(localStorage.getItem('pfy_v6_deleted_news_ids') || '[]');
+                if (Array.isArray(rawDel)) deletedIds = new Set(rawDel);
+            } catch (e) {}
+
+            const autoList = Array.isArray(window.PFY_AUTO_NEWS) ? window.PFY_AUTO_NEWS : [];
+            const latestAutoMap = new Map();
+            autoList.forEach(a => {
+                if (a && a.id && !deletedIds.has(a.id)) {
+                    latestAutoMap.set(a.id, { ...a, _isAutoNews: true });
+                }
+            });
+
+            const mergedMap = new Map();
+            dailyUpdatesDB.forEach(item => {
+                if (!item || !item.id || deletedIds.has(item.id)) return;
+                const isAuto = Boolean(item._isAutoNews || String(item.id).startsWith('auto_news_'));
+                if (isAuto) {
+                    // 過期的舊自動快訊若未經管理員手動修改，自動淘汰以保持版面新鮮
+                    if (!latestAutoMap.has(item.id) && !item._isLocalAdminEdit) return;
+                    if (latestAutoMap.has(item.id) && !item._isLocalAdminEdit) {
+                        mergedMap.set(item.id, latestAutoMap.get(item.id));
+                        return;
+                    }
+                }
+                mergedMap.set(item.id, item);
+            });
+
+            latestAutoMap.forEach((autoItem, id) => {
+                if (!mergedMap.has(id)) {
+                    mergedMap.set(id, autoItem);
+                }
+            });
+
+            const manualTop = [];
+            const autoFresh = [];
+            const legacyDefaults = [];
+
+            mergedMap.forEach(item => {
+                const isAuto = Boolean(item._isAutoNews || String(item.id).startsWith('auto_news_'));
+                if (isAuto) {
+                    autoFresh.push(item);
+                } else if (DEFAULT_NEWS_IDS.has(item.id)) {
+                    legacyDefaults.push(item);
+                } else {
+                    manualTop.push(item);
+                }
+            });
+
+            manualTop.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+            autoFresh.sort((a, b) => (b.publishedAt || b.updatedAt || 0) - (a.publishedAt || a.updatedAt || 0));
+
+            dailyUpdatesDB = [...manualTop, ...autoFresh, ...legacyDefaults];
+        }
+        mergeAndSortAutoNewsIntoDB();
+
         let currentHomeNewsFilter = 'all';
         let newsSearchKeyword = '';
         let newsVisibleCount = 10;
@@ -3204,11 +3269,13 @@
                     });
                     dailyUpdatesDB = Array.from(map.values());
                 }
+                mergeAndSortAutoNewsIntoDB();
                 applyAdminImageOverridesToList(dailyUpdatesDB);
                 refreshAllNewsViews();
                 writeLSv3(LS_V3.NEWS, dailyUpdatesDB);
                 writeWindowNameCache({ cachedNews: dailyUpdatesDB, cachedImageOverrides: memoryImageOverridesMap });
             } catch (e) {
+                mergeAndSortAutoNewsIntoDB();
                 applyAdminImageOverridesToList(dailyUpdatesDB);
                 refreshAllNewsViews();
             }
@@ -3346,7 +3413,8 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-gray-800">
-                    <button onclick="jumpToDirectoryRestaurant('${item.brand}', '${item.district}')" class="neon-button px-4 py-2 rounded-xl text-xs font-black">📖 查看分店地址與電話</button>
+                    ${(item.sourceUrl && /^https?:\/\//i.test(item.sourceUrl)) ? `<a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer" class="neon-button px-4 py-2 rounded-xl text-xs font-black inline-flex items-center">🔗 閱讀原文報導（${item.sourceName || '新聞來源'}）</a>` : ''}
+                    <button onclick="jumpToDirectoryRestaurant('${item.brand}', '${item.district}')" class="${(item.sourceUrl && /^https?:\/\//i.test(item.sourceUrl)) ? 'px-4 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold border border-gray-700 transition' : 'neon-button px-4 py-2 rounded-xl text-xs font-black'}">📖 查看分店地址與電話</button>
                     <button onclick="openCommunityForRestaurant('${item.brand}')" class="px-4 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold border border-gray-700 transition">📸 查看食評討論</button>
                 </div>
             `;
@@ -6852,15 +6920,16 @@ function doPost(e) {
             showToast(`🧪 實測完成！目前讀回 ${afterCount} 間雲端餐廳`);
         }
 
-        // ⚡ 將目前所有每日美食快訊批次寫入 Google Sheet `reviews` 分頁
+        // ⚡ 將目前所有每日美食快訊批次寫入 Google Sheet `reviews` 分頁（略過自動抓取快訊以免洗版）
         async function pushDailyNewsToGoogleSheet(silentMode = false) {
             if (!window.requireVerifiedAdmin('同步美食快訊至 Google Sheet')) return;
+            const manualNewsList = dailyUpdatesDB.filter(it => it && !it._isAutoNews && !String(it.id || '').startsWith('auto_news_'));
             if (!silentMode) {
-                showToast(`☁️ 正在將 ${dailyUpdatesDB.length} 篇每日美食快訊同步寫入 Google Sheet reviews 分頁...`);
+                showToast(`☁️ 正在將 ${manualNewsList.length} 篇手動美食快訊同步寫入 Google Sheet reviews 分頁...`);
             }
             let pushed = 0;
-            for (let i = 0; i < dailyUpdatesDB.length; i++) {
-                const item = dailyUpdatesDB[i];
+            for (let i = 0; i < manualNewsList.length; i++) {
+                const item = manualNewsList[i];
                 const sheetSafeImg = await compressDataUrlForSheetCellV6(item.imageUrl);
                 const readableContent = `${item.title} ｜ ${(item.desc || '').replace(/\r?\n/g, ' ')}`;
                 const rowArr = [
@@ -8146,6 +8215,7 @@ function doPost(e) {
                     });
 
                     dailyUpdatesDB = Array.from(mergedNewsMap.values());
+                    mergeAndSortAutoNewsIntoDB();
                     newsChanged = true;
                 }
 
@@ -8317,6 +8387,7 @@ function doPost(e) {
             } else {
                 dailyUpdatesDB = defaultDailyUpdatesDB.filter(d => !deletedIds.has(d.id)).map(d => ({ ...d }));
             }
+            mergeAndSortAutoNewsIntoDB();
             applyAdminImageOverridesToList(dailyUpdatesDB);
             refreshAllNewsViews();
 

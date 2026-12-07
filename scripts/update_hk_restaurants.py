@@ -1,0 +1,794 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Pick For You (骰揀) — Weekly Automated Hong Kong MTR Restaurant Database Updater
+Fetches all active licensed HK restaurants from HK Gov CSDI/FEHD WFS + founder's Google Sheet,
+rebuilds restaurants-data.js and pickforyou_hk_restaurants_full.csv, and records newly licensed
+restaurants in scripts/weekly_new_openings.json so fetch_auto_news.py can surface new openings.
+
+Zero external dependencies (Python 3 stdlib only).
+"""
+
+import csv
+import datetime
+import json
+import math
+import os
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+from collections import Counter, defaultdict
+
+REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WEEKLY_OPENINGS_PATH = os.path.join(REPO_DIR, "scripts", "weekly_new_openings.json")
+
+CSDI_WFS_BASE = (
+    "https://portal.csdi.gov.hk/server/services/common/"
+    "fehd_rcd_1630036390312_58893/MapServer/WFSServer"
+)
+GOOGLE_SHEET_ID = "1REcmrEQrp69tcVkqjAQZhOk5gdS-8AtqcO3yMAInDew"
+HK_TZ = datetime.timezone(datetime.timedelta(hours=8))
+
+ALL_CUISINES = [
+    "港式茶記/冰室",
+    "米線/粉麵",
+    "日本料理",
+    "台灣菜/小食",
+    "西餐/Cafe",
+    "火鍋/燒肉",
+    "中菜/點心",
+    "東南亞菜",
+]
+
+OCCASION_LIST = ["一人快食", "拍拖約會", "朋友吹水", "家庭聚餐"]
+
+KNOWN_HK_MALLS = [
+    "海港城", "時代廣場", "希慎廣場", "朗豪坊", "新城市廣場", "太古城中心", "太古廣場",
+    "國際金融中心商場", "置地廣場", "又一城", "圓方", "K11 MUSEA", "K11 Art Mall", "K11",
+    "The ONE", "美麗華廣場", "iSQUARE", "國際廣場", "MOKO新世紀廣場", "新世紀廣場", "MOKO", "奧海城",
+    "德福廣場", "APM", "apm", "MegaBox", "淘大商場", "荷里活廣場", "黃埔天地", "黃埔花園",
+    "荃灣廣場", "如心廣場", "荃新天地", "綠楊坊", "荃灣千色匯", "海之戀商場", "愉景新城", "南豐中心", "悅來坊", "麗城薈", "荃豐中心",
+    "新都會廣場", "葵涌廣場", "葵芳廣場", "life@KCC", "青衣城", "V city", "屯門市廣場", "H.A.N.D.S",
+    "形點", "YOHO Mall", "元朗廣場", "千色匯", "T Town", "銀座商場",
+    "大埔超級城", "新達廣場", "上水廣場", "連城廣場", "沙田中心", "好運中心", "京瑞廣場", "置富第一城",
+    "馬鞍山廣場", "新港城中心", "MOSTown", "圍方", "The Wai",
+    "PopCorn", "東港城", "將軍澳中心", "將軍澳廣場", "新都城中心", "MCP", "The LOHAS",
+    "東薈城", "D2 Place ONE", "D2 Place TWO", "D2 Place", "V Walk", "西九龍中心",
+    "AIRSIDE", "Mikiki", "啟德零售館", "晴朗商場", "樂富廣場", "黃大仙中心", "慈雲山中心",
+    "世貿中心", "皇室堡", "利園", "Fashion Walk", "合和中心", "利東街", "太安樓", "港運城",
+    "北角匯", "康怡廣場", "杏花新城", "THE SOUTHSIDE", "海怡廣場", "PMQ", "元創方",
+    "中環街市", "大館", "蘇豪", "蘭桂坊", "科學園", "東廣場", "寧晉中心", "鱷魚恤中心", "駱駝漆大廈",
+]
+
+CAPPED_CHAINS = [
+    ("mcdonalds", "麥當勞", ["麥當勞", "mcdonald"]),
+    ("cafedecoral", "大家樂", ["大家樂", "cafe de coral"]),
+    ("fairwood", "大快活", ["大快活", "fairwood"]),
+    ("maximsmx", "美心MX", ["美心mx", "maxim's mx", "maxims mx"]),
+    ("kfc", "肯德基", ["肯德基", "kfc", "kentucky fried"]),
+    ("yoshinoya", "吉野家", ["吉野家", "yoshinoya"]),
+    ("pizzahut", "必勝客", ["必勝客", "pizza hut"]),
+    ("phd", "PHD 薄餅博士", ["薄餅博士", "phd "]),
+    ("jollibee", "快樂蜂", ["快樂蜂", "jollibee"]),
+    ("mosburger", "MOS Burger", ["mos burger", "摩斯漢堡"]),
+    ("saizeriya", "薩莉亞意式餐廳", ["薩莉亞", "saizeriya"]),
+    ("tamjai", "譚仔雲南米線", ["譚仔雲南米線"]),
+    ("tamjaisamgor", "譚仔三哥米線", ["譚仔三哥"]),
+    ("sushitakeout", "爭鮮迴轉壽司", ["爭鮮", "sushi express"]),
+    ("genkisushi", "元氣壽司", ["元氣壽司", "元気寿司", "genki sushi"]),
+    ("supercongee", "一粥麵", ["一粥麵", "super super"]),
+    ("taihing", "太興", ["太興", "tai hing"]),
+    ("cafe100", "百份百餐廳", ["百份百", "cafe 100%"]),
+    ("italiantomato", "意樂餐廳", ["意樂餐廳", "意樂", "cafe de italia"]),
+    ("milkcafe", "牛奶冰室", ["牛奶冰室"]),
+    ("menwah", "敏華冰廳", ["敏華冰廳"]),
+    ("bafang", "八方雲集", ["八方雲集"]),
+    ("yuanji", "袁記雲餃", ["袁記雲餃"]),
+    ("pret", "Pret A Manger", ["pret a manger"]),
+    ("subway", "Subway", ["subway", "賽百味"]),
+    ("sukiya", "Sukiya すき家", ["sukiya", "すき家", "食其家"]),
+]
+
+EXCLUDE_KEYWORDS = [
+    "starbucks", "星巴克", "pacific coffee", "太平洋咖啡", "瑞幸咖啡", "luckin coffee",
+    "flash coffee", "吃茶三千", "天仁茗茶", "貢茶", "喜茶", "奈雪", "蜜雪冰城", "茶百道",
+    "賞茶", "迷客夏", "老虎堂", "珍煮丹", "一芳", "鹿角巷", "手搖", "涼茶", "恭和堂",
+    "鴻福堂", "海天堂", "許留山", "果汁", "茶湯會", "清玉", "sharetea", "comebuy",
+    "the matcha tokyo", "tea wg",
+    "美心西餅", "東海堂", "聖安娜", "奇華", "山崎麵包", "a-1 bakery", "a1 bakery",
+    "大班麵包", "榮華餅家", "chateraise", "曲奇", "餅店", "西餅", "餅家", "蛋糕專門店",
+    "haagen dazs", "häagen-dazs", "雪糕", "godiva", "mrs. fields", "零食物語",
+    "甜品", "糖水", "lady m", "龍糖坊", "雞蛋糕", "仙草", "芋圓", "冰點", "凍圓",
+    "7-eleven", "7-11", "circle k", "ok便利店", "惠康", "wellcome", "百佳", "parknshop",
+    "city'super", "一田超市", "aeon style", "don don donki",
+    "醫院", "hospital", "員工餐廳", "職員餐廳", "員工飯堂", "學生飯堂", "staff canteen",
+    "會所1號", "club one", "clubone", "會員俱樂部", "members' club", "members club",
+    "soho house", "馬會", "jockey club", "遊艇會", "yacht club", "高爾夫球會", "golf club",
+    "鄉村俱樂部", "country club", "足球會", "木球會", "西洋波會", "警官俱樂部", "紀律部隊",
+    "護老", "安老", "幼稚園", "小學", "中學", "國際學校", "懲教", "飯堂",
+    "一號客運大樓", "二號客運大樓", "離境大堂", "禁區", "blueprint", "museum", "美術館",
+    "太平洋酒吧", "bar pacific", "99 bottles", "taproom", "wine bar", "boba",
+    "桌球", "snooker", "娛樂城", "metime music", "studio 9", "studio 31", "studio 39",
+    "卡拉ok", "karaoke", "neway", "redmr", "red mr",
+    "麻雀", "夜總會", "night club", "nightclub", "戲院", "cinema", "百老匯戲院",
+]
+
+INVALID_NAME_TOKENS = {
+    "", "none", "null", "(沒有記錄)", "(没有記錄)", "(no record found)", "沒有記錄", "没有記錄", "no record found"
+}
+
+DISTRICT_PREFIXES = [
+    "中環", "上環", "西環", "西營盤", "堅尼地城", "金鐘", "灣仔", "銅鑼灣", "天后", "炮台山",
+    "北角", "鰂魚涌", "太古", "西灣河", "筲箕灣", "柴灣", "香港仔", "黃竹坑", "鴨脷洲",
+    "尖沙咀", "尖東", "佐敦", "油麻地", "旺角", "太子", "大角咀", "深水埗", "長沙灣", "荔枝角",
+    "美孚", "紅磡", "黃埔", "土瓜灣", "何文田", "九龍城", "新蒲崗", "九龍塘", "石硤尾", "樂富",
+    "黃大仙", "慈雲山", "鑽石山", "彩虹", "九龍灣", "牛頭角", "觀塘", "秀茂坪", "藍田", "油塘",
+    "荃灣", "葵涌", "葵芳", "葵興", "青衣", "屯門", "元朗", "天水圍", "沙田", "大圍", "火炭",
+    "馬鞍山", "大埔", "太和", "粉嶺", "上水", "北區", "西貢", "將軍澳", "東涌", "香港", "九龍", "新界",
+]
+
+
+def http_get_json(url, timeout=35, retries=3):
+    last_err = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "PickForYouHK-Updater/1.0"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except Exception as e:
+            last_err = e
+            time.sleep(2 * (attempt + 1))
+    raise last_err
+
+
+def fetch_all_csdi_fehd_features():
+    all_feats = []
+    last_oid = 0
+    while True:
+        params = {
+            "service": "WFS",
+            "version": "2.0.0",
+            "request": "GetFeature",
+            "typeNames": "csdi:FEHD_RL",
+            "outputFormat": "GEOJSON",
+            "count": "10000",
+        }
+        if last_oid > 0:
+            params["filter"] = (
+                f"<Filter><PropertyIsGreaterThan>"
+                f"<PropertyName>OBJECTID</PropertyName><Literal>{last_oid}</Literal>"
+                f"</PropertyIsGreaterThan></Filter>"
+            )
+        url = CSDI_WFS_BASE + "?" + urllib.parse.urlencode(params)
+        data = http_get_json(url, timeout=60, retries=3)
+        feats = data.get("features") or []
+        if not feats:
+            break
+        all_feats.extend(feats)
+        max_oid = max(int(f.get("properties", {}).get("OBJECTID") or 0) for f in feats)
+        print(f"  Fetched {len(feats)} features (max OBJECTID={max_oid}, total={len(all_feats)})")
+        if len(feats) < 10000 or max_oid <= last_oid:
+            break
+        last_oid = max_oid
+    return all_feats
+
+
+def fetch_google_sheet_restaurants():
+    url = f"https://docs.google.com/spreadsheets/d/{GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json&sheet=restaurants"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        txt = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", errors="ignore")
+        m = re.search(r"setResponse\((.*)\);?\s*$", txt, re.S)
+        if not m:
+            return []
+        d = json.loads(m.group(1))
+        return d.get("table", {}).get("rows") or []
+    except Exception as e:
+        print(f"[WARN] Could not fetch Google Sheet rows ({e}); proceeding with CSDI + curated list.", file=sys.stderr)
+        return []
+
+
+def load_station_coords():
+    with open(os.path.join(REPO_DIR, "index.html"), "r", encoding="utf-8") as f:
+        html_txt = f.read()
+    m = re.search(r"const stationCoords\s*=\s*\{(.*?)\};", html_txt, re.S)
+    coords = {}
+    for name, lat, lng in re.findall(r'"([^"]+)"\s*:\s*\{\s*lat:\s*([\d.]+)\s*,\s*lng:\s*([\d.]+)\s*\}', m.group(1)):
+        coords[name] = (float(lat), float(lng))
+
+    m_lines = re.search(r"const mtrLines\s*=\s*\{(.*?)\};", html_txt, re.S)
+    mtr_stations = []
+    for arr_str in re.findall(r"\[(.*?)\]", m_lines.group(1), re.S):
+        for st in re.findall(r'"([^"]+)"', arr_str):
+            if st not in mtr_stations:
+                mtr_stations.append(st)
+    return coords, mtr_stations, html_txt
+
+
+def load_existing_restaurant_keys(mtr_stations):
+    js_path = os.path.join(REPO_DIR, "restaurants-data.js")
+    if not os.path.exists(js_path):
+        return set()
+    try:
+        with open(js_path, "r", encoding="utf-8") as f:
+            txt = f.read()
+        m_s = re.search(r"const S=(\[.*?\]);", txt, re.S)
+        m_r = re.search(r"const R=(\[\[.*?\]\]);", txt, re.S)
+        if not m_s or not m_r:
+            return set()
+        stations = json.loads(m_s.group(1))
+        rows = json.loads(m_r.group(1))
+        keys = set()
+        for row in rows:
+            st = stations[row[0]]
+            nk = norm_name_key(row[1])
+            if st and nk:
+                keys.add((st, nk))
+        return keys
+    except Exception:
+        return set()
+
+
+def haversine_m(lat1, lon1, lat2, lon2):
+    R = 6371000.0
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp = math.radians(lat2 - lat1)
+    dl = math.radians(lon2 - lon1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * R * math.asin(math.sqrt(a))
+
+
+def norm_name_key(name):
+    s = re.sub(r"\s+", "", str(name or "").lower())
+    s = re.sub(r"[（(][^）)]*[）)]", "", s)
+    s = re.sub(r"[·・‧•\-\—_.,'\"’‘&/／|｜]", "", s)
+    s = re.sub(r"(有限公司|companylimited|limited|ltd|restaurant|餐廳|冰室|冰廳|茶餐廳)$", "", s)
+    return s
+
+
+def clean_shop_name(tc_raw, en_raw):
+    tc = re.sub(r"\s+", " ", str(tc_raw or "")).strip()
+    en = re.sub(r"\s+", " ", str(en_raw or "")).strip()
+    if tc.lower() in INVALID_NAME_TOKENS:
+        tc = ""
+    if en.lower() in INVALID_NAME_TOKENS:
+        en = ""
+    if not tc and not en:
+        return ""
+    chosen = tc if tc else en
+    chosen = re.sub(r"\s*(有限公司|Company Limited|Co\.,?\s*Ltd\.?|Limited|Ltd\.?)$", "", chosen, flags=re.I).strip()
+    if chosen == en and chosen.isupper() and len(chosen) > 4 and " " in chosen:
+        chosen = chosen.title()
+    return chosen
+
+
+def should_exclude_premise(name, tc_raw, en_raw, addr_tc, lic_code):
+    if lic_code == "MR":
+        return True
+    combined = f"{name} {tc_raw} {en_raw} {addr_tc}".lower()
+    if "船號" in combined or "渡輪碼頭" in combined:
+        return True
+
+    is_bakehouse = "bakehouse" in combined
+    for kw in EXCLUDE_KEYWORDS:
+        if kw in combined:
+            if is_bakehouse and kw in ("餅", "bakery"):
+                continue
+            return True
+
+    if not is_bakehouse and re.search(r"(麵包|烘焙|bakery|patisserie|cake shop|餅屋|糕點)", combined):
+        if not re.search(r"(cafe|coffee|kitchen|bistro|餐廳|冰室|茶餐廳|食堂)", combined):
+            return True
+
+    if re.search(r"(酒店|香格里拉|帝樂文娜公館|文華東方|四季酒店|半島酒店|麗思卡爾頓|萬麗海景)$", name) and "龍華酒店" not in name:
+        return True
+
+    if re.search(r"(投資|實業|貿易|發展|集團|控股|國際|企業)$", name) and not re.search(
+        r"(飲食|餐飲|美食|酒家|酒樓|餐廳|小廚|冰室|火鍋|燒肉|麵|茶|咖啡)", name
+    ):
+        return True
+
+    if (re.search(r"\b(bar|pub|club)\b|酒吧", combined) or name.endswith("吧")) and not re.search(
+        r"(grill|bistro|kitchen|restaurant|cafe|扒房|餐廳|小廚|食堂|居酒屋|串燒|生蠔|oyster|tapas|pizza|sushi|ramen)", combined
+    ):
+        return True
+
+    return False
+
+
+def match_capped_chain(name, tc_raw, en_raw):
+    combined = f"{name} {tc_raw} {en_raw}".lower()
+    for key, clean_label, patterns in CAPPED_CHAINS:
+        for pat in patterns:
+            if pat in combined:
+                return key, clean_label
+    return None, None
+
+
+def clean_hk_address(addr_tc, station):
+    s = str(addr_tc or "").strip()
+    if not s:
+        return f"{station}港鐵站附近"
+    s = re.sub(r"第\s*\d+\s*約", " ", s)
+    s = re.sub(r"(?:新九龍|荃灣|沙田|屯門|元朗|大埔|西貢|香港|九龍)?(?:內地段|市地段|丈量約份|地段)\s*第?\s*[\dA-Za-z\-]+號?(?:\s*[A-Z]{1,3}\s*段|\s*餘段|\s*分段)?", " ", s)
+    s = re.sub(r"及(店舖|鋪|舖|與)?(前|側|外|與鋪側)?露天座位(地方)?", "", s)
+    s = re.sub(r"與露天座位", "", s)
+    s = re.sub(r"[（(](大?部[份分]|小部[份分]|主要部[份分]|[A-Z]小?部[份分])[）)]", "", s)
+    s = re.sub(r"(?<=[樓層地下舖鋪室])(小?部[份分])", "", s)
+    s = re.sub(r"^(香港|九龍|新界)", "", s).strip()
+    s = re.sub(r"^([\u4e00-\u9fff]{2,3})\s+\1\s*", r"\1", s)
+    s = re.sub(r"\s+", " ", s).strip(" ,，、。.")
+    return s if len(s) >= 4 else f"{station}港鐵站附近"
+
+
+def extract_mall_or_street(clean_addr, station):
+    for mall in KNOWN_HK_MALLS:
+        if mall.lower() in clean_addr.lower():
+            return "APM" if mall == "apm" else mall
+
+    for m_bldg in re.finditer(r"([\u4e00-\u9fff]{2,8}(?:購物商場|商場|廣場|中心|商業中心|商業大廈|工業大廈|熟食中心|千色匯|新天地))", clean_addr):
+        val = m_bldg.group(1)
+        val = re.sub(r"^.*[街道路邨苑號]", "", val)
+        for d in sorted(DISTRICT_PREFIXES, key=len, reverse=True):
+            if val.startswith(d) and len(val) >= len(d) + 3 and val not in (f"{d}廣場", f"{d}商場", f"{d}中心", f"{d}商業中心"):
+                val = val[len(d):]
+                break
+        if 3 <= len(val) <= 12:
+            return val
+
+    for m_st in re.finditer(r"([\u4e00-\u9fff]{2,7}(?:街|道|路|里|坊|徑|臺|圍))", clean_addr):
+        st_name = m_st.group(1)
+        for d in sorted(DISTRICT_PREFIXES, key=len, reverse=True):
+            if st_name.startswith(d) and len(st_name) >= len(d) + 2:
+                st_name = st_name[len(d):]
+                break
+        if 2 <= len(st_name) <= 8 and not st_name.endswith(("內地段", "市地段")):
+            return st_name
+
+    return f"{station}街區"
+
+
+def has_chinese_chars(s):
+    return bool(re.search(r"[\u4e00-\u9fff]", str(s or "")))
+
+
+def classify_cuisine_price_occasions(name, tc_raw, en_raw, lic_type_tc, raw_cuisine_hint=""):
+    if raw_cuisine_hint in ALL_CUISINES:
+        cui = raw_cuisine_hint
+    else:
+        t = f"{name} {tc_raw} {en_raw} {raw_cuisine_hint}".lower()
+
+        if re.search(r"(sukiya|すき家|食其家|吉野家|yoshinoya|松屋|matsuya)", t):
+            cui = "日本料理"
+        elif re.search(
+            r"(火鍋|打邊爐|雞煲|烤魚|羊腩煲|涮涮鍋|しゃぶ|shabu|sukiyaki|壽喜燒|hotpot|hot pot|"
+            r"燒肉|焼肉|yakiniku|韓燒|korean bbq|bbq|barbecue|串燒|串屋|燒烤|skewer|烤肉|炭火|"
+            r"牛角|牛大人|牛氣|牛陣|牛繁|但馬屋|溫野菜|海底撈|湊湊|滾得棧|大滾友|炑八|新麻蒲|燒烤堂)", t,
+        ):
+            cui = "火鍋/燒肉"
+        elif re.search(
+            r"(日本|日式|壽司|寿司|刺身|拉麵|沾麵|烏冬|蕎麥麵|居酒屋|燒鳥|串揚|天婦羅|吉列|豚勝|豬扒專門|"
+            r"丼|鰻|廚師發辦|鐵板燒|和食|割烹|水產|築地|北海道|東京|大阪|京都|九州|沖繩|銀座|一汁一菜|醍醐|"
+            r"sushi|sashimi|ramen|tsukemen|udon|soba|izakaya|yakitori|kushikatsu|tempura|tonkatsu|donburi|"
+            r"omakase|teppanyaki|japanese|kappo|kaiseki|shokunin|ukiyo|sake|katsu|gyudon|"
+            r"鳥貴族|壽司郎|元氣|千両|丸龜|味千|一蘭|金色不如帰|大戶屋|和民|豚王|一幻)", t,
+        ):
+            cui = "日本料理"
+        elif re.search(
+            r"(台灣|台式|台味|滷肉|魯肉|牛肉麵|鹽酥雞|便當|池上|度小月|春水堂|茶木|阿元來了|山見|台蔡|那個|"
+            r"九份|十分|基隆|士林|逢甲|台北|台南|高雄|肉燥|蚵仔|蛋餅|雞排|蔥抓餅|手抓餅|車輪餅|"
+            r"taiwan|taiwanese|lurou|formosa)", t,
+        ):
+            cui = "台灣菜/小食"
+        elif re.search(
+            r"(泰|越|星馬|新加坡|馬來西亞|娘惹|印尼|巴厘|印度|尼泊爾|韓國|韓式|首爾|釜山|東大門|"
+            r"海南雞|雞飯|肉骨茶|冬蔭功|金邊粉|河粉|火車頭|喇沙|咖喱|咖哩|沙嗲|香葉|"
+            r"thai|viet|pho|banh mi|laksa|hainanese|bak kut teh|malay|singapore|indonesian|indian|curry|"
+            r"nepalese|halal|kebab|turkish|middle east|korean|seoul|kimchi|bibimbap|bingo & cook|"
+            r"bangkok|saigon|hanoi|bali|大叻|米泰|亞參|金寶)", t,
+        ):
+            cui = "東南亞菜"
+        elif re.search(
+            r"(米線|米綫|粉麵|雲吞|餛飩|竹昇麵|車仔麵|牛腩|牛雜|魚蛋|魚旦|牛肉粉|過橋|酸辣粉|螺螄粉|刀削麵|擔擔麵|撈麵|"
+            r"麵家|麵館|麵店|麵食|麵皇|麵坊|狗仔粉|粥|腸粉|餃|鍋貼|生煎|河粉專門|"
+            r"mixian|noodle|wonton|dumpling|congee|譚仔|南記|永年|麥奀|麥文記|靠得住|魚米|雲桂香|五谷漁粉|和府撈麵)", t,
+        ) and "翡翠拉麵小籠包" not in t:
+            cui = "米線/粉麵"
+        elif has_chinese_chars(name) and re.search(
+            r"(中菜|粵菜|潮州|潮洲|滷水|鹵水|客家|順德|上海|滬|京川|四川|川菜|川味|湖南|湘|蜀|渝|酸菜魚|水煮魚|東北|北京|"
+            r"點心|飲茶|茶居|茶樓|酒家|酒樓|海鮮|燒鵝|燒臘|燒味|叉燒|油雞|乳鴿|煲仔飯|大排檔|小炒|小廚|小菜|私房菜|"
+            r"飯店|菜館|餐館|土菜|農耕記|素食|齋|軒|閣|樓|宴|皇宮|漁港|漁村|"
+            r"添好運|一點心|利苑|翠園|稻香|美心皇宮|海港|莆田|上海姥姥|翡翠拉麵小籠包|十二味|太興|楚撚記|福臨門)", name,
+        ):
+            cui = "中菜/點心"
+        elif re.search(
+            r"(西餐|扒房|意粉|卡邦尼|薄餅|披薩|漢堡|咖啡|法國|法式|意大利|意式|西班牙|墨西哥|德國|英國|美式|歐陸|全日早餐|生蠔|"
+            r"cafe|café|coffee|bistro|brasserie|trattoria|osteria|ristorante|pizzeria|steak|grill|chophouse|"
+            r"pizza|pasta|burger|sandwich|panini|bagel|italian|french|spanish|tapas|mexican|taco|burrito|poke|"
+            r"western|kitchen|lounge|diner|deli|roastery|courtyard|oyster|cuts|table|terrace|"
+            r"bakehouse|pici|outback|ruby tuesday|shake shack|薩莉亞|必勝客|麥當勞|肯德基|kfc|mos burger|jollibee|pret)", t,
+        ) or not has_chinese_chars(name):
+            cui = "西餐/Cafe"
+        elif re.search(r"(dim sum|cantonese|chinese|seafood|roast goose|siu mei|chiu chow|shanghai|sichuan|peking|vegetarian)", t):
+            cui = "中菜/點心"
+        else:
+            cui = "港式茶記/冰室"
+
+    t = f"{name} {tc_raw} {en_raw}".lower()
+    is_light = (lic_type_tc == "小食食肆")
+    if re.search(r"(omakase|廚師發辦|鐵板燒|teppanyaki|fine dining|steakhouse|cristal room|福臨門|利苑|天龍軒|鮑魚)", t):
+        price = 550
+    elif cui == "火鍋/燒肉":
+        price = 110 if "yakiniku like" in t else 260
+    elif cui == "日本料理":
+        if re.search(r"(拉麵|ramen|烏冬|udon|丼|donburi|丸龜|味千|爭鮮|吉野家|sukiya|すき家|吉列)", t) or is_light:
+            price = 80
+        elif re.search(r"(壽司郎|元氣|genki)", t):
+            price = 145
+        else:
+            price = 220
+    elif cui == "西餐/Cafe":
+        if re.search(r"(麥當勞|mcdonald|肯德基|kfc|mos burger|jollibee|薩莉亞|saizeriya|pret|subway)", t):
+            price = 55
+        elif re.search(r"(cafe|café|coffee|咖啡|bakehouse|beans|poke|deli)", t) or is_light:
+            price = 115
+        else:
+            price = 210
+    elif cui == "中菜/點心":
+        if re.search(r"(燒臘|燒味|燒鵝|叉燒|點心|添好運|一點心|煲仔飯|生煎|茶居)", t) or is_light:
+            price = 78
+        elif re.search(r"(海鮮酒家|酒樓|酒家|私房菜|北京樓|翠園|美心皇宮|軒|閣|宴)", t):
+            price = 230
+        else:
+            price = 145
+    elif cui == "東南亞菜":
+        price = 78 if is_light else 135
+    elif cui == "台灣菜/小食":
+        price = 65 if is_light else 95
+    elif cui == "米線/粉麵":
+        price = 58
+    else:
+        price = 62
+
+    occs = []
+    if price <= 115 or cui in ("港式茶記/冰室", "米線/粉麵", "台灣菜/小食") or is_light:
+        occs.append("一人快食")
+    if cui in ("西餐/Cafe", "日本料理") and price >= 110:
+        occs.append("拍拖約會")
+    if cui in ("火鍋/燒肉", "西餐/Cafe", "日本料理", "東南亞菜") or re.search(r"(大排檔|小炒|小廚|串燒|居酒屋)", t):
+        occs.append("朋友吹水")
+    if cui in ("中菜/點心", "火鍋/燒肉", "東南亞菜") and price >= 120:
+        occs.append("家庭聚餐")
+    if not occs:
+        occs = ["一人快食", "朋友吹水"]
+
+    return cui, price, occs
+
+
+def parse_curated_sources(mtr_stations, html_txt):
+    curated = []
+    rows = fetch_google_sheet_restaurants()
+
+    station_rescue = {
+        "石蔭": ("葵興", "石蔭商圈"),
+        "石籬": ("葵興", "石籬商圈"),
+        "葵涌": ("大窩口", "葵涌商場"),
+    }
+
+    for idx, r in enumerate(rows):
+        if idx == 0:
+            continue
+        cells = [str((c or {}).get("v") if (c and c.get("v") is not None) else "").strip() for c in r.get("c", [])]
+        if len(cells) < 2 or not cells[0] or not cells[1]:
+            continue
+        raw_st = cells[0]
+        raw_name = cells[1]
+        if raw_st.lower() == "station" or raw_name.lower() == "name":
+            continue
+
+        rescue_mall = ""
+        if raw_st in station_rescue:
+            st, rescue_mall = station_rescue[raw_st]
+        else:
+            st = raw_st.replace("站", "").strip()
+        if st not in mtr_stations:
+            continue
+
+        combined = cells[2] if len(cells) > 2 else ""
+        parts = [p.strip() for p in re.split(r"[｜|]", combined)] if ("|" in combined or "｜" in combined) else []
+        addr = parts[0] if len(parts) >= 1 and parts[0] else (cells[4] if len(cells) > 4 and cells[4] else f"{st}港鐵站附近")
+        raw_cui = parts[1] if len(parts) >= 2 and parts[1] else (cells[3] if len(cells) > 3 else "")
+        mall = parts[2] if len(parts) >= 3 and parts[2] else (cells[2] if not parts and len(cells) > 2 else "")
+        if rescue_mall and (not mall or mall in ("石蔭", "石籬", "葵涌")):
+            mall = rescue_mall
+        if not mall:
+            mall = extract_mall_or_street(addr, st)
+        phone = parts[3] if len(parts) >= 4 else (cells[5] if len(cells) > 5 else "")
+        if re.search(r"待核實|暫無|未提供|n/a|2388\s*8888", phone, re.I):
+            phone = ""
+        dist_str = parts[4] if len(parts) >= 5 else (cells[6] if len(cells) > 6 else "300")
+        dist_m = int(re.sub(r"[^\d]", "", dist_str) or "300")
+        dist_m = max(50, min(1500, dist_m))
+        promo = parts[5].replace("🎟️", "").strip() if len(parts) >= 6 else ""
+
+        cui, price, occs = classify_cuisine_price_occasions(raw_name, raw_name, "", "普通食肆", raw_cui)
+        rec = {
+            "name": raw_name,
+            "station": st,
+            "mall": mall[:18],
+            "cuisine": cui,
+            "address": addr,
+            "phone": phone,
+            "dist": dist_m,
+            "avgPrice": price,
+            "occasions": occs,
+        }
+        if promo:
+            rec["promoBadge"] = promo
+        curated.append(rec)
+
+    # Dynamically parse built-in curated restaurantsDB seed list from index.html
+    m_cur = re.search(r"const restaurantsDB\s*=\s*\[(.*?)\];", html_txt, re.S)
+    if m_cur:
+        for nm, st, mall, raw_cui, addr, phone, dist_s in re.findall(
+            r'name:\s*"([^"]+)",\s*station:\s*"([^"]+)",\s*mall:\s*"([^"]+)",\s*cuisine:\s*"([^"]+)",\s*address:\s*"([^"]+)",\s*phone:\s*"([^"]*)",\s*dist:\s*(\d+)',
+            m_cur.group(1),
+        ):
+            if st not in mtr_stations:
+                continue
+            cui, price, occs = classify_cuisine_price_occasions(nm, nm, "", "普通食肆", raw_cui)
+            curated.append({
+                "name": nm,
+                "station": st,
+                "mall": mall,
+                "cuisine": cui,
+                "address": addr,
+                "phone": "" if "待核實" in phone else phone,
+                "dist": int(dist_s),
+                "avgPrice": price,
+                "occasions": occs,
+            })
+    return curated
+
+
+def main():
+    print("Loading MTR stations from index.html...")
+    coords, mtr_stations, html_txt = load_station_coords()
+    existing_keys = load_existing_restaurant_keys(mtr_stations)
+    print(f"Existing restaurants-data.js keys: {len(existing_keys)}")
+
+    print("Fetching Google Sheet + curated restaurants...")
+    curated = parse_curated_sources(mtr_stations, html_txt)
+    print(f"Curated + Sheet rows loaded: {len(curated)}")
+
+    print("Fetching HK Gov CSDI/FEHD licensed restaurants...")
+    feats = fetch_all_csdi_fehd_features()
+    if len(feats) < 10000:
+        print(f"[ERROR] CSDI returned only {len(feats)} features (< 10000 safety floor). Aborting to protect live DB.", file=sys.stderr)
+        sys.exit(1)
+
+    seen_keys = set()
+    global_nearby_keys = set()
+    station_chain_counts = defaultdict(Counter)
+    final_list = []
+
+    for r in curated:
+        nk = norm_name_key(r["name"])
+        if not nk:
+            continue
+        key = (r["station"], nk)
+        if key in seen_keys:
+            continue
+        seen_keys.add(key)
+        addr_prefix = re.sub(r"\s+", "", r["address"])[:8]
+        global_nearby_keys.add((nk, addr_prefix))
+        ck, _ = match_capped_chain(r["name"], r["name"], "")
+        if ck:
+            station_chain_counts[r["station"]][ck] += 1
+        final_list.append(r)
+
+    candidates = []
+    for feat in feats:
+        p = feat.get("properties") or {}
+        tc_raw = (p.get("NSEARCH03_TC") or "").strip()
+        en_raw = (p.get("NSEARCH03_EN") or "").strip()
+        addr_tc = (p.get("ADDRESS_TC") or "").strip()
+        lic_code = (p.get("NSEARCH02_TC") or "").strip()
+        lic_type_tc = (p.get("NAME_TC") or "普通食肆").strip()
+
+        name = clean_shop_name(tc_raw, en_raw)
+        if not name or len(name) < 2:
+            continue
+        if should_exclude_premise(name, tc_raw, en_raw, addr_tc, lic_code):
+            continue
+
+        try:
+            lat = float(p.get("LATITUDE") or feat["geometry"]["coordinates"][1])
+            lng = float(p.get("LONGITUDE") or feat["geometry"]["coordinates"][0])
+        except Exception:
+            continue
+
+        best_st = None
+        best_d = 1e9
+        for st in mtr_stations:
+            slat, slng = coords[st]
+            d = haversine_m(lat, lng, slat, slng)
+            if d < best_d:
+                best_d = d
+                best_st = st
+
+        max_r = 1850 if best_st in ("大學", "錦上路", "海洋公園", "黃竹坑", "東涌", "車公廟", "荔景", "大水坑") else 1050
+        if best_d > max_r:
+            continue
+
+        walk_dist = max(50, int(round((best_d * 1.15) / 10.0) * 10))
+        candidates.append((best_d, walk_dist, best_st, name, tc_raw, en_raw, addr_tc, lic_type_tc))
+
+    candidates.sort(key=lambda x: x[0])
+
+    newly_opened = []
+    for _, walk_dist, st, name, tc_raw, en_raw, addr_tc, lic_type_tc in candidates:
+        ck, clean_chain_label = match_capped_chain(name, tc_raw, en_raw)
+        if ck:
+            if station_chain_counts[st][ck] >= 1:
+                continue
+            name = clean_chain_label
+
+        nk = norm_name_key(name)
+        if not nk:
+            continue
+
+        clean_addr = clean_hk_address(addr_tc, st)
+        addr_prefix = re.sub(r"\s+", "", clean_addr)[:8]
+        if (nk, addr_prefix) in global_nearby_keys or (st, nk) in seen_keys:
+            continue
+
+        seen_keys.add((st, nk))
+        global_nearby_keys.add((nk, addr_prefix))
+        if ck:
+            station_chain_counts[st][ck] += 1
+
+        mall = extract_mall_or_street(clean_addr, st)
+        cui, price, occs = classify_cuisine_price_occasions(name, tc_raw, en_raw, lic_type_tc)
+        rec = {
+            "name": name,
+            "station": st,
+            "mall": mall,
+            "cuisine": cui,
+            "address": clean_addr,
+            "phone": "",
+            "dist": walk_dist,
+            "avgPrice": price,
+            "occasions": occs,
+        }
+        final_list.append(rec)
+
+        if existing_keys and (st, nk) not in existing_keys and not ck:
+            newly_opened.append(rec)
+
+    if len(final_list) < 10000:
+        print(f"[ERROR] Filtered restaurant count {len(final_list)} < 10000 safety floor. Aborting.", file=sys.stderr)
+        sys.exit(1)
+
+    st_counter = Counter(r["station"] for r in final_list)
+    print(f"Total restaurants built: {len(final_list)} across {len(st_counter)} / {len(mtr_stations)} stations")
+    print(f"Newly licensed shops detected vs previous DB: {len(newly_opened)}")
+
+    # Record weekly new openings roundup when genuine new shops arrive (1..500)
+    if 1 <= len(newly_opened) <= 500:
+        now_hk = datetime.datetime.now(HK_TZ)
+        new_dist_counts = Counter(r["station"] for r in newly_opened)
+        summary = {
+            "updated_date": now_hk.strftime("%Y-%m-%d"),
+            "total_new": len(newly_opened),
+            "top_districts": [st for st, _ in new_dist_counts.most_common(5)],
+            "new_restaurants": [
+                {
+                    "name": r["name"],
+                    "station": r["station"],
+                    "cuisine": r["cuisine"],
+                    "mall": r["mall"],
+                    "address": r["address"],
+                }
+                for r in newly_opened[:30]
+            ],
+        }
+        with open(WEEKLY_OPENINGS_PATH, "w", encoding="utf-8") as f:
+            json.dump(summary, f, ensure_ascii=False, indent=2)
+        print(f"Saved weekly new openings snapshot to {WEEKLY_OPENINGS_PATH}")
+
+    # 1. Write compact JS bundle: restaurants-data.js
+    st_index_map = {s: i for i, s in enumerate(mtr_stations)}
+    cui_index_map = {c: i for i, c in enumerate(ALL_CUISINES)}
+
+    compact_rows = []
+    for r in final_list:
+        occ_mask = 0
+        for bit_i, occ_label in enumerate(OCCASION_LIST):
+            if occ_label in r.get("occasions", []):
+                occ_mask |= (1 << bit_i)
+        row = [
+            st_index_map[r["station"]],
+            r["name"],
+            r["mall"],
+            cui_index_map[r["cuisine"]],
+            r["address"],
+            r.get("phone", ""),
+            r["dist"],
+            r["avgPrice"],
+            occ_mask,
+        ]
+        if r.get("promoBadge"):
+            row.append(r["promoBadge"])
+        compact_rows.append(row)
+
+    now_stamp = datetime.datetime.now(HK_TZ).strftime("%Y-%m-%d")
+    js_out_path = os.path.join(REPO_DIR, "restaurants-data.js")
+    js_header = (
+        "// Pick For You (骰揀) 全港港鐵站持牌真實餐廳高速數據庫 (食環署 FEHD/CSDI 官方開放數據 + 精選名單合併)\n"
+        f"// 收錄總數：{len(final_list)} 間 | 覆蓋港鐵站：{len(st_counter)} 站 | 更新日期：{now_stamp}\n"
+        "(function(){\n"
+        f"const S={json.dumps(mtr_stations, ensure_ascii=False)};\n"
+        f"const C={json.dumps(ALL_CUISINES, ensure_ascii=False)};\n"
+        f"const O={json.dumps(OCCASION_LIST, ensure_ascii=False)};\n"
+        "const R="
+    )
+    js_footer = (
+        ";\n"
+        "window.PFY_FULL_HK_RESTAURANTS=R.map(function(x){\n"
+        "  var occ=[];for(var i=0;i<4;i++){if(x[8]&(1<<i))occ.push(O[i]);}\n"
+        "  var o={name:x[1],station:S[x[0]],mall:x[2],cuisine:C[x[3]],address:x[4],phone:x[5],dist:x[6],avgPrice:x[7],occasions:occ};\n"
+        "  if(x[9])o.promoBadge=x[9];\n"
+        "  return o;\n"
+        "});\n"
+        "})();\n"
+    )
+    with open(js_out_path, "w", encoding="utf-8") as f:
+        f.write(js_header)
+        f.write(json.dumps(compact_rows, ensure_ascii=False, separators=(",", ":")))
+        f.write(js_footer)
+
+    # 2. Write Excel / Google Sheets ready UTF-8 BOM CSV backup
+    csv_out_path = os.path.join(REPO_DIR, "pickforyou_hk_restaurants_full.csv")
+    with open(csv_out_path, "w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow([
+            "station (港鐵站)",
+            "name (餐廳名稱)",
+            "combined_info (兼容現有Google Sheet格式)",
+            "cuisine (菜式類別)",
+            "mall (商場/街區)",
+            "address (詳細地址)",
+            "phone (電話)",
+            "dist (步行距離m)",
+            "avgPrice (預計人均$)",
+            "occasions (適合場景)",
+            "promoBadge (獨家著數)",
+        ])
+        for r in final_list:
+            occ_str = ",".join(r.get("occasions", []))
+            phone_disp = r.get("phone", "")
+            combined_col = f"{r['address']} | {r['cuisine']} | {r['mall']} | {phone_disp or '待核實'} | {r['dist']}m"
+            if r.get("promoBadge"):
+                combined_col += f" | 🎟️ {r['promoBadge']}"
+            writer.writerow([
+                r["station"],
+                r["name"],
+                combined_col,
+                r["cuisine"],
+                r["mall"],
+                r["address"],
+                phone_disp,
+                r["dist"],
+                r["avgPrice"],
+                occ_str,
+                r.get("promoBadge", ""),
+            ])
+
+    print(f"Wrote {js_out_path} ({os.path.getsize(js_out_path)//1024} KB) and {csv_out_path} ({os.path.getsize(csv_out_path)//1024} KB)")
+
+
+if __name__ == "__main__":
+    main()

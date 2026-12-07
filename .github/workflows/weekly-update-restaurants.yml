@@ -1,0 +1,55 @@
+name: Weekly Update HK Restaurant Database
+
+on:
+  schedule:
+    # Every Monday at 04:00 HKT (Sunday 20:00 UTC)
+    - cron: '0 20 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pfy-weekly-restaurants
+  cancel-in-progress: false
+
+jobs:
+  update-restaurants:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Update HK FEHD restaurant database
+        run: python3 scripts/update_hk_restaurants.py
+
+      - name: Refresh auto-news with any newly licensed restaurants
+        run: python3 scripts/fetch_auto_news.py
+
+      - name: Validate generated JS data bundles
+        run: |
+          node -e "const fs=require('fs'),vm=require('vm');const c={window:{}};vm.runInNewContext(fs.readFileSync('restaurants-data.js','utf8'),c);if(!Array.isArray(c.window.PFY_FULL_HK_RESTAURANTS)||c.window.PFY_FULL_HK_RESTAURANTS.length<10000){throw new Error('Invalid restaurants-data.js');}console.log('Validated',c.window.PFY_FULL_HK_RESTAURANTS.length,'restaurants');"
+          node -e "const fs=require('fs'),vm=require('vm');const c={window:{}};vm.runInNewContext(fs.readFileSync('auto-news.js','utf8'),c);console.log('Validated',c.window.PFY_AUTO_NEWS.length,'news items');"
+
+      - name: Commit and push updated restaurant database
+        run: |
+          git config user.name "Pick For You Bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add restaurants-data.js pickforyou_hk_restaurants_full.csv auto-news.js
+          if [ -f scripts/weekly_new_openings.json ]; then
+            git add scripts/weekly_new_openings.json
+          fi
+          if git diff --cached --quiet; then
+            echo "No restaurant database changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(auto): weekly HK FEHD restaurant database update"
+          git pull --rebase origin main
+          git push origin main
