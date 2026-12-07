@@ -32,7 +32,7 @@ jobs:
         run: python3 scripts/fetch_auto_news.py
 
       - name: Validate generated auto-news.js
-        run: node -e "const fs=require('fs'),vm=require('vm');const c={window:{}};vm.runInNewContext(fs.readFileSync('auto-news.js','utf8'),c);if(!Array.isArray(c.window.PFY_AUTO_NEWS)||c.window.PFY_AUTO_NEWS.length===0){throw new Error('Empty auto-news.js');}console.log('Validated',c.window.PFY_AUTO_NEWS.length,'articles');"
+        run: node -e "const fs=require('fs'),vm=require('vm');const c={window:{}};vm.runInNewContext(fs.readFileSync('auto-news.js','utf8'),c);const list=c.window.PFY_AUTO_NEWS;if(!Array.isArray(list)||list.length===0){throw new Error('Empty auto-news.js');}if(list.some(a=>!a.imageUrl||!a.imageUrl.startsWith('https://'))){throw new Error('Found non-real image URL');}console.log('Validated',list.length,'real-photo articles');"
 
       - name: Commit and push updated news
         run: |

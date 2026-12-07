@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Pick For You (骰揀) — Daily Automated Hong Kong Food & Restaurant News Fetcher
+Pick For You (骰揀) — Daily Automated Hong Kong Food & Restaurant News Fetcher (v2 Real Photos)
 Fetches fresh Hong Kong dining news, new restaurant openings, limited-time menus,
-and dining promos via public Google News HK RSS + weekly FEHD newly licensed shops.
+and dining promos via public Google News HK RSS, resolves real publisher URLs,
+extracts & verifies real high-res food cover photos (og:image) and real summaries (og:description).
 
 Zero external dependencies (Python 3 stdlib only).
 Outputs: auto-news.js in the repository root.
 """
 
-import base64
+import concurrent.futures
 import datetime
 import email.utils
 import hashlib
@@ -27,6 +28,16 @@ OUT_JS_PATH = os.path.join(REPO_DIR, "auto-news.js")
 WEEKLY_OPENINGS_PATH = os.path.join(REPO_DIR, "scripts", "weekly_new_openings.json")
 
 HK_TZ = datetime.timezone(datetime.timedelta(hours=8))
+UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+)
+
+# Real Hong Kong dining photo (Wikimedia Commons CC license) for weekly FEHD new-openings roundup
+FEHD_OPENINGS_PHOTO = (
+    "https://commons.wikimedia.org/wiki/Special:FilePath/"
+    "HK_Central_Stanley_Street_Yat_Lok_Restaurant_roast_goose_June_2022_Px3_01.jpg?width=900"
+)
 
 RSS_QUERIES = [
     ("new_item", "香港 新餐廳 OR 新店開業 OR 過江龍 美食 when:14d"),
@@ -35,18 +46,16 @@ RSS_QUERIES = [
     ("new_item", "香港 搵食 OR 美食推介 OR 餐廳推介 OR 開張 餐廳 when:14d"),
 ]
 
-# Positive dining relevance tokens (at least one must appear)
 POSITIVE_FOOD_KEYWORDS = [
     "餐廳", "美食", "食店", "自助餐", "buffet", "過江龍", "搵食", "甜品", "芭菲",
     "咖啡", "cafe", "拉麵", "壽司", "燒肉", "火鍋", "放題", "點心", "茶餐廳", "冰室",
     "米線", "漢堡", "麥當勞", "壽司郎", "譚仔", "大家樂", "大快活", "kfc", "薩莉亞",
-    "牛角", "太興", "飲茶", "午市", "晚市", "下午茶", "餐飲", "美食街", "小食",
-    "海鮮", "牛扒", "生蠔", "放題", "放題", "麵包", "烘焙", "薄餅", "pizza",
+    "牛角", "牛繁", "太興", "飲茶", "午市", "晚市", "下午茶", "餐飲", "美食街", "小食",
+    "海鮮", "牛扒", "生蠔", "麵包", "烘焙", "薄餅", "pizza",
     "冬日限定", "聯乘", "試業", "開業", "開張", "新登場", "食評", "宵夜", "大排檔",
-    "燒鵝", "雲吞麵", "車仔麵", "酒樓", "酒家", "居酒屋", "omakase", "放題",
+    "燒鵝", "雲吞麵", "車仔麵", "酒樓", "酒家", "居酒屋", "omakase",
 ]
 
-# Negative non-dining / negative-news / overseas travel filters
 NEGATIVE_KEYWORDS = [
     "食物中毒", "食安中心", "停售", "回收", "檢控", "罰款", "拘捕", "判監", "傷亡",
     "火警", "火災", "斬人", "襲擊", "清盤", "欠薪", "倒閉", "執笠", "結業潮", "全線結業",
@@ -61,20 +70,26 @@ NEGATIVE_KEYWORDS = [
 PREFERRED_SOURCES = {
     "U Food": 10,
     "UHK 港生活": 9,
-    "Time Out Hong Kong": 9,
     "新假期": 9,
-    "假期日常": 9,
+    "香港01": 9,
+    "假期日常": 8,
+    "Time Out Hong Kong": 8,
     "新Monday": 8,
-    "香港01": 8,
     "星島頭條": 7,
-    "香港經濟日報HKET": 7,
-    "明報新聞網": 7,
-    "Yahoo": 6,
-    "橙新聞": 5,
-    "香港文匯報": 5,
+    "Yahoo": 7,
     "AM730": 6,
     "am730": 6,
+    "香港文匯報": 6,
+    "橙新聞": 5,
+    "香港經濟日報HKET": 4,
+    "明報新聞網": 4,
 }
+
+# Reject generic site-logo / placeholder / expiring FB CDN URLs
+BAD_IMAGE_PATTERNS = [
+    "logo", "favicon", "default_og", "default-og", "placeholder",
+    "scontent.", "fbcdn.net", "1x1", "spacer", "avatar", "icon-",
+]
 
 KNOWN_BRANDS = [
     "麥當勞", "壽司郎", "譚仔三哥", "譚仔雲南米線", "譚仔", "Yakiniku Like",
@@ -85,7 +100,7 @@ KNOWN_BRANDS = [
     "星巴克", "Starbucks", "Shake Shack", "Five Guys", "MOS Burger", "Pizza Hut", "必勝客",
     "海底撈", "太二", "農耕記", "霸王茶姬", "喜茶", "CHAGEE", "Bakehouse",
     "Hashtag B", "萬怡酒店", "嘉里酒店", "W酒店", "半島酒店", "文華東方",
-    "四季酒店", "朗廷酒店", "逸東酒店", "港島香格里拉", "九龍香格里拉",
+    "四季酒店", "朗廷酒店", "逸東酒店", "港島香格里拉", "九龍香格里拉", "百樂酒店",
 ]
 
 HK_DISTRICTS = [
@@ -100,11 +115,21 @@ HK_DISTRICTS = [
 ]
 
 
+def quote_url(u):
+    p = urllib.parse.urlsplit(u)
+    return urllib.parse.urlunsplit((
+        p.scheme,
+        p.netloc,
+        urllib.parse.quote(p.path, safe="/:%+@~-._"),
+        urllib.parse.quote(p.query, safe="=&%+-._/:;"),
+        p.fragment,
+    ))
+
+
 def clean_text(text):
     s = html.unescape(str(text or ""))
     s = re.sub(r"<[^>]+>", " ", s)
     s = re.sub(r"\s+", " ", s).strip()
-    # Replace ASCII quotes to keep inline HTML/JS attributes rock-solid
     s = s.replace("'", "’").replace('"', "”")
     return s
 
@@ -118,11 +143,9 @@ def strip_source_suffix(raw_title, source_name):
             if t.endswith(suffix):
                 t = t[: -len(suffix)].strip()
                 break
-    # Also trim trailing " - Some Media" patterns
     m = re.match(r"^(.*)\s+-\s+[^\-]{2,26}$", t)
     if m and len(m.group(1)) >= 10:
         t = m.group(1).strip()
-    # Trim noisy timestamp tails like "(11:26) - 20261205 - 熱點"
     t = re.sub(r"\s*\(\d{2}:\d{2}\)\s*-\s*\d{8}.*$", "", t).strip()
     return t
 
@@ -139,14 +162,11 @@ def parse_pub_date(pub_str):
 
 def is_relevant_hk_food(title):
     low = title.lower()
-    # Must contain Traditional Chinese characters
     if not re.search(r"[\u4e00-\u9fff]{4,}", title):
         return False
-    # Reject unwanted topics
     for neg in NEGATIVE_KEYWORDS:
         if neg in low:
             return False
-    # Must contain at least one positive dining keyword
     for pos in POSITIVE_FOOD_KEYWORDS:
         if pos in low:
             return True
@@ -173,7 +193,6 @@ def detect_brand(title, news_type):
     for b in KNOWN_BRANDS:
         if b.lower() in low:
             return b
-    # Extract brand inside Chinese quotation marks e.g. 「牛繁」
     m_quote = re.search(r"「([^」]{2,12})」", title)
     if m_quote:
         cand = m_quote.group(1).strip()
@@ -229,120 +248,138 @@ def is_similar_headline(title_a, title_b):
     return (inter / union) >= 0.25 or (min_sz > 0 and (inter / min_sz) >= 0.38)
 
 
-def wrap_cjk_lines(text, max_units=17.5, max_lines=3):
-    lines = []
-    cur = ""
-    units = 0.0
-    for ch in text:
-        w = 1.0 if ord(ch) > 127 else 0.56
-        if units + w > max_units and cur:
-            lines.append(cur)
-            if len(lines) >= max_lines:
-                lines[-1] = lines[-1][:-1] + "…"
-                return lines
-            cur = ch
-            units = w
-        else:
-            cur += ch
-            units += w
-    if cur:
-        lines.append(cur)
-    return lines[:max_lines]
-
-
-def build_editorial_svg_data_uri(news_type, brand, district, title, source_name, update_time):
-    """Creates a clean, copyright-safe, high-DPI editorial poster SVG matching Pick For You's UI."""
-    palettes = {
-        "new_item": {
-            "bg": "#FAF6F0",
-            "bg2": "#F3EAE0",
-            "accent": "#E84A27",
-            "ink": "#1C1917",
-            "muted": "#78716C",
-            "pill_bg": "#E84A27",
-            "pill_fg": "#FFFFFF",
-            "kicker": "NEW OPENING & MENU",
-            "badge": "新推情報",
-        },
-        "promo": {
-            "bg": "#F2F8F5",
-            "bg2": "#E4F1EA",
-            "accent": "#0F766E",
-            "ink": "#132A26",
-            "muted": "#52726C",
-            "pill_bg": "#0F766E",
-            "pill_fg": "#FFFFFF",
-            "kicker": "DINING DEALS & OFFERS",
-            "badge": "著數優惠",
-        },
-        "limited": {
-            "bg": "#1B1917",
-            "bg2": "#292524",
-            "accent": "#E84A27",
-            "ink": "#FAF8F5",
-            "muted": "#A8A29E",
-            "pill_bg": "#E84A27",
-            "pill_fg": "#FFFFFF",
-            "kicker": "LIMITED EDITION PICK",
-            "badge": "期間限定",
-        },
-    }
-    p = palettes.get(news_type, palettes["new_item"])
-    title_lines = wrap_cjk_lines(title, max_units=17.5, max_lines=3)
-    # Render headline vertically centered
-    start_y = 200 if len(title_lines) <= 2 else 182
-    line_gap = 50
-    title_svg = []
-    for idx, ln in enumerate(title_lines):
-        esc_ln = html.escape(ln, quote=True)
-        title_svg.append(
-            f'<text x="52" y="{start_y + idx * line_gap}" fill="{p["ink"]}" '
-            f'font-size="34" font-weight="800" font-family="PingFang HK, Noto Sans TC, Microsoft JhengHei, sans-serif">{esc_ln}</text>'
+def decode_google_news_url(gn_url):
+    if "news.google.com/" not in gn_url:
+        return gn_url
+    try:
+        req = urllib.request.Request(gn_url, headers={"User-Agent": UA})
+        page = urllib.request.urlopen(req, timeout=8).read().decode("utf-8", errors="ignore")
+        m_ts = re.search(r'data-n-a-ts="(\d+)"', page)
+        m_sg = re.search(r'data-n-a-sg="([^"]+)"', page)
+        m_id = re.search(r"articles/([^?]+)", gn_url)
+        if not (m_ts and m_sg and m_id):
+            return ""
+        payload = [
+            "garturlreq",
+            [
+                [
+                    "zh-HK", "HK", ["FINANCE_TOP_INDICES", "WEB_TEST_1_0_0"],
+                    None, None, 1, 1, "HK:zh-Hant", None, 180, None, None,
+                    None, None, None, 0, None, None, [1608992183, 723341000]
+                ],
+                "zh-HK", "HK", 1, [2, 3, 4, 8], 1, 0, "655000234", 0, 0, None, 0
+            ],
+            m_id.group(1),
+            int(m_ts.group(1)),
+            m_sg.group(1),
+        ]
+        body = urllib.parse.urlencode(
+            {"f.req": json.dumps([[["Fbv4je", json.dumps(payload), None, "generic"]]])}
+        ).encode("utf-8")
+        req2 = urllib.request.Request(
+            "https://news.google.com/_/DotsSplashUi/data/batchexecute",
+            data=body,
+            headers={
+                "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+                "User-Agent": UA,
+            },
         )
+        res = urllib.request.urlopen(req2, timeout=8).read().decode("utf-8", errors="ignore")
+        m_real = re.search(r'\\"(https?://[^\\"]+)\\"', res)
+        if not m_real:
+            return ""
+        return m_real.group(1).replace("\\u003d", "=").replace("\\u0026", "&")
+    except Exception:
+        return ""
 
-    esc_brand = html.escape(brand[:14], quote=True)
-    esc_dist = html.escape(district[:10], quote=True)
-    esc_source = html.escape((source_name or "香港飲食快訊")[:16], quote=True)
-    esc_time = html.escape(update_time[:14], quote=True)
-    esc_kicker = html.escape(p["kicker"], quote=True)
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="{p["bg"]}"/>
-      <stop offset="100%" stop-color="{p["bg2"]}"/>
-    </linearGradient>
-  </defs>
-  <rect width="800" height="450" fill="url(#bg)"/>
-  <rect x="0" y="0" width="12" height="450" fill="{p["accent"]}"/>
-  <circle cx="715" cy="95" r="115" fill="{p["accent"]}" fill-opacity="0.08"/>
-  <circle cx="745" cy="395" r="85" fill="{p["accent"]}" fill-opacity="0.06"/>
+def verify_real_photo_url(img_url):
+    if not img_url or not img_url.startswith("http"):
+        return ""
+    # Upgrade http to https where possible
+    if img_url.startswith("http://"):
+        img_url = "https://" + img_url[len("http://"):]
+    low = img_url.lower()
+    if any(bad in low for bad in BAD_IMAGE_PATTERNS):
+        return ""
+    if low.endswith(".svg") or ".svg?" in low:
+        return ""
+    try:
+        req = urllib.request.Request(
+            quote_url(img_url),
+            headers={"User-Agent": UA, "Accept": "image/avif,image/webp,image/*,*/*;q=0.8"},
+        )
+        with urllib.request.urlopen(req, timeout=7) as resp:
+            ct = (resp.headers.get("Content-Type") or "").lower()
+            if not ct.startswith("image/") or "svg" in ct:
+                return ""
+            # Read first 16 KB to confirm non-empty real image payload
+            chunk = resp.read(16384)
+            if len(chunk) < 2500:
+                return ""
+        return img_url
+    except Exception:
+        return ""
 
-  <!-- Top editorial header -->
-  <g transform="translate(52, 46)">
-    <rect width="34" height="34" rx="8" fill="{p["accent"]}"/>
-    <rect x="7" y="7" width="20" height="20" rx="4" fill="none" stroke="#FFFFFF" stroke-width="2"/>
-    <circle cx="12.5" cy="12.5" r="1.7" fill="#FFFFFF"/>
-    <circle cx="21.5" cy="12.5" r="1.7" fill="#FFFFFF"/>
-    <circle cx="17" cy="17" r="1.7" fill="#FFFFFF"/>
-    <circle cx="12.5" cy="21.5" r="1.7" fill="#FFFFFF"/>
-    <circle cx="21.5" cy="21.5" r="1.7" fill="#FFFFFF"/>
-    <text x="46" y="15" fill="{p["accent"]}" font-size="13" font-weight="800" letter-spacing="1.6" font-family="Inter, sans-serif">PICK FOR YOU • {esc_kicker}</text>
-    <text x="46" y="33" fill="{p["muted"]}" font-size="14" font-weight="600" font-family="PingFang HK, Noto Sans TC, sans-serif">{esc_brand} · {esc_dist}</text>
-  </g>
 
-  <!-- Main headline -->
-  {"".join(title_svg)}
+def extract_article_metadata(cand):
+    """Resolves real publisher URL, verifies real og:image food photo, and extracts real summary."""
+    real_url = decode_google_news_url(cand["link"])
+    if not real_url:
+        return None
+    try:
+        req = urllib.request.Request(
+            quote_url(real_url),
+            headers={
+                "User-Agent": UA,
+                "Accept-Language": "zh-HK,zh-TW;q=0.9,en;q=0.5",
+            },
+        )
+        page = urllib.request.urlopen(req, timeout=8).read(262144).decode("utf-8", errors="ignore")
+    except Exception:
+        return None
 
-  <!-- Divider & footer metadata -->
-  <line x1="52" y1="362" x2="748" y2="362" stroke="{p["muted"]}" stroke-opacity="0.25" stroke-width="1.5"/>
-  <rect x="52" y="380" width="104" height="32" rx="16" fill="{p["pill_bg"]}"/>
-  <text x="104" y="401" text-anchor="middle" fill="{p["pill_fg"]}" font-size="14" font-weight="800" font-family="PingFang HK, Noto Sans TC, sans-serif">{p["badge"]}</text>
-  <text x="172" y="401" fill="{p["muted"]}" font-size="15" font-weight="600" font-family="PingFang HK, Noto Sans TC, sans-serif">來源：{esc_source}</text>
-  <text x="748" y="401" text-anchor="end" fill="{p["muted"]}" font-size="15" font-weight="700" font-family="Inter, PingFang HK, sans-serif">{esc_time}</text>
-</svg>'''
-    b64 = base64.b64encode(svg.encode("utf-8")).decode("ascii")
-    return "data:image/svg+xml;base64," + b64
+    img_candidates = []
+    for pat in [
+        r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)',
+        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+        r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)',
+        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']twitter:image["\']',
+    ]:
+        for m in re.finditer(pat, page, re.I):
+            u = html.unescape(m.group(1)).strip()
+            if u.startswith("//"):
+                u = "https:" + u
+            if u.startswith("http") and u not in img_candidates:
+                img_candidates.append(u)
+
+    verified_img = ""
+    for img_u in img_candidates[:3]:
+        verified_img = verify_real_photo_url(img_u)
+        if verified_img:
+            break
+    if not verified_img:
+        return None
+
+    summary = ""
+    for pat in [
+        r'<meta[^>]+property=["\']og:description["\'][^>]+content=["\']([^"\']+)',
+        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:description["\']',
+        r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']+)',
+        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']description["\']',
+    ]:
+        m = re.search(pat, page, re.I)
+        if m:
+            txt = clean_text(m.group(1))
+            if len(txt) >= 18:
+                summary = txt
+                break
+
+    out = dict(cand)
+    out["real_url"] = real_url
+    out["image_url"] = verified_img
+    out["summary"] = summary[:150] + ("…" if len(summary) > 150 else "")
+    return out
 
 
 def fetch_rss_items(query_str):
@@ -353,10 +390,7 @@ def fetch_rss_items(query_str):
     )
     req = urllib.request.Request(
         url,
-        headers={
-            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36",
-            "Accept-Language": "zh-HK,zh-TW;q=0.9,en;q=0.5",
-        },
+        headers={"User-Agent": UA, "Accept-Language": "zh-HK,zh-TW;q=0.9,en;q=0.5"},
     )
     with urllib.request.urlopen(req, timeout=15) as resp:
         raw = resp.read()
@@ -370,14 +404,12 @@ def fetch_rss_items(query_str):
         pub_str = it.findtext("pubDate", "")
         if not raw_title or not link:
             continue
-        out.append(
-            {
-                "raw_title": raw_title,
-                "source_name": source_name,
-                "link": link,
-                "pub_dt": parse_pub_date(pub_str),
-            }
-        )
+        out.append({
+            "raw_title": raw_title,
+            "source_name": source_name,
+            "link": link,
+            "pub_dt": parse_pub_date(pub_str),
+        })
     return out
 
 
@@ -395,7 +427,6 @@ def build_weekly_fehd_opening_article():
     if not shops or not updated_date:
         return None
 
-    # Only surface if updated within the last 14 days
     try:
         dt = datetime.datetime.strptime(updated_date, "%Y-%m-%d").replace(tzinfo=HK_TZ)
         if (datetime.datetime.now(HK_TZ) - dt).days > 14:
@@ -415,7 +446,7 @@ def build_weekly_fehd_opening_article():
         f"系統已自動從香港政府食環署（FEHD）最新持牌食肆名錄同步本週新登場餐廳，"
         f"合共新增 {total_new} 間實名食店至 Pick For You 抽籤資料庫，現在即可一鍵抽中試新店！"
     )
-    update_label = f"{dt.month}月{dt.day}日政府名錄"
+    update_label = f"{dt.month}月{dt.day}日"
     aid = "auto_news_fehd_" + updated_date.replace("-", "")
     return {
         "id": aid,
@@ -429,9 +460,7 @@ def build_weekly_fehd_opening_article():
         "title": title,
         "desc": desc,
         "fullDetails": sample_lines,
-        "imageUrl": build_editorial_svg_data_uri(
-            "new_item", "全港新開持牌食肆", dist_summary, title, "食環署開放數據", update_label
-        ),
+        "imageUrl": FEHD_OPENINGS_PHOTO,
         "sourceName": "香港政府開放數據 FEHD",
         "sourceUrl": "https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences",
         "publishedAt": int(dt.timestamp() * 1000),
@@ -443,7 +472,6 @@ def build_weekly_fehd_opening_article():
 def main():
     now_hk = datetime.datetime.now(HK_TZ)
     candidates = []
-    fetch_errors = 0
 
     for hint_type, q in RSS_QUERIES:
         try:
@@ -460,29 +488,24 @@ def main():
 
                 news_type, type_label, badge_color = classify_article(title, hint_type)
                 source_score = PREFERRED_SOURCES.get(it["source_name"], 3)
-                # Favor fresher articles + reputable HK dining media
-                rank_score = source_score * 2.0 - max(0.0, age_days) * 1.4
-                candidates.append(
-                    {
-                        "title": title,
-                        "source_name": it["source_name"] or "香港飲食快訊",
-                        "link": it["link"],
-                        "pub_dt": it["pub_dt"],
-                        "news_type": news_type,
-                        "type_label": type_label,
-                        "badge_color": badge_color,
-                        "rank_score": rank_score,
-                    }
-                )
+                rank_score = source_score * 2.0 - max(0.0, age_days) * 1.3
+                candidates.append({
+                    "title": title,
+                    "source_name": it["source_name"] or "香港飲食快訊",
+                    "link": it["link"],
+                    "pub_dt": it["pub_dt"],
+                    "news_type": news_type,
+                    "type_label": type_label,
+                    "badge_color": badge_color,
+                    "rank_score": rank_score,
+                })
         except Exception as e:
-            fetch_errors += 1
             print(f"[WARN] RSS fetch failed for query ({hint_type}): {e}", file=sys.stderr)
 
     if not candidates:
         print("[WARN] No RSS candidates fetched; preserving existing auto-news.js", file=sys.stderr)
         sys.exit(0)
 
-    # Sort by combined quality + freshness score first for clean deduplication
     candidates.sort(key=lambda x: (x["rank_score"], x["pub_dt"].timestamp()), reverse=True)
 
     deduped = []
@@ -491,30 +514,59 @@ def main():
             continue
         deduped.append(cand)
 
-    # Balance across the 3 homepage tabs (up to 6 per category, max 18 total)
-    buckets = {"new_item": [], "promo": [], "limited": []}
+    # Take top 36 candidates across categories so after filtering out sites without accessible real photos,
+    # we still comfortably fill all 18 slots with 100% real verified food photographs.
+    probe_pool = []
+    per_cat = {"new_item": 0, "promo": 0, "limited": 0}
     for cand in deduped:
         t = cand["news_type"]
+        if per_cat[t] < 14:
+            probe_pool.append(cand)
+            per_cat[t] += 1
+        if len(probe_pool) >= 40:
+            break
+
+    print(f"Resolving real photos & summaries for {len(probe_pool)} candidate articles...")
+    enriched = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+        for res in ex.map(extract_article_metadata, probe_pool):
+            if res is not None:
+                enriched.append(res)
+
+    if not enriched:
+        print("[WARN] No articles resolved with real cover photos; preserving existing auto-news.js", file=sys.stderr)
+        sys.exit(0)
+
+    # Deduplicate identical image URLs too so every card has a unique real photo
+    seen_imgs = set()
+    unique_photo_items = []
+    for item in enriched:
+        if item["image_url"] in seen_imgs:
+            continue
+        seen_imgs.add(item["image_url"])
+        unique_photo_items.append(item)
+
+    # Balance across the 3 homepage tabs (up to 6 per category, max 18 total)
+    buckets = {"new_item": [], "promo": [], "limited": []}
+    for item in unique_photo_items:
+        t = item["news_type"]
         if len(buckets[t]) < 6:
-            buckets[t].append(cand)
+            buckets[t].append(item)
 
     selected = buckets["new_item"] + buckets["promo"] + buckets["limited"]
-    # Fill up to 18 if any bucket had fewer than 6
     if len(selected) < 18:
         selected_titles = {x["title"] for x in selected}
-        for cand in deduped:
-            if cand["title"] not in selected_titles:
-                selected.append(cand)
-                selected_titles.add(cand["title"])
+        for item in unique_photo_items:
+            if item["title"] not in selected_titles:
+                selected.append(item)
+                selected_titles.add(item["title"])
                 if len(selected) >= 18:
                     break
 
-    # Sort final selected list newest-first
+    # Strict chronological sort (newest published first)
     selected.sort(key=lambda x: x["pub_dt"].timestamp(), reverse=True)
 
     articles = []
-
-    # Optional exclusive weekly FEHD new openings roundup at the top
     fehd_article = build_weekly_fehd_opening_article()
     if fehd_article:
         articles.append(fehd_article)
@@ -530,43 +582,40 @@ def main():
             update_time = f"{pub_dt.month}月{pub_dt.day}日"
 
         hid = hashlib.md5(c["title"].encode("utf-8")).hexdigest()[:12]
-        desc = (
-            f"【{c['source_name']} 最新飲食快訊】{c['title']}。"
-            f"（發佈日期：{pub_dt.strftime('%Y年%m月%d日')}｜點擊下方按鈕可前往原文查看完整優惠及分店詳情）"
+        desc = c["summary"] if c.get("summary") else (
+            f"【{c['source_name']}】{c['title']}。點擊下方按鈕查看完整優惠詳情及分店資訊。"
         )
         full_details = [
             f"情報分類：{c['type_label']}",
             f"相關地區：{district}",
-            f"新聞來源：{c['source_name']}（{pub_dt.strftime('%Y-%m-%d %H:%M')} HKT）",
-            "此為系統每日自動彙整之香港飲食快訊，詳情請以商戶及原文報導為準。",
+            f"新聞來源：{c['source_name']}（{pub_dt.strftime('%Y年%m月%d日 %H:%M')}）",
         ]
-        articles.append(
-            {
-                "id": f"auto_news_{hid}",
-                "type": c["news_type"],
-                "typeLabel": c["type_label"],
-                "badgeColor": c["badge_color"],
-                "brand": brand,
-                "district": district,
-                "highlightTag": highlight,
-                "updateTime": update_time,
-                "title": c["title"],
-                "desc": desc,
-                "fullDetails": full_details,
-                "imageUrl": build_editorial_svg_data_uri(
-                    c["news_type"], brand, district, c["title"], c["source_name"], update_time
-                ),
-                "sourceName": c["source_name"],
-                "sourceUrl": c["link"],
-                "publishedAt": int(pub_dt.timestamp() * 1000),
-                "updatedAt": int(pub_dt.timestamp() * 1000),
-                "_isAutoNews": True,
-            }
-        )
+        articles.append({
+            "id": f"auto_news_{hid}",
+            "type": c["news_type"],
+            "typeLabel": c["type_label"],
+            "badgeColor": c["badge_color"],
+            "brand": brand,
+            "district": district,
+            "highlightTag": highlight,
+            "updateTime": update_time,
+            "title": c["title"],
+            "desc": desc,
+            "fullDetails": full_details,
+            "imageUrl": c["image_url"],
+            "sourceName": c["source_name"],
+            "sourceUrl": c["real_url"],
+            "publishedAt": int(pub_dt.timestamp() * 1000),
+            "updatedAt": int(pub_dt.timestamp() * 1000),
+            "_isAutoNews": True,
+        })
+
+    # Re-sort combined list strictly chronologically by publish time
+    articles.sort(key=lambda x: x["publishedAt"], reverse=True)
 
     stamp_str = now_hk.strftime("%Y-%m-%d %H:%M")
     js_content = (
-        "// Pick For You (骰揀) 每日自動更新香港飲食情報快訊（GitHub Actions 全自動維護）\n"
+        "// Pick For You (骰揀) 每日自動更新香港飲食情報快訊（真實封面相片＋實時原文摘要）\n"
         f"// 最後更新時間：{stamp_str} (香港時間) | 收錄：{len(articles)} 篇\n"
         f"window.PFY_AUTO_NEWS_UPDATED_AT = {json.dumps(stamp_str, ensure_ascii=False)};\n"
         f"window.PFY_AUTO_NEWS = {json.dumps(articles, ensure_ascii=False, separators=(',', ':'))};\n"
@@ -576,7 +625,7 @@ def main():
         f.write(js_content)
 
     counts = {k: sum(1 for a in articles if a["type"] == k) for k in ("new_item", "promo", "limited")}
-    print(f"Generated {OUT_JS_PATH}: {len(articles)} articles ({counts}), size={len(js_content)//1024} KB")
+    print(f"Generated {OUT_JS_PATH}: {len(articles)} real-photo articles ({counts}), size={len(js_content)//1024} KB")
 
 
 if __name__ == "__main__":

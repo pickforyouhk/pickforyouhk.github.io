@@ -2927,8 +2927,40 @@
         const DEFAULT_NEWS_IDS = new Set(defaultDailyUpdatesDB.map(d => d.id));
         let dailyUpdatesDB = [...defaultDailyUpdatesDB];
 
-        // 合併每日自動更新飲食情報 (auto-news.js)，並確保：
-        // 1. 管理員手動新發佈的情報永遠置頂；2. 每日自動最新香港飲食情報緊接顯示；3. 自動清理已過期舊自動情報
+        // 解析每篇飲食情報的真實發佈時間戳，確保手動情報與自動情報統一按發佈時間由新到舊排序
+        function getNewsPublishTimestamp(item) {
+            if (!item) return 0;
+            if (typeof item.publishedAt === 'number' && item.publishedAt > 1000000000000) return item.publishedAt;
+            if (typeof item.updatedAt === 'number' && item.updatedAt > 1000000000000) return item.updatedAt;
+            const idStr = String(item.id || '');
+            const idTsMatch = idStr.match(/(1\d{12})/);
+            if (idTsMatch) {
+                const parsedIdTs = Number(idTsMatch[1]);
+                if (parsedIdTs > 1500000000000 && parsedIdTs < 2500000000000) return parsedIdTs;
+            }
+            const ut = String(item.updateTime || '').trim();
+            if (ut) {
+                const isoMatch = ut.match(/(20\d{2})[-/](\d{1,2})[-/](\d{1,2})/);
+                if (isoMatch) {
+                    return new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]), 12, 0, 0).getTime();
+                }
+                const cnMatch = ut.match(/(\d{1,2})月(\d{1,2})日/);
+                if (cnMatch) {
+                    const now = new Date();
+                    let yr = now.getFullYear();
+                    const mo = Number(cnMatch[1]) - 1;
+                    const dy = Number(cnMatch[2]);
+                    let candidate = new Date(yr, mo, dy, 12, 0, 0).getTime();
+                    if (candidate > Date.now() + 7 * 86400000) {
+                        candidate = new Date(yr - 1, mo, dy, 12, 0, 0).getTime();
+                    }
+                    return candidate;
+                }
+            }
+            return 0;
+        }
+
+        // 合併每日自動更新飲食情報 (auto-news.js)，與手動情報統一按發佈時間排序（最新排最前），並自動淘汰過期舊自動情報
         function mergeAndSortAutoNewsIntoDB() {
             let deletedIds = new Set();
             try {
@@ -2951,7 +2983,6 @@
                 if (!item || !item.id || deletedIds.has(item.id)) return;
                 const isAuto = Boolean(item._isAutoNews || String(item.id).startsWith('auto_news_'));
                 if (isAuto) {
-                    // 過期的舊自動快訊若未經管理員手動修改，自動淘汰以保持版面新鮮
                     if (!latestAutoMap.has(item.id) && !item._isLocalAdminEdit) return;
                     if (latestAutoMap.has(item.id) && !item._isLocalAdminEdit) {
                         mergedMap.set(item.id, latestAutoMap.get(item.id));
@@ -2967,25 +2998,9 @@
                 }
             });
 
-            const manualTop = [];
-            const autoFresh = [];
-            const legacyDefaults = [];
-
-            mergedMap.forEach(item => {
-                const isAuto = Boolean(item._isAutoNews || String(item.id).startsWith('auto_news_'));
-                if (isAuto) {
-                    autoFresh.push(item);
-                } else if (DEFAULT_NEWS_IDS.has(item.id)) {
-                    legacyDefaults.push(item);
-                } else {
-                    manualTop.push(item);
-                }
+            dailyUpdatesDB = Array.from(mergedMap.values()).sort((a, b) => {
+                return getNewsPublishTimestamp(b) - getNewsPublishTimestamp(a);
             });
-
-            manualTop.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-            autoFresh.sort((a, b) => (b.publishedAt || b.updatedAt || 0) - (a.publishedAt || a.updatedAt || 0));
-
-            dailyUpdatesDB = [...manualTop, ...autoFresh, ...legacyDefaults];
         }
         mergeAndSortAutoNewsIntoDB();
 
@@ -3325,7 +3340,7 @@
                 <div onclick="openNewsDetail('${item.id}')" class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer hover:border-pink-500 transition group">
                     <div>
                         <div class="relative h-40 overflow-hidden bg-gray-950">
-                            <img src="${normalizeImageUrlV5(item.imageUrl)}"
+                            <img src="${normalizeImageUrlV5(item.imageUrl)}" referrerpolicy="no-referrer"
                                  onerror="this.onerror=null;this.src='https://placehold.co/800x450/111827/FF2E93?text=Pick+For+You';"
                                  alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                             <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-black ${item.badgeColor} shadow">${item.typeLabel}</span>
@@ -3398,7 +3413,7 @@
 
                 <!-- 100% 完整不裁切大圖顯示區 -->
                 <div onclick="openImageLightbox('${displayImgUrl.replace(/'/g, "\\'")}', '${item.title.replace(/'/g, "\\'")}')" class="relative w-full rounded-2xl overflow-hidden bg-black border border-gray-800 flex items-center justify-center cursor-zoom-in group">
-                    <img src="${displayImgUrl}"
+                    <img src="${displayImgUrl}" referrerpolicy="no-referrer"
                          onerror="this.onerror=null;this.src='https://placehold.co/900x500/111827/FF2E93?text=Pick+For+You';"
                          alt="${item.title}" class="w-full max-h-[520px] object-contain mx-auto">
                     <button class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-black/85 border border-white/20 text-white text-xs font-black shadow-lg group-hover:bg-pink-600 transition">
@@ -3428,6 +3443,7 @@
             const img = document.getElementById('lightbox-img');
             const cap = document.getElementById('lightbox-caption');
             if (!modal || !img) return;
+            img.referrerPolicy = 'no-referrer';
             img.src = url;
             if (cap) cap.textContent = caption || '圖片預覽';
             modal.classList.remove('hidden');
@@ -3474,7 +3490,7 @@
                 <div onclick="openNewsDetail('${item.id}')" class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer hover:border-pink-500 transition group">
                     <div>
                         <div class="relative h-48 bg-gray-950 overflow-hidden">
-                            <img src="${normalizeImageUrlV5(item.imageUrl)}"
+                            <img src="${normalizeImageUrlV5(item.imageUrl)}" referrerpolicy="no-referrer"
                                  onerror="this.onerror=null;this.src='https://placehold.co/800x450/111827/FF2E93?text=Pick+For+You';"
                                  alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                             <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-black ${item.badgeColor}">${item.typeLabel}</span>
@@ -4708,6 +4724,11 @@
             };
 
             const nowTs = Date.now();
+            const nowDateObj = new Date(nowTs);
+            const dateDisplayStr = `${nowDateObj.getMonth() + 1}月${nowDateObj.getDate()}日`;
+            const resolvedPublishedAt = (existingItem && existingItem.publishedAt)
+                ? existingItem.publishedAt
+                : (editId ? (getNewsPublishTimestamp(existingItem) || nowTs) : nowTs);
             const newEntry = {
                 id: editId || ('news_' + nowTs),
                 type: type,
@@ -4716,11 +4737,12 @@
                 brand: brand,
                 district: district,
                 highlightTag: tag,
-                updateTime: editId ? '剛剛更新' : '剛剛發佈',
+                updateTime: editId ? (existingItem && existingItem.updateTime ? existingItem.updateTime : dateDisplayStr) : dateDisplayStr,
                 title: title,
                 desc: desc,
                 fullDetails: [],
                 imageUrl: finalImg,
+                publishedAt: resolvedPublishedAt,
                 updatedAt: nowTs,
                 _isLocalAdminEdit: true
             };
@@ -4732,6 +4754,7 @@
             } else {
                 dailyUpdatesDB.unshift(newEntry);
             }
+            mergeAndSortAutoNewsIntoDB();
 
             // 1. 立即同步寫入三重本地記憶鎖（window.name + LocalStorage + IndexedDB），確保更新程式碼絕不消失
             if (!isDefaultPlaceholderImage(finalImg)) {
@@ -8139,6 +8162,20 @@ function doPost(e) {
                             }
 
                             if (newsObj && isValidNewsArticle(newsObj)) {
+                                // 從試算表原始列編號 (如 OFFICIAL_NEWS_1794506279265) 還原真實發佈時間戳以精準排序
+                                const rowTsMatch = String(id || '').match(/(1\d{12})/);
+                                if (!newsObj.publishedAt) {
+                                    if (rowTsMatch) {
+                                        newsObj.publishedAt = Number(rowTsMatch[1]);
+                                    } else {
+                                        const inferredTs = getNewsPublishTimestamp(newsObj);
+                                        if (inferredTs > 0) newsObj.publishedAt = inferredTs;
+                                    }
+                                }
+                                if (newsObj.publishedAt && (newsObj.updateTime === '剛剛發佈' || newsObj.updateTime === '剛剛更新') && (Date.now() - newsObj.publishedAt) > 86400000) {
+                                    const dt = new Date(newsObj.publishedAt);
+                                    newsObj.updateTime = `${dt.getMonth() + 1}月${dt.getDate()}日`;
+                                }
                                 const localOverrides = getAdminImageOverridesMap();
                                 if (!isDefaultPlaceholderImage(newsObj.imageUrl)) {
                                     setAdminImageOverride(newsObj.id, newsObj.imageUrl);
