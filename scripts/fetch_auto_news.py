@@ -304,6 +304,7 @@ def build_editorial_svg_data_uri(news_type, brand, district, title, source_name,
     esc_dist = html.escape(district[:10], quote=True)
     esc_source = html.escape((source_name or "香港飲食快訊")[:16], quote=True)
     esc_time = html.escape(update_time[:14], quote=True)
+    esc_kicker = html.escape(p["kicker"], quote=True)
 
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
   <defs>
@@ -326,7 +327,7 @@ def build_editorial_svg_data_uri(news_type, brand, district, title, source_name,
     <circle cx="17" cy="17" r="1.7" fill="#FFFFFF"/>
     <circle cx="12.5" cy="21.5" r="1.7" fill="#FFFFFF"/>
     <circle cx="21.5" cy="21.5" r="1.7" fill="#FFFFFF"/>
-    <text x="46" y="15" fill="{p["accent"]}" font-size="13" font-weight="800" letter-spacing="1.6" font-family="Inter, sans-serif">PICK FOR YOU • {p["kicker"]}</text>
+    <text x="46" y="15" fill="{p["accent"]}" font-size="13" font-weight="800" letter-spacing="1.6" font-family="Inter, sans-serif">PICK FOR YOU • {esc_kicker}</text>
     <text x="46" y="33" fill="{p["muted"]}" font-size="14" font-weight="600" font-family="PingFang HK, Noto Sans TC, sans-serif">{esc_brand} · {esc_dist}</text>
   </g>
 
