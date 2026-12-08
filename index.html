@@ -2244,7 +2244,7 @@
     <!-- 管理員卡片一鍵直接換圖隱藏上傳器 -->
     <input type="file" id="quick-card-img-upload" accept="image/*" class="hidden" onchange="handleQuickCardImageUpload(event)">
 
-    <script src="restaurants-data.js"></script>
+    <script src="restaurants-data.js?v=2"></script>
     <script src="auto-news.js?v=2"></script>
     <script>
         // ==================== 1. 全港 85 個港鐵站與座標資料庫 ====================
@@ -2460,7 +2460,7 @@
             { pat: /大快活/, photo: PFY_FOOD_PHOTOS.hk_cct_egg, dishes: ["阿活咖喱牛腩飯", "焗肉醬意粉", "吉列豬扒"], hook: "快靚正港式快餐，咖喱系列香濃惹味" },
             { pat: /太興/, photo: PFY_FOOD_PHOTOS.roast_goose, dishes: ["冰鎮原味奶茶", "招牌特瘦叉燒", "五星級燒肉"], hook: "招牌燒味配經典冰鎮奶茶，穩陣又飽肚" },
             { pat: /敏華冰廳/, photo: PFY_FOOD_PHOTOS.hk_cct_egg, dishes: ["黯然銷魂飯", "滾水蛋", "招牌絲襪奶茶"], hook: "焦邊叉燒配流心煎蛋及豬油豉油飯，香氣四溢" },
-            { pat: /牛奶冰室|華嫂冰室|蘭芳園/, photo: PFY_FOOD_PHOTOS.hk_cct_egg, dishes: ["沙嗲牛肉麵", "招牌菠蘿油", "絲襪奶茶"], hook: "地道港式冰室風味，滑蛋與招牌奶茶最受歡迎" },
+            { pat: /牛奶冰室|華嫂冰室|蘭芳園|翠華/, photo: PFY_FOOD_PHOTOS.hk_cct_egg, dishes: ["沙嗲牛肉麵", "招牌菠蘿油", "絲襪奶茶"], hook: "地道港式冰室風味，滑蛋與招牌奶茶最受歡迎" },
             { pat: /薩莉亞|saizeriya/i, photo: PFY_FOOD_PHOTOS.pasta, dishes: ["肉醬多利亞", "蒜香烤蝸牛", "卡邦尼意粉"], hook: "超高性價比意式家庭餐廳，平價歎意粉薄餅" },
             { pat: /必勝客|pizza hut/i, photo: PFY_FOOD_PHOTOS.pizza, dishes: ["千島海鮮大批", "芝心批", "香蒜肉絲意粉"], hook: "拉絲芝士配熱辣焗飯小食，聚會分享最啱" },
             { pat: /一蘭|豚王|一幻/, photo: PFY_FOOD_PHOTOS.ramen, dishes: ["天然豚骨拉麵", "半熟溏心蛋", "秘製炙燒叉燒"], hook: "濃郁熬製湯底配彈牙幼麵，暖胃日本拉麵首選" },
@@ -2470,27 +2470,32 @@
             { pat: /添好運|一點心|利苑|稻香|翠園/, photo: PFY_FOOD_PHOTOS.dimsum, dishes: ["酥皮焗叉燒包", "晶瑩鮮蝦餃", "香煎蘿蔔糕"], hook: "即叫即蒸正宗港式點心，一盅兩件歎茶必點" },
             { pat: /麥奀|麥文記|永年|南記/, photo: PFY_FOOD_PHOTOS.hk_wonton, dishes: ["爽口鮮蝦雲吞麵", "招牌柱侯牛腩", "春卷米線"], hook: "大地魚鮮甜湯底配爽彈竹昇麵，地道老字號風味" },
             { pat: /shake shack|five guys|mos burger/i, photo: PFY_FOOD_PHOTOS.burger, dishes: ["招牌安格斯牛肉漢堡", "波浪芝士薯條", "手調奶昔"], hook: "多汁手打漢堡配金黃脆薯，滿足邪惡快感" },
-            { pat: /pici|pasta/i, photo: PFY_FOOD_PHOTOS.pasta, dishes: ["手工黑松露意粉", "經典卡邦尼", "Tiramisu"], hook: "每日新鮮手工製意粉，掛汁濃郁約會必去" },
+            { pat: /pici/i, photo: PFY_FOOD_PHOTOS.pasta, dishes: ["手工黑松露意粉", "經典卡邦尼", "Tiramisu"], hook: "每日新鮮手工製意粉，掛汁濃郁約會必去" },
+            { pat: /bakehouse/i, photo: PFY_FOOD_PHOTOS.cafe, dishes: ["酸種蛋撻", "牛角酥", "精品咖啡"], hook: "人氣手工酸種烘焙名店，蛋撻外酥內滑" },
             { pat: /outback/i, photo: PFY_FOOD_PHOTOS.steak, dishes: ["黑糖麥包", "炭燒肉眼牛扒", "招牌洋蔥花"], hook: "香嫩美式炭燒牛扒配免費招牌熱辣黑糖包" },
             { pat: /台蔡|茶木|阿元來了/, photo: PFY_FOOD_PHOTOS.taiwan_beef, dishes: ["古早味滷肉飯", "紅燒牛肉麵", "台灣鹽酥雞"], hook: "香濃滷汁配彈牙珍珠米，地道台灣夜市風味" },
             { pat: /八方雲集|袁記雲餃/, photo: PFY_FOOD_PHOTOS.dumpling, dishes: ["招牌脆底鍋貼", "鮮蝦蟹籽雲吞", "酸辣湯"], hook: "現包現煎外脆內多汁，平靚正快食之選" },
-            { pat: /太二|農耕記|十二味/, photo: PFY_FOOD_PHOTOS.sichuan, dishes: ["老壇酸菜魚", "小炒黃牛肉", "口水雞"], hook: "酸辣過癮超級下飯，無辣不歡必試招牌菜" }
+            { pat: /太二|農耕記|十二味/, photo: PFY_FOOD_PHOTOS.sichuan, dishes: ["老壇酸菜魚", "小炒黃牛肉", "口水雞"], hook: "酸辣過癮超級下飯，無辣不歡必試招牌菜" },
+            { pat: /星巴克|starbucks|pacific coffee|太平洋咖啡/i, photo: PFY_FOOD_PHOTOS.cafe, dishes: ["鮮奶咖啡 Latte", "焦糖瑪奇朵", "輕食三文治"], hook: "連鎖精品咖啡與輕食，歎杯咖啡小休最啱" }
         ];
 
         function getRestaurantShowcaseMeta(r) {
             if (!r) {
                 return {
-                    photo: PFY_FOOD_PHOTOS.hk_cct_egg,
-                    dishes: ["招牌主食", "人氣小食", "特調飲品"],
-                    hook: "人氣街坊推介食肆，即刻出發開餐！",
+                    photo: PFY_FOOD_PHOTOS.hk_brunch,
+                    dishes: [],
+                    badgeLabel: "餐廳簡介",
+                    hook: "人氣街坊推介食肆，點擊下方 OpenRice 查看真實餐牌！",
                     isExactPhoto: false
                 };
             }
             const name = String(r.name || '');
-            const cuisine = String(r.cuisine || '');
-            const text = `${name} ${cuisine}`.toLowerCase();
+            const cuisine = String(r.cuisine || '人氣食肆');
+            const station = String(r.station || '香港');
+            const mall = String(r.mall || `${station}街區`);
+            const nameLow = name.toLowerCase();
 
-            // 1. 優先檢查餐廳本身自訂圖或現有食評／情報實拍圖
+            // 1. 優先檢查餐廳本身自訂圖或現有食評實拍圖
             let exactPhoto = '';
             if (r.imageUrl && /^https?:\/\//i.test(r.imageUrl)) {
                 exactPhoto = r.imageUrl;
@@ -2502,145 +2507,156 @@
                 if (matchedPost) exactPhoto = matchedPost.image;
             }
 
-            // 2. 優先匹配香港知名品牌／人氣名店專屬招牌菜
+            // 2. 第一層：已驗證香港知名品牌／名店（100% 真實招牌菜）
             for (let i = 0; i < PFY_BRAND_SHOWCASE.length; i++) {
                 const b = PFY_BRAND_SHOWCASE[i];
                 if (b.pat.test(name)) {
                     return {
                         photo: exactPhoto || b.photo,
                         dishes: b.dishes,
+                        badgeLabel: "招牌必點推介",
                         hook: b.hook,
                         isExactPhoto: Boolean(exactPhoto)
                     };
                 }
             }
 
-            // 3. 依店名關鍵字＋菜式精準配對 20+ 種香港地道菜類實景圖與招牌特色推介
-            let photo = PFY_FOOD_PHOTOS.hk_cct_egg;
-            let dishes = ["滑蛋叉燒飯", "沙嗲牛肉麵", "冰火菠蘿油"];
-            let hook = "地道港式茶餐廳風味，出餐快捷暖胃又飽肚";
+            // 若商戶或管理員在資料庫明確填寫了 signatureDishes，優先採用
+            const explicitDishes = (Array.isArray(r.signatureDishes) && r.signatureDishes.length > 0)
+                ? r.signatureDishes.slice(0, 4)
+                : null;
 
-            if (/燒鵝|燒臘|燒味|叉燒|乳鴿|深井/.test(text)) {
+            // 3. 第二層：僅當「店名本身」明確寫出主打菜式／專門店類型時，才顯示該專類的熱門菜式參考（絕不亂作菜名）
+            let photo = '';
+            let dishes = [];
+            let hook = '';
+            let badgeLabel = '熱門菜式參考';
+
+            if (/燒鵝|燒臘|燒味|叉燒|乳鴿|深井/.test(nameLow)) {
                 photo = PFY_FOOD_PHOTOS.roast_goose;
-                dishes = ["脆皮燒鵝脾", "蜜汁半肥瘦叉燒", "燒肉雙併飯"];
-                hook = "皮脆肉嫩炭火油香，配熱辣靚飯或瀨粉最啱";
-            } else if (/點心|飲茶|茶居|茶樓|酒家|酒樓|海鮮/.test(text)) {
+                dishes = ["脆皮燒鵝", "蜜汁叉燒", "燒肉雙併"];
+                hook = "主打港式燒味燒臘，配熱辣靚飯或瀨粉最啱";
+            } else if (/點心|飲茶|茶居|茶樓|酒家|酒樓/.test(nameLow)) {
                 photo = PFY_FOOD_PHOTOS.dimsum;
-                dishes = ["晶瑩鮮蝦餃", "蟹籽燒賣皇", "蜜汁叉燒包"];
-                hook = "即叫即蒸正宗粵式點心與小菜，歎茶聚餐首選";
-            } else if (/四川|川菜|川味|酸菜魚|麻辣|水煮|湘菜|重慶|烤魚/.test(text)) {
+                dishes = ["蝦餃燒賣", "港式點心", "粵菜小炒"];
+                hook = "正宗中式酒樓／點心茶居，歎茶聚餐最穩陣";
+            } else if (/四川|川菜|川味|酸菜魚|麻辣|水煮|湘菜|重慶|烤魚/.test(nameLow)) {
                 photo = PFY_FOOD_PHOTOS.sichuan;
-                dishes = ["老壇酸菜魚", "水煮滑牛肉", "麻辣口水雞"];
-                hook = "麻香惹味極度送飯，愛辣一族必點推介";
-            } else if (/大排檔|小炒|小廚|煲仔飯|潮州|潮洲|滷水|打冷/.test(text)) {
+                dishes = ["酸菜魚", "水煮牛肉", "川味小菜"];
+                hook = "香辣惹味川湘菜館，極度下飯";
+            } else if (/大排檔|煲仔飯|潮州|潮洲|滷水|打冷/.test(nameLow)) {
                 photo = PFY_FOOD_PHOTOS.claypot;
-                dishes = ["臘味滑雞煲仔飯", "鑊氣小炒王", "椒鹽鮮魷"];
-                hook = "鑊氣十足嘅地道廣東小炒與煲仔飯，飯香四溢";
-            } else if (/上海|滬菜|小籠包|生煎|京川/.test(text)) {
+                dishes = ["鑊氣小炒", "煲仔飯", "潮式滷水"];
+                hook = "鑊氣十足嘅地道粵式／潮州風味";
+            } else if (/上海|滬菜|小籠包|生煎/.test(nameLow)) {
                 photo = PFY_FOOD_PHOTOS.dumpling;
-                dishes = ["爆汁鮮肉小籠包", "擔擔麵", "脆底生煎包"];
-                hook = "皮薄餡靚湯汁飽滿，經典滬式手工點心";
-            } else if (/火鍋|打邊爐|雞煲|羊腩煲|涮涮鍋|shabu|壽喜燒|hotpot|hot pot/.test(text)) {
+                dishes = ["鮮肉小籠包", "擔擔麵", "脆底生煎包"];
+                hook = "經典京川滬手工點心及麵食";
+            } else if (/火鍋|打邊爐|雞煲|羊腩煲|涮涮鍋|shabu|壽喜燒|hotpot|hot pot/.test(nameLow)) {
                 photo = PFY_FOOD_PHOTOS.hotpot;
-                dishes = ["手切鮮嫩肥牛", "爽彈手打丸滑", "招牌養生湯底"];
-                hook = "熱辣辣打邊爐最治癒，鮮切牛肉配秘製湯底";
-            } else if (/燒肉|焼肉|yakiniku|韓燒|bbq|串燒|燒烤|炭火/.test(text)) {
+                dishes = ["手切肥牛", "手打丸滑", "招牌湯底"];
+                hook = "熱辣辣火鍋打邊爐，約齊飯腳最治癒";
+            } else if (/燒肉|焼肉|yakiniku|韓燒|bbq|串燒|燒烤|炭火/.test(nameLow)) {
                 photo = PFY_FOOD_PHOTOS.yakiniku;
-                dishes = ["極上和牛腹肉", "厚切鹽燒牛舌", "炭火串燒"];
-                hook = "高溫炭烤鎖住肉汁，油脂甘香令人食指大動";
-            } else if (/拉麵|沾麵|ramen|tsukemen|烏冬|udon|蕎麥|soba/.test(text)) {
-                photo = /烏冬|udon/.test(text) ? PFY_FOOD_PHOTOS.ramen_rich : PFY_FOOD_PHOTOS.ramen;
-                dishes = ["濃湯豚骨拉麵", "流心溏心蛋", "炙燒厚切叉燒"];
-                hook = "慢火熬製濃郁湯底配掛湯拉麵，一試難忘";
-            } else if (/壽司|寿司|刺身|omakase|廚師發辦|sushi|sashimi|水產/.test(text)) {
+                dishes = ["炭烤牛肉", "厚切牛舌", "串燒拼盤"];
+                hook = "高溫炭烤肉香四溢，大口食肉最減壓";
+            } else if (/拉麵|沾麵|ramen|tsukemen|烏冬|udon|蕎麥|soba/.test(nameLow)) {
+                photo = /烏冬|udon/.test(nameLow) ? PFY_FOOD_PHOTOS.ramen_rich : PFY_FOOD_PHOTOS.ramen;
+                dishes = /烏冬|udon/.test(nameLow) ? ["讚岐烏冬", "天婦羅", "日式小食"] : ["豚骨拉麵", "溏心蛋", "炙燒叉燒"];
+                hook = "熱辣濃湯日式麵食專門店";
+            } else if (/壽司|寿司|刺身|omakase|廚師發辦|sushi|sashimi|水產/.test(nameLow)) {
                 photo = PFY_FOOD_PHOTOS.sushi;
-                dishes = ["時令鮮味刺身", "炙燒左口魚邊", "特選壽司盛合"];
-                hook = "嚴選新鮮魚生即點即握，鮮甜口感一流";
-            } else if (/日本|日式|丼|don|吉列|豚勝|豬扒|天婦羅|居酒屋|izakaya|燒鳥|鰻|和食|japanese/.test(text) || cuisine === '日本料理') {
+                dishes = ["時令刺身", "握壽司", "炙燒卷物"];
+                hook = "新鮮日式魚生壽司專門店";
+            } else if (/吉列|豚勝|豬扒專門|天婦羅|居酒屋|izakaya|燒鳥|鰻|丼|donburi/.test(nameLow)) {
                 photo = PFY_FOOD_PHOTOS.katsu_curry;
-                dishes = ["吉列厚切豚肉", "溫泉蛋和牛丼", "日式咖喱滑蛋飯"];
-                hook = "香脆吉列炸物配秘製日式醬汁，精緻滿足";
-            } else if (/米線|米綫|酸辣粉|螺螄粉|過橋/.test(text)) {
+                dishes = ["日式丼飯", "吉列炸物", "串燒小食"];
+                hook = "地道日本定食及居酒屋料理";
+            } else if (/米線|米綫|酸辣粉|螺螄粉|過橋/.test(nameLow)) {
                 photo = PFY_FOOD_PHOTOS.hk_mixian;
-                dishes = ["招牌酸辣米線", "腩肉墨魚丸", "香脆蒜香小食"];
-                hook = "爽滑米線配惹味湯底，一個人快食一樣好滿足";
-            } else if (/餃|鍋貼|dumpling/.test(text)) {
+                dishes = ["酸辣米線", "腩肉墨丸", "惹味小食"];
+                hook = "爽滑米線配濃郁湯底，快食一樣滿足";
+            } else if (/餃|鍋貼|dumpling/.test(nameLow)) {
                 photo = PFY_FOOD_PHOTOS.dumpling;
-                dishes = ["金黃脆底煎餃", "鮮肉韭菜水餃", "秘製酸辣湯"];
-                hook = "每日新鮮手包飽滿多汁，煎煮兩食各有風味";
-            } else if (/雲吞|車仔麵|牛腩|牛雜|魚蛋|竹昇麵|粉麵|麵家|麵館|粥|腸粉/.test(text) || cuisine === '米線/粉麵') {
+                dishes = ["脆底煎餃", "手工水餃", "酸辣湯"];
+                hook = "新鮮手包餃子專門店，皮薄餡靚";
+            } else if (/雲吞|車仔麵|牛腩|牛雜|魚蛋|竹昇麵|粥|腸粉/.test(nameLow)) {
                 photo = PFY_FOOD_PHOTOS.hk_wonton;
-                dishes = ["爽口鮮蝦雲吞麵", "柱侯清湯牛腩", "魚蛋河粉"];
-                hook = "鮮甜熬製湯底配爽滑粉麵，香港街坊必食日常";
-            } else if (/台灣|台式|滷肉|魯肉|牛肉麵|鹽酥雞|便當|taiwan/.test(text) || cuisine === '台灣菜/小食') {
+                dishes = ["鮮蝦雲吞麵", "清湯牛腩", "車仔麵"];
+                hook = "香港地道粉麵粥品，街坊日常必食";
+            } else if (/台灣|台式|台食|滷肉|魯肉|牛肉麵|鹽酥雞|便當|taiwan/.test(nameLow)) {
                 photo = PFY_FOOD_PHOTOS.taiwan_beef;
-                dishes = ["紅燒半筋半肉麵", "古早味滷肉飯", "酥脆鹽酥雞"];
-                hook = "濃郁台式紅燒湯頭配香酥小食，夠晒地道台味";
-            } else if (/泰國|泰式|泰菜|泰味|米泰|thai|冬蔭|金邊粉|bangkok/.test(text)) {
+                dishes = ["紅燒牛肉麵", "台式滷肉飯", "鹽酥雞"];
+                hook = "地道台灣風味麵飯及夜市小食";
+            } else if (/泰國|泰式|泰菜|泰味|米泰|thai|冬蔭|金邊粉|bangkok/.test(nameLow)) {
                 photo = PFY_FOOD_PHOTOS.thai;
-                dishes = ["泰式炒金邊粉", "冬蔭功大蝦湯", "香葉肉碎飯"];
-                hook = "酸辣醒胃泰式香料，配青檸花生香氣撲鼻";
-            } else if (/越南|越式|越菜|viet|pho|火車頭|越式法包|banh mi|saigon|大叻/.test(text)) {
+                dishes = ["炒金邊粉", "冬蔭功湯", "泰式咖喱"];
+                hook = "酸辣醒胃正宗泰國料理";
+            } else if (/越南|越式|越菜|viet|pho|火車頭|越式法包|banh mi|saigon|大叻/.test(nameLow)) {
                 photo = PFY_FOOD_PHOTOS.pho;
-                dishes = ["生熟牛肉火車頭", "香茅豬扒撈檬", "香脆越式春卷"];
-                hook = "清甜慢熬牛骨湯配爽滑河粉，清新不膩";
-            } else if (/韓國|韓式|韓菜|韓味|korean|seoul|首爾|釜山|韓式炸雞|kimchi|bibimbap/.test(text)) {
+                dishes = ["生熟牛肉河", "香茅豬扒撈檬", "越式春卷"];
+                hook = "清甜慢熬牛骨湯越南河粉專門店";
+            } else if (/韓國|韓式|韓菜|韓味|韓食|韓樂|韓珍|韓板|韓江|korean|seoul|首爾|釜山|kimchi|bibimbap/.test(nameLow)) {
                 photo = PFY_FOOD_PHOTOS.korean;
-                dishes = ["韓式甜辣炸雞", "熱石鍋拌飯", "泡菜五花肉鍋"];
-                hook = "外酥內嫩韓式炸雞配惹味泡菜，約朋友最啱";
-            } else if (/海南雞|星馬|新加坡|馬來|肉骨茶|喇沙|laksa/.test(text)) {
+                dishes = ["韓式炸雞", "石鍋拌飯", "泡菜豆腐鍋"];
+                hook = "人氣韓國料理，約朋友聚餐最啱";
+            } else if (/海南雞|星馬|新加坡|馬來|肉骨茶|喇沙|laksa/.test(nameLow)) {
                 photo = PFY_FOOD_PHOTOS.hainanese;
-                dishes = ["去骨海南雞油飯", "香濃鮮蝦喇沙", "秘製三色醬"];
-                hook = "嫩滑海南雞配香噴噴雞油飯，啖啖星馬風味";
-            } else if (/印度|咖喱|咖哩|curry|indian|印尼|halal|kebab/.test(text) || cuisine === '東南亞菜') {
+                dishes = ["海南雞飯", "鮮蝦喇沙", "肉骨茶"];
+                hook = "濃郁星馬南洋風味，雞油飯香氣十足";
+            } else if (/印度|咖喱|咖哩|curry|indian|halal|kebab/.test(nameLow)) {
                 photo = PFY_FOOD_PHOTOS.curry;
-                dishes = ["秘製牛油雞咖喱", "蒜蓉烤餅 Naan", "炭烤香料串燒"];
-                hook = "多重香料慢煮濃郁咖喱，蘸熱辣烤餅超開胃";
-            } else if (/漢堡|burger|快餐|炸雞|wings/.test(text)) {
+                dishes = ["香料咖喱", "蒜蓉烤餅 Naan", "炭烤串燒"];
+                hook = "多重香料慢煮正宗咖喱料理";
+            } else if (/漢堡|burger/.test(nameLow)) {
                 photo = PFY_FOOD_PHOTOS.burger;
-                dishes = ["手打安格斯漢堡", "芝士脆薯條", "酥脆單骨雞翼"];
-                hook = "多汁厚切牛肉配鬆軟牛油包，啖啖邪惡滿足";
-            } else if (/薄餅|披薩|pizza/.test(text)) {
+                dishes = ["手打牛肉漢堡", "香脆薯條", "特調奶昔"];
+                hook = "多汁美式漢堡專門店";
+            } else if (/薄餅|披薩|pizza/.test(nameLow)) {
                 photo = PFY_FOOD_PHOTOS.pizza;
-                dishes = ["瑪格麗特窯烤薄餅", "巴馬火腿薄餅", "意式炸魷魚"];
-                hook = "餅底香脆帶微焦香氣，拉絲芝士令人停唔到口";
-            } else if (/意粉|pasta|意大利|意式|trattoria/.test(text)) {
+                dishes = ["窯烤薄餅", "意式小食", "手工意粉"];
+                hook = "香脆薄餅專門店，多人分享最開心";
+            } else if (/意粉|pasta|意大利|意式|trattoria/.test(nameLow)) {
                 photo = PFY_FOOD_PHOTOS.pasta;
-                dishes = ["傳統卡邦尼意粉", "慢煮肉醬寬條麵", "蒜蓉香草包"];
-                hook = "濃郁掛汁意式手工麵食，口感彈牙有層次";
-            } else if (/扒房|牛扒|steak|grill|bistro|法式|法國|french|西班牙|tapas|生蠔|oyster/.test(text)) {
+                dishes = ["意式手工麵", "卡邦尼意粉", "餐前香蒜包"];
+                hook = "意式麵食及輕西餐料理";
+            } else if (/扒房|牛扒|steak|grill|oyster|生蠔/.test(nameLow)) {
                 photo = PFY_FOOD_PHOTOS.steak;
-                dishes = ["炭燒肉眼牛扒", "黑松露薯條", "法式洋蔥湯"];
-                hook = "外焦內嫩高質扒房風味，拍拖約會或慶祝首選";
-            } else if (/cafe|café|coffee|咖啡|brunch|bagel|bakehouse|roastery|全日早餐/.test(text) || cuisine === '西餐/Cafe') {
-                photo = /brunch|bagel|全日早餐|toast/.test(text) ? PFY_FOOD_PHOTOS.hk_brunch : PFY_FOOD_PHOTOS.cafe;
-                dishes = ["All Day Breakfast", "精品拉花拿鐵", "牛油果酸種吐司"];
-                hook = "寫意慢活 Cafe 氛圍，歎杯手沖咖啡配精緻輕食";
-            } else if (cuisine === '火鍋/燒肉') {
-                photo = PFY_FOOD_PHOTOS.yakiniku;
-                dishes = ["炭烤極上牛肉", "手切肥牛", "秘製惹味蘸醬"];
-                hook = "大口食肉最減壓，無論一人燒肉定朋友聚會都啱";
-            } else if (cuisine === '中菜/點心') {
-                photo = PFY_FOOD_PHOTOS.dimsum;
-                dishes = ["招牌港式點心", "鑊氣粵菜小炒", "老火靚湯"];
-                hook = "經典中式美饌，屋企人或朋友聚餐最穩陣";
-            } else {
-                // 港式茶記/冰室：按店名雜湊交錯顯示兩款港式經典圖，避免連抽重複同一張圖
+                dishes = ["炭燒牛扒", "黑松露薯條", "是日餐湯"];
+                hook = "高質西式扒房，拍拖約會或慶祝首選";
+            } else if (/cafe|café|coffee|咖啡|brunch|bagel|roastery|全日早餐/.test(nameLow)) {
+                photo = /brunch|bagel|全日早餐|toast/.test(nameLow) ? PFY_FOOD_PHOTOS.hk_brunch : PFY_FOOD_PHOTOS.cafe;
+                dishes = ["精品咖啡", "All Day Breakfast", "輕食多士"];
+                hook = "寫意慢活 Cafe，歎咖啡配輕食最舒服";
+            } else if (/茶餐廳|冰室|冰廳|茶記/.test(nameLow)) {
                 const hash = name.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
                 photo = (hash % 2 === 0) ? PFY_FOOD_PHOTOS.hk_cct_egg : PFY_FOOD_PHOTOS.hk_brunch;
-                dishes = (hash % 2 === 0)
-                    ? ["滑蛋叉燒飯", "沙嗲牛肉麵", "絲襪奶茶"]
-                    : ["厚炒蛋多士", "冰火菠蘿油", "凍檸茶"];
-                hook = "香港人最愛茶餐廳滋味，抵食快捷零失手";
+                dishes = ["常餐／炒蛋多士", "碟頭飯", "港式奶茶／檸茶"];
+                hook = "地道港式茶餐廳／冰室，快捷飽肚零失手";
+            } else {
+                // 4. 第三層：店名未明示具體菜式 ➔ 僅按真實菜系配圖，絕不胡亂虛構招牌菜名！
+                badgeLabel = "餐廳簡介";
+                dishes = [];
+                hook = `位於 ${station}（${mall}）的 ${cuisine} 食店，點擊下方「OpenRice 睇相」即可查看此店真實餐牌及食客實拍。`;
+                if (cuisine === '日本料理') photo = PFY_FOOD_PHOTOS.katsu_curry;
+                else if (cuisine === '火鍋/燒肉') photo = PFY_FOOD_PHOTOS.yakiniku;
+                else if (cuisine === '中菜/點心') photo = PFY_FOOD_PHOTOS.dimsum;
+                else if (cuisine === '米線/粉麵') photo = PFY_FOOD_PHOTOS.hk_wonton;
+                else if (cuisine === '台灣菜/小食') photo = PFY_FOOD_PHOTOS.taiwan_beef;
+                else if (cuisine === '東南亞菜') photo = PFY_FOOD_PHOTOS.thai;
+                else if (cuisine === '西餐/Cafe') photo = PFY_FOOD_PHOTOS.pasta;
+                else photo = PFY_FOOD_PHOTOS.hk_brunch;
             }
 
-            if (Array.isArray(r.signatureDishes) && r.signatureDishes.length > 0) {
-                dishes = r.signatureDishes.slice(0, 4);
+            if (explicitDishes) {
+                dishes = explicitDishes;
+                badgeLabel = "招牌必點推介";
             }
 
             return {
                 photo: exactPhoto || photo,
                 dishes,
+                badgeLabel,
                 hook,
                 isExactPhoto: Boolean(exactPhoto)
             };
@@ -2713,14 +2729,14 @@
                 if (/山見/.test(n)) return 220;
                 return 260;
             }
-            // 快餐 / 麵包店 / 滷肉飯 / 小食
-            if (/麥當勞|kfc|大家樂|大快活|美心mx|薩莉亞|吉野家|松屋|bakehouse|合益泰|滷肉飯/i.test(combined)) return 55;
+            // 快餐 / 連鎖咖啡 / 滷肉飯 / 小食
+            if (/麥當勞|mcdonald|kfc|肯德基|大家樂|大快活|美心mx|薩莉亞|吉野家|sukiya|松屋|mos burger|jollibee|subway|pret|星巴克|starbucks|pacific coffee|bakehouse|合益泰|滷肉飯/i.test(combined)) return 55;
             // 米線 / 粉麵 / 車仔麵
             if (c === '米線/粉麵' || /米線|車仔麵|雲吞麵|麵家|粉麵|牛腩/i.test(combined)) return 60;
             // 港式茶記 / 冰室
             if (c === '港式茶記/冰室' || /冰廳|冰室|茶餐廳|茶記|牛奶公司/i.test(combined)) return 65;
             // 日本料理
-            if (c === '日本料理' || /壽司|拉麵|居酒屋|刺身|日本/i.test(combined)) {
+            if (c === '日本料理' || /壽司|拉麵|居酒屋|刺身|日本|日式/i.test(combined)) {
                 if (/壽司郎|元氣|爭鮮/.test(n)) return 120;
                 if (/拉麵|烏冬|丼/.test(n)) return 100;
                 return 180;
@@ -2731,9 +2747,9 @@
                 return 110;
             }
             // 西餐 / Cafe
-            if (c === '西餐/Cafe' || /cafe|coffee|bistro|eatery|西餐|意粉|delice|homeland|peko/i.test(combined)) {
+            if (c === '西餐/Cafe' || /cafe|café|coffee|咖啡|bistro|eatery|西餐|意粉|delice|homeland|peko/i.test(combined)) {
                 if (/delice|homeland|peko|bistro/i.test(n)) return 175;
-                return 125;
+                return 120;
             }
             // 中菜 / 點心 / 大排檔 / 燒臘
             if (c === '中菜/點心' || /大排檔|點心|燒鵝|煲仔飯|皇朝|酒樓|中菜/i.test(combined)) {
@@ -2742,7 +2758,7 @@
                 return 95;
             }
             // 東南亞菜
-            if (c === '東南亞菜' || /泰|越|星洲|海南雞|叻沙|米泰/i.test(combined)) return 120;
+            if (c === '東南亞菜' || /泰國|泰式|越南|越式|韓國|韓式|星洲|海南雞|叻沙|喇沙|米泰/i.test(combined)) return 120;
             return 95;
         }
 
@@ -4198,15 +4214,17 @@
                                             </div>
                                         </div>
 
-                                        <!-- 招牌特色推介食物 -->
+                                        <!-- 招牌特色推介／餐廳簡介（只於已核實品牌或明確專門店顯示特色菜，絕不虛構菜名） -->
                                         <div class="rounded-xl border border-gray-800 px-3 py-2.5 space-y-1.5" style="background-color: var(--pfy-surface);">
                                             <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                                                <span class="text-[10px] font-bold tracking-[0.08em] shrink-0" style="color: var(--pfy-accent);">特色必點推介</span>
+                                                <span class="text-[10px] font-bold tracking-[0.08em] shrink-0" style="color: var(--pfy-accent);">${showcase.badgeLabel || '餐廳簡介'}</span>
                                                 <span class="text-[11px] text-gray-400 leading-snug">${showcase.hook}</span>
                                             </div>
-                                            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-                                                ${showcase.dishes.map(d => `<span class="px-2.5 py-0.5 rounded-full border border-gray-800 text-[11px] font-semibold text-white" style="background-color: var(--pfy-surface-muted);">${d}</span>`).join('')}
-                                            </div>
+                                            ${showcase.dishes && showcase.dishes.length > 0 ? `
+                                                <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                                                    ${showcase.dishes.map(d => `<span class="px-2.5 py-0.5 rounded-full border border-gray-800 text-[11px] font-semibold text-white" style="background-color: var(--pfy-surface-muted);">${d}</span>`).join('')}
+                                                </div>
+                                            ` : ''}
                                         </div>
 
                                         <!-- 地址與電話（純單色 SVG 圖示，自動隱藏「待核實」） -->
@@ -5384,10 +5402,12 @@
                                     <div class="sm:col-span-8 space-y-1.5 flex flex-col justify-center">
                                         <div onclick="jumpToDirectoryRestaurant('${escW(winner.name)}', '${escW(winner.station)}')" class="text-lg font-black text-white hover:text-pink-400 cursor-pointer leading-tight">${winner.name}</div>
                                         <div class="flex flex-wrap items-center gap-1">${renderPriceAndOccasionBadgesHTML(winner, false)}</div>
-                                        <div class="flex flex-wrap items-center gap-1 pt-0.5">
-                                            <span class="text-[10px] font-bold mr-0.5" style="color: var(--pfy-accent);">特色必點：</span>
-                                            ${showcase.dishes.map(d => `<span class="px-2 py-0.5 rounded-full border border-gray-800 text-[10px] font-semibold text-white" style="background-color: var(--pfy-surface-muted);">${d}</span>`).join('')}
-                                        </div>
+                                        ${showcase.dishes && showcase.dishes.length > 0 ? `
+                                            <div class="flex flex-wrap items-center gap-1 pt-0.5">
+                                                <span class="text-[10px] font-bold mr-0.5" style="color: var(--pfy-accent);">${showcase.badgeLabel || '特色必點'}：</span>
+                                                ${showcase.dishes.map(d => `<span class="px-2 py-0.5 rounded-full border border-gray-800 text-[10px] font-semibold text-white" style="background-color: var(--pfy-surface-muted);">${d}</span>`).join('')}
+                                            </div>
+                                        ` : `<div class="text-[11px] text-gray-400">${showcase.hook}</div>`}
                                         <div class="text-xs text-gray-300">📍 ${winner.address}${hasPhone ? ' | 📞 ' + winner.phone : ''}</div>
                                     </div>
                                 </div>
@@ -6049,10 +6069,12 @@
                                             ${renderPriceAndOccasionBadgesHTML(winner, false)}
                                         </div>
                                         <div class="rounded-lg border border-gray-800 px-2.5 py-2 space-y-1" style="background-color: var(--pfy-surface);">
-                                            <div class="text-[10px] font-bold" style="color: var(--pfy-accent);">特色必點推介</div>
-                                            <div class="flex flex-wrap items-center gap-1">
-                                                ${showcase.dishes.map(d => `<span class="px-2 py-0.5 rounded-full border border-gray-800 text-[10px] font-semibold text-white" style="background-color: var(--pfy-surface-muted);">${d}</span>`).join('')}
-                                            </div>
+                                            <div class="text-[10px] font-bold" style="color: var(--pfy-accent);">${showcase.badgeLabel || '餐廳簡介'}</div>
+                                            ${showcase.dishes && showcase.dishes.length > 0 ? `
+                                                <div class="flex flex-wrap items-center gap-1">
+                                                    ${showcase.dishes.map(d => `<span class="px-2 py-0.5 rounded-full border border-gray-800 text-[10px] font-semibold text-white" style="background-color: var(--pfy-surface-muted);">${d}</span>`).join('')}
+                                                </div>
+                                            ` : `<div class="text-[11px] text-gray-400 leading-snug">${showcase.hook}</div>`}
                                         </div>
                                         <div class="text-xs text-gray-300 space-y-0.5">
                                             <div>🏬 商場/街區：${winner.mall}</div>
@@ -8026,16 +8048,27 @@ function doPost(e) {
             });
         }
 
+        function isExcludedNonMealPremise(name, rawCuisine) {
+            const combined = `${name || ''} ${rawCuisine || ''}`.toLowerCase();
+            if (/starbucks|星巴克|pacific coffee|太平洋咖啡|瑞幸咖啡|luckin coffee|flash coffee/.test(combined)) return true;
+            if (/吃茶三千|天仁茗茶|貢茶|喜茶|奈雪|蜜雪冰城|茶百道|賞茶|迷客夏|\bmilksha\b|歇腳亭|sharetea|老虎堂|珍煮丹|一芳|鹿角巷|茶湯會|清玉|comebuy|飲品\/手搖|飲品\/台式|飲品\/果汁|涼茶|恭和堂|鴻福堂|海天堂|許留山|湯水\/健康食品/.test(combined)) return true;
+            if (/美心西餅|東海堂|聖安娜|奇華|山崎麵包|a-1 bakery|a1 bakery|大班麵包|榮華餅家|chateraise|奇趣餅家|洪瑞珍|nina patisserie|麵包\/西餅|餅店\/甜品|傳統餅店|甜品\/麵包/.test(combined)) return true;
+            if (/haagen dazs|häagen-dazs|godiva|lady m|mrs\. fields|零食物語|松記糖水|滿記甜品|發記甜品|仁信傳統甜品|贊和豆品|甜品\/糖水|甜品\/雪糕|甜品\/朱古力|甜品\/蛋糕|甜品\/豆花|雪糕\/小食|港式\/甜品/.test(combined)) return true;
+            return false;
+        }
+
         function inferCuisineV4(name, rawCuisine) {
             if (rawCuisine && allCuisines.includes(rawCuisine)) return rawCuisine;
-            const text = (name + ' ' + (rawCuisine || '')).toLowerCase();
-            if (text.includes('米線') || text.includes('麵') || text.includes('粉') || text.includes('河') || text.includes('餃')) return '米線/粉麵';
-            if (text.includes('壽司') || text.includes('日本') || text.includes('拉麵') || text.includes('刺身') || text.includes('丼') || text.includes('居酒屋')) return '日本料理';
-            if (text.includes('台') || text.includes('滷肉') || text.includes('茶木') || text.includes('牛肉麵')) return '台灣菜/小食';
-            if (text.includes('火鍋') || text.includes('燒肉') || text.includes('雞煲') || text.includes('烤魚') || text.includes('鍋') || text.includes('yakiniku')) return '火鍋/燒肉';
-            if (text.includes('點心') || text.includes('燒鵝') || text.includes('大排檔') || text.includes('酒樓') || text.includes('中菜') || text.includes('小炒')) return '中菜/點心';
-            if (text.includes('泰') || text.includes('越') || text.includes('星馬') || text.includes('海南雞') || text.includes('肉骨茶')) return '東南亞菜';
-            if (text.includes('cafe') || text.includes('coffee') || text.includes('西餐') || text.includes('麥當勞') || text.includes('意粉') || text.includes('burger')) return '西餐/Cafe';
+            const rawC = String(rawCuisine || '').toLowerCase();
+            const text = `${name || ''} ${rawCuisine || ''}`.toLowerCase();
+            if (/sukiya|すき家|吉野家|yoshinoya|松屋/.test(text)) return '日本料理';
+            if (/火鍋|打邊爐|雞煲|烤魚|羊腩煲|涮涮鍋|shabu|壽喜燒|hotpot|燒肉|焼肉|yakiniku|韓燒|韓國菜\/燒|燒烤|牛角|牛大人|牛繁|溫野菜|海底撈/.test(text)) return '火鍋/燒肉';
+            if (/日本|日式|壽司|刺身|拉麵|烏冬|蕎麥|居酒屋|天婦羅|吉列|丼|鰻|博多|屋台|杉玉|加賀|野郎|壽司郎|元氣|爭鮮|千両|丸龜|一蘭|豚王|一幻|sushi|ramen|udon|izakaya/.test(text)) return '日本料理';
+            if (/台灣|台式|台食|台沐|灶咖|滷肉|魯肉|牛肉麵|鹽酥雞|茶木|春水堂|阿元來了|台蔡|段純貞|kiki麵|taiwan/.test(text)) return '台灣菜/小食';
+            if (/泰國|泰式|泰菜|越南|越式|越菜|星馬|新加坡|馬來西亞|印尼|印度|韓國|韓式|韓菜|韓食|韓樂|韓珍|韓板|韓江|東南亞|海南雞|肉骨茶|冬蔭|金邊粉|河粉|火車頭|喇沙|叻沙|咖喱|咖哩|thai|viet|pho|laksa|korean|indian|curry/.test(text)) return '東南亞菜';
+            if (/米線|米綫|粉麵|雲吞|車仔麵|牛腩|牛雜|魚蛋|竹昇麵|麵家|麵館|粥|腸粉|餃|鍋貼|酸辣粉|譚仔|南記|永年|麥奀|麥文記|noodle|wonton|dumpling/.test(text) && !text.includes('翡翠拉麵小籠包')) return '米線/粉麵';
+            if (/中菜|粵菜|潮州|潮洲|滷水|客家|順德|上海|滬菜|京川|四川|川菜|酸菜魚|點心|飲茶|茶居|茶樓|酒家|酒樓|海鮮|燒鵝|燒臘|燒味|叉燒|煲仔飯|大排檔|小炒|小廚|素食|添好運|一點心|利苑|翠園|稻香|楚撚記|太興/.test(text) && !/西式|西餐|cafe|咖啡|自助餐/.test(rawC)) return '中菜/點心';
+            if (/西餐|西式|快餐\/西式|咖啡|星巴克|starbucks|pacific coffee|cafe|café|coffee|bistro|扒房|牛扒|steak|grill|意粉|pasta|薄餅|披薩|pizza|漢堡|burger|意大利|意式|法國|法式|西班牙|多國菜|自助餐|酒店餐廳|麥當勞|mcdonald|肯德基|kfc|薩莉亞|必勝客|mos burger|jollibee|shake shack|five guys|pici|bakehouse|outback/.test(text)) return '西餐/Cafe';
             return '港式茶記/冰室';
         }
 
@@ -8099,6 +8132,9 @@ function doPost(e) {
                 if (parts[4]) rawDist = parseInt(parts[4].replace(/[^\d]/g, ''), 10) || 250;
                 if (parts[5] && !rawPromo) rawPromo = parts[5].replace(/^🎟️\s*/, '').trim();
             }
+
+            // 過濾非正餐店舖（連鎖外帶咖啡、手搖飲品、麵包西餅、純糖水雪糕等），除非明確標註為合作著數商戶
+            if (!rawPromo && isExcludedNonMealPremise(rawName, rawCuisine)) return null;
 
             if (!rawMall || rawMall.length > 22 || (rawMall.includes('號') && rawMall.length > 12)) {
                 rawMall = `${rawStation}核心商圈`;
@@ -8658,21 +8694,24 @@ function doPost(e) {
 
             cloudList.forEach(parsed => {
                 if (!parsed || !parsed.name || !parsed.station) return;
-                const key = `${parsed.station}__${String(parsed.name).trim().toLowerCase()}`;
+                if (!parsed.promoBadge && isExcludedNonMealPremise(parsed.name, parsed.cuisine)) return;
+                const cleanCuisine = inferCuisineV4(parsed.name, parsed.cuisine);
+                const normalizedItem = { ...parsed, cuisine: cleanCuisine };
+                const key = `${normalizedItem.station}__${String(normalizedItem.name).trim().toLowerCase()}`;
                 const existIdx = builtinIndexMap.get(key);
                 if (existIdx !== undefined && !matchedBuiltinIndices.has(existIdx)) {
                     matchedBuiltinIndices.add(existIdx);
                     const prev = restaurantsDB[existIdx];
                     restaurantsDB[existIdx] = {
                         ...prev,
-                        ...parsed,
-                        phone: parsed.phone || prev.phone || '',
-                        promoBadge: parsed.promoBadge || prev.promoBadge || '',
+                        ...normalizedItem,
+                        phone: normalizedItem.phone || prev.phone || '',
+                        promoBadge: normalizedItem.promoBadge || prev.promoBadge || '',
                         _isCloudSynced: true
                     };
                 } else if (!seenCloudAddedKeys.has(key)) {
                     seenCloudAddedKeys.add(key);
-                    toUnshift.push({ ...parsed, _isCloudAdded: true, _isCloudSynced: true });
+                    toUnshift.push({ ...normalizedItem, _isCloudAdded: true, _isCloudSynced: true });
                 }
             });
 
