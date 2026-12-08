@@ -40,6 +40,7 @@ ALL_CUISINES = [
     "火鍋/燒肉",
     "中菜/點心",
     "東南亞菜",
+    "特色食肆",
 ]
 
 OCCASION_LIST = ["一人快食", "拍拖約會", "朋友吹水", "家庭聚餐"]
@@ -93,14 +94,19 @@ CAPPED_CHAINS = [
 
 EXCLUDE_KEYWORDS = [
     "starbucks", "星巴克", "pacific coffee", "太平洋咖啡", "瑞幸咖啡", "luckin coffee",
-    "flash coffee", "吃茶三千", "天仁茗茶", "貢茶", "喜茶", "奈雪", "蜜雪冰城", "茶百道",
-    "賞茶", "迷客夏", "老虎堂", "珍煮丹", "一芳", "鹿角巷", "手搖", "涼茶", "恭和堂",
+    "庫迪咖啡", "cotti coffee", "flash coffee",
+    "霸王茶姬", "茶大椰", "吃茶三千", "天仁茗茶", "貢茶", "喜茶", "奈雪", "蜜雪冰城", "茶百道",
+    "賞茶", "迷客夏", "歇腳亭", "老虎堂", "珍煮丹", "一芳", "鹿角巷", "林香檸", "茶救星球", "檸季",
+    "古茗", "滬上阿姨", "書亦燒仙草", "coco都可", "丸茶手作", "春陽茶事", "茶理史", "木衛二",
+    "不要對我尖叫", "茶話弄", "茉酸奶", "koi the", "koi thé", "黑瀧堂",
+    "手搖", "手打檸檬", "珍珠奶茶", "鮮果茶", "水果茶", "茶飲", "涼茶", "恭和堂", "仁和堂", "龜苓膏",
     "鴻福堂", "海天堂", "許留山", "果汁", "茶湯會", "清玉", "sharetea", "comebuy",
     "the matcha tokyo", "tea wg",
     "美心西餅", "東海堂", "聖安娜", "奇華", "山崎麵包", "a-1 bakery", "a1 bakery",
-    "大班麵包", "榮華餅家", "chateraise", "曲奇", "餅店", "西餅", "餅家", "蛋糕專門店",
+    "大班麵包", "榮華餅家", "chateraise", "蛋撻王", "曲奇", "餅店", "西餅", "餅家", "蛋糕專門店",
     "haagen dazs", "häagen-dazs", "雪糕", "godiva", "mrs. fields", "零食物語",
-    "甜品", "糖水", "lady m", "龍糖坊", "雞蛋糕", "仙草", "芋圓", "冰點", "凍圓",
+    "甜品", "糖水", "豆花", "大糖", "呂宋芒", "聰嫂", "松記糖水", "滿記甜品", "發記甜品",
+    "lady m", "龍糖坊", "雞蛋糕", "仙草", "芋圓", "冰點", "凍圓",
     "7-eleven", "7-11", "circle k", "ok便利店", "惠康", "wellcome", "百佳", "parknshop",
     "city'super", "一田超市", "aeon style", "don don donki",
     "醫院", "hospital", "員工餐廳", "職員餐廳", "員工飯堂", "學生飯堂", "staff canteen",
@@ -271,6 +277,11 @@ def should_exclude_premise(name, tc_raw, en_raw, addr_tc, lic_code):
     if "船號" in combined or "渡輪碼頭" in combined:
         return True
 
+    if "鮮芋仙" in combined and not re.search(r"(麵|飯|鍋|食)", name):
+        return True
+    if "振興肉丸" in combined and not re.search(r"(麵|粉|餐|食)", name):
+        return True
+
     is_bakehouse = "bakehouse" in combined
     for kw in EXCLUDE_KEYWORDS:
         if kw in combined:
@@ -373,105 +384,124 @@ def classify_cuisine_price_occasions(name, tc_raw, en_raw, lic_type_tc, raw_cuis
         if re.search(r"(sukiya|すき家|食其家|吉野家|yoshinoya|松屋|matsuya)", t):
             cui = "日本料理"
         elif re.search(
-            r"(火鍋|打邊爐|雞煲|烤魚|羊腩煲|涮涮鍋|しゃぶ|shabu|sukiyaki|壽喜燒|hotpot|hot pot|"
+            r"(火鍋|火煱|打邊爐|雞煲|烤魚|羊腩煲|涮涮鍋|しゃぶ|shabu|sukiyaki|壽喜燒|麻辣燙|hotpot|hot pot|"
             r"燒肉|焼肉|yakiniku|韓燒|韓國菜/燒|korean bbq|bbq|barbecue|串燒|串屋|燒烤|skewer|烤肉|炭火|"
-            r"牛角|牛大人|牛氣|牛陣|牛繁|但馬屋|溫野菜|海底撈|湊湊|滾得棧|大滾友|炑八|新麻蒲|燒烤堂)", t,
+            r"牛角|牛大人|牛氣|牛陣|牛繁|但馬屋|溫野菜|海底撈|湊湊|滾得棧|大滾友|炑八|新麻蒲|燒烤堂|"
+            r"心燒|醉燒|夜燒|好燒式|喜膳燒|御將燒|歡樂今燒)", t,
         ):
             cui = "火鍋/燒肉"
         elif re.search(
-            r"(日本|日式|壽司|寿司|刺身|拉麵|沾麵|烏冬|蕎麥麵|居酒屋|燒鳥|串揚|天婦羅|吉列|豚勝|豬扒專門|"
-            r"丼|鰻|廚師發辦|鐵板燒|和食|割烹|水產|築地|北海道|東京|大阪|京都|九州|沖繩|銀座|博多|屋台|杉玉|加賀|野郎|一汁一菜|醍醐|"
+            r"(日本|日式|壽司|寿司|刺身|拉麵|沾麵|麵屋|麺屋|麵匠|麺匠|一生懸麵|烏冬|蕎麥麵|蕎麥|居酒屋|燒鳥|焼鳥|串揚|天婦羅|吉列|豚勝|豬扒專門|"
+            r"丼|鰻|廚師發辦|鐵板燒|鉄板燒|和食|和風|瀛|割烹|水產|築地|北海道|東京|大阪|京都|九州|沖繩|銀座|博多|札幌|關西|神戶|橫濱|上野|八幡|濱松|屋台|"
+            r"杉玉|加賀|野郎|一汁一菜|醍醐|丸京|豚豚|武士|千之壽|渡邊|山本屋|京林屋|天下茶屋|紅葉茶屋|八天堂茶屋|三葉屋|南蠻亭|牛舌專門|胡椒廚房|pepper lunch|放題料理|"
             r"sushi|sashimi|ramen|tsukemen|udon|soba|izakaya|yakitori|kushikatsu|tempura|tonkatsu|donburi|"
             r"omakase|teppanyaki|japanese|kappo|kaiseki|shokunin|ukiyo|sake|katsu|gyudon|"
-            r"鳥貴族|壽司郎|元氣|千両|丸龜|味千|一蘭|金色不如帰|大戶屋|和民|豚王|一幻)", t,
+            r"鳥貴族|壽司郎|元氣|千両|丸龜|味千|一蘭|金色不如帰|大戶屋|和民|豚王|一幻|藏壽司)", t,
         ):
             cui = "日本料理"
         elif re.search(
-            r"(台灣|台式|台味|台食|台沐|灶咖|滷肉|魯肉|牛肉麵|鹽酥雞|便當|池上|度小月|春水堂|茶木|阿元來了|山見|台蔡|那個|kiki麵|"
+            r"(台灣|台式|台味|台食|台沐|灶咖|滷肉|魯肉|牛肉麵|鹽酥雞|便當|池上|度小月|春水堂|茶木|阿元來了|山見|台蔡|那個|kiki麵|段純貞|八方雲集|"
             r"九份|十分|基隆|士林|逢甲|台北|台南|高雄|肉燥|蚵仔|蛋餅|雞排|蔥抓餅|手抓餅|車輪餅|"
             r"taiwan|taiwanese|lurou|formosa)", t,
         ):
             cui = "台灣菜/小食"
         elif re.search(
-            r"(泰國|泰式|泰菜|泰味|越南|越式|越菜|星馬|新加坡|馬來西亞|娘惹|印尼|巴厘|印度|尼泊爾|"
+            r"(泰國|泰式|泰菜|泰味|泰迷你|越南|越式|越菜|越味|星馬|星洲|新加坡|馬來西亞|南洋|娘惹|印尼|巴厘|印度|尼泊爾|"
             r"韓國|韓式|韓菜|韓味|韓食|韓樂|韓珍|韓板|韓江|韓雅|首爾|釜山|東大門|東南亞|"
-            r"海南雞|雞飯|肉骨茶|冬蔭功|金邊粉|河粉|火車頭|喇沙|咖喱|咖哩|沙嗲|香葉|"
+            r"海南雞|雞飯|肉骨茶|冬蔭功|冬蔭|金邊粉|河粉|火車頭|喇沙|叻沙|咖喱|咖哩|沙嗲|香葉|"
             r"thai|viet|pho|banh mi|laksa|hainanese|bak kut teh|malay|singapore|indonesian|indian|curry|"
             r"nepalese|halal|kebab|turkish|middle east|korean|seoul|kimchi|bibimbap|bingo & cook|"
             r"bangkok|saigon|hanoi|bali|大叻|米泰|亞參|金寶)", t,
         ):
             cui = "東南亞菜"
         elif re.search(
-            r"(米線|米綫|粉麵|雲吞|餛飩|竹昇麵|車仔麵|牛腩|牛雜|魚蛋|魚旦|牛肉粉|過橋|酸辣粉|螺螄粉|刀削麵|擔擔麵|撈麵|"
-            r"麵家|麵館|麵店|麵食|麵皇|麵坊|狗仔粉|粥|腸粉|餃|鍋貼|生煎|河粉專門|"
-            r"mixian|noodle|wonton|dumpling|congee|譚仔|南記|永年|麥奀|麥文記|靠得住|魚米|雲桂香|五谷漁粉|和府撈麵)", t,
+            r"(米線|米綫|粉麵|雲吞|餛飩|竹昇麵|車仔麵|牛腩|湯腩|清湯腩|牛雜|魚蛋|魚旦|魚丸|牛丸大王|墨魚丸|"
+            r"牛肉粉|羊肉粉|雞肉粉|肉粉|過橋|酸辣粉|螺螄粉|刀削麵|擔擔麵|撈麵|拌麵|"
+            r"小麵|自家麵|尚麵|樂麵|家麵|麵家|麵館|麵店|麵食|麵皇|麵坊|麵瑝|狗仔粉|粥|腸粉|餃|鍋貼|生煎|河粉專門|"
+            r"mixian|noodle|wonton|dumpling|congee|譚仔|南記|永年|麥奀|麥文記|靠得住|魚米|雲桂香|五谷漁粉|和府撈麵|袁記雲餃|文輝|維記|遇見小麵)", t,
         ) and "翡翠拉麵小籠包" not in t:
             cui = "米線/粉麵"
         elif (has_chinese_chars(name) or raw_cuisine_hint) and re.search(
-            r"(中菜|粵菜|潮州|潮洲|滷水|鹵水|客家|順德|上海|滬|京川|四川|川菜|川味|湖南|湘|蜀|渝|酸菜魚|水煮魚|東北|北京|"
-            r"點心|飲茶|茶居|茶樓|酒家|酒樓|海鮮|燒鵝|燒臘|燒味|叉燒|油雞|乳鴿|煲仔飯|大排檔|小炒|小廚|小菜|私房菜|"
-            r"飯店|菜館|餐館|土菜|農耕記|素食|齋|軒|閣|樓|宴|皇宮|漁港|漁村|"
-            r"添好運|一點心|利苑|翠園|稻香|美心皇宮|海港|莆田|上海姥姥|翡翠拉麵小籠包|十二味|太興|楚撚記|福臨門)", f"{name} {raw_cuisine_hint}",
+            r"(中菜|粵菜|潮州|潮洲|潮汕|滷水|鹵水|滷味|鹵味|客家|順德|上海|滬|京川|四川|川菜|川味|川辣|川婆婆|川滿居|川之源|川魂|川亭|川粵|川聚|"
+            r"湖南|湘|蜀|渝|酸菜魚|水煮魚|東北|北京|雲南小館|云南小館|"
+            r"點心|飲茶|茶居|茶樓|酒家|酒樓|海鮮|河鮮|辣蟹|避風塘|燒鵝|燒臘|燒味|燒豬|叉燒|油雞|乳鴿|豬肚雞|煲仔飯|湯飯|魚湯|靚雞|"
+            r"大排檔|小炒|小廚|小菜|私房菜|小館|會館|公館|飯店|菜館|餐館|土菜|農耕記|素食|齋|茶點|包點|點居|鼎點|喜點|"
+            r"軒|閣|樓|宴|皇宮|皇朝|漁港|漁村|翠苑|雅苑|龍園|香園|家菜|豆漿大王|湯加|"
+            r"添好運|一點心|利苑|翠園|稻香|美心皇宮|海港|莆田|上海姥姥|翡翠拉麵小籠包|十二味|太興|楚撚記|福臨門|銷晶館|鋿晶館)", f"{name} {raw_cuisine_hint}",
         ) and not re.search(r"(西式|西餐|cafe|咖啡|自助餐)", raw_cuisine_hint, re.I):
             cui = "中菜/點心"
         elif re.search(
-            r"(西餐|西式|快餐/西式|扒房|意粉|卡邦尼|薄餅|披薩|漢堡|咖啡|星巴克|starbucks|pacific coffee|"
-            r"法國|法式|意大利|意式|西班牙|墨西哥|德國|英國|美式|歐陸|多國菜|自助餐|酒店餐廳|全日早餐|生蠔|"
+            r"(西餐|西式|快餐/西式|扒房|牛扒|石燒牛扒|意粉|卡邦尼|薄餅|披薩|漢堡|咖啡|星巴克|starbucks|pacific coffee|"
+            r"法國|法式|意大利|意式|西班牙|墨西哥|德國|英國|美式|歐陸|多國菜|自助餐|酒店餐廳|全日早餐|生蠔|意蠔|蠔屋|酒館|餐酒|"
             r"cafe|café|coffee|bistro|brasserie|trattoria|osteria|ristorante|pizzeria|steak|grill|chophouse|"
             r"pizza|pasta|burger|sandwich|panini|bagel|italian|french|spanish|tapas|mexican|taco|burrito|poke|"
             r"western|kitchen|lounge|diner|deli|roastery|courtyard|oyster|cuts|table|terrace|"
-            r"bakehouse|pici|outback|ruby tuesday|shake shack|薩莉亞|必勝客|麥當勞|肯德基|kfc|mos burger|jollibee|pret)", t,
-        ) or not has_chinese_chars(name):
+            r"bakehouse|pici|outback|ruby tuesday|shake shack|five guys|薩莉亞|必勝客|麥當勞|肯德基|kfc|mos burger|jollibee|pret|牧羊少年|意樂|百份百)", t,
+        ):
             cui = "西餐/Cafe"
         elif re.search(r"(dim sum|cantonese|chinese|seafood|roast goose|siu mei|chiu chow|shanghai|sichuan|peking|vegetarian)", t):
             cui = "中菜/點心"
-        else:
+        elif re.search(
+            r"(港式|茶餐廳|冰室|冰廳|茶記|茶檔|茶室|餐室|茶座|紅茶|大快活|大家樂|美心mx|牛奶公司|澳牛|"
+            r"快餐|碟頭飯|兩餸飯|飯餸|菠蘿包|菠蘿油|奶茶|常餐|榮式|四寶食堂|銀龍|翠華|金記|敏華|華嫂|蘭芳園|嘉樂|金華|金鳳|新釗記|勝香園|cha chaan teng|bing sutt)", t,
+        ):
             cui = "港式茶記/冰室"
+        elif not has_chinese_chars(name) and not re.search(r"\b(kee|hing|fook|wing|wah|cheung|wong|chan|leung|loong|kam|yuen|chuen|shun|kwong|ming|tung|yat)\b", t):
+            cui = "西餐/Cafe"
+        else:
+            cui = "特色食肆"
 
     t = f"{name} {tc_raw} {en_raw} {raw_cuisine_hint}".lower()
     is_light = (lic_type_tc == "小食食肆")
-    if re.search(r"(omakase|廚師發辦|鐵板燒|teppanyaki|fine dining|steakhouse|cristal room|福臨門|利苑|天龍軒|鮑魚)", t):
+    if re.search(r"(omakase|廚師發辦|鐵板燒|鉄板燒|teppanyaki|fine dining|steakhouse|cristal room|福臨門|利苑|天龍軒|鮑魚)", t):
         price = 550
     elif re.search(r"(自助餐|buffet|酒店餐廳)", t):
         price = 420
     elif cui == "火鍋/燒肉":
-        price = 110 if "yakiniku like" in t else 260
+        if "麻辣燙" in t:
+            price = 75
+        elif "yakiniku like" in t:
+            price = 110
+        else:
+            price = 260
     elif cui == "日本料理":
-        if re.search(r"(拉麵|ramen|烏冬|udon|丼|donburi|丸龜|味千|爭鮮|吉野家|sukiya|すき家|吉列|快餐|飯糰)", t) or is_light:
-            price = 80
-        elif re.search(r"(壽司郎|元氣|genki)", t):
+        if re.search(r"(拉麵|麵屋|麺屋|麵匠|麺匠|一生懸麵|ramen|烏冬|udon|丼|donburi|丸龜|味千|爭鮮|吉野家|sukiya|すき家|松屋|吉列|快餐|飯糰|胡椒廚房)", t) or is_light:
+            price = 85
+        elif re.search(r"(壽司郎|元氣|genki|藏壽司)", t):
             price = 145
         else:
             price = 220
     elif cui == "西餐/Cafe":
-        if re.search(r"(麥當勞|mcdonald|肯德基|kfc|mos burger|jollibee|薩莉亞|saizeriya|pret|subway|星巴克|starbucks|pacific coffee|快餐/西式)", t):
+        if re.search(r"(麥當勞|mcdonald|肯德基|kfc|mos burger|jollibee|薩莉亞|saizeriya|pret|subway|星巴克|starbucks|pacific coffee|快餐/西式|意樂|百份百)", t):
             price = 55
-        elif re.search(r"(cafe|café|coffee|咖啡|bakehouse|beans|poke|deli)", t) or is_light:
+        elif re.search(r"(cafe|café|coffee|咖啡|bakehouse|beans|poke|deli|牧羊少年)", t) or is_light:
             price = 115
         else:
             price = 210
     elif cui == "中菜/點心":
-        if re.search(r"(燒臘|燒味|燒鵝|叉燒|點心|添好運|一點心|煲仔飯|生煎|茶居)", t) or is_light:
+        if re.search(r"(燒臘|燒味|燒鵝|燒豬|叉燒|點心|添好運|一點心|煲仔飯|湯飯|生煎|茶居|包點|豆漿大王|湯加)", t) or is_light:
             price = 78
-        elif re.search(r"(海鮮酒家|酒樓|酒家|私房菜|北京樓|翠園|美心皇宮|軒|閣|宴)", t):
+        elif re.search(r"(海鮮酒家|酒樓|酒家|私房菜|北京樓|翠園|美心皇宮|辣蟹|軒|閣|宴|公館|會館)", t):
             price = 230
         else:
             price = 145
     elif cui == "東南亞菜":
         price = 78 if is_light else 135
     elif cui == "台灣菜/小食":
-        price = 65 if is_light else 95
+        price = 62 if (is_light or "八方雲集" in t) else 95
     elif cui == "米線/粉麵":
         price = 58
-    else:
+    elif cui == "港式茶記/冰室":
         price = 62
+    else:
+        price = 65 if is_light else 85
 
     occs = []
-    if price <= 115 or cui in ("港式茶記/冰室", "米線/粉麵", "台灣菜/小食") or is_light:
+    if price <= 115 or cui in ("港式茶記/冰室", "米線/粉麵", "台灣菜/小食", "特色食肆") or is_light:
         occs.append("一人快食")
     if cui in ("西餐/Cafe", "日本料理") and price >= 110:
         occs.append("拍拖約會")
-    if cui in ("火鍋/燒肉", "西餐/Cafe", "日本料理", "東南亞菜") or re.search(r"(大排檔|小炒|小廚|串燒|居酒屋)", t):
+    if cui in ("火鍋/燒肉", "西餐/Cafe", "日本料理", "東南亞菜", "特色食肆") or re.search(r"(大排檔|小炒|小廚|串燒|居酒屋)", t):
         occs.append("朋友吹水")
     if cui in ("中菜/點心", "火鍋/燒肉", "東南亞菜") and price >= 120:
         occs.append("家庭聚餐")
