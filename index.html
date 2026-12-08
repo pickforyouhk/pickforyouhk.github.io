@@ -2245,7 +2245,7 @@
     <input type="file" id="quick-card-img-upload" accept="image/*" class="hidden" onchange="handleQuickCardImageUpload(event)">
 
     <script src="restaurants-data.js"></script>
-    <script src="auto-news.js"></script>
+    <script src="auto-news.js?v=2"></script>
     <script>
         // ==================== 1. 全港 85 個港鐵站與座標資料庫 ====================
         const mtrLines = {
@@ -3029,7 +3029,7 @@
             const trimmed = url.trim();
             if (!trimmed || trimmed === 'undefined') return true;
             if (SYSTEM_DEFAULT_IMAGES.has(trimmed)) return true;
-            if (trimmed.startsWith('data:image/svg+xml;charset=UTF-8,')) return true;
+            if (trimmed.startsWith('data:image/svg+xml')) return true;
             if (trimmed.includes('commons.wikimedia.org/wiki/Special:FilePath/')) return true;
             if (trimmed.includes('placehold.co/')) return true;
             return false;
@@ -3133,34 +3133,41 @@
             return trimmed;
         }
 
-        // 讀取管理員自訂圖片覆蓋表（自動過濾掉誤存的預設圖片，只保留真正自訂圖片）
+        // 讀取管理員自訂圖片覆蓋表（自動過濾掉誤存的預設/SVG圖片及自動快訊鍵，避免舊快取覆蓋真實相片）
         function getAdminImageOverridesMap() {
+            let dirty = false;
             try {
                 const raw = localStorage.getItem('pfy_v5_image_overrides');
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     Object.keys(parsed).forEach(k => {
-                        if (parsed[k] && parsed[k].imageUrl && !isDefaultPlaceholderImage(parsed[k].imageUrl)) {
-                            if (!memoryImageOverridesMap[k]) {
-                                memoryImageOverridesMap[k] = parsed[k];
-                            }
+                        if (String(k).startsWith('auto_news_') || !parsed[k] || isDefaultPlaceholderImage(parsed[k].imageUrl)) {
+                            dirty = true;
+                            return;
+                        }
+                        if (!memoryImageOverridesMap[k]) {
+                            memoryImageOverridesMap[k] = parsed[k];
                         }
                     });
                 }
             } catch (e) {}
-            // 清除任何誤存入覆蓋表的預設圖片
+            // 清除任何誤存入覆蓋表的預設/SVG圖片或自動快訊圖片鍵
             Object.keys(memoryImageOverridesMap).forEach(k => {
-                if (!memoryImageOverridesMap[k] || isDefaultPlaceholderImage(memoryImageOverridesMap[k].imageUrl)) {
+                if (String(k).startsWith('auto_news_') || !memoryImageOverridesMap[k] || isDefaultPlaceholderImage(memoryImageOverridesMap[k].imageUrl)) {
                     delete memoryImageOverridesMap[k];
+                    dirty = true;
                 }
             });
+            if (dirty) {
+                try { localStorage.setItem('pfy_v5_image_overrides', JSON.stringify(memoryImageOverridesMap)); } catch (e) {}
+            }
             return memoryImageOverridesMap;
         }
 
         async function setAdminImageOverride(newsId, imgDataUrl) {
             if (!newsId || !imgDataUrl) return;
             const normalized = normalizeImageUrlV5(imgDataUrl);
-            // 只有真正自訂的圖片才寫入覆蓋鎖，絕不把預設海報鎖死
+            // 只有真正自訂的圖片才寫入覆蓋鎖，絕不把預設/SVG海報鎖死
             if (isDefaultPlaceholderImage(normalized)) return;
 
             memoryImageOverridesMap[newsId] = { imageUrl: normalized, updatedAt: Date.now() };
@@ -3179,6 +3186,14 @@
             if (!Array.isArray(list)) return;
             list.forEach(item => {
                 if (!item || !item.id) return;
+                const isAuto = Boolean(item._isAutoNews || String(item.id).startsWith('auto_news_'));
+                // 自動抓取的飲食情報一律直接使用 auto-news.js 最新真實相片，避免被瀏覽器舊快取覆蓋
+                if (isAuto && !item._isLocalAdminEdit) {
+                    try { localStorage.removeItem('pfy_img_item_' + item.id); } catch (e) {}
+                    if (item.imageUrl) item.imageUrl = normalizeImageUrlV5(item.imageUrl);
+                    return;
+                }
+
                 // 1. 檢查獨立單篇圖片儲存鍵
                 let singleSaved = null;
                 try { singleSaved = localStorage.getItem('pfy_img_item_' + item.id); } catch (e) {}
@@ -3190,7 +3205,7 @@
                     item.imageUrl = normalizeImageUrlV5(singleSaved);
                     memoryImageOverridesMap[item.id] = { imageUrl: item.imageUrl, updatedAt: Date.now() };
                 } else if (item.imageUrl && !isDefaultPlaceholderImage(item.imageUrl)) {
-                    // 若文章本身已帶有自訂圖片，自動同步加入保護鎖
+                    // 若手動文章本身已帶有自訂圖片，自動同步加入保護鎖
                     item.imageUrl = normalizeImageUrlV5(item.imageUrl);
                     memoryImageOverridesMap[item.id] = { imageUrl: item.imageUrl, updatedAt: item.updatedAt || Date.now() };
                 } else if (item.imageUrl) {
@@ -3202,15 +3217,18 @@
         async function saveAllNewsToIndependentDB(list) {
             try {
                 applyAdminImageOverridesToList(list);
-                // 同步寫入 window.name 與 localStorage，確保每次更新程式碼時 100% 不會遺失
-                writeLSv3(LS_V3.NEWS, list);
-                writeWindowNameCache({ cachedNews: list, cachedImageOverrides: memoryImageOverridesMap });
+                // 僅將非自動快訊或管理員手動編輯過的文章寫入本地快取，避免舊版自動快訊污染快取
+                const persistList = Array.isArray(list)
+                    ? list.filter(item => item && (!item._isAutoNews && !String(item.id || '').startsWith('auto_news_') || item._isLocalAdminEdit))
+                    : [];
+                writeLSv3(LS_V3.NEWS, persistList);
+                writeWindowNameCache({ cachedNews: persistList, cachedImageOverrides: memoryImageOverridesMap });
                 const db = await openIndependentDB();
                 await new Promise((resolve, reject) => {
                     const tx = db.transaction(IDB_STORE, 'readwrite');
                     const store = tx.objectStore(IDB_STORE);
                     store.clear();
-                    list.forEach((item, index) => {
+                    persistList.forEach((item, index) => {
                         store.put({ ...item, _orderIndex: index });
                     });
                     tx.oncomplete = () => { try { db.close(); } catch (e) {} resolve(true); };
@@ -3227,12 +3245,19 @@
             try {
                 const deletedIds = new Set(readLSv3('pfy_v6_deleted_news_ids', []));
                 const idbImgOverrides = await idbGetKV('pfy_v5_image_overrides', null);
+                let idbOverridesHadStale = false;
                 if (idbImgOverrides && typeof idbImgOverrides === 'object') {
                     Object.keys(idbImgOverrides).forEach(k => {
-                        if (idbImgOverrides[k] && !isDefaultPlaceholderImage(idbImgOverrides[k].imageUrl)) {
-                            memoryImageOverridesMap[k] = idbImgOverrides[k];
+                        const entry = idbImgOverrides[k];
+                        if (String(k).startsWith('auto_news_') || !entry || isDefaultPlaceholderImage(entry.imageUrl)) {
+                            idbOverridesHadStale = true;
+                            return;
                         }
+                        memoryImageOverridesMap[k] = entry;
                     });
+                }
+                if (idbOverridesHadStale) {
+                    idbSetKV('pfy_v5_image_overrides', memoryImageOverridesMap);
                 }
 
                 const idbCachedRests = await idbGetKV('pfy_v5_cached_restaurants', null);
@@ -3261,6 +3286,9 @@
                     });
                     stored.forEach(item => {
                         if (!item || !item.id || deletedIds.has(item.id)) return;
+                        // 未經管理員手動修改的自動快訊永遠以最新 auto-news.js 為準，不從舊 IndexedDB 還原
+                        const isAuto = Boolean(item._isAutoNews || String(item.id).startsWith('auto_news_'));
+                        if (isAuto && !item._isLocalAdminEdit) return;
                         const existing = map.get(item.id);
                         if (existing) {
                             const existTs = existing.updatedAt || 0;
@@ -3287,8 +3315,9 @@
                 mergeAndSortAutoNewsIntoDB();
                 applyAdminImageOverridesToList(dailyUpdatesDB);
                 refreshAllNewsViews();
-                writeLSv3(LS_V3.NEWS, dailyUpdatesDB);
-                writeWindowNameCache({ cachedNews: dailyUpdatesDB, cachedImageOverrides: memoryImageOverridesMap });
+                const persistAfterLoad = dailyUpdatesDB.filter(item => item && (!item._isAutoNews && !String(item.id || '').startsWith('auto_news_') || item._isLocalAdminEdit));
+                writeLSv3(LS_V3.NEWS, persistAfterLoad);
+                writeWindowNameCache({ cachedNews: persistAfterLoad, cachedImageOverrides: memoryImageOverridesMap });
             } catch (e) {
                 mergeAndSortAutoNewsIntoDB();
                 applyAdminImageOverridesToList(dailyUpdatesDB);
@@ -8276,8 +8305,9 @@ function doPost(e) {
                 }
                 if (newsChanged) {
                     applyAdminImageOverridesToList(dailyUpdatesDB);
-                    writeLSv3(LS_V3.NEWS, dailyUpdatesDB);
-                    writeWindowNameCache({ cachedNews: dailyUpdatesDB, cachedImageOverrides: memoryImageOverridesMap });
+                    const persistCloudNews = dailyUpdatesDB.filter(item => item && (!item._isAutoNews && !String(item.id || '').startsWith('auto_news_') || item._isLocalAdminEdit));
+                    writeLSv3(LS_V3.NEWS, persistCloudNews);
+                    writeWindowNameCache({ cachedNews: persistCloudNews, cachedImageOverrides: memoryImageOverridesMap });
                     saveAllNewsToIndependentDB(dailyUpdatesDB);
                     refreshAllNewsViews();
                 }
@@ -8390,9 +8420,8 @@ function doPost(e) {
             if (wnCache && wnCache.cachedImageOverrides && typeof wnCache.cachedImageOverrides === 'object') {
                 Object.keys(wnCache.cachedImageOverrides).forEach(k => {
                     const entry = wnCache.cachedImageOverrides[k];
-                    if (entry && !isDefaultPlaceholderImage(entry.imageUrl)) {
-                        memoryImageOverridesMap[k] = entry;
-                    }
+                    if (String(k).startsWith('auto_news_') || !entry || isDefaultPlaceholderImage(entry.imageUrl)) return;
+                    memoryImageOverridesMap[k] = entry;
                 });
             }
 
@@ -8403,11 +8432,16 @@ function doPost(e) {
                 lastCloudSyncReport.connected = true;
             }
 
-            // 2. 恢復本地與 window.name 跨刷新快訊備份（保護管理員在網頁修改過的內容與圖片）
+            // 2. 恢復本地與 window.name 跨刷新快訊備份（保護管理員在網頁修改過的內容與圖片，自動快訊一律由 auto-news.js 供應）
             const deletedIds = new Set(readLSv3('pfy_v6_deleted_news_ids', []));
             const wnNews = (wnCache && Array.isArray(wnCache.cachedNews)) ? wnCache.cachedNews : [];
             const lsNews = readLSv3(LS_V3.NEWS, []);
-            const combinedSavedNews = [...wnNews, ...lsNews].filter(n => isValidNewsArticle(n) && !deletedIds.has(n.id));
+            const combinedSavedNews = [...wnNews, ...lsNews].filter(n => {
+                if (!isValidNewsArticle(n) || deletedIds.has(n.id)) return false;
+                const isAuto = Boolean(n._isAutoNews || String(n.id || '').startsWith('auto_news_'));
+                if (isAuto && !n._isLocalAdminEdit) return false;
+                return true;
+            });
 
             if (combinedSavedNews.length > 0) {
                 const map = new Map();
