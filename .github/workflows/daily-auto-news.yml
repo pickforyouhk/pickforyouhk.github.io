@@ -32,7 +32,23 @@ jobs:
         run: python3 scripts/fetch_auto_news.py
 
       - name: Validate generated auto-news.js (copyright & local cover gate)
-        run: node -e "const fs=require('fs'),vm=require('vm');const c={window:{}};vm.runInNewContext(fs.readFileSync('auto-news.js','utf8'),c);const list=c.window.PFY_AUTO_NEWS;if(!Array.isArray(list)||list.length===0){throw new Error('Empty auto-news.js');}for(const a of list){if(!a.imageUrl||!a.imageUrl.startsWith('assets/news-covers/')||!fs.existsSync(a.imageUrl)){throw new Error('Disallowed or missing cover image: '+a.imageUrl);}}console.log('Validated',list.length,'copyright-safe articles with 100% local original covers');"
+        run: |
+          node - <<'JS'
+          const fs = require('fs');
+          const vm = require('vm');
+          const c = { window: {} };
+          vm.runInNewContext(fs.readFileSync('auto-news.js', 'utf8'), c);
+          const list = c.window.PFY_AUTO_NEWS;
+          if (!Array.isArray(list) || list.length === 0) {
+            throw new Error('Empty auto-news.js');
+          }
+          for (const a of list) {
+            if (!a.imageUrl || !a.imageUrl.startsWith('assets/news-covers/') || !fs.existsSync(a.imageUrl)) {
+              throw new Error('Disallowed or missing cover image: ' + a.imageUrl);
+            }
+          }
+          console.log('Validated', list.length, 'copyright-safe articles with 100% local original covers');
+          JS
 
       - name: Commit and push updated news
         run: |
