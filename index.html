@@ -2893,7 +2893,7 @@
             if (/燒鵝|燒臘|燒味|燒豬|叉燒|乳鴿|深井/.test(nameLow)) {
                 hook = "主打港式燒味燒臘，點擊招牌或下方按鈕查看真實門面及餐牌。";
             } else if (/點心|飲茶|茶居|茶樓|酒家|酒樓|包點/.test(nameLow)) {
-                hook = "中式點心／酒樓茶居食店，點擊招牌查看 Google 實拍相及 OpenRice 餐牌。";
+                hook = "中式點心／酒樓茶居食店，點擊招牌或下方按鈕查看 Google 實拍及餐廳 IG／FB。";
             } else if (/四川|川菜|川味|川辣|酸菜魚|麻辣|水煮|湘菜|重慶|烤魚/.test(nameLow)) {
                 hook = "惹味川湘／麻辣風味食店，點擊招牌查看 Google 真實門面及菜式相片。";
             } else if (/大排檔|煲仔飯|潮州|潮洲|滷水|打冷|辣蟹|避風塘/.test(nameLow)) {
@@ -2909,7 +2909,7 @@
             } else if (/壽司|寿司|刺身|omakase|廚師發辦|sushi|sashimi|水產/.test(nameLow)) {
                 hook = "日式魚生壽司專門店，點擊招牌查看 Google 真實門面及刺身實拍。";
             } else if (/吉列|豚勝|豬扒專門|天婦羅|居酒屋|izakaya|燒鳥|焼鳥|鰻|丼|donburi|鐵板燒|鉄板燒|和食|和風/.test(nameLow)) {
-                hook = "地道日本定食／居酒屋料理，點擊招牌查看 Google 實拍及 OpenRice 餐牌。";
+                hook = "地道日本定食／居酒屋料理，點擊招牌或下方按鈕查看 Google 實拍及餐廳 IG／FB。";
             } else if (/米線|米綫|酸辣粉|螺螄粉|過橋|小麵/.test(nameLow)) {
                 hook = "惹味米線／粉麵專門店，點擊招牌查看真實門面及湯底實拍。";
             } else if (/餃|鍋貼|dumpling/.test(nameLow)) {
@@ -2923,7 +2923,7 @@
             } else if (/越南|越式|越菜|越味|viet|pho|火車頭|越式法包|banh mi|saigon|大叻/.test(nameLow)) {
                 hook = "清甜湯底越南河粉及越式小食，點擊招牌查看真實門面及實拍。";
             } else if (/韓國|韓式|韓菜|韓味|韓食|韓樂|韓珍|韓板|韓江|korean|seoul|首爾|釜山|kimchi|bibimbap/.test(nameLow)) {
-                hook = "人氣韓國料理食店，點擊招牌查看 Google 實拍相及 OpenRice 餐牌。";
+                hook = "人氣韓國料理食店，點擊招牌或下方按鈕查看 Google 實拍及餐廳 IG／FB。";
             } else if (/海南雞|星馬|星洲|新加坡|馬來|南洋|肉骨茶|喇沙|叻沙|laksa/.test(nameLow)) {
                 hook = "星馬南洋風味食店，點擊招牌查看真實門面及食客實拍。";
             } else if (/印度|咖喱|咖哩|curry|indian|halal|kebab/.test(nameLow)) {
@@ -2942,7 +2942,7 @@
                 hook = "地道港式茶餐廳／冰室，點擊招牌查看真實門面及餐牌。";
             } else {
                 badgeLabel = "餐廳簡介";
-                hook = `位於 ${station}（${mall}）的 ${cuisine}，點擊招牌或下方按鈕即可查看真實門面相及 OpenRice 餐牌。`;
+                hook = `位於 ${station}（${mall}）的 ${cuisine}，點擊招牌或下方按鈕即可查看真實門面相及餐廳 IG／FB。`;
             }
 
             return {
@@ -4543,7 +4543,16 @@
             }, 70);
         }
 
-        // 防連續重覆抽中同一間餐廳 + 自動追蹤外連點擊（地圖導航 / OpenRice 睇相）
+        // 產生精準搜尋餐廳官方 IG / Facebook 及食客打卡實拍連結（免登入、無 404，並排除競爭食評平台引流）
+        function buildRestaurantSocialSearchUrl(name, station) {
+            const cleanName = String(name || '').trim();
+            const cleanStation = String(station || '').replace(/站$/, '').trim();
+            const q = `${cleanName} ${cleanStation} 香港 (instagram OR facebook) -site:openrice.com`;
+            return 'https://www.google.com/search?q=' + encodeURIComponent(q);
+        }
+        window.buildRestaurantSocialSearchUrl = buildRestaurantSocialSearchUrl;
+
+        // 防連續重覆抽中同一間餐廳 + 自動追蹤外連點擊（地圖導航 / 餐廳 IG・FB 搜尋）
         const _recentDrawnRestaurantSigs = [];
         function pickNonRepeatingRestaurant(pool) {
             if (!Array.isArray(pool) || pool.length === 0) return restaurantsDB[0];
@@ -4567,8 +4576,8 @@
             const href = String(link.getAttribute('href') || '');
             if (href.includes('google.com/maps')) {
                 window.trackPfyEvent('click_map_navigation', { url: href.slice(0, 120) });
-            } else if (href.includes('openrice.com')) {
-                window.trackPfyEvent('click_openrice', { url: href.slice(0, 120) });
+            } else if (link.getAttribute('data-pfy-social') === '1') {
+                window.trackPfyEvent('click_restaurant_social', { url: href.slice(0, 120) });
             }
         });
 
@@ -4784,9 +4793,9 @@
                                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
                                             <span>地圖導航</span>
                                         </a>
-                                        <a href="https://www.openrice.com/zh/hongkong/restaurants?what=${encodeURIComponent(winR.name + ' ' + winR.station)}" target="_blank" class="pfy-btn-ghost px-3.5 py-2 rounded-full text-xs font-medium inline-flex items-center space-x-1.5">
-                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                                            <span>OpenRice 睇相</span>
+                                        <a href="${buildRestaurantSocialSearchUrl(winR.name, winR.station)}" target="_blank" rel="noopener noreferrer" data-pfy-social="1" class="pfy-btn-ghost px-3.5 py-2 rounded-full text-xs font-medium inline-flex items-center space-x-1.5">
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                                            <span>搵餐廳 IG / FB</span>
                                         </a>
                                         <button onclick="shareResultToWhatsApp('${safeName}', '${winR.station}', '${safeMall}', '${winR.cuisine}', '${safeAddr}', '${winR.phone || ''}')" class="pfy-btn-ghost px-3.5 py-2 rounded-full text-xs font-medium inline-flex items-center space-x-1.5">
                                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
@@ -4917,7 +4926,7 @@
                                     ${renderPromoBadgeHTML(r)}
                                 </div>
                                 <div class="pt-1.5 border-t border-gray-800/80 flex items-center justify-between text-[10px]">
-                                    <a onclick="event.stopPropagation()" href="https://www.openrice.com/zh/hongkong/restaurants?what=${encodeURIComponent(r.name + ' ' + r.station)}" target="_blank" class="font-black text-amber-400 hover:underline">🥣 OpenRice</a>
+                                    <a onclick="event.stopPropagation()" href="${buildRestaurantSocialSearchUrl(r.name, r.station)}" target="_blank" rel="noopener noreferrer" data-pfy-social="1" class="font-black text-amber-400 hover:underline">📸 IG / FB</a>
                                     <a onclick="event.stopPropagation()" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name + ' ' + r.address)}" target="_blank" class="font-black text-emerald-400 hover:underline">🗺️ 導航</a>
                                 </div>
                             </div>
@@ -6920,7 +6929,7 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
                         <div class="flex items-center justify-between pt-2.5 border-t border-gray-800/80 text-xs gap-1.5">
                             <div class="flex flex-wrap gap-1.5">
                                 <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name + ' ' + r.address)}" target="_blank" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-black hover:brightness-110 transition">🗺️ 導航</a>
-                                <a href="https://www.openrice.com/zh/hongkong/restaurants?what=${encodeURIComponent(r.name + ' ' + r.station)}" target="_blank" class="px-2.5 py-1 rounded-lg bg-amber-400 text-black font-black hover:brightness-105 transition">🥣 OpenRice 睇相</a>
+                                <a href="${buildRestaurantSocialSearchUrl(r.name, r.station)}" target="_blank" rel="noopener noreferrer" data-pfy-social="1" class="px-2.5 py-1 rounded-lg bg-amber-400 text-black font-black hover:brightness-105 transition">📸 IG / FB</a>
                             </div>
                             <div class="flex space-x-1.5 shrink-0">
                                 <button onclick="openCommunityForRestaurant('${escD(r.name)}')" class="px-2.5 py-1 rounded-lg bg-pink-600/20 text-pink-300 font-bold hover:bg-pink-600 hover:text-white transition">📸 食評</button>
@@ -7391,7 +7400,7 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
                     <div class="text-xs text-gray-300">📍 ${pick.address}</div>
                     <div class="flex flex-wrap gap-2 pt-1.5">
                         <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pick.name + ' ' + pick.address)}" target="_blank" class="px-2.5 py-1 rounded bg-emerald-600 text-white text-[11px] font-black">🗺️ 導航</a>
-                        <a href="https://www.openrice.com/zh/hongkong/restaurants?what=${encodeURIComponent(pick.name + ' ' + pick.station)}" target="_blank" class="px-2.5 py-1 rounded bg-amber-400 text-black text-[11px] font-black">🥣 OpenRice 睇相</a>
+                        <a href="${buildRestaurantSocialSearchUrl(pick.name, pick.station)}" target="_blank" rel="noopener noreferrer" data-pfy-social="1" class="px-2.5 py-1 rounded bg-amber-400 text-black text-[11px] font-black">📸 搵餐廳 IG / FB</a>
                         <button onclick="closeFavModal(); jumpToDirectoryRestaurant('${pick.name.replace(/'/g, "\\'")}', '${pick.station}')" class="px-2.5 py-1 rounded bg-pink-600 text-white text-[11px] font-black">📖 查看詳情</button>
                     </div>
                 `;
@@ -10149,7 +10158,7 @@ function doPost(e) {
             const transitUrl = typeof buildTransitMapsUrl === 'function'
                 ? buildTransitMapsUrl(winR)
                 : ('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(`${winR.name} ${winR.address || winR.station}`) + '&travelmode=transit');
-            const openriceUrl = 'https://www.openrice.com/zh/hongkong/restaurants?what=' + encodeURIComponent(`${winR.name} ${winR.station}`);
+            const socialUrl = buildRestaurantSocialSearchUrl(winR.name, winR.station);
 
             stage.innerHTML = `
                 <div class="animate-winner-pop space-y-3 text-left w-full">
@@ -10169,7 +10178,7 @@ function doPost(e) {
                     <div class="flex flex-wrap gap-2 pt-2.5 border-t border-gray-800">
                         <button type="button" onclick="jumpToDirectoryRestaurant('${jsName}', '${jsSt}')" class="px-3 py-2 rounded-xl bg-pink-600 text-white text-xs font-black transition">📖 餐廳名單</button>
                         <a href="${transitUrl}" target="_blank" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black transition">🚌 公共交通導航</a>
-                        <a href="${openriceUrl}" target="_blank" class="px-3 py-2 rounded-xl bg-amber-400 hover:brightness-105 text-black text-xs font-black transition">🥣 OpenRice 睇相</a>
+                        <a href="${socialUrl}" target="_blank" rel="noopener noreferrer" data-pfy-social="1" class="px-3 py-2 rounded-xl bg-amber-400 hover:brightness-105 text-black text-xs font-black transition">📸 搵餐廳 IG / FB</a>
                         <button type="button" onclick="shareResultToWhatsApp('${jsName}', '${jsSt}', '${jsMall}', '${jsCui}', '${jsAddr}', '${jsPhone}')" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black transition">🟢 WhatsApp 拍板分享</button>
                         <button type="button" onclick="toggleFavorite('${jsName}', '${jsSt}', '${jsAddr}')" class="px-3 py-2 rounded-xl bg-gray-800 hover:bg-rose-600 text-pink-400 hover:text-white text-xs font-black transition">❤️ 收藏</button>
                     </div>
@@ -10964,8 +10973,8 @@ function doPost(e) {
                     <a href="${typeof buildTransitMapsUrl === 'function' ? buildTransitMapsUrl(w) : ('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent((w.name || '') + ' ' + (w.address || w.station || '')) + '&travelmode=transit')}" target="_blank" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black">
                         🚌 公共交通導航
                     </a>
-                    <a href="https://www.openrice.com/zh/hongkong/restaurants?what=${encodeURIComponent((w.name || '') + ' ' + (w.station || ''))}" target="_blank" class="px-3 py-2 rounded-xl bg-amber-400 hover:brightness-105 text-black text-xs font-black">
-                        🥣 OpenRice 睇相
+                    <a href="${typeof window.buildRestaurantSocialSearchUrl === 'function' ? window.buildRestaurantSocialSearchUrl(w.name, w.station) : ('https://www.google.com/search?q=' + encodeURIComponent((w.name || '') + ' ' + (w.station || '') + ' 香港 (instagram OR facebook) -site:openrice.com'))}" target="_blank" rel="noopener noreferrer" data-pfy-social="1" class="px-3 py-2 rounded-xl bg-amber-400 hover:brightness-105 text-black text-xs font-black">
+                        📸 搵餐廳 IG / FB
                     </a>
                     <button onclick="shareResultToWhatsApp('${jsName}', '${jsSt}', '${jsMall}', '${safeCui}', '${jsAddr}', '${safePhone}')" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black shadow transition">
                         🟢 WhatsApp 拍板
