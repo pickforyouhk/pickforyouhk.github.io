@@ -45,6 +45,13 @@ ALL_CUISINES = [
 ]
 
 OCCASION_LIST = ["一人快食", "拍拖約會", "朋友吹水", "家庭聚餐"]
+MEAL_PERIOD_LIST = ["breakfast", "lunch", "dinner", "supper"]
+MEAL_PERIOD_LABELS = {
+    "breakfast": "早餐",
+    "lunch": "午餐",
+    "dinner": "晚餐",
+    "supper": "宵夜",
+}
 
 KNOWN_HK_MALLS = [
     "海港城", "時代廣場", "希慎廣場", "朗豪坊", "新城市廣場", "太古城中心", "太古廣場",
@@ -641,6 +648,99 @@ def classify_cuisine_price_occasions(name, tc_raw, en_raw, lic_type_tc, raw_cuis
     return cui, price, occs
 
 
+STRICT_BREAKFAST_BRANDS_RE = re.compile(
+    r"(大家樂|cafe\s*de\s*coral|大快活|fairwood|美心\s*mx|maxim'?s\s*mx|美心快餐|美心香港地|"
+    r"美心[•·・\s]*港廚|maxim'?s\s*hk\s*kitchen|美心\s*food|^美心(?:\s*\(|$)|"
+    r"太興|一粥麵|敏華|牛奶冰室|紅茶冰室|^紅茶$|翠華|銀龍|金記|意樂|百份百|四寶食堂|"
+    r"華星冰室|華嫂|澳牛|澳洲牛奶公司|金華冰廳|金鳳|蘭芳園|勝香園|維記咖啡粉麵|合益泰|新釗記|"
+    r"麥當勞|mcdonald|肯德基|\bkfc\b|快樂蜂|jollibee|吉野家|yoshinoya|sukiya|すき家|食其家|松屋|matsuya|"
+    r"\bpret\b|subway|賽百味|bakehouse|toast\s*box|土司工坊|利華超級三文治|oliver'?s\s*super|"
+    r"美心皇宮|稻香|翠園|海港酒家|添好運|一點心|靠得住|妹記生滾粥品|豆漿大王|十字冰室|龍城冰室|simplylife)",
+    re.I,
+)
+
+NO_BREAKFAST_RE = re.compile(
+    r"(火鍋|火煱|打邊爐|燒肉|焼肉|yakiniku|韓燒|串燒|燒烤|炭火|烤魚|雞煲|羊腩煲|麻辣燙|壽喜燒|shabu|sukiyaki|bbq|barbecue|"
+    r"omakase|廚師發辦|鐵板燒|鉄板燒|teppanyaki|居酒屋|izakaya|燒鳥|焼鳥|刺身|壽司|sushi|拉麵|ramen|沾麵|麵屋|麺屋|麵匠|麺匠|"
+    r"大排檔|打冷|辣蟹|避風塘|煲仔飯|小炒|私房菜|"
+    r"扒房|牛扒|steak|grill|bistro|brasserie|trattoria|osteria|ristorante|pizzeria|tapas|oyster|生蠔|酒館|餐酒|wine|\bbar\b|\bpub\b|lounge|"
+    r"自助餐|buffet|outback|pici|la\s*vache|homeland|odelice|ôdelice|peko\s*peko|薩莉亞|saizeriya|必勝客|pizza\s*hut|薄餅|披薩|pizza|"
+    r"five\s*guys|shake\s*shack|漢堡|burger|譚仔|南記|永年|九記牛腩|麥文記|麥奀|酸辣粉|螺螄粉|米線|米綫|牛肉麵|滷肉飯|"
+    r"台式|台灣|泰國|泰式|越南|越式|韓國|韓式|印度|咖喱|咖哩|海南雞|肉骨茶|冬蔭|喇沙|叻沙|"
+    r"壽司郎|元氣|爭鮮|藏壽司|丸龜|味千|一蘭|大戶屋|和民|胡椒廚房|川菜|四川|酸菜魚|水煮魚|湘菜|上海|小籠包|"
+    r"利苑|福臨門|天龍軒|榮式|嘉樂冰廳|牧羊少年|habitu|habitū|mos\s*(burger|caf[eé])|喰屋|caan\s*coffee|"
+    r"兩餸飯|飯餸|碟頭飯|燒鵝|燒臘|燒味|叉燒|油雞|八方雲集|袁記|遇見小麵|車仔麵|牛腩|牛雜)",
+    re.I,
+)
+
+BREAKFAST_TYPE_RE = re.compile(
+    r"(茶餐廳|冰室|冰廳|茶記|茶檔|茶室|餐室|茶座|茶冰廳|咖啡室|粥|腸粉|包點|點心|茶樓|茶居|酒樓|酒家|"
+    r"早茶|早餐|多士|三文治|\bsandwich\b|\bbagel\b|\bbakery\b|\bbrunch\b|\bcoffee\b|咖啡)",
+    re.I,
+)
+
+DINNER_ONLY_RE = re.compile(
+    r"(楚撚記|妹記大排檔|愛文生|四季煲仔飯|興記煲仔飯|橋底辣蟹|避風塘|打冷|大滾友|滾得棧|羊腩煲|"
+    r"夜燒|宵夜|深夜|串燒|燒鳥|焼鳥|yakitori|skewer|燒烤堂|心燒|醉燒|好燒式|御將燒|歡樂今燒|"
+    r"居酒屋|izakaya|lounge|wine|tapas|\bbar\b|\bpub\b|私房菜|大排檔)",
+    re.I,
+)
+
+DAYTIME_ONLY_RE = re.compile(
+    r"(勝香園|蘭芳園|老闆娘雲南米線|妹記生滾粥品|合益泰|bakehouse|\bpret\b|toast\s*box|土司工坊|"
+    r"利華超級三文治|oliver'?s\s*super|早茶|早餐|包點|三文治|\bsandwich\b|\bbagel\b|多士|茶檔|roastery|espresso)",
+    re.I,
+)
+
+SUPPER_VENUE_RE = re.compile(
+    r"(海底撈|麥當勞|mcdonald|sukiya|すき家|食其家|松屋|matsuya|一蘭|串燒|燒烤堂|心燒|醉燒|夜燒|宵夜|深夜|"
+    r"居酒屋|izakaya|大排檔|楚撚記|打冷|橋底辣蟹|避風塘|雞煲|火鍋|火煱|打邊爐|煲仔飯|翠華|銀龍|紅茶冰室|新釗記|24小時)",
+    re.I,
+)
+
+
+def classify_meal_periods(name, tc_raw, en_raw, cui, mall="", lic_type_tc="普通食肆"):
+    n = str(name or "").strip()
+    t = f"{n} {tc_raw} {en_raw}".lower()
+    mall_str = str(mall or "")
+    meals = []
+
+    # 1. Breakfast (07:00 - 11:00): strictly verified early-opening HK chains, cha chaan teng, dim sum, congee, morning coffee/bakery
+    is_breakfast = False
+    if STRICT_BREAKFAST_BRANDS_RE.search(n):
+        is_breakfast = True
+    elif not NO_BREAKFAST_RE.search(t):
+        if cui == "港式茶記/冰室":
+            is_breakfast = True
+        elif BREAKFAST_TYPE_RE.search(n):
+            is_breakfast = True
+    if is_breakfast:
+        meals.append("breakfast")
+
+    # 2. Lunch (11:30 - 14:30): open daytime/all-day shops; exclude street dai pai dong / claypot night stalls / izakaya / skewer bars
+    in_mall = bool(re.search(r"(商場|廣場|中心|城|坊|匯|mall|plaza|city|walk|place|k11|apm|airside|popcorn|moko)", mall_str, re.I))
+    strict_dinner_only = bool(re.search(r"(四季煲仔飯|興記煲仔飯|楚撚記|妹記大排檔|愛文生|橋底辣蟹|燒烤堂)", n))
+    is_dinner_only = strict_dinner_only or (bool(DINNER_ONLY_RE.search(n)) and not in_mall)
+    if not is_dinner_only:
+        meals.append("lunch")
+
+    # 3. Dinner (18:00 - 22:00): exclude daytime-only icons, bakery/sandwich counters, and indie daytime coffee shops
+    is_daytime_only = bool(DAYTIME_ONLY_RE.search(n))
+    if not is_daytime_only and cui == "西餐/Cafe" and re.search(r"(coffee|咖啡|cafe|café)", n, re.I):
+        if not re.search(r"(restaurant|bistro|kitchen|eatery|pasta|steak|grill|pizza|bar|牧羊少年|habitu|habitū|delice|peko|homeland|酒店|hotel|港灣道|海灣)", t, re.I):
+            is_daytime_only = True
+    if not is_daytime_only:
+        meals.append("dinner")
+
+    # 4. Supper (21:30+): late-night HK dining
+    if SUPPER_VENUE_RE.search(n):
+        meals.append("supper")
+
+    if not meals:
+        meals = ["lunch"]
+    return meals
+
+
 def parse_curated_sources(mtr_stations, html_txt):
     curated = []
     rows = fetch_google_sheet_restaurants()
@@ -693,6 +793,7 @@ def parse_curated_sources(mtr_stations, html_txt):
             continue
 
         cui, price, occs = classify_cuisine_price_occasions(raw_name, raw_name, "", "普通食肆", raw_cui)
+        meals = classify_meal_periods(raw_name, raw_name, "", cui, mall, "普通食肆")
         rec = {
             "name": raw_name,
             "station": st,
@@ -703,6 +804,7 @@ def parse_curated_sources(mtr_stations, html_txt):
             "dist": dist_m,
             "avgPrice": price,
             "occasions": occs,
+            "meals": meals,
         }
         if promo:
             rec["promoBadge"] = promo
@@ -718,6 +820,7 @@ def parse_curated_sources(mtr_stations, html_txt):
             if st not in mtr_stations:
                 continue
             cui, price, occs = classify_cuisine_price_occasions(nm, nm, "", "普通食肆", raw_cui)
+            meals = classify_meal_periods(nm, nm, "", cui, mall, "普通食肆")
             curated.append({
                 "name": nm,
                 "station": st,
@@ -728,6 +831,7 @@ def parse_curated_sources(mtr_stations, html_txt):
                 "dist": int(dist_s),
                 "avgPrice": price,
                 "occasions": occs,
+                "meals": meals,
             })
     return curated
 
@@ -848,6 +952,7 @@ def main():
 
         mall = extract_mall_or_street(clean_addr, st)
         cui, price, occs = classify_cuisine_price_occasions(name, tc_raw, en_raw, lic_type_tc)
+        meals = classify_meal_periods(name, tc_raw, en_raw, cui, mall, lic_type_tc)
         rec = {
             "name": name,
             "station": st,
@@ -858,6 +963,7 @@ def main():
             "dist": walk_dist,
             "avgPrice": price,
             "occasions": occs,
+            "meals": meals,
         }
         final_list.append(rec)
 
@@ -869,7 +975,12 @@ def main():
         sys.exit(1)
 
     st_counter = Counter(r["station"] for r in final_list)
+    b_cnt = sum(1 for r in final_list if "breakfast" in r.get("meals", []))
+    l_cnt = sum(1 for r in final_list if "lunch" in r.get("meals", []))
+    d_cnt = sum(1 for r in final_list if "dinner" in r.get("meals", []))
+    s_cnt = sum(1 for r in final_list if "supper" in r.get("meals", []))
     print(f"Total restaurants built: {len(final_list)} across {len(st_counter)} / {len(mtr_stations)} stations")
+    print(f"Meal period pools -> Breakfast: {b_cnt} | Lunch: {l_cnt} | Dinner: {d_cnt} | Supper: {s_cnt}")
     print(f"Newly licensed shops detected vs previous DB: {len(newly_opened)}")
 
     # Record weekly new openings roundup when genuine new shops arrive (1..500)
@@ -901,10 +1012,13 @@ def main():
 
     compact_rows = []
     for r in final_list:
-        occ_mask = 0
+        flags_mask = 0
         for bit_i, occ_label in enumerate(OCCASION_LIST):
             if occ_label in r.get("occasions", []):
-                occ_mask |= (1 << bit_i)
+                flags_mask |= (1 << bit_i)
+        for bit_j, meal_key in enumerate(MEAL_PERIOD_LIST):
+            if meal_key in r.get("meals", []):
+                flags_mask |= (1 << (bit_j + 4))
         row = [
             st_index_map[r["station"]],
             r["name"],
@@ -914,7 +1028,7 @@ def main():
             r.get("phone", ""),
             r["dist"],
             r["avgPrice"],
-            occ_mask,
+            flags_mask,
         ]
         if r.get("promoBadge"):
             row.append(r["promoBadge"])
@@ -929,13 +1043,15 @@ def main():
         f"const S={json.dumps(mtr_stations, ensure_ascii=False)};\n"
         f"const C={json.dumps(ALL_CUISINES, ensure_ascii=False)};\n"
         f"const O={json.dumps(OCCASION_LIST, ensure_ascii=False)};\n"
+        f"const M={json.dumps(MEAL_PERIOD_LIST, ensure_ascii=False)};\n"
         "const R="
     )
     js_footer = (
         ";\n"
         "window.PFY_FULL_HK_RESTAURANTS=R.map(function(x){\n"
         "  var occ=[];for(var i=0;i<4;i++){if(x[8]&(1<<i))occ.push(O[i]);}\n"
-        "  var o={name:x[1],station:S[x[0]],mall:x[2],cuisine:C[x[3]],address:x[4],phone:x[5],dist:x[6],avgPrice:x[7],occasions:occ};\n"
+        "  var ml=[];for(var j=0;j<4;j++){if(x[8]&(1<<(j+4)))ml.push(M[j]);}\n"
+        "  var o={name:x[1],station:S[x[0]],mall:x[2],cuisine:C[x[3]],address:x[4],phone:x[5],dist:x[6],avgPrice:x[7],occasions:occ,meals:ml};\n"
         "  if(x[9])o.promoBadge=x[9];\n"
         "  return o;\n"
         "});\n"
@@ -961,10 +1077,12 @@ def main():
             "dist (步行距離m)",
             "avgPrice (預計人均$)",
             "occasions (適合場景)",
+            "meals (營業時段)",
             "promoBadge (獨家著數)",
         ])
         for r in final_list:
             occ_str = ",".join(r.get("occasions", []))
+            meals_str = ",".join(MEAL_PERIOD_LABELS.get(m, m) for m in r.get("meals", []))
             phone_disp = r.get("phone", "")
             combined_col = f"{r['address']} | {r['cuisine']} | {r['mall']} | {phone_disp or '待核實'} | {r['dist']}m"
             if r.get("promoBadge"):
@@ -980,6 +1098,7 @@ def main():
                 r["dist"],
                 r["avgPrice"],
                 occ_str,
+                meals_str,
                 r.get("promoBadge", ""),
             ])
 

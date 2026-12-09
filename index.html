@@ -2515,6 +2515,9 @@
                 <button type="button" onclick="confirmReportRestaurantClosed('closed')" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold transition">
                     確認此餐廳已結業（立即移除）
                 </button>
+                <button type="button" onclick="confirmReportRestaurantClosed('not_open_breakfast')" class="w-full py-2.5 px-4 rounded-xl border border-gray-800 text-xs font-medium text-gray-300 hover:text-white transition" style="background-color: var(--pfy-surface);">
+                    早餐時段未開門（移出早餐池）
+                </button>
                 <button type="button" onclick="confirmReportRestaurantClosed('miscategorized')" class="w-full py-2.5 px-4 rounded-xl border border-gray-800 text-xs font-medium text-gray-300 hover:text-white transition" style="background-color: var(--pfy-surface);">
                     場景／分類有誤（移出拍拖約會池）
                 </button>
@@ -2525,6 +2528,9 @@
                 <div class="text-[11px] font-semibold text-amber-400">管理員權限（即時全站生效）</div>
                 <button type="button" onclick="confirmReportRestaurantClosed('admin_remove')" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold transition">
                     管理員一鍵全站永久下架
+                </button>
+                <button type="button" onclick="confirmReportRestaurantClosed('admin_exclude_breakfast')" class="w-full py-2.5 px-4 rounded-xl border border-gray-800 text-xs font-medium text-white transition" style="background-color: var(--pfy-surface);">
+                    保留餐廳，僅全站移出「早餐」池
                 </button>
                 <button type="button" onclick="confirmReportRestaurantClosed('admin_exclude_date')" class="w-full py-2.5 px-4 rounded-xl border border-gray-800 text-xs font-medium text-white transition" style="background-color: var(--pfy-surface);">
                     保留餐廳，僅全站移出「拍拖約會」池
@@ -2544,7 +2550,7 @@
     <!-- 管理員卡片一鍵直接換圖隱藏上傳器 -->
     <input type="file" id="quick-card-img-upload" accept="image/*" class="hidden" onchange="handleQuickCardImageUpload(event)">
 
-    <script src="restaurants-data.js?v=4"></script>
+    <script src="restaurants-data.js?v=5"></script>
     <script src="auto-news.js?v=4"></script>
     <script>
         // ==================== 1. 全港 85 個港鐵站與座標資料庫 ====================
@@ -2694,8 +2700,10 @@
         // ==================== 2.1 已結業餐廳過濾、用戶報錯與管理員一鍵全站下架引擎 ====================
         const PFY_LOCAL_CLOSED_KEY = 'pfy_v6_local_closed_restaurants';
         const PFY_LOCAL_EXCLUDE_DATE_KEY = 'pfy_v6_local_exclude_date';
+        const PFY_LOCAL_EXCLUDE_BREAKFAST_KEY = 'pfy_v6_local_exclude_breakfast';
         window._pfyCloudClosedKeys = window._pfyCloudClosedKeys || new Set();
         window._pfyCloudExcludeDateKeys = window._pfyCloudExcludeDateKeys || new Set();
+        window._pfyCloudExcludeBreakfastKeys = window._pfyCloudExcludeBreakfastKeys || new Set();
         window._pfyFreeRedrawOnce = false;
         let _activeReportTarget = null;
 
@@ -2750,6 +2758,7 @@
 
         let _pfyLocalClosedCache = readLocalKeySet(PFY_LOCAL_CLOSED_KEY);
         let _pfyLocalExcludeDateCache = readLocalKeySet(PFY_LOCAL_EXCLUDE_DATE_KEY);
+        let _pfyLocalExcludeBreakfastCache = readLocalKeySet(PFY_LOCAL_EXCLUDE_BREAKFAST_KEY);
 
         window.isRestaurantHiddenClosed = function(r) {
             if (!r || !r.name) return false;
@@ -2771,6 +2780,17 @@
                    _pfyLocalExcludeDateCache.has(wildKey) ||
                    window._pfyCloudExcludeDateKeys.has(key) ||
                    window._pfyCloudExcludeDateKeys.has(wildKey);
+        };
+
+        window.isRestaurantBreakfastExcluded = function(r) {
+            if (!r || !r.name) return false;
+            const key = getRestaurantCanonicalKey(r.station, r.name);
+            if (!key) return false;
+            const wildKey = `*__${normalizeRestaurantNameKey(r.name)}`;
+            return _pfyLocalExcludeBreakfastCache.has(key) ||
+                   _pfyLocalExcludeBreakfastCache.has(wildKey) ||
+                   window._pfyCloudExcludeBreakfastKeys.has(key) ||
+                   window._pfyCloudExcludeBreakfastKeys.has(wildKey);
         };
 
         window.purgeClosedRestaurantsFromMemory = function(silent = true) {
@@ -2866,6 +2886,24 @@
             }
         };
 
+        function triggerFreeRedrawForReportCtx(sourceCtx) {
+            window._pfyFreeRedrawOnce = true;
+            if (sourceCtx === 'home' && typeof triggerHomeQuickDraw === 'function') {
+                setTimeout(() => triggerHomeQuickDraw(), 180);
+            } else if (sourceCtx === 'home_3meals' && typeof triggerHomeThreeMealsDraw === 'function') {
+                setTimeout(() => triggerHomeThreeMealsDraw(), 180);
+            } else if (sourceCtx === 'gacha' && typeof spinGacha === 'function') {
+                setTimeout(() => spinGacha(), 180);
+            } else if (sourceCtx === 'nearby' && typeof spinNearbyRestaurant === 'function') {
+                setTimeout(() => spinNearbyRestaurant(), 180);
+            } else if (sourceCtx && sourceCtx.startsWith('meals_') && typeof spinSingleMealSlot === 'function') {
+                const slot = sourceCtx.replace('meals_', '');
+                setTimeout(() => spinSingleMealSlot(slot, 650), 180);
+            } else {
+                window._pfyFreeRedrawOnce = false;
+            }
+        }
+
         window.confirmReportRestaurantClosed = async function(actionType = 'closed') {
             if (!_activeReportTarget || !_activeReportTarget.name) return;
             const { name, station, sourceCtx } = _activeReportTarget;
@@ -2887,16 +2925,23 @@
                 showToast(actionType === 'admin_remove'
                     ? `已永久下架「${name}」（全站同步生效）`
                     : `已移除「${name}」並回報結業，為你免費重抽一間`);
+                triggerFreeRedrawForReportCtx(sourceCtx);
+            } else if (actionType === 'not_open_breakfast' || actionType === 'admin_exclude_breakfast') {
+                _pfyLocalExcludeBreakfastCache.add(canonicalKey);
+                addLocalKeySet(PFY_LOCAL_EXCLUDE_BREAKFAST_KEY, canonicalKey);
+                if (actionType === 'admin_exclude_breakfast') {
+                    window._pfyCloudExcludeBreakfastKeys.add(canonicalKey);
+                }
+                if (typeof window.syncRestaurantReportToCloud === 'function') {
+                    window.syncRestaurantReportToCloud({ name, station, canonicalKey, actionType });
+                }
 
-                if (sourceCtx === 'home' && typeof triggerHomeQuickDraw === 'function') {
-                    window._pfyFreeRedrawOnce = true;
-                    setTimeout(() => triggerHomeQuickDraw(), 180);
-                } else if (sourceCtx === 'gacha' && typeof spinGacha === 'function') {
-                    window._pfyFreeRedrawOnce = true;
-                    setTimeout(() => spinGacha(), 180);
-                } else if (sourceCtx === 'nearby' && typeof spinNearbyRestaurant === 'function') {
-                    window._pfyFreeRedrawOnce = true;
-                    setTimeout(() => spinNearbyRestaurant(), 180);
+                showToast(actionType === 'admin_exclude_breakfast'
+                    ? `已將「${name}」全站移出「早餐」抽籤池`
+                    : `已將「${name}」移出早餐池，為你免費重抽`);
+
+                if (sourceCtx === 'meals_breakfast' || sourceCtx === 'home_3meals') {
+                    triggerFreeRedrawForReportCtx(sourceCtx);
                 }
             } else if (actionType === 'miscategorized' || actionType === 'admin_exclude_date') {
                 _pfyLocalExcludeDateCache.add(canonicalKey);
@@ -2915,10 +2960,7 @@
 
                 const ctxFilter = filterBudgetOccasionState && filterBudgetOccasionState[sourceCtx];
                 if (ctxFilter && ctxFilter.occasion === '拍拖約會') {
-                    window._pfyFreeRedrawOnce = true;
-                    if (sourceCtx === 'home' && typeof triggerHomeQuickDraw === 'function') setTimeout(() => triggerHomeQuickDraw(), 180);
-                    else if (sourceCtx === 'gacha' && typeof spinGacha === 'function') setTimeout(() => spinGacha(), 180);
-                    else if (sourceCtx === 'nearby' && typeof spinNearbyRestaurant === 'function') setTimeout(() => spinNearbyRestaurant(), 180);
+                    triggerFreeRedrawForReportCtx(sourceCtx);
                 }
             }
         };
@@ -4806,39 +4848,68 @@
                         `;
                         showToast('已抽出今日三餐菜式');
                     } else {
-                        const bRest = pickRestaurantForMealSlot('breakfast', targetStation);
-                        const lRest = pickRestaurantForMealSlot('lunch', targetStation);
-                        const dRest = pickRestaurantForMealSlot('dinner', targetStation);
+                        const usedSet = new Set();
+                        const bRest = pickRestaurantForMealSlot('breakfast', targetStation, usedSet);
+                        if (bRest) usedSet.add(bRest.name);
+                        const lRest = pickRestaurantForMealSlot('lunch', targetStation, usedSet);
+                        if (lRest) usedSet.add(lRest.name);
+                        const dRest = pickRestaurantForMealSlot('dinner', targetStation, usedSet);
+                        const esc3 = (v) => String(v || '').split('\\').join('\\\\').split("'").join("\\'");
+                        const bMeta = getRestaurantMealMeta(bRest);
+                        const lMeta = getRestaurantMealMeta(lRest);
+                        const dMeta = getRestaurantMealMeta(dRest);
+                        const mapsHoursUrl = (r) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((r.name || '') + ' ' + (r.station || '') + ' 香港')}`;
                         stage.innerHTML = `
                             <div class="animate-winner-pop space-y-3 text-left">
                                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-2">
                                     <span class="px-2.5 py-0.5 rounded bg-amber-400 text-black text-[11px] font-black">今日三餐餐廳（${targetStation}）</span>
                                     <div class="flex flex-wrap items-center gap-2">
-                                        <button onclick="shareThreeMealsToWhatsApp('餐廳 (${targetStation})', '${bRest.name.replace(/'/g, "\'")} (${bRest.station}・${bRest.mall})', '${lRest.name.replace(/'/g, "\'")} (${lRest.station}・${lRest.mall})', '${dRest.name.replace(/'/g, "\'")} (${dRest.station}・${dRest.mall})')" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black text-[11px] font-black shadow transition">WhatsApp 分享</button>
+                                        <button onclick="shareThreeMealsToWhatsApp('餐廳 (${targetStation})', '${esc3(bRest.name)} (${bRest.station}・${bRest.mall})', '${esc3(lRest.name)} (${lRest.station}・${lRest.mall})', '${esc3(dRest.name)} (${dRest.station}・${dRest.mall})')" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black text-[11px] font-black shadow transition">WhatsApp 分享</button>
                                         <button onclick="setMealPlannerMode('restaurant'); switchModule(2); spinAllThreeMeals();" class="text-[11px] font-bold text-emerald-400 hover:underline">進入三餐專頁 →</button>
                                         <button onclick="triggerHomeThreeMealsDraw()" class="text-[11px] font-bold text-pink-400 hover:underline">再抽一次</button>
                                     </div>
                                 </div>
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                                    <div onclick="jumpToDirectoryRestaurant('${bRest.name}', '${bRest.station}')" class="p-3 rounded-xl bg-gray-900 border border-amber-500/40 space-y-1 cursor-pointer hover:border-amber-400 transition">
-                                        <div class="text-[10px] font-mono-tag font-black text-amber-300">早餐 · ${bRest.station}</div>
+                                    <div onclick="jumpToDirectoryRestaurant('${esc3(bRest.name)}', '${esc3(bRest.station)}')" class="p-3 rounded-xl bg-gray-900 border border-amber-500/40 space-y-1 cursor-pointer hover:border-amber-400 transition">
+                                        <div class="flex items-center justify-between gap-1 text-[10px] font-mono-tag">
+                                            <span class="font-black text-amber-300">早餐 · ${bRest.station}</span>
+                                            <span class="text-gray-400">${bMeta.shortHoursLabel}</span>
+                                        </div>
                                         <div class="text-sm font-black text-white hover:text-pink-400">${bRest.name}</div>
                                         <div class="text-[10px] text-gray-400">${bRest.cuisine} · ${bRest.mall}</div>
+                                        <div class="pt-1 flex items-center justify-between text-[10px]">
+                                            <a href="${mapsHoursUrl(bRest)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="text-gray-400 hover:text-white underline">查營業時間 ↗</a>
+                                            <button type="button" onclick="event.stopPropagation(); openReportRestaurantModal('${esc3(bRest.name)}', '${esc3(bRest.station)}', 'home_3meals')" class="text-gray-400 hover:text-rose-400">未開／報錯</button>
+                                        </div>
                                     </div>
-                                    <div onclick="jumpToDirectoryRestaurant('${lRest.name}', '${lRest.station}')" class="p-3 rounded-xl bg-gray-900 border border-pink-500/40 space-y-1 cursor-pointer hover:border-pink-400 transition">
-                                        <div class="text-[10px] font-mono-tag font-black text-pink-400">午餐 · ${lRest.station}</div>
+                                    <div onclick="jumpToDirectoryRestaurant('${esc3(lRest.name)}', '${esc3(lRest.station)}')" class="p-3 rounded-xl bg-gray-900 border border-pink-500/40 space-y-1 cursor-pointer hover:border-pink-400 transition">
+                                        <div class="flex items-center justify-between gap-1 text-[10px] font-mono-tag">
+                                            <span class="font-black text-pink-400">午餐 · ${lRest.station}</span>
+                                            <span class="text-gray-400">${lMeta.shortHoursLabel}</span>
+                                        </div>
                                         <div class="text-sm font-black text-white hover:text-pink-400">${lRest.name}</div>
                                         <div class="text-[10px] text-gray-400">${lRest.cuisine} · ${lRest.mall}</div>
+                                        <div class="pt-1 flex items-center justify-between text-[10px]">
+                                            <a href="${mapsHoursUrl(lRest)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="text-gray-400 hover:text-white underline">查營業時間 ↗</a>
+                                            <button type="button" onclick="event.stopPropagation(); openReportRestaurantModal('${esc3(lRest.name)}', '${esc3(lRest.station)}', 'home_3meals')" class="text-gray-400 hover:text-rose-400">報錯</button>
+                                        </div>
                                     </div>
-                                    <div onclick="jumpToDirectoryRestaurant('${dRest.name}', '${dRest.station}')" class="p-3 rounded-xl bg-gray-900 border border-emerald-500/40 space-y-1 cursor-pointer hover:border-emerald-400 transition">
-                                        <div class="text-[10px] font-mono-tag font-black text-emerald-400">晚餐 · ${dRest.station}</div>
+                                    <div onclick="jumpToDirectoryRestaurant('${esc3(dRest.name)}', '${esc3(dRest.station)}')" class="p-3 rounded-xl bg-gray-900 border border-emerald-500/40 space-y-1 cursor-pointer hover:border-emerald-400 transition">
+                                        <div class="flex items-center justify-between gap-1 text-[10px] font-mono-tag">
+                                            <span class="font-black text-emerald-400">晚餐 · ${dRest.station}</span>
+                                            <span class="text-gray-400">${dMeta.shortHoursLabel}</span>
+                                        </div>
                                         <div class="text-sm font-black text-white hover:text-pink-400">${dRest.name}</div>
                                         <div class="text-[10px] text-gray-400">${dRest.cuisine} · ${dRest.mall}</div>
+                                        <div class="pt-1 flex items-center justify-between text-[10px]">
+                                            <a href="${mapsHoursUrl(dRest)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="text-gray-400 hover:text-white underline">查營業時間 ↗</a>
+                                            <button type="button" onclick="event.stopPropagation(); openReportRestaurantModal('${esc3(dRest.name)}', '${esc3(dRest.station)}', 'home_3meals')" class="text-gray-400 hover:text-rose-400">報錯</button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         `;
-                        showToast('已抽出今日三餐餐廳');
+                        showToast('已按早午晚營業時段抽出今日三餐餐廳');
                     }
                 }
             }, 70);
@@ -5389,38 +5460,239 @@
             const btnR = document.getElementById('meal-mode-restaurant');
             const stSel = document.getElementById('meal-planner-station-select');
             const mainBtn = document.getElementById('btn-spin-all-meals');
+            const descEl = document.getElementById('meal-planner-mode-desc');
 
             if (mode === 'cuisine') {
                 if (btnC) btnC.className = 'px-3.5 py-1.5 rounded-lg text-xs font-black bg-pink-600 text-white transition shadow';
                 if (btnR) btnR.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition';
                 if (stSel) stSel.classList.add('hidden');
-                if (mainBtn) mainBtn.innerHTML = '<span>🎲 一鍵抽出今日早、午、晚三餐（菜色）！</span>';
+                if (mainBtn) mainBtn.innerHTML = '<span>抽出今日三餐（菜式）</span>';
+                if (descEl) descEl.textContent = '可切換抽菜式或抽餐廳，一次抽齊早、午、晚三餐，亦可逐餐重抽。';
             } else {
                 if (btnR) btnR.className = 'px-3.5 py-1.5 rounded-lg text-xs font-black bg-amber-500 text-black transition shadow';
                 if (btnC) btnC.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition';
                 if (stSel) stSel.classList.remove('hidden');
-                if (mainBtn) mainBtn.innerHTML = '<span>🎲 一鍵抽出今日早、午、晚三餐（餐廳）！</span>';
+                if (mainBtn) mainBtn.innerHTML = '<span>抽出今日三餐（餐廳）</span>';
+                if (descEl) descEl.textContent = '按香港餐廳營業時段自動區分早、午、晚候選池（早餐只抽早市營業食肆），並可點擊核對即時營業時間。';
             }
         }
 
-        function pickRestaurantForMealSlot(slotKey, targetStation) {
-            let pool = restaurantsDB;
+        // ==================== 6A. 香港餐廳營業時段＆早／午／晚分池引擎 ====================
+        const PFY_KNOWN_OPENING_HOURS = [
+            // 早市起全日營業（已核實香港主要連鎖及名店）
+            { pat: /麥當勞|mcdonald/i, hours: '06:00–23:30', meals: ['breakfast', 'lunch', 'dinner', 'supper'] },
+            { pat: /大家樂|cafe\s*de\s*coral/i, hours: '07:00–21:30', meals: ['breakfast', 'lunch', 'dinner'] },
+            { pat: /大快活|fairwood/i, hours: '07:00–21:30', meals: ['breakfast', 'lunch', 'dinner'] },
+            { pat: /美心\s*mx|maxim'?s\s*mx|美心快餐/i, hours: '07:00–21:00', meals: ['breakfast', 'lunch', 'dinner'] },
+            { pat: /美心香港地|美心[•·・\s]*港廚|美心\s*food/i, hours: '07:00–21:30', meals: ['breakfast', 'lunch', 'dinner'] },
+            { pat: /一粥麵|super\s*super/i, hours: '07:00–21:30', meals: ['breakfast', 'lunch', 'dinner'] },
+            { pat: /太興|tai\s*hing/i, hours: '07:00–22:00', meals: ['breakfast', 'lunch', 'dinner'] },
+            { pat: /敏華冰廳/i, hours: '07:00–22:00', meals: ['breakfast', 'lunch', 'dinner'] },
+            { pat: /牛奶冰室/i, hours: '07:00–22:00', meals: ['breakfast', 'lunch', 'dinner'] },
+            { pat: /紅茶冰室|^紅茶$/i, hours: '07:00–22:30', meals: ['breakfast', 'lunch', 'dinner', 'supper'] },
+            { pat: /華星冰室/i, hours: '07:00–22:00', meals: ['breakfast', 'lunch', 'dinner'] },
+            { pat: /華嫂冰室/i, hours: '08:00–21:00', meals: ['breakfast', 'lunch', 'dinner'] },
+            { pat: /澳洲牛奶公司|澳牛/i, hours: '07:30–22:00', meals: ['breakfast', 'lunch', 'dinner'] },
+            { pat: /翠華/i, hours: '07:00–23:00', meals: ['breakfast', 'lunch', 'dinner', 'supper'] },
+            { pat: /銀龍/i, hours: '07:00–23:00', meals: ['breakfast', 'lunch', 'dinner', 'supper'] },
+            { pat: /金記冰室/i, hours: '07:00–22:00', meals: ['breakfast', 'lunch', 'dinner'] },
+            { pat: /意樂餐廳|意樂/i, hours: '07:30–22:00', meals: ['breakfast', 'lunch', 'dinner'] },
+            { pat: /百份百餐廳|百份百/i, hours: '07:00–22:00', meals: ['breakfast', 'lunch', 'dinner'] },
+            { pat: /肯德基|\bkfc\b/i, hours: '07:30–22:00', meals: ['breakfast', 'lunch', 'dinner'] },
+            { pat: /快樂蜂|jollibee/i, hours: '07:30–21:30', meals: ['breakfast', 'lunch', 'dinner'] },
+            { pat: /吉野家|yoshinoya/i, hours: '07:30–22:00', meals: ['breakfast', 'lunch', 'dinner'] },
+            { pat: /sukiya|すき家|食其家/i, hours: '07:00–00:00', meals: ['breakfast', 'lunch', 'dinner', 'supper'] },
+            { pat: /松屋|matsuya/i, hours: '07:00–00:00', meals: ['breakfast', 'lunch', 'dinner', 'supper'] },
+            { pat: /美心皇宮/i, hours: '07:30–22:30', meals: ['breakfast', 'lunch', 'dinner'] },
+            { pat: /稻香/i, hours: '07:00–22:30', meals: ['breakfast', 'lunch', 'dinner'] },
+            { pat: /翠園/i, hours: '07:30–22:30', meals: ['breakfast', 'lunch', 'dinner'] },
+            { pat: /海港酒家/i, hours: '07:00–22:30', meals: ['breakfast', 'lunch', 'dinner'] },
+            { pat: /添好運/i, hours: '09:00–21:00', meals: ['breakfast', 'lunch', 'dinner'] },
+            { pat: /一點心/i, hours: '09:30–22:30', meals: ['breakfast', 'lunch', 'dinner'] },
+            { pat: /金華冰廳/i, hours: '06:30–21:00', meals: ['breakfast', 'lunch', 'dinner'] },
+            { pat: /金鳳/i, hours: '06:45–19:00', meals: ['breakfast', 'lunch'] },
+            { pat: /維記咖啡粉麵/i, hours: '06:30–19:00', meals: ['breakfast', 'lunch'] },
+            { pat: /simplylife/i, hours: '08:00–22:00', meals: ['breakfast', 'lunch', 'dinner'] },
+            // 日間限定（早／午市適用，晚市多已打烊）
+            { pat: /勝香園/i, hours: '08:00–15:30', meals: ['breakfast', 'lunch'] },
+            { pat: /蘭芳園/i, hours: '07:30–18:00', meals: ['breakfast', 'lunch'] },
+            { pat: /妹記生滾粥品/i, hours: '07:00–15:00', meals: ['breakfast', 'lunch'] },
+            { pat: /老闆娘雲南米線/i, hours: '09:30–16:00', meals: ['lunch'] },
+            { pat: /\bpret\b/i, hours: '07:30–19:30', meals: ['breakfast', 'lunch'] },
+            { pat: /bakehouse/i, hours: '08:00–21:00', meals: ['breakfast', 'lunch'] },
+            { pat: /toast\s*box|土司工坊/i, hours: '08:00–20:00', meals: ['breakfast', 'lunch'] },
+            { pat: /利華超級三文治|oliver'?s\s*super/i, hours: '08:00–20:30', meals: ['breakfast', 'lunch'] },
+            { pat: /合益泰/i, hours: '06:30–20:00', meals: ['breakfast', 'lunch'] },
+            // 午市起營業（早餐未開門！）
+            { pat: /譚仔/i, hours: '11:00–21:30', meals: ['lunch', 'dinner'] },
+            { pat: /壽司郎|sushiro/i, hours: '10:30–22:30', meals: ['lunch', 'dinner'] },
+            { pat: /元氣壽司|元気寿司|genki/i, hours: '11:30–22:00', meals: ['lunch', 'dinner'] },
+            { pat: /爭鮮/i, hours: '11:00–22:00', meals: ['lunch', 'dinner'] },
+            { pat: /藏壽司/i, hours: '11:00–22:00', meals: ['lunch', 'dinner'] },
+            { pat: /薩莉亞|saizeriya/i, hours: '11:00–22:00', meals: ['lunch', 'dinner'] },
+            { pat: /必勝客|pizza\s*hut/i, hours: '11:00–22:00', meals: ['lunch', 'dinner'] },
+            { pat: /yakiniku\s*like|焼肉ライク/i, hours: '11:30–22:00', meals: ['lunch', 'dinner'] },
+            { pat: /牛角/i, hours: '11:30–22:30', meals: ['lunch', 'dinner'] },
+            { pat: /牛大人/i, hours: '12:00–23:00', meals: ['lunch', 'dinner', 'supper'] },
+            { pat: /海底撈/i, hours: '11:00–04:00', meals: ['lunch', 'dinner', 'supper'] },
+            { pat: /outback/i, hours: '11:30–22:00', meals: ['lunch', 'dinner'] },
+            { pat: /pici/i, hours: '11:30–22:00', meals: ['lunch', 'dinner'] },
+            { pat: /homeland/i, hours: '11:30–22:00', meals: ['lunch', 'dinner'] },
+            { pat: /odelice|ôdelice/i, hours: '11:30–22:00', meals: ['lunch', 'dinner'] },
+            { pat: /peko\s*peko/i, hours: '11:30–22:00', meals: ['lunch', 'dinner'] },
+            { pat: /牧羊少年/i, hours: '11:30–22:00', meals: ['lunch', 'dinner'] },
+            { pat: /九記牛腩/i, hours: '12:30–22:30', meals: ['lunch', 'dinner'] },
+            { pat: /麥文記/i, hours: '12:00–00:30', meals: ['lunch', 'dinner', 'supper'] },
+            { pat: /一蘭/i, hours: '10:00–02:00', meals: ['lunch', 'dinner', 'supper'] },
+            { pat: /嘉樂冰廳/i, hours: '10:00–19:00', meals: ['lunch', 'dinner'] },
+            { pat: /利苑/i, hours: '11:30–22:30', meals: ['lunch', 'dinner'] },
+            // 晚市／宵夜限定（早、午市未開門！）
+            { pat: /楚撚記/i, hours: '17:30–00:30', meals: ['dinner', 'supper'] },
+            { pat: /四季煲仔飯/i, hours: '16:30–22:30', meals: ['dinner', 'supper'] },
+            { pat: /橋底辣蟹/i, hours: '17:30–02:00', meals: ['dinner', 'supper'] },
+            { pat: /燒烤堂/i, hours: '18:00–02:00', meals: ['dinner', 'supper'] }
+        ];
+
+        const PFY_STRICT_BREAKFAST_RE = /(大家樂|cafe\s*de\s*coral|大快活|fairwood|美心\s*mx|maxim'?s\s*mx|美心快餐|美心香港地|美心[•·・\s]*港廚|maxim'?s\s*hk\s*kitchen|美心\s*food|^美心(?:\s*\(|$)|太興|一粥麵|敏華|牛奶冰室|紅茶冰室|^紅茶$|翠華|銀龍|金記|意樂|百份百|四寶食堂|華星冰室|華嫂|澳牛|澳洲牛奶公司|金華冰廳|金鳳|蘭芳園|勝香園|維記咖啡粉麵|合益泰|新釗記|麥當勞|mcdonald|肯德基|\bkfc\b|快樂蜂|jollibee|吉野家|yoshinoya|sukiya|すき家|食其家|松屋|matsuya|\bpret\b|subway|賽百味|bakehouse|toast\s*box|土司工坊|利華超級三文治|oliver'?s\s*super|美心皇宮|稻香|翠園|海港酒家|添好運|一點心|靠得住|妹記生滾粥品|豆漿大王|十字冰室|龍城冰室|simplylife)/i;
+        const PFY_NO_BREAKFAST_RE = /(火鍋|火煱|打邊爐|燒肉|焼肉|yakiniku|韓燒|串燒|燒烤|炭火|烤魚|雞煲|羊腩煲|麻辣燙|壽喜燒|shabu|sukiyaki|bbq|barbecue|omakase|廚師發辦|鐵板燒|鉄板燒|teppanyaki|居酒屋|izakaya|燒鳥|焼鳥|刺身|壽司|sushi|拉麵|ramen|沾麵|麵屋|麺屋|麵匠|麺匠|大排檔|打冷|辣蟹|避風塘|煲仔飯|小炒|私房菜|扒房|牛扒|steak|grill|bistro|brasserie|trattoria|osteria|ristorante|pizzeria|tapas|oyster|生蠔|酒館|餐酒|wine|\bbar\b|\bpub\b|lounge|自助餐|buffet|outback|pici|la\s*vache|homeland|odelice|ôdelice|peko\s*peko|薩莉亞|saizeriya|必勝客|pizza\s*hut|薄餅|披薩|pizza|five\s*guys|shake\s*shack|漢堡|burger|譚仔|南記|永年|九記牛腩|麥文記|麥奀|酸辣粉|螺螄粉|米線|米綫|牛肉麵|滷肉飯|台式|台灣|泰國|泰式|越南|越式|韓國|韓式|印度|咖喱|咖哩|海南雞|肉骨茶|冬蔭|喇沙|叻沙|壽司郎|元氣|爭鮮|藏壽司|丸龜|味千|一蘭|大戶屋|和民|胡椒廚房|川菜|四川|酸菜魚|水煮魚|湘菜|上海|小籠包|利苑|福臨門|天龍軒|榮式|嘉樂冰廳|牧羊少年|habitu|habitū|mos\s*(burger|caf[eé])|喰屋|caan\s*coffee|兩餸飯|飯餸|碟頭飯|燒鵝|燒臘|燒味|叉燒|油雞|八方雲集|袁記|遇見小麵|車仔麵|牛腩|牛雜)/i;
+        const PFY_BREAKFAST_TYPE_RE = /(茶餐廳|冰室|冰廳|茶記|茶檔|茶室|餐室|茶座|茶冰廳|咖啡室|粥|腸粉|包點|點心|茶樓|茶居|酒樓|酒家|早茶|早餐|多士|三文治|\bsandwich\b|\bbagel\b|\bbakery\b|\bbrunch\b|\bcoffee\b|咖啡)/i;
+        const PFY_DINNER_ONLY_RE = /(楚撚記|妹記大排檔|愛文生|四季煲仔飯|興記煲仔飯|橋底辣蟹|避風塘|打冷|大滾友|滾得棧|羊腩煲|夜燒|宵夜|深夜|串燒|燒鳥|焼鳥|yakitori|skewer|燒烤堂|心燒|醉燒|好燒式|御將燒|歡樂今燒|居酒屋|izakaya|lounge|wine|tapas|\bbar\b|\bpub\b|私房菜|大排檔)/i;
+        const PFY_DAYTIME_ONLY_RE = /(勝香園|蘭芳園|老闆娘雲南米線|妹記生滾粥品|合益泰|bakehouse|\bpret\b|toast\s*box|土司工坊|利華超級三文治|oliver'?s\s*super|早茶|早餐|包點|三文治|\bsandwich\b|\bbagel\b|多士|茶檔|roastery|espresso)/i;
+        const PFY_SUPPER_RE = /(海底撈|麥當勞|mcdonald|sukiya|すき家|食其家|松屋|matsuya|一蘭|串燒|燒烤堂|心燒|醉燒|夜燒|宵夜|深夜|居酒屋|izakaya|大排檔|楚撚記|打冷|橋底辣蟹|避風塘|雞煲|火鍋|火煱|打邊爐|煲仔飯|翠華|銀龍|紅茶冰室|新釗記|24小時)/i;
+
+        function parseOpeningHoursToMealPeriods(hoursStr) {
+            const s = String(hoursStr || '').trim();
+            if (!s) return null;
+            if (/24\s*小時|24\s*h|全日\s*24/i.test(s)) {
+                return ['breakfast', 'lunch', 'dinner', 'supper'];
+            }
+            const m = s.match(/(\d{1,2}):(\d{2})\s*[-–~至]\s*(\d{1,2}):(\d{2})/);
+            if (!m) return null;
+            const openMin = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+            let closeMin = parseInt(m[3], 10) * 60 + parseInt(m[4], 10);
+            if (closeMin <= openMin) closeMin += 24 * 60;
+            const meals = [];
+            if (openMin <= 9 * 60 + 30 && closeMin >= 10 * 60 + 30) meals.push('breakfast');
+            if (openMin <= 13 * 60 && closeMin >= 14 * 60) meals.push('lunch');
+            if (openMin <= 19 * 60 + 30 && closeMin >= 20 * 60 + 30) meals.push('dinner');
+            if (closeMin >= 23 * 60 + 30) meals.push('supper');
+            return meals.length > 0 ? meals : ['lunch'];
+        }
+
+        function getRestaurantMealMeta(r) {
+            if (!r) return { meals: ['lunch', 'dinner'], hoursText: '午晚市適用', shortHoursLabel: '午晚市', isKnownHours: false };
+            const n = String(r.name || '').trim();
+            const c = String(r.cuisine || '');
+            const mall = String(r.mall || '');
+            const excludeBreakfast = typeof window.isRestaurantBreakfastExcluded === 'function' && window.isRestaurantBreakfastExcluded(r);
+
+            // 1. 優先採用資料庫明確營業時間字串 (例如 Google Sheet 填寫之 openingHours)
+            if (r.openingHours) {
+                const parsed = parseOpeningHoursToMealPeriods(r.openingHours);
+                if (parsed) {
+                    const finalMeals = excludeBreakfast ? parsed.filter(m => m !== 'breakfast') : parsed;
+                    return {
+                        meals: finalMeals.length > 0 ? finalMeals : ['lunch'],
+                        hoursText: `營業 ${r.openingHours}`,
+                        shortHoursLabel: String(r.openingHours),
+                        isKnownHours: true
+                    };
+                }
+            }
+
+            // 2. 已核實香港主要連鎖／名店標準營業時間
+            for (let i = 0; i < PFY_KNOWN_OPENING_HOURS.length; i++) {
+                const entry = PFY_KNOWN_OPENING_HOURS[i];
+                if (entry.pat.test(n)) {
+                    const finalMeals = excludeBreakfast ? entry.meals.filter(m => m !== 'breakfast') : [...entry.meals];
+                    return {
+                        meals: finalMeals.length > 0 ? finalMeals : ['lunch'],
+                        hoursText: `一般 ${entry.hours}`,
+                        shortHoursLabel: `約 ${entry.hours}`,
+                        isKnownHours: true
+                    };
+                }
+            }
+
+            // 3. 採用預計算位元組 r.meals 或即時按香港食肆營業規律推算（並永遠受嚴格早餐護欄保護）
+            let meals = Array.isArray(r.meals) && r.meals.length > 0 ? [...r.meals] : null;
+            if (!meals) {
+                meals = [];
+                let isB = false;
+                if (PFY_STRICT_BREAKFAST_RE.test(n)) {
+                    isB = true;
+                } else if (!PFY_NO_BREAKFAST_RE.test(n)) {
+                    if (c === '港式茶記/冰室' || PFY_BREAKFAST_TYPE_RE.test(n)) isB = true;
+                }
+                if (isB) meals.push('breakfast');
+
+                const inMall = /(商場|廣場|中心|城|坊|匯|mall|plaza|city|walk|place|k11|apm|airside|popcorn|moko)/i.test(mall);
+                const strictDinnerOnly = /(四季煲仔飯|興記煲仔飯|楚撚記|妹記大排檔|愛文生|橋底辣蟹|燒烤堂)/.test(n);
+                if (!strictDinnerOnly && !(PFY_DINNER_ONLY_RE.test(n) && !inMall)) meals.push('lunch');
+
+                let isDaytimeOnly = PFY_DAYTIME_ONLY_RE.test(n);
+                if (!isDaytimeOnly && c === '西餐/Cafe' && /(coffee|咖啡|cafe|café)/i.test(n) && !/(restaurant|bistro|kitchen|eatery|pasta|steak|grill|pizza|bar|牧羊少年|habitu|habitū|delice|peko|homeland|酒店|hotel|港灣道|海灣)/i.test(n)) {
+                    isDaytimeOnly = true;
+                }
+                if (!isDaytimeOnly) meals.push('dinner');
+                if (PFY_SUPPER_RE.test(n)) meals.push('supper');
+            }
+
+            // 二重護欄：即使舊資料或雲端名單含 breakfast，如被用戶／管理員標記或屬非早市類別一律過濾
+            if (excludeBreakfast || (PFY_NO_BREAKFAST_RE.test(n) && !PFY_STRICT_BREAKFAST_RE.test(n))) {
+                meals = meals.filter(m => m !== 'breakfast');
+            }
+            if (meals.length === 0) meals = ['lunch'];
+
+            const hasB = meals.includes('breakfast');
+            const hasL = meals.includes('lunch');
+            const hasD = meals.includes('dinner');
+            const hasS = meals.includes('supper');
+            let hoursText = '午晚市適用';
+            let shortHoursLabel = '午晚市';
+            if (hasB && hasL && hasD) {
+                hoursText = '早市起全日適用';
+                shortHoursLabel = '早午晚適用';
+            } else if (hasB && hasL && !hasD) {
+                hoursText = '早午市適用';
+                shortHoursLabel = '早午市';
+            } else if (!hasB && !hasL && hasD) {
+                hoursText = hasS ? '晚市・宵夜適用' : '晚市適用';
+                shortHoursLabel = hasS ? '晚市／宵夜' : '晚市限定';
+            } else if (hasL && hasD && hasS) {
+                hoursText = '午晚・宵夜適用';
+                shortHoursLabel = '午晚／宵夜';
+            }
+            return { meals, hoursText, shortHoursLabel, isKnownHours: false };
+        }
+
+        function pickRestaurantForMealSlot(slotKey, targetStation, excludeNames = null) {
+            let pool = restaurantsDB.filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)));
             if (targetStation && targetStation !== '全港隨機') {
                 const stPool = pool.filter(r => r.station === targetStation);
                 if (stPool.length > 0) pool = stPool;
             }
-            const slotCuisines = {
-                breakfast: ["港式茶記/冰室", "西餐/Cafe", "中菜/點心", "米線/粉麵"],
-                lunch: ["米線/粉麵", "港式茶記/冰室", "台灣菜/小食", "日本料理", "東南亞菜", "西餐/Cafe", "中菜/點心", "特色食肆"],
-                dinner: ["火鍋/燒肉", "日本料理", "中菜/點心", "台灣菜/小食", "西餐/Cafe", "東南亞菜", "米線/粉麵", "特色食肆"]
-            };
-            const allowed = slotCuisines[slotKey] || allCuisines;
-            const filtered = pool.filter(r => allowed.includes(r.cuisine));
-            const finalPool = filtered.length > 0 ? filtered : pool;
-            return finalPool[Math.floor(Math.random() * finalPool.length)];
+
+            let matched = [];
+            if (slotKey === 'afternoon') {
+                matched = pool.filter(r => {
+                    const meta = getRestaurantMealMeta(r);
+                    return meta.meals.includes('breakfast') || r.cuisine === '港式茶記/冰室' || r.cuisine === '西餐/Cafe' || r.cuisine === '台灣菜/小食';
+                });
+            } else {
+                matched = pool.filter(r => getRestaurantMealMeta(r).meals.includes(slotKey));
+            }
+
+            let candidates = matched.length > 0 ? matched : pool;
+            if (excludeNames && excludeNames.size > 0) {
+                const deduped = candidates.filter(r => !excludeNames.has(r.name));
+                if (deduped.length > 0) candidates = deduped;
+            }
+            if (candidates.length === 0) return restaurantsDB[0];
+            return candidates[Math.floor(Math.random() * candidates.length)];
         }
 
-        function spinSingleMealSlot(slotKey, delayStopMs = 920) {
+        function spinSingleMealSlot(slotKey, delayStopMs = 920, sharedUsedNames = null) {
             if (!checkAndConsumeQuota('meals_planner')) return;
             const box = document.getElementById(`meal-slot-${slotKey}`);
             const linkBtn = document.getElementById(`meal-link-${slotKey}`);
@@ -5428,6 +5700,16 @@
 
             const stSel = document.getElementById('meal-planner-station-select');
             const targetStation = stSel ? stSel.value : '全港隨機';
+
+            // 若單獨重抽，避開另外兩餐目前已經抽中的餐廳
+            const excludeSet = sharedUsedNames || new Set();
+            if (!sharedUsedNames) {
+                ['breakfast', 'lunch', 'dinner'].forEach(k => {
+                    if (k !== slotKey && activeMealSelections[k] && activeMealSelections[k].mode === 'restaurant' && activeMealSelections[k].name) {
+                        excludeSet.add(activeMealSelections[k].name);
+                    }
+                });
+            }
 
             box.innerHTML = `
                 <div class="relative overflow-visible py-4 flex flex-col items-center justify-center">
@@ -5438,6 +5720,13 @@
                 </div>
             `;
 
+            const prePickedRest = mealPlannerMode === 'restaurant'
+                ? pickRestaurantForMealSlot(slotKey, targetStation, excludeSet)
+                : null;
+            if (prePickedRest && sharedUsedNames) {
+                sharedUsedNames.add(prePickedRest.name);
+            }
+
             let tick = 0;
             const interval = setInterval(() => {
                 tick++;
@@ -5446,10 +5735,10 @@
                 if (mealPlannerMode === 'cuisine') {
                     const pool = mealSlotPool[slotKey];
                     const randItem = pool[Math.floor(Math.random() * pool.length)];
-                    lbl.textContent = `${randItem.icon} ${randItem.name}`;
+                    lbl.textContent = `${randItem.name}`;
                 } else {
                     const randRest = pickRestaurantForMealSlot(slotKey, targetStation);
-                    lbl.textContent = `🏠 ${randRest.name}`;
+                    lbl.textContent = `${randRest.name}`;
                 }
             }, 70);
 
@@ -5460,18 +5749,21 @@
                     const finalItem = pool[Math.floor(Math.random() * pool.length)];
                     activeMealSelections[slotKey] = { mode: 'cuisine', ...finalItem };
                     box.innerHTML = `
-                        <div class="animate-winner-pop space-y-1">
+                        <div class="animate-winner-pop space-y-1.5">
                             <div class="text-3xl">${finalItem.icon}</div>
                             <div class="text-sm sm:text-base font-black text-white leading-snug">${finalItem.name}</div>
-                            <div class="inline-block px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 text-[10px] font-bold">💥 ${finalItem.tag}</div>
+                            <div class="inline-block px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 text-[10px] font-bold">${finalItem.tag}</div>
                         </div>
                     `;
                     if (linkBtn) {
-                        linkBtn.textContent = '📖 搵食肆';
+                        linkBtn.textContent = '搵食肆';
                         linkBtn.classList.remove('hidden');
                     }
                 } else {
-                    const finalRest = pickRestaurantForMealSlot(slotKey, targetStation);
+                    const finalRest = prePickedRest || pickRestaurantForMealSlot(slotKey, targetStation, excludeSet);
+                    const meta = getRestaurantMealMeta(finalRest);
+                    const escM = (v) => String(v || '').split('\\').join('\\\\').split("'").join("\\'");
+                    const hoursUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(finalRest.name + ' ' + finalRest.station + ' 香港')}`;
                     activeMealSelections[slotKey] = {
                         mode: 'restaurant',
                         name: finalRest.name,
@@ -5479,15 +5771,21 @@
                         searchKey: finalRest.name
                     };
                     box.innerHTML = `
-                        <div class="animate-winner-pop space-y-1">
-                            <div class="text-2xl">🎲</div>
-                            <div onclick="jumpToDirectoryRestaurant('${finalRest.name}', '${finalRest.station}')" class="text-sm sm:text-base font-black text-white hover:text-pink-400 cursor-pointer leading-snug">${finalRest.name}</div>
-                            <div class="inline-block px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">💥 ${finalRest.station} • ${finalRest.cuisine}</div>
-                            <div class="text-[11px] text-gray-400 line-clamp-1">📍 ${finalRest.mall}</div>
+                        <div class="animate-winner-pop space-y-1.5">
+                            <div onclick="jumpToDirectoryRestaurant('${escM(finalRest.name)}', '${escM(finalRest.station)}')" class="text-sm sm:text-base font-black text-white hover:text-pink-400 cursor-pointer leading-snug">${finalRest.name}</div>
+                            <div class="flex flex-wrap items-center justify-center gap-1">
+                                <span class="inline-block px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">${finalRest.station} · ${finalRest.cuisine}</span>
+                                <span class="inline-block px-2 py-0.5 rounded border border-gray-800 text-gray-300 text-[10px] font-medium" style="background-color: var(--pfy-surface);">${meta.hoursText}</span>
+                            </div>
+                            <div class="text-[11px] text-gray-400 line-clamp-1">${finalRest.mall}</div>
+                            <div class="flex items-center justify-center gap-3 pt-1 text-[10px]">
+                                <a href="${hoursUrl}" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white underline">核對營業時間 ↗</a>
+                                <button type="button" onclick="openReportRestaurantModal('${escM(finalRest.name)}', '${escM(finalRest.station)}', 'meals_${slotKey}')" class="text-gray-400 hover:text-rose-400">${slotKey === 'breakfast' ? '未開／報錯' : '已結業／報錯'}</button>
+                            </div>
                         </div>
                     `;
                     if (linkBtn) {
-                        linkBtn.textContent = '📖 餐廳詳情';
+                        linkBtn.textContent = '餐廳詳情';
                         linkBtn.classList.remove('hidden');
                     }
                 }
@@ -5495,11 +5793,14 @@
         }
 
         function spinAllThreeMeals() {
-            spinSingleMealSlot('breakfast', 700);
-            spinSingleMealSlot('lunch', 1100);
-            spinSingleMealSlot('dinner', 1500);
+            const sharedUsed = new Set();
+            spinSingleMealSlot('breakfast', 700, sharedUsed);
+            spinSingleMealSlot('lunch', 1100, sharedUsed);
+            spinSingleMealSlot('dinner', 1500, sharedUsed);
             setTimeout(() => {
-                showToast(`🎉 已為你拍板今日早、午、晚三餐${mealPlannerMode === 'cuisine' ? '菜色' : '餐廳'}組合！`);
+                showToast(mealPlannerMode === 'cuisine'
+                    ? '已抽出今日早、午、晚三餐菜式組合'
+                    : '已按營業時段抽出今日早、午、晚三餐餐廳');
             }, 1550);
         }
 
@@ -5525,14 +5826,16 @@
             if (mealPlannerMode === 'restaurant') {
                 const stSel = document.getElementById('meal-planner-station-select');
                 const targetStation = stSel ? stSel.value : '全港隨機';
-                const rest = pickRestaurantForMealSlot(period === '下午茶' ? 'breakfast' : 'dinner', targetStation);
-                box.innerHTML = `🎉 <strong>${period}餐廳拍板：</strong> <span onclick="jumpToDirectoryRestaurant('${rest.name}', '${rest.station}')" class="text-amber-300 font-black underline cursor-pointer">🏠 ${rest.name} (${rest.station} • ${rest.cuisine})</span>`;
-                showToast(`🏠 ${period}抽中餐廳：${rest.name}`);
+                const rest = pickRestaurantForMealSlot(period === '下午茶' ? 'afternoon' : 'supper', targetStation);
+                const meta = getRestaurantMealMeta(rest);
+                const escI = (v) => String(v || '').split('\\').join('\\\\').split("'").join("\\'");
+                box.innerHTML = `<strong>${period}餐廳：</strong> <span onclick="jumpToDirectoryRestaurant('${escI(rest.name)}', '${escI(rest.station)}')" class="text-amber-300 font-black underline cursor-pointer">${rest.name}（${rest.station} · ${rest.cuisine}）</span> <span class="text-xs text-gray-400">· ${meta.hoursText}</span>`;
+                showToast(`${period}抽中：${rest.name}`);
             } else {
                 const list = period === '下午茶' ? mealSlotPool.afternoon : mealSlotPool.supper;
                 const win = list[Math.floor(Math.random() * list.length)];
-                box.innerHTML = `🎉 <strong>${period}菜色拍板：</strong> <span class="text-pink-400 font-black">${win}</span>`;
-                showToast(`✨ ${period}抽中菜色：${win}`);
+                box.innerHTML = `<strong>${period}菜式：</strong> <span class="text-pink-400 font-black">${win}</span>`;
+                showToast(`${period}抽中：${win}`);
             }
         }
 
@@ -11878,6 +12181,7 @@ function doPost(e) {
         onSnapshot(closedCol, (snapshot) => {
             const nextClosed = new Set();
             const nextExcludeDate = new Set();
+            const nextExcludeBreakfast = new Set();
             snapshot.forEach(docSnap => {
                 const d = docSnap.data();
                 if (!d) return;
@@ -11892,9 +12196,14 @@ function doPost(e) {
                 if (d.excludeDate === true || dateReporters.length >= CLOSED_AUTO_HIDE_THRESHOLD) {
                     nextExcludeDate.add(key);
                 }
+                const breakfastReporters = Array.isArray(d.breakfastReporters) ? d.breakfastReporters : [];
+                if (d.excludeBreakfast === true || breakfastReporters.length >= CLOSED_AUTO_HIDE_THRESHOLD) {
+                    nextExcludeBreakfast.add(key);
+                }
             });
             window._pfyCloudClosedKeys = nextClosed;
             window._pfyCloudExcludeDateKeys = nextExcludeDate;
+            window._pfyCloudExcludeBreakfastKeys = nextExcludeBreakfast;
             if (typeof window.purgeClosedRestaurantsFromMemory === 'function') {
                 window.purgeClosedRestaurantsFromMemory(false);
             }
@@ -11914,7 +12223,7 @@ function doPost(e) {
                 ? `uid_${auth.currentUser.uid}`
                 : getOrCreatePartyClientId();
 
-            const isAdminAction = (actionType === 'admin_remove' || actionType === 'admin_exclude_date');
+            const isAdminAction = (actionType === 'admin_remove' || actionType === 'admin_exclude_date' || actionType === 'admin_exclude_breakfast');
             if (isAdminAction) {
                 const verified = await verifyIsWhitelistedGoogleAdmin(auth.currentUser);
                 if (!verified) {
@@ -11943,12 +12252,22 @@ function doPost(e) {
             } else if (actionType === 'admin_exclude_date') {
                 payload.excludeDate = true;
                 payload.updatedBy = 'admin';
+            } else if (actionType === 'admin_exclude_breakfast') {
+                payload.excludeBreakfast = true;
+                payload.updatedBy = 'admin';
             } else if (actionType === 'closed') {
                 const prevReporters = Array.isArray(existing.reporters) ? existing.reporters : [];
                 const nextReporters = prevReporters.includes(reporterId) ? prevReporters : [...prevReporters, reporterId];
                 payload.reporters = nextReporters;
                 payload.reportCount = nextReporters.length;
                 if (!existing.status) payload.status = nextReporters.length >= CLOSED_AUTO_HIDE_THRESHOLD ? 'community_hidden' : 'reported';
+            } else if (actionType === 'not_open_breakfast') {
+                const prevBreakfastRep = Array.isArray(existing.breakfastReporters) ? existing.breakfastReporters : [];
+                const nextBreakfastRep = prevBreakfastRep.includes(reporterId) ? prevBreakfastRep : [...prevBreakfastRep, reporterId];
+                payload.breakfastReporters = nextBreakfastRep;
+                if (nextBreakfastRep.length >= CLOSED_AUTO_HIDE_THRESHOLD) {
+                    payload.excludeBreakfast = true;
+                }
             } else if (actionType === 'miscategorized') {
                 const prevDateRep = Array.isArray(existing.dateReporters) ? existing.dateReporters : [];
                 const nextDateRep = prevDateRep.includes(reporterId) ? prevDateRep : [...prevDateRep, reporterId];
