@@ -1210,13 +1210,14 @@
                 <div class="space-y-6 pt-4 border-t border-gray-800">
                     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                         <div class="space-y-1">
-                            <div class="text-[11px] font-medium uppercase tracking-[0.16em] text-gray-400">Editorial Picks</div>
+                            <div class="text-[11px] font-medium uppercase tracking-[0.16em] text-gray-400">Editorial Picks &amp; News Digest</div>
                             <div class="flex flex-wrap items-center gap-2.5">
                                 <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-white">每日飲食情報</h2>
                                 <button onclick="openNewsCMSDirectly()" id="home-admin-quick-btn" class="hidden px-3 py-1 rounded-full bg-pink-600 text-white text-xs font-semibold transition">管理情報</button>
                                 <button onclick="pushDailyNewsToGoogleSheet()" id="home-admin-push-news-btn" class="hidden px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-semibold transition">同步 Sheet</button>
                                 <button onclick="exportNewsCSVForSheet()" id="home-admin-csv-news-btn" class="hidden px-3 py-1 rounded-full bg-gray-800 text-xs font-semibold transition">下載 CSV</button>
                             </div>
+                            <p class="text-xs text-gray-400">骰揀原創搵食專題 × 全港飲食頭條導航（原創攝影封面，外媒快訊請點擊前往原文閱讀）</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-1.5">
                             <button onclick="filterHomeDailyUpdates('all')" id="home-news-tab-all" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-pink-600 text-white transition">全部</button>
@@ -1261,8 +1262,9 @@
                 <div class="glass-card rounded-2xl p-4 sm:p-6 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-gray-800 pb-3">
                         <div>
-                            <span class="text-[10px] font-mono-tag font-bold text-pink-400">EDITORIAL PICKS</span>
+                            <span class="text-[10px] font-mono-tag font-bold text-pink-400">EDITORIAL PICKS &amp; NEWS DIGEST</span>
                             <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">每日飲食情報</h2>
+                            <p class="text-xs text-gray-400 mt-0.5">骰揀原創搵食專題 × 全港飲食頭條導航（原創攝影封面，外媒快訊點擊即可前往原文）</p>
                         </div>
                         <div class="flex items-center space-x-2 self-start">
                             <button onclick="switchModule('home')" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs font-bold text-gray-300 transition">← 返回首頁</button>
@@ -2407,7 +2409,7 @@
     <input type="file" id="quick-card-img-upload" accept="image/*" class="hidden" onchange="handleQuickCardImageUpload(event)">
 
     <script src="restaurants-data.js?v=3"></script>
-    <script src="auto-news.js?v=2"></script>
+    <script src="auto-news.js?v=3"></script>
     <script>
         // ==================== 1. 全港 85 個港鐵站與座標資料庫 ====================
         const mtrLines = {
@@ -3375,7 +3377,7 @@
                 fullDetails: [
                     "🍣 本月必食：極上大拖羅 ($12/貫)、濃厚海膽海苔包 ($17)。"
                 ],
-                imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Sushiro_Hong_Kong_tuna_sushi.jpg?width=900"
+                imageUrl: "assets/news-covers/sushi.jpg"
             },
             {
                 id: "news_yakiniku_deal",
@@ -3391,7 +3393,7 @@
                 fullDetails: [
                     "🥩 套餐內容：100g/200g 牛五花拼豬五花或雞腿肉，配白飯、味噌湯及泡菜。"
                 ],
-                imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Sheung_Wan_Shun_Tak_Centre_Yakiniku_Like_food_and_drinks_13-12-2021(2).jpg?width=900"
+                imageUrl: "assets/news-covers/yakiniku.jpg"
             },
             {
                 id: "news_tamjai_new",
@@ -3405,7 +3407,7 @@
                 title: "譚仔三哥期間限定：「砂鍋濃湯脆肉鯇米線」配椒麻小食登場",
                 desc: "濃郁熬製湯底配搭爽脆無骨脆肉鯇魚片，南豐中心及長發廣場等分店有售。",
                 fullDetails: [],
-                imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Rice_noodles_with_charred_pepper_%26_spices_soup_at_TamJai_SamGor,_Sheung_Shui_Centre_(20181122115432).jpg?width=900"
+                imageUrl: "assets/news-covers/hk_noodles.jpg"
             },
             {
                 id: "news_tai_tsai_lurou",
@@ -3419,7 +3421,7 @@
                 title: "台蔡滷肉飯：古早味招牌滷肉飯配鹽酥雞夜市雙人套餐登場",
                 desc: "海壩街人氣台式小店，招牌滷肉飯肥瘦適中、滷汁濃郁撈飯一流，配搭即炸香脆鹽酥雞及滷水豆腐，充滿台灣夜市風味！",
                 fullDetails: [],
-                imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Braised_pork_rice_in_Taiwan.jpg?width=800"
+                imageUrl: "assets/news-covers/southeast_asian.jpg"
             },
             {
                 id: "news_aus_dairy_jordan",
@@ -3433,7 +3435,7 @@
                 title: "澳洲牛奶公司：招牌厚切烘底炒蛋多士配叉燒通粉及蛋白燉鮮奶",
                 desc: "佐敦白加士街必食冰室！方包烘至外脆內軟，夾住嫩滑流心炒蛋，配搭濃香蛋白燉鮮奶，全日人氣不絕。",
                 fullDetails: [],
-                imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Australia_Dairy_Company_-_Ham_and_Egg_Sandwich.jpg?width=800"
+                imageUrl: "assets/news-covers/hk_cafe.jpg"
             },
             {
                 id: "news_yat_lok_goose",
@@ -3447,7 +3449,7 @@
                 title: "中環一樂燒鵝：士丹利街脆皮爆汁燒鵝脾瀨粉每日新鮮出爐",
                 desc: "秘製香料醃製燒鵝，鵝皮焦香脆口、鵝油滲入清甜瀨粉湯底，中環上班族與遊客必試米芝蓮一星名店。",
                 fullDetails: [],
-                imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/HK_Central_Stanley_Street_Yat_Lok_Restaurant_roast_goose_June_2022_Px3_01.jpg?width=800"
+                imageUrl: "assets/news-covers/roast_goose.jpg"
             },
             {
                 id: "news_cho_nan_kee",
@@ -3461,7 +3463,7 @@
                 title: "楚撚記大排檔：川龍街店必點拔絲咕嚕肉與黑松露手打蓮藕餅",
                 desc: "荃灣川龍街百悅坊人氣大排檔，夠晒鑊氣，招牌拔絲咕嚕肉外脆內嫩、黑松露手打蓮藕餅及脆皮豬手聚餐必叫！",
                 fullDetails: [],
-                imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Wan_Chai_Kam%27s_Roast_Goose_24-08-2023.jpg?width=800"
+                imageUrl: "assets/news-covers/dim_sum.jpg"
             }
         ];
 
@@ -3901,6 +3903,29 @@
             renderHomeDailyUpdates();
         }
 
+        function jumpToHomeDrawWithFilter(station, cuisine) {
+            switchModule('home');
+            if (typeof setHomeQuickDrawMode === 'function') {
+                setHomeQuickDrawMode('restaurant');
+            }
+            const stSel = document.getElementById('home-quick-station-select');
+            if (stSel && station) {
+                const hasOpt = Array.from(stSel.options).some(o => o.value === station);
+                stSel.value = hasOpt ? station : '全港隨機';
+            }
+            const cuiSel = document.getElementById('home-quick-cuisine-select');
+            if (cuiSel && cuisine) {
+                const hasCui = Array.from(cuiSel.options).some(o => o.value === cuisine);
+                cuiSel.value = hasCui ? cuisine : '全部菜式';
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => {
+                if (typeof triggerHomeQuickDraw === 'function') {
+                    triggerHomeQuickDraw();
+                }
+            }, 220);
+        }
+
         function renderHomeDailyUpdates() {
             const grid = document.getElementById('home-daily-updates-grid');
             if (!grid) return;
@@ -3908,13 +3933,42 @@
                 ? dailyUpdatesDB
                 : dailyUpdatesDB.filter(n => n.type === currentHomeNewsFilter)).slice(0, 6);
 
-            grid.innerHTML = list.map(item => `
+            const escJs = (v) => String(v || '').split('\\').join('\\\\').split("'").join("\\'");
+            grid.innerHTML = list.map(item => {
+                const isOriginal = Boolean(item.isOriginalEditorial);
+                const hasSource = Boolean(item.sourceUrl && /^https?:\/\//i.test(item.sourceUrl));
+                const ctaSt = item.ctaStation || item.district || '全港隨機';
+                const ctaCui = item.ctaCuisine || '全部菜式';
+                const imgBadgeText = isOriginal
+                    ? '骰揀原創專題'
+                    : (hasSource ? `示意封面 · ${item.sourceName || '頭條導航'}` : '點擊查看完整情報');
+                const metaLeftHtml = isOriginal
+                    ? `<span class="font-bold" style="color: var(--pfy-accent);">骰揀原創</span><span class="text-gray-400"> · ${item.district} • ${item.updateTime}</span>`
+                    : (hasSource
+                        ? `<span class="font-bold text-gray-400">頭條導航 · ${item.sourceName || item.brand} • ${item.updateTime}</span>`
+                        : `<span class="font-bold text-gray-400">${item.brand} • ${item.updateTime}</span>`);
+                const footerHtml = isOriginal
+                    ? `
+                        <button onclick="event.stopPropagation(); jumpToHomeDrawWithFilter('${escJs(ctaSt)}', '${escJs(ctaCui)}')" class="font-bold hover:underline" style="color: var(--pfy-accent);">🎲 一鍵抽${ctaSt}餐廳</button>
+                        <button onclick="event.stopPropagation(); jumpToDirectoryRestaurant('', '${escJs(ctaSt)}')" class="font-bold text-emerald-400 hover:underline">📖 睇該區名單</button>
+                    `
+                    : (hasSource
+                        ? `
+                            <a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="font-bold text-emerald-400 hover:underline">🔗 前往原媒體閱讀 ↗</a>
+                            <button onclick="event.stopPropagation(); jumpToDirectoryRestaurant('${escJs(item.brand)}', '${escJs(item.district)}')" class="font-bold text-pink-400 hover:underline">📖 搵分店</button>
+                        `
+                        : `
+                            <button onclick="event.stopPropagation(); jumpToDirectoryRestaurant('${escJs(item.brand)}', '${escJs(item.district)}')" class="font-bold text-emerald-400 hover:underline">📖 搵分店</button>
+                            <button onclick="event.stopPropagation(); openCommunityForRestaurant('${escJs(item.brand)}')" class="font-bold text-pink-400 hover:underline">📸 食評</button>
+                        `);
+
+                return `
                 <div onclick="openNewsDetail('${item.id}')" class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer hover:border-pink-500 transition group">
                     <div>
-                        <div class="relative h-40 overflow-hidden bg-gray-950">
+                        <div class="relative h-44 overflow-hidden bg-gray-950">
                             <img src="${normalizeImageUrlV5(item.imageUrl)}" referrerpolicy="no-referrer"
-                                 onerror="this.onerror=null;this.src='https://placehold.co/800x450/111827/FF2E93?text=Pick+For+You';"
-                                 alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                 onerror="this.onerror=null;this.src='assets/news-covers/hk_cafe.jpg';"
+                                 alt="${escapeHtmlText(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                             <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-black ${item.badgeColor} shadow">${item.typeLabel}</span>
                             ${isAdminLoggedIn ? `
                                 <div class="absolute top-2 right-2 flex space-x-1" onclick="event.stopPropagation()">
@@ -3923,23 +3977,23 @@
                                     <button onclick="deleteAdminNewsItem('${item.id}')" class="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-black shadow">🗑️</button>
                                 </div>
                             ` : ''}
-                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-white text-[10px] font-bold">🔍 點擊看全圖及完整情報</span>
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-black/75 text-white text-[10px] font-semibold">${imgBadgeText}</span>
                         </div>
                         <div class="p-3.5 space-y-1.5">
-                            <div class="flex items-center justify-between text-[11px]">
-                                <span class="font-bold text-gray-400">${item.brand} • ${item.updateTime}</span>
-                                <span class="font-bold text-pink-400">查看完整全圖 ➔</span>
+                            <div class="flex items-center justify-between text-[11px] gap-2">
+                                <span class="truncate">${metaLeftHtml}</span>
+                                <span class="font-bold text-pink-400 shrink-0">${isOriginal ? '睇名單 ➔' : '詳情 ➔'}</span>
                             </div>
                             <h3 class="font-black text-sm text-white group-hover:text-pink-400 transition line-clamp-2">${item.title}</h3>
                             <p class="text-xs text-gray-400 line-clamp-2">${item.desc}</p>
                         </div>
                     </div>
                     <div class="px-3.5 pb-3 pt-2 border-t border-gray-800/80 flex items-center justify-between text-[11px]">
-                        <button onclick="event.stopPropagation(); jumpToDirectoryRestaurant('${item.brand}', '${item.district}')" class="font-bold text-emerald-400 hover:underline">📖 搵分店</button>
-                        <button onclick="event.stopPropagation(); openCommunityForRestaurant('${item.brand}')" class="font-bold text-pink-400 hover:underline">📸 食評</button>
+                        ${footerHtml}
                     </div>
                 </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         function openNewsDetail(newsId) {
@@ -3950,27 +4004,50 @@
             if (!reader) return;
             reader.classList.remove('hidden');
 
+            const escJs = (v) => String(v || '').split('\\').join('\\\\').split("'").join("\\'");
             const displayImgUrl = normalizeImageUrlV5(item.imageUrl);
+            const isOriginal = Boolean(item.isOriginalEditorial);
+            const hasSource = Boolean(item.sourceUrl && /^https?:\/\//i.test(item.sourceUrl));
+            const ctaSt = item.ctaStation || item.district || '全港隨機';
+            const ctaCui = item.ctaCuisine || '全部菜式';
             const normDesc = String(item.desc || '').trim();
             const uniqueDetails = Array.isArray(item.fullDetails)
                 ? item.fullDetails
                     .map(d => String(d || '').trim())
                     .filter(d => d && !normDesc.includes(d))
                 : [];
+            const detailsTitle = isOriginal ? '📌 骰揀精選實址餐廳名單：' : '📌 快訊重點與來源資訊：';
             const detailsHtml = (uniqueDetails.length > 0)
                 ? `<div class="p-3.5 rounded-xl bg-gray-900/90 border border-gray-800 space-y-1.5">
-                        <div class="text-xs font-black text-amber-300">📌 重點詳情一覽：</div>
+                        <div class="text-xs font-black text-amber-300">${detailsTitle}</div>
                         <ul class="space-y-1 text-xs sm:text-sm text-gray-200">
                             ${uniqueDetails.map(d => `<li class="leading-relaxed">• ${d}</li>`).join('')}
                         </ul>
                    </div>`
                 : '';
 
+            const digestNoticeHtml = hasSource
+                ? `<div class="px-3 py-2 rounded-xl border border-gray-800 text-[11px] text-gray-400 leading-relaxed" style="background-color: var(--pfy-surface-muted);">
+                        ※ 本則為全港飲食頭條導航，配圖為骰揀原創美食攝影示意圖；完整優惠條款、實拍相片及版權均歸原媒體（${item.sourceName || '原報導網站'}）所有。
+                   </div>`
+                : '';
+
+            const actionsHtml = isOriginal
+                ? `
+                    <button onclick="jumpToHomeDrawWithFilter('${escJs(ctaSt)}', '${escJs(ctaCui)}')" class="neon-button px-4 py-2 rounded-xl text-xs font-black inline-flex items-center">🎲 一鍵抽「${ctaSt} · ${ctaCui}」餐廳</button>
+                    <button onclick="jumpToDirectoryRestaurant('', '${escJs(ctaSt)}')" class="px-4 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold border border-gray-700 transition">📖 瀏覽${ctaSt}站全部餐廳</button>
+                `
+                : `
+                    ${hasSource ? `<a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer" class="neon-button px-4 py-2 rounded-xl text-xs font-black inline-flex items-center">🔗 前往 ${item.sourceName || '原媒體'} 閱讀完整報導 ↗</a>` : ''}
+                    <button onclick="jumpToDirectoryRestaurant('${escJs(item.brand)}', '${escJs(item.district)}')" class="${hasSource ? 'px-4 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold border border-gray-700 transition' : 'neon-button px-4 py-2 rounded-xl text-xs font-black'}">📖 查看分店地址與電話</button>
+                    <button onclick="openCommunityForRestaurant('${escJs(item.brand)}')" class="px-4 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold border border-gray-700 transition">📸 查看食評討論</button>
+                `;
+
             reader.innerHTML = `
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="px-2.5 py-0.5 rounded-full text-xs font-black ${item.badgeColor}">${item.typeLabel}</span>
-                        <span class="text-sm font-black text-pink-400">${item.brand}</span>
+                        ${isOriginal ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-pink-600 text-white">骰揀原創</span>` : `<span class="text-sm font-black text-pink-400">${item.brand}</span>`}
                         <span class="px-2.5 py-0.5 rounded-lg bg-gray-800 text-amber-300 text-xs font-mono-tag font-bold">${item.highlightTag}</span>
                         <span class="text-xs text-gray-400">📍 ${item.district} • ${item.updateTime}</span>
                     </div>
@@ -3983,26 +4060,25 @@
                     </div>
                 </div>
 
-                <!-- 100% 完整不裁切大圖顯示區 -->
-                <div onclick="openImageLightbox('${displayImgUrl.replace(/'/g, "\\'")}', '${item.title.replace(/'/g, "\\'")}')" class="relative w-full rounded-2xl overflow-hidden bg-black border border-gray-800 flex items-center justify-center cursor-zoom-in group">
+                <!-- 原創美食攝影封面區 -->
+                <div onclick="openImageLightbox('${escJs(displayImgUrl)}', '${escJs(item.title)}')" class="relative w-full rounded-2xl overflow-hidden bg-black border border-gray-800 flex items-center justify-center cursor-zoom-in group">
                     <img src="${displayImgUrl}" referrerpolicy="no-referrer"
-                         onerror="this.onerror=null;this.src='https://placehold.co/900x500/111827/FF2E93?text=Pick+For+You';"
-                         alt="${item.title}" class="w-full max-h-[520px] object-contain mx-auto">
-                    <button class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-black/85 border border-white/20 text-white text-xs font-black shadow-lg group-hover:bg-pink-600 transition">
-                        🖼️ 點擊全屏放大檢視原圖
+                         onerror="this.onerror=null;this.src='assets/news-covers/hk_cafe.jpg';"
+                         alt="${escapeHtmlText(item.title)}" class="w-full max-h-[460px] object-cover mx-auto">
+                    <button class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-black/80 border border-white/20 text-white text-xs font-semibold shadow-lg group-hover:bg-pink-600 transition">
+                        ${hasSource ? '原創示意攝影封面 · 放大檢視' : '🖼️ 放大檢視封面'}
                     </button>
                 </div>
 
                 <div class="space-y-3">
                     <h3 class="text-lg sm:text-2xl font-black text-white leading-snug">${item.title}</h3>
                     <div class="text-xs sm:text-sm text-gray-200 leading-relaxed whitespace-pre-line">${item.desc}</div>
+                    ${digestNoticeHtml}
                     ${detailsHtml}
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-gray-800">
-                    ${(item.sourceUrl && /^https?:\/\//i.test(item.sourceUrl)) ? `<a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer" class="neon-button px-4 py-2 rounded-xl text-xs font-black inline-flex items-center">🔗 閱讀原文報導（${item.sourceName || '新聞來源'}）</a>` : ''}
-                    <button onclick="jumpToDirectoryRestaurant('${item.brand}', '${item.district}')" class="${(item.sourceUrl && /^https?:\/\//i.test(item.sourceUrl)) ? 'px-4 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold border border-gray-700 transition' : 'neon-button px-4 py-2 rounded-xl text-xs font-black'}">📖 查看分店地址與電話</button>
-                    <button onclick="openCommunityForRestaurant('${item.brand}')" class="px-4 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold border border-gray-700 transition">📸 查看食評討論</button>
+                    ${actionsHtml}
                 </div>
             `;
             setTimeout(() => {
@@ -4057,14 +4133,43 @@
 
             if (counter) counter.textContent = filtered.length;
 
+            const escJs = (v) => String(v || '').split('\\').join('\\\\').split("'").join("\\'");
             const sliced = filtered.slice(0, newsVisibleCount);
-            container.innerHTML = sliced.map(item => `
+            container.innerHTML = sliced.map(item => {
+                const isOriginal = Boolean(item.isOriginalEditorial);
+                const hasSource = Boolean(item.sourceUrl && /^https?:\/\//i.test(item.sourceUrl));
+                const ctaSt = item.ctaStation || item.district || '全港隨機';
+                const ctaCui = item.ctaCuisine || '全部菜式';
+                const imgBadgeText = isOriginal
+                    ? '骰揀原創專題'
+                    : (hasSource ? `示意封面 · ${item.sourceName || '頭條導航'}` : '飲食情報');
+                const metaLeftHtml = isOriginal
+                    ? `<span class="font-bold" style="color: var(--pfy-accent);">骰揀原創</span><span class="text-gray-400"> · ${item.district} • ${item.updateTime}</span>`
+                    : (hasSource
+                        ? `<span class="font-bold text-gray-400">頭條導航 · ${item.sourceName || item.brand} • ${item.updateTime}</span>`
+                        : `<span class="font-bold text-gray-400">${item.brand} • ${item.updateTime}</span>`);
+                const footerHtml = isOriginal
+                    ? `
+                        <button onclick="event.stopPropagation(); jumpToHomeDrawWithFilter('${escJs(ctaSt)}', '${escJs(ctaCui)}')" class="font-bold hover:underline" style="color: var(--pfy-accent);">🎲 一鍵抽${ctaSt}餐廳</button>
+                        <button onclick="event.stopPropagation(); jumpToDirectoryRestaurant('', '${escJs(ctaSt)}')" class="font-bold text-emerald-400 hover:underline">📖 睇該區名單</button>
+                    `
+                    : (hasSource
+                        ? `
+                            <a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="font-bold text-emerald-400 hover:underline">🔗 前往原媒體閱讀 ↗</a>
+                            <button onclick="event.stopPropagation(); jumpToDirectoryRestaurant('${escJs(item.brand)}', '${escJs(item.district)}')" class="font-bold text-pink-400 hover:underline">📖 搵分店</button>
+                        `
+                        : `
+                            <button onclick="event.stopPropagation(); jumpToDirectoryRestaurant('${escJs(item.brand)}', '${escJs(item.district)}')" class="font-bold text-emerald-400 hover:underline">📖 搵分店</button>
+                            <button onclick="event.stopPropagation(); openCommunityForRestaurant('${escJs(item.brand)}')" class="font-bold text-pink-400 hover:underline">📸 食評</button>
+                        `);
+
+                return `
                 <div onclick="openNewsDetail('${item.id}')" class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer hover:border-pink-500 transition group">
                     <div>
                         <div class="relative h-48 bg-gray-950 overflow-hidden">
                             <img src="${normalizeImageUrlV5(item.imageUrl)}" referrerpolicy="no-referrer"
-                                 onerror="this.onerror=null;this.src='https://placehold.co/800x450/111827/FF2E93?text=Pick+For+You';"
-                                 alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                 onerror="this.onerror=null;this.src='assets/news-covers/hk_cafe.jpg';"
+                                 alt="${escapeHtmlText(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                             <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-black ${item.badgeColor}">${item.typeLabel}</span>
                             ${isAdminLoggedIn ? `
                                 <div class="absolute top-2.5 right-2.5 flex space-x-1" onclick="event.stopPropagation()">
@@ -4073,22 +4178,23 @@
                                     <button onclick="deleteAdminNewsItem('${item.id}')" class="px-2.5 py-1 rounded bg-rose-600 text-white text-[10px] font-black shadow">🗑️ 刪除</button>
                                 </div>
                             ` : ''}
+                            <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-black/75 text-white text-[10px] font-semibold">${imgBadgeText}</span>
                         </div>
                         <div class="p-4 space-y-2">
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="font-bold text-gray-400">${item.brand} • ${item.updateTime}</span>
-                                <span class="font-bold text-pink-400">點擊放大全圖及詳情 ➔</span>
+                            <div class="flex items-center justify-between text-xs gap-2">
+                                <span class="truncate">${metaLeftHtml}</span>
+                                <span class="font-bold text-pink-400 shrink-0">${isOriginal ? '睇名單 ➔' : '詳情 ➔'}</span>
                             </div>
                             <h3 class="font-black text-base text-white group-hover:text-pink-400 transition line-clamp-2">${item.title}</h3>
                             <p class="text-xs text-gray-300 line-clamp-2 leading-relaxed">${item.desc}</p>
                         </div>
                     </div>
                     <div class="px-4 pb-3.5 pt-2.5 border-t border-gray-800 flex items-center justify-between text-xs">
-                        <button onclick="event.stopPropagation(); jumpToDirectoryRestaurant('${item.brand}', '${item.district}')" class="font-bold text-emerald-400 hover:underline">📖 搵分店</button>
-                        <button onclick="event.stopPropagation(); openCommunityForRestaurant('${item.brand}')" class="font-bold text-pink-400 hover:underline">📸 食評</button>
+                        ${footerHtml}
                     </div>
                 </div>
-            `).join('');
+                `;
+            }).join('');
 
             if (loadMoreWrap) {
                 if (filtered.length > newsVisibleCount) {
@@ -6599,7 +6705,7 @@
             const searchInput = document.getElementById('dir-search-input');
             if (searchInput) searchInput.value = restName || '';
             initDirectoryUI();
-            showToast(`📖 已定位至「${restName}」名單資料`);
+            showToast(`📖 已定位至「${restName || (station ? station + '站' : '全部')}」餐廳名單`);
         }
 
         // ==================== 12. 食評討論專區 (2 × 4 共 8 格 + 點讚/Dislike/留言/WhatsApp/WeChat) ====================

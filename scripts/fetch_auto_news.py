@@ -1,10 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Pick For You (骰揀) — Daily Automated Hong Kong Food & Restaurant News Fetcher (v2 Real Photos)
-Fetches fresh Hong Kong dining news, new restaurant openings, limited-time menus,
-and dining promos via public Google News HK RSS, resolves real publisher URLs,
-extracts & verifies real high-res food cover photos (og:image) and real summaries (og:description).
+Pick For You (骰揀) — Daily Automated HK Dining Editorial & Compliant Headline Digest (v3)
+
+Copyright-safe Hybrid Architecture (Scheme 1 + Scheme 2):
+1. ZERO third-party media image hotlinking (never scrapes og:image from external news sites).
+   All covers come exclusively from Pick For You's own original studio food photography library
+   in assets/news-covers/*.jpg.
+2. ZERO copied editorial body text (never scrapes og:description paragraphs from publishers).
+   External news items act strictly as a clean Hong Kong Dining Headline Digest linking directly
+   to the original publisher for full details and attribution.
+3. Original Pick For You Editorial Guides: automatically compiles data-driven Hong Kong MTR
+   district dining picks from Pick For You's 13,880+ FEHD licensed restaurant database
+   (restaurants-data.js) plus weekly HK Gov FEHD newly licensed restaurant openings
+   (scripts/weekly_new_openings.json).
 
 Zero external dependencies (Python 3 stdlib only).
 Outputs: auto-news.js in the repository root.
@@ -25,7 +34,9 @@ import xml.etree.ElementTree as ET
 
 REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_JS_PATH = os.path.join(REPO_DIR, "auto-news.js")
+RESTAURANTS_JS_PATH = os.path.join(REPO_DIR, "restaurants-data.js")
 WEEKLY_OPENINGS_PATH = os.path.join(REPO_DIR, "scripts", "weekly_new_openings.json")
+COVERS_DIR = os.path.join(REPO_DIR, "assets", "news-covers")
 
 HK_TZ = datetime.timezone(datetime.timedelta(hours=8))
 UA = (
@@ -33,11 +44,40 @@ UA = (
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 )
 
-# Real Hong Kong dining photo (Wikimedia Commons CC license) for weekly FEHD new-openings roundup
-FEHD_OPENINGS_PHOTO = (
-    "https://commons.wikimedia.org/wiki/Special:FilePath/"
-    "HK_Central_Stanley_Street_Yat_Lok_Restaurant_roast_goose_June_2022_Px3_01.jpg?width=900"
-)
+# 100% Pick For You original editorial photography library (stored locally in repo)
+LOCAL_COVERS = {
+    "seafood_buffet": "assets/news-covers/seafood_buffet.jpg",
+    "afternoon_tea": "assets/news-covers/afternoon_tea.jpg",
+    "hotpot": "assets/news-covers/hotpot.jpg",
+    "yakiniku": "assets/news-covers/yakiniku.jpg",
+    "sushi": "assets/news-covers/sushi.jpg",
+    "ramen": "assets/news-covers/ramen.jpg",
+    "roast_goose": "assets/news-covers/roast_goose.jpg",
+    "dim_sum": "assets/news-covers/dim_sum.jpg",
+    "hk_cafe": "assets/news-covers/hk_cafe.jpg",
+    "hk_noodles": "assets/news-covers/hk_noodles.jpg",
+    "burger_fastfood": "assets/news-covers/burger_fastfood.jpg",
+    "western_bistro": "assets/news-covers/western_bistro.jpg",
+    "southeast_asian": "assets/news-covers/southeast_asian.jpg",
+    "dessert_parfait": "assets/news-covers/dessert_parfait.jpg",
+}
+
+FALLBACK_COVER_ORDER = [
+    "western_bistro",
+    "dim_sum",
+    "hk_cafe",
+    "roast_goose",
+    "ramen",
+    "seafood_buffet",
+    "southeast_asian",
+    "hk_noodles",
+    "sushi",
+    "hotpot",
+    "yakiniku",
+    "afternoon_tea",
+    "burger_fastfood",
+    "dessert_parfait",
+]
 
 RSS_QUERIES = [
     ("new_item", "香港 新餐廳 OR 新店開業 OR 過江龍 美食 when:14d"),
@@ -59,6 +99,7 @@ POSITIVE_FOOD_KEYWORDS = [
 NEGATIVE_KEYWORDS = [
     "食物中毒", "食安中心", "停售", "回收", "檢控", "罰款", "拘捕", "判監", "傷亡",
     "火警", "火災", "斬人", "襲擊", "清盤", "欠薪", "倒閉", "執笠", "結業潮", "全線結業",
+    "惹風波", "發聲明", "認錯", "道歉", "鬧爆", "公審", "被轟", "投訴", "餵狗", "老鼠", "曱甴", "衛生惡劣",
     "股市", "股價", "業績", "財報", "港股", "a股", "新盤", "樓市", "二手成交", "租務成交",
     "百佳", "惠康", "優品360", "759阿信屋", "超市優惠", "日用品", "藥房", "護膚",
     "機票", "酒店staycation", "演唱會", "展覽", "電影", "音樂節", "clockenflap",
@@ -85,21 +126,15 @@ PREFERRED_SOURCES = {
     "明報新聞網": 4,
 }
 
-# Reject generic site-logo / placeholder / expiring FB CDN URLs
-BAD_IMAGE_PATTERNS = [
-    "logo", "favicon", "default_og", "default-og", "placeholder",
-    "scontent.", "fbcdn.net", "1x1", "spacer", "avatar", "icon-",
-]
-
 KNOWN_BRANDS = [
     "麥當勞", "壽司郎", "譚仔三哥", "譚仔雲南米線", "譚仔", "Yakiniku Like",
     "大家樂", "大快活", "KFC", "肯德基", "吉野家", "Sukiya", "薩莉亞",
     "牛角", "牛繁", "溫野菜", "牛涮鍋", "牛大人", "一鼎", "甘牌燒鵝",
     "太興", "敏華冰廳", "牛奶冰室", "美心MX", "一粥麵", "元氣壽司", "爭鮮",
     "海港城", "Stage IGC", "AIRSIDE", "圍方", "啟德零售館", "朗豪坊", "時代廣場", "K11",
-    "星巴克", "Starbucks", "Shake Shack", "Five Guys", "MOS Burger", "Pizza Hut", "必勝客",
-    "海底撈", "太二", "農耕記", "霸王茶姬", "喜茶", "CHAGEE", "Bakehouse",
-    "Hashtag B", "萬怡酒店", "嘉里酒店", "W酒店", "半島酒店", "文華東方",
+    "Shake Shack", "Five Guys", "MOS Burger", "Pizza Hut", "必勝客",
+    "海底撈", "太二", "農耕記", "Bakehouse", "Hashtag B",
+    "萬怡酒店", "嘉里酒店", "W酒店", "半島酒店", "文華東方", "柏寧酒店",
     "四季酒店", "朗廷酒店", "逸東酒店", "港島香格里拉", "九龍香格里拉", "百樂酒店",
 ]
 
@@ -114,16 +149,153 @@ HK_DISTRICTS = [
     "調景嶺", "東涌", "機場", "港島", "九龍", "新界",
 ]
 
-
-def quote_url(u):
-    p = urllib.parse.urlsplit(u)
-    return urllib.parse.urlunsplit((
-        p.scheme,
-        p.netloc,
-        urllib.parse.quote(p.path, safe="/:%+@~-._"),
-        urllib.parse.quote(p.query, safe="=&%+-._/:;"),
-        p.fragment,
-    ))
+# Original Pick For You Editorial Guide templates (100% powered by our own 13,880-restaurant FEHD DB)
+ORIGINAL_EDITORIAL_THEMES = [
+    {
+        "slug": "mk_ramen_jp",
+        "station": "旺角",
+        "cuisine": "日本料理",
+        "type": "new_item",
+        "typeLabel": "🆕 新推餐點",
+        "badgeColor": "bg-amber-400 text-black",
+        "cover": "ramen",
+        "highlightTag": "旺角站實址精選",
+        "title": "旺角搵食地圖｜精選 5 間人氣日本料理與拉麵實址推介",
+        "lead": "旺角橫街窄巷隱藏唔少高質日式拉麵同壽司小店！骰揀編輯部從自家持牌食肆庫精選 5 間旺角站附近人氣日本料理，睇啱可以直接一鍵抽旺角日本菜。",
+    },
+    {
+        "slug": "cwb_hk_cafe",
+        "station": "銅鑼灣",
+        "cuisine": "港式茶記/冰室",
+        "type": "promo",
+        "typeLabel": "💰 著數優惠",
+        "badgeColor": "bg-emerald-400 text-black",
+        "cover": "hk_cafe",
+        "highlightTag": "平食之選 · 約$62",
+        "title": "銅鑼灣打工仔午市救星｜5 間高 CP 值港式茶餐廳與冰室精選",
+        "lead": "喺銅鑼灣返工放飯唔想食到荷包出血？骰揀從實名持牌庫挑選出 5 間人均約 $60–$65 嘅地道冰室同茶記，快靚正又夠飽肚。",
+    },
+    {
+        "slug": "tst_hotpot_bbq",
+        "station": "尖沙咀",
+        "cuisine": "火鍋/燒肉",
+        "type": "limited",
+        "typeLabel": "🔥 期間限定",
+        "badgeColor": "bg-rose-500 text-white",
+        "cover": "hotpot",
+        "highlightTag": "收工聚餐首選",
+        "title": "尖沙咀晚市約飯必睇｜5 間人氣打邊爐與炭火燒肉實址清單",
+        "lead": "放工約朋友喺尖沙咀吹水打邊爐或燒肉？以下 5 間全屬尖沙咀站步行可達嘅實名持牌人氣火鍋與燒肉店，一鍵可直送抽籤舞台。",
+    },
+    {
+        "slug": "tw_mixian_noodles",
+        "station": "荃灣",
+        "cuisine": "米線/粉麵",
+        "type": "promo",
+        "typeLabel": "💰 著數優惠",
+        "badgeColor": "bg-emerald-400 text-black",
+        "cover": "hk_noodles",
+        "highlightTag": "街坊平食 · 約$58",
+        "title": "荃灣街坊掃街指南｜5 間必試米線與地道粉麵老店實址",
+        "lead": "講起荃灣路德圍同千色匯一帶，點少得米線同手打粉麵！骰揀嚴選 5 間荃灣站步行範圍內嘅高人氣粉麵食肆，一人快食最啱。",
+    },
+    {
+        "slug": "central_dimsum",
+        "station": "中環",
+        "cuisine": "中菜/點心",
+        "type": "new_item",
+        "typeLabel": "🆕 新推餐點",
+        "badgeColor": "bg-amber-400 text-black",
+        "cover": "dim_sum",
+        "highlightTag": "中環歎茶小炒",
+        "title": "中環歎茶聚餐推介｜5 間地道粵菜點心與燒味名店實址名單",
+        "lead": "無論係週末同屋企人一盅兩件，定係平日約客食飯，骰揀為你整理中環站周邊 5 間持牌粵菜點心與燒臘名店，地址一目了然。",
+    },
+    {
+        "slug": "ssp_hk_noodles",
+        "station": "深水埗",
+        "cuisine": "米線/粉麵",
+        "type": "promo",
+        "typeLabel": "💰 著數優惠",
+        "badgeColor": "bg-emerald-400 text-black",
+        "cover": "roast_goose",
+        "highlightTag": "平靚正老字號",
+        "title": "深水埗平民美食巡禮｜5 間高人氣地道粉麵與街坊食肆精選",
+        "lead": "深水埗一向係香港平靚正搵食天堂！骰揀整理 5 間深水埗站附近實名持牌粉麵食店，人均 $60 左右已經食到好滿足。",
+    },
+    {
+        "slug": "kt_western_cafe",
+        "station": "觀塘",
+        "cuisine": "西餐/Cafe",
+        "type": "new_item",
+        "typeLabel": "🆕 新推餐點",
+        "badgeColor": "bg-amber-400 text-black",
+        "cover": "western_bistro",
+        "highlightTag": "工廈慢活 Cafe",
+        "title": "觀塘返工放Lunch推介｜5 間工廈人氣西餐與慢活 Cafe 實址",
+        "lead": "觀塘工廈同 APM 周邊臥虎藏龍！骰揀從資料庫揀出 5 間觀塘站步行可達嘅高質西餐同慢活咖啡室，歎意粉同輕食最寫意。",
+    },
+    {
+        "slug": "kc_sea_food",
+        "station": "九龍城",
+        "cuisine": "東南亞菜",
+        "type": "limited",
+        "typeLabel": "🔥 期間限定",
+        "badgeColor": "bg-rose-500 text-white",
+        "cover": "southeast_asian",
+        "highlightTag": "香港小泰國",
+        "title": "九龍城小泰國搵食路線｜5 間正宗泰菜與南洋料理實址精選",
+        "lead": "想食正宗泰式冬蔭功、炒金邊粉同海南雞？骰揀為你從持牌食肆庫整理 5 間宋皇臺／九龍城商圈人氣東南亞餐廳。",
+    },
+    {
+        "slug": "st_sushi_jp",
+        "station": "沙田",
+        "cuisine": "日本料理",
+        "type": "limited",
+        "typeLabel": "🔥 期間限定",
+        "badgeColor": "bg-rose-500 text-white",
+        "cover": "sushi",
+        "highlightTag": "沙田商場精選",
+        "title": "沙田週末搵食必備｜5 間人氣壽司與日式定食餐廳名單",
+        "lead": "週末行完新城市廣場唔知食咩好？骰揀精選 5 間沙田站周邊實名持牌日本料理，壽司、拉麵、定食一次過睇晒。",
+    },
+    {
+        "slug": "wc_yakiniku",
+        "station": "灣仔",
+        "cuisine": "火鍋/燒肉",
+        "type": "limited",
+        "typeLabel": "🔥 期間限定",
+        "badgeColor": "bg-rose-500 text-white",
+        "cover": "yakiniku",
+        "highlightTag": "灣仔放工燒肉",
+        "title": "灣仔放工食肉指南｜5 間人氣日式燒肉與打邊爐實址推介",
+        "lead": "喺灣仔返工想放工大口食肉減壓？骰揀嚴選 5 間灣仔站步行範圍內嘅持牌燒肉及火鍋名店，約同事聚餐零失手。",
+    },
+    {
+        "slug": "yl_dimsum_cn",
+        "station": "元朗",
+        "cuisine": "中菜/點心",
+        "type": "new_item",
+        "typeLabel": "🆕 新推餐點",
+        "badgeColor": "bg-amber-400 text-black",
+        "cover": "roast_goose",
+        "highlightTag": "元朗大熱老店",
+        "title": "元朗搵食大熱清單｜5 間地道粵菜小炒與點心實址推介",
+        "lead": "元朗出名多隱世好野食！骰揀從資料庫挑選出 5 間元朗站周邊持牌粵菜館與點心店，週末入元朗掃街聚餐必藏。",
+    },
+    {
+        "slug": "tko_western",
+        "station": "將軍澳",
+        "cuisine": "西餐/Cafe",
+        "type": "new_item",
+        "typeLabel": "🆕 新推餐點",
+        "badgeColor": "bg-amber-400 text-black",
+        "cover": "western_bistro",
+        "highlightTag": "海濱慢活西餐",
+        "title": "將軍澳海濱慢活指南｜5 間人氣西餐與海傍 Cafe 實址精選",
+        "lead": "將軍澳南一帶越嚟越多高質西餐同寵物友善 Cafe！骰揀挑選出 5 間將軍澳站周邊持牌西餐，拍拖約會或週末 Brunch 最啱。",
+    },
+]
 
 
 def clean_text(text):
@@ -228,7 +400,7 @@ def extract_highlight_tag(title, source_name, news_type):
         return f"著數快訊 • {source_name}" if source_name else "餐飲優惠"
     if news_type == "limited":
         return f"限定登場 • {source_name}" if source_name else "期間限定"
-    return f"自動更新 • {source_name}" if source_name else "新店情報"
+    return f"頭條導航 • {source_name}" if source_name else "飲食頭條"
 
 
 def char_bigrams(text):
@@ -248,7 +420,56 @@ def is_similar_headline(title_a, title_b):
     return (inter / union) >= 0.25 or (min_sz > 0 and (inter / min_sz) >= 0.38)
 
 
+def pick_original_cover(title, news_type, used_counts):
+    """Selects a 100% original Pick For You studio photo from assets/news-covers/*.jpg matching the food topic."""
+    t = title.lower()
+    candidates = []
+
+    if re.search(r"(下午茶|high tea|scone|英式茶)", t):
+        candidates = ["afternoon_tea", "dessert_parfait"]
+    elif re.search(r"(芭菲|梳乎厘|甜品|雪糕|新地|美祿|kitkat|麻糬|朱古力|開心果|蛋糕|批)", t):
+        candidates = ["dessert_parfait", "afternoon_tea"]
+    elif re.search(r"(自助餐|buffet|生蠔|龍蝦|長腳蟹|海鮮|聖誕大餐)", t):
+        candidates = ["seafood_buffet", "afternoon_tea"]
+    elif re.search(r"(火鍋|火煱|打邊爐|邊爐|雞煲|羊腩煲|麻辣燙|涮涮鍋|溫野菜|牛大人|海底撈|一鼎)", t):
+        candidates = ["hotpot", "yakiniku"]
+    elif re.search(r"(燒肉|焼肉|韓燒|燒烤|串燒|牛角|牛繁|yakiniku|炭火)", t):
+        candidates = ["yakiniku", "hotpot"]
+    elif re.search(r"(壽司|刺身|omakase|壽司郎|元氣|爭鮮|千両|水產|魚生)", t):
+        candidates = ["sushi", "ramen"]
+    elif re.search(r"(拉麵|烏冬|沾麵|麵屋|一蘭|丸龜|日本料理|居酒屋|和食)", t):
+        candidates = ["ramen", "sushi"]
+    elif re.search(r"(燒鵝|燒味|燒臘|叉燒|太興|甘牌|一樂|鏞記|大家樂|焗飯)", t):
+        candidates = ["roast_goose", "dim_sum"]
+    elif re.search(r"(點心|飲茶|酒樓|酒家|茶居|添好運|一點心|中菜|粵菜|大排檔|小炒|煲仔飯)", t):
+        candidates = ["dim_sum", "roast_goose"]
+    elif re.search(r"(冰室|茶餐廳|茶記|菠蘿油|奶茶|炒蛋|澳牛|敏華|大快活|紅茶|兩餸飯)", t):
+        candidates = ["hk_cafe", "roast_goose"]
+    elif re.search(r"(米線|粉麵|雲吞|車仔麵|牛腩|譚仔|南記|酸辣粉|牛肉餅)", t):
+        candidates = ["hk_noodles", "hk_cafe"]
+    elif re.search(r"(麥當勞|漢堡|炸雞|kfc|肯德基|薯條|薄餅|pizza|shake shack|five guys|mos burger|豬柳蛋)", t):
+        candidates = ["burger_fastfood", "western_bistro"]
+    elif re.search(r"(泰國|泰式|越南|越式|河粉|海南雞|星馬|新加坡|馬來|咖喱|印度|韓國|韓式|fusion|九龍城)", t):
+        candidates = ["southeast_asian", "western_bistro"]
+    elif re.search(r"(西餐|意粉|牛扒|cafe|咖啡|bistro|brunch|早午餐|bagel|烘焙|海景)", t):
+        candidates = ["western_bistro", "afternoon_tea"]
+
+    if candidates:
+        # Pick the primary match unless already overused vs secondary match
+        primary = candidates[0]
+        if len(candidates) > 1 and used_counts.get(primary, 0) >= 2 and used_counts.get(candidates[1], 0) < used_counts.get(primary, 0):
+            chosen = candidates[1]
+        else:
+            chosen = primary
+    else:
+        chosen = min(FALLBACK_COVER_ORDER, key=lambda k: (used_counts.get(k, 0), FALLBACK_COVER_ORDER.index(k)))
+
+    used_counts[chosen] = used_counts.get(chosen, 0) + 1
+    return LOCAL_COVERS[chosen]
+
+
 def decode_google_news_url(gn_url):
+    """Decodes public Google News redirect URL so users go directly to the original publisher."""
     if "news.google.com/" not in gn_url:
         return gn_url
     try:
@@ -258,7 +479,7 @@ def decode_google_news_url(gn_url):
         m_sg = re.search(r'data-n-a-sg="([^"]+)"', page)
         m_id = re.search(r"articles/([^?]+)", gn_url)
         if not (m_ts and m_sg and m_id):
-            return ""
+            return gn_url
         payload = [
             "garturlreq",
             [
@@ -287,98 +508,17 @@ def decode_google_news_url(gn_url):
         res = urllib.request.urlopen(req2, timeout=8).read().decode("utf-8", errors="ignore")
         m_real = re.search(r'\\"(https?://[^\\"]+)\\"', res)
         if not m_real:
-            return ""
+            return gn_url
         return m_real.group(1).replace("\\u003d", "=").replace("\\u0026", "&")
     except Exception:
-        return ""
+        return gn_url
 
 
-def verify_real_photo_url(img_url):
-    if not img_url or not img_url.startswith("http"):
-        return ""
-    # Upgrade http to https where possible
-    if img_url.startswith("http://"):
-        img_url = "https://" + img_url[len("http://"):]
-    low = img_url.lower()
-    if any(bad in low for bad in BAD_IMAGE_PATTERNS):
-        return ""
-    if low.endswith(".svg") or ".svg?" in low:
-        return ""
-    try:
-        req = urllib.request.Request(
-            quote_url(img_url),
-            headers={"User-Agent": UA, "Accept": "image/avif,image/webp,image/*,*/*;q=0.8"},
-        )
-        with urllib.request.urlopen(req, timeout=7) as resp:
-            ct = (resp.headers.get("Content-Type") or "").lower()
-            if not ct.startswith("image/") or "svg" in ct:
-                return ""
-            # Read first 16 KB to confirm non-empty real image payload
-            chunk = resp.read(16384)
-            if len(chunk) < 2500:
-                return ""
-        return img_url
-    except Exception:
-        return ""
-
-
-def extract_article_metadata(cand):
-    """Resolves real publisher URL, verifies real og:image food photo, and extracts real summary."""
+def resolve_publisher_link(cand):
+    """Resolves clean outbound publisher link ONLY. Never scrapes third-party images or body text."""
     real_url = decode_google_news_url(cand["link"])
-    if not real_url:
-        return None
-    try:
-        req = urllib.request.Request(
-            quote_url(real_url),
-            headers={
-                "User-Agent": UA,
-                "Accept-Language": "zh-HK,zh-TW;q=0.9,en;q=0.5",
-            },
-        )
-        page = urllib.request.urlopen(req, timeout=8).read(262144).decode("utf-8", errors="ignore")
-    except Exception:
-        return None
-
-    img_candidates = []
-    for pat in [
-        r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)',
-        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
-        r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)',
-        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']twitter:image["\']',
-    ]:
-        for m in re.finditer(pat, page, re.I):
-            u = html.unescape(m.group(1)).strip()
-            if u.startswith("//"):
-                u = "https:" + u
-            if u.startswith("http") and u not in img_candidates:
-                img_candidates.append(u)
-
-    verified_img = ""
-    for img_u in img_candidates[:3]:
-        verified_img = verify_real_photo_url(img_u)
-        if verified_img:
-            break
-    if not verified_img:
-        return None
-
-    summary = ""
-    for pat in [
-        r'<meta[^>]+property=["\']og:description["\'][^>]+content=["\']([^"\']+)',
-        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:description["\']',
-        r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']+)',
-        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']description["\']',
-    ]:
-        m = re.search(pat, page, re.I)
-        if m:
-            txt = clean_text(m.group(1))
-            if len(txt) >= 18:
-                summary = txt
-                break
-
     out = dict(cand)
-    out["real_url"] = real_url
-    out["image_url"] = verified_img
-    out["summary"] = summary[:150] + ("…" if len(summary) > 150 else "")
+    out["real_url"] = real_url or cand["link"]
     return out
 
 
@@ -413,7 +553,41 @@ def fetch_rss_items(query_str):
     return out
 
 
-def build_weekly_fehd_opening_article():
+def load_own_restaurants_db():
+    """Loads Pick For You's own 13,880+ licensed HK restaurant database from restaurants-data.js."""
+    if not os.path.exists(RESTAURANTS_JS_PATH):
+        return []
+    try:
+        with open(RESTAURANTS_JS_PATH, "r", encoding="utf-8") as f:
+            txt = f.read()
+        m_s = re.search(r"const S=(\[.*?\]);", txt, re.S)
+        m_c = re.search(r"const C=(\[.*?\]);", txt, re.S)
+        m_r = re.search(r"const R=(\[\[.*?\]\]);", txt, re.S)
+        if not (m_s and m_c and m_r):
+            return []
+        stations = json.loads(m_s.group(1))
+        cuisines = json.loads(m_c.group(1))
+        rows = json.loads(m_r.group(1))
+        out = []
+        for x in rows:
+            out.append({
+                "station": stations[x[0]],
+                "name": x[1],
+                "mall": x[2],
+                "cuisine": cuisines[x[3]],
+                "address": x[4],
+                "phone": x[5],
+                "dist": x[6],
+                "avgPrice": x[7],
+            })
+        return out
+    except Exception as e:
+        print(f"[WARN] Failed loading restaurants-data.js for original guides: {e}", file=sys.stderr)
+        return []
+
+
+def build_weekly_fehd_opening_article(used_counts):
+    """Builds 100% original weekly roundup from HK Gov FEHD open data whenever newly licensed shops arrive."""
     if not os.path.exists(WEEKLY_OPENINGS_PATH):
         return None
     try:
@@ -439,40 +613,170 @@ def build_weekly_fehd_opening_article():
     dist_summary = "、".join(top_districts[:3]) if top_districts else "全港各區"
     title = f"本週香港新開 {total_new} 間持牌食肆登場！{dist_summary}最多新店已同步入抽籤庫"
     sample_lines = [
-        f"• 【{s['station']}】{s['name']}（{s['cuisine']} · {s['mall']}）"
-        for s in shops[:12]
+        f"【{s['station']}】{s['name']}（{s['cuisine']} · {s['mall']}）"
+        for s in shops[:10]
     ]
     desc = (
-        f"系統已自動從香港政府食環署（FEHD）最新持牌食肆名錄同步本週新登場餐廳，"
-        f"合共新增 {total_new} 間實名食店至 Pick For You 抽籤資料庫，現在即可一鍵抽中試新店！"
+        f"骰揀已從香港政府食環署（FEHD）最新持牌食肆名錄自動同步本週新登場餐廳，"
+        f"合共新增 {total_new} 間實名食店至抽籤資料庫，現在即可一鍵抽中試新店！"
     )
     update_label = f"{dt.month}月{dt.day}日"
     aid = "auto_news_fehd_" + updated_date.replace("-", "")
+    used_counts["roast_goose"] = used_counts.get("roast_goose", 0) + 1
     return {
         "id": aid,
         "type": "new_item",
         "typeLabel": "🆕 新推餐點",
         "badgeColor": "bg-amber-400 text-black",
-        "brand": "食環署新牌速報",
+        "brand": "骰揀原創 · 新牌速報",
         "district": top_districts[0] if top_districts else "全港各區",
         "highlightTag": f"新增 {total_new} 間新店",
         "updateTime": update_label,
         "title": title,
         "desc": desc,
         "fullDetails": sample_lines,
-        "imageUrl": FEHD_OPENINGS_PHOTO,
-        "sourceName": "香港政府開放數據 FEHD",
-        "sourceUrl": "https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences",
+        "imageUrl": LOCAL_COVERS["roast_goose"],
+        "sourceName": "骰揀原創（食環署 FEHD 開放數據）",
+        "sourceUrl": "",
+        "isOriginalEditorial": True,
+        "ctaStation": top_districts[0] if top_districts else "全港隨機",
+        "ctaCuisine": "全部菜式",
         "publishedAt": int(dt.timestamp() * 1000),
         "updatedAt": int(dt.timestamp() * 1000),
         "_isAutoNews": True,
     }
 
 
-def main():
-    now_hk = datetime.datetime.now(HK_TZ)
-    candidates = []
+def build_original_district_guides(all_rests, now_hk, used_counts, count=6):
+    """Generates rotating 100% original Pick For You MTR district dining guides from our own DB."""
+    if not all_rests:
+        return []
 
+    day_seed = now_hk.timetuple().tm_yday + now_hk.year * 37
+    total_themes = len(ORIGINAL_EDITORIAL_THEMES)
+    # Pick `count` balanced themes rotating smoothly every 2 days
+    offset = (day_seed // 2) % total_themes
+    ordered_themes = ORIGINAL_EDITORIAL_THEMES[offset:] + ORIGINAL_EDITORIAL_THEMES[:offset]
+
+    selected_themes = []
+    # Ensure balanced representation across all 3 filter tabs
+    for wanted_type in ("new_item", "promo", "limited"):
+        for th in ordered_themes:
+            if th["type"] == wanted_type and th not in selected_themes:
+                selected_themes.append(th)
+                if sum(1 for x in selected_themes if x["type"] == wanted_type) >= 2:
+                    break
+    for th in ordered_themes:
+        if len(selected_themes) >= count:
+            break
+        if th not in selected_themes:
+            selected_themes.append(th)
+
+    guides = []
+    for idx, th in enumerate(selected_themes[:count]):
+        st = th["station"]
+        cui = th["cuisine"]
+        # Handle 九龍城 -> 宋皇臺 / 土瓜灣 nearby mapping if 九龍城 isn't an MTR station name
+        station_aliases = {"九龍城": ["宋皇臺", "啟德", "土瓜灣"]}
+        target_stations = station_aliases.get(st, [st])
+
+        pool = [
+            r for r in all_rests
+            if r["station"] in target_stations and r["cuisine"] == cui and len(r["name"]) >= 2
+        ]
+        if len(pool) < 5:
+            pool = [r for r in all_rests if r["station"] in target_stations and len(r["name"]) >= 2]
+        if not pool:
+            continue
+
+        # Deterministically select 5 crisp, varied restaurants (prefer shorter clean names & closer walk dist)
+        scored = []
+        for r in pool:
+            h = int(hashlib.md5(f"{day_seed // 3}_{th['slug']}_{r['name']}".encode("utf-8")).hexdigest()[:8], 16)
+            prefer_short = 0 if len(r["name"]) <= 12 else 1
+            scored.append((prefer_short, r["dist"] > 650, h, r))
+        scored.sort(key=lambda x: (x[0], x[1], x[2]))
+
+        picks = []
+        seen_names = set()
+        for _, _, _, r in scored:
+            base = re.sub(r"[（(].*$", "", r["name"]).strip()
+            if base in seen_names:
+                continue
+            seen_names.add(base)
+            picks.append(r)
+            if len(picks) >= 5:
+                break
+
+        if not picks:
+            continue
+
+        # Stagger original guide publish timestamps cleanly across today & yesterday so they interleave naturally
+        guide_dt = (now_hk - datetime.timedelta(hours=idx * 9 + 1)).replace(minute=0, second=0, microsecond=0)
+        if guide_dt.date() == now_hk.date():
+            update_time = f"今日 {guide_dt.strftime('%H:%M')}"
+        else:
+            update_time = f"{guide_dt.month}月{guide_dt.day}日"
+
+        details = [
+            f"{r['name']}（{r['mall']} · 人均約 ${r['avgPrice']}）— {r['address']}"
+            for r in picks
+        ]
+        details.append(f"資料來源：骰揀 Pick For You 全港持牌餐廳實名庫（點擊下方按鈕即抽 {target_stations[0]}站 {cui}）")
+
+        cover_key = th["cover"]
+        used_counts[cover_key] = used_counts.get(cover_key, 0) + 1
+
+        guides.append({
+            "id": f"auto_news_pfy_{th['slug']}",
+            "type": th["type"],
+            "typeLabel": th["typeLabel"],
+            "badgeColor": th["badgeColor"],
+            "brand": "骰揀原創專題",
+            "district": st,
+            "highlightTag": th["highlightTag"],
+            "updateTime": update_time,
+            "title": th["title"],
+            "desc": th["lead"],
+            "fullDetails": details,
+            "imageUrl": LOCAL_COVERS[cover_key],
+            "sourceName": "骰揀原創編輯部",
+            "sourceUrl": "",
+            "isOriginalEditorial": True,
+            "ctaStation": target_stations[0],
+            "ctaCuisine": cui,
+            "publishedAt": int(guide_dt.timestamp() * 1000),
+            "updatedAt": int(guide_dt.timestamp() * 1000),
+            "_isAutoNews": True,
+        })
+
+    return guides
+
+
+def verify_local_covers_exist():
+    missing = [p for p in LOCAL_COVERS.values() if not os.path.exists(os.path.join(REPO_DIR, p))]
+    if missing:
+        raise FileNotFoundError(f"Missing local editorial cover assets: {missing}")
+
+
+def main():
+    verify_local_covers_exist()
+    now_hk = datetime.datetime.now(HK_TZ)
+    used_counts = {}
+
+    # 1. Build 100% Original Pick For You Content (Scheme 2)
+    all_rests = load_own_restaurants_db()
+    original_articles = []
+    fehd_article = build_weekly_fehd_opening_article(used_counts)
+    if fehd_article:
+        original_articles.append(fehd_article)
+    original_guides = build_original_district_guides(
+        all_rests, now_hk, used_counts, count=(5 if fehd_article else 6)
+    )
+    original_articles.extend(original_guides)
+
+    # 2. Build Compliant HK Dining Headline Digest (Scheme 1 — ZERO external images, ZERO copied body text)
+    candidates = []
     for hint_type, q in RSS_QUERIES:
         try:
             items = fetch_rss_items(q)
@@ -491,7 +795,7 @@ def main():
                 rank_score = source_score * 2.0 - max(0.0, age_days) * 1.3
                 candidates.append({
                     "title": title,
-                    "source_name": it["source_name"] or "香港飲食快訊",
+                    "source_name": it["source_name"] or "香港飲食媒體",
                     "link": it["link"],
                     "pub_dt": it["pub_dt"],
                     "news_type": news_type,
@@ -502,121 +806,103 @@ def main():
         except Exception as e:
             print(f"[WARN] RSS fetch failed for query ({hint_type}): {e}", file=sys.stderr)
 
-    if not candidates:
-        print("[WARN] No RSS candidates fetched; preserving existing auto-news.js", file=sys.stderr)
+    digest_articles = []
+    if candidates:
+        candidates.sort(key=lambda x: (x["rank_score"], x["pub_dt"].timestamp()), reverse=True)
+
+        deduped = []
+        for cand in candidates:
+            if any(is_similar_headline(cand["title"], kept["title"]) for kept in deduped):
+                continue
+            deduped.append(cand)
+
+        # Balance 12 external digest headlines across 3 tabs (4 each)
+        buckets = {"new_item": [], "promo": [], "limited": []}
+        for cand in deduped:
+            t = cand["news_type"]
+            if len(buckets[t]) < 4:
+                buckets[t].append(cand)
+
+        selected = buckets["new_item"] + buckets["promo"] + buckets["limited"]
+        if len(selected) < 12:
+            chosen_titles = {x["title"] for x in selected}
+            for cand in deduped:
+                if cand["title"] not in chosen_titles:
+                    selected.append(cand)
+                    chosen_titles.add(cand["title"])
+                    if len(selected) >= 12:
+                        break
+
+        print(f"Resolving clean publisher attribution links for {len(selected)} headlines (zero image/text scraping)...")
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+            resolved = list(ex.map(resolve_publisher_link, selected))
+
+        resolved.sort(key=lambda x: x["pub_dt"].timestamp(), reverse=True)
+
+        for c in resolved:
+            brand = detect_brand(c["title"], c["news_type"])
+            district = detect_district(c["title"])
+            highlight = extract_highlight_tag(c["title"], c["source_name"], c["news_type"])
+            pub_dt = c["pub_dt"]
+            if pub_dt.date() == now_hk.date():
+                update_time = f"今日 {pub_dt.strftime('%H:%M')}"
+            else:
+                update_time = f"{pub_dt.month}月{pub_dt.day}日"
+
+            cover_path = pick_original_cover(c["title"], c["news_type"], used_counts)
+            hid = hashlib.md5(c["title"].encode("utf-8")).hexdigest()[:12]
+
+            # Compliant, original 1-line digest metadata (ZERO copied publisher text!)
+            if c["source_name"] not in highlight:
+                desc = (
+                    f"焦點亮點：{highlight}（{district}）。"
+                    f"由 {c['source_name']} 發佈之飲食快訊，點擊「前往原媒體閱讀」查看完整條款及實拍。"
+                )
+            else:
+                desc = (
+                    f"{district}最新熱門飲食快訊，由 {c['source_name']} 發佈。"
+                    f"點擊「前往原媒體閱讀」查看完整報導、優惠條款及餐廳實拍相片。"
+                )
+            full_details = [
+                f"情報性質：全港飲食頭條導航（版權及完整報導歸原媒體所有）",
+                f"報導媒體：{c['source_name']}（{pub_dt.strftime('%Y年%m月%d日 %H:%M')}）",
+                f"相關地區：{district} · 焦點標籤：{highlight}",
+                "配圖說明：封面為骰揀原創美食攝影示意圖，餐廳實拍與詳情請參閱原文連結。",
+            ]
+            digest_articles.append({
+                "id": f"auto_news_{hid}",
+                "type": c["news_type"],
+                "typeLabel": c["type_label"],
+                "badgeColor": c["badge_color"],
+                "brand": brand,
+                "district": district,
+                "highlightTag": highlight,
+                "updateTime": update_time,
+                "title": c["title"],
+                "desc": desc,
+                "fullDetails": full_details,
+                "imageUrl": cover_path,
+                "sourceName": c["source_name"],
+                "sourceUrl": c["real_url"],
+                "isOriginalEditorial": False,
+                "isDigestLink": True,
+                "publishedAt": int(pub_dt.timestamp() * 1000),
+                "updatedAt": int(pub_dt.timestamp() * 1000),
+                "_isAutoNews": True,
+            })
+
+    articles = original_articles + digest_articles
+    if not articles:
+        print("[WARN] No articles generated; preserving existing auto-news.js", file=sys.stderr)
         sys.exit(0)
-
-    candidates.sort(key=lambda x: (x["rank_score"], x["pub_dt"].timestamp()), reverse=True)
-
-    deduped = []
-    for cand in candidates:
-        if any(is_similar_headline(cand["title"], kept["title"]) for kept in deduped):
-            continue
-        deduped.append(cand)
-
-    # Take top 36 candidates across categories so after filtering out sites without accessible real photos,
-    # we still comfortably fill all 18 slots with 100% real verified food photographs.
-    probe_pool = []
-    per_cat = {"new_item": 0, "promo": 0, "limited": 0}
-    for cand in deduped:
-        t = cand["news_type"]
-        if per_cat[t] < 14:
-            probe_pool.append(cand)
-            per_cat[t] += 1
-        if len(probe_pool) >= 40:
-            break
-
-    print(f"Resolving real photos & summaries for {len(probe_pool)} candidate articles...")
-    enriched = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
-        for res in ex.map(extract_article_metadata, probe_pool):
-            if res is not None:
-                enriched.append(res)
-
-    if not enriched:
-        print("[WARN] No articles resolved with real cover photos; preserving existing auto-news.js", file=sys.stderr)
-        sys.exit(0)
-
-    # Deduplicate identical image URLs too so every card has a unique real photo
-    seen_imgs = set()
-    unique_photo_items = []
-    for item in enriched:
-        if item["image_url"] in seen_imgs:
-            continue
-        seen_imgs.add(item["image_url"])
-        unique_photo_items.append(item)
-
-    # Balance across the 3 homepage tabs (up to 6 per category, max 18 total)
-    buckets = {"new_item": [], "promo": [], "limited": []}
-    for item in unique_photo_items:
-        t = item["news_type"]
-        if len(buckets[t]) < 6:
-            buckets[t].append(item)
-
-    selected = buckets["new_item"] + buckets["promo"] + buckets["limited"]
-    if len(selected) < 18:
-        selected_titles = {x["title"] for x in selected}
-        for item in unique_photo_items:
-            if item["title"] not in selected_titles:
-                selected.append(item)
-                selected_titles.add(item["title"])
-                if len(selected) >= 18:
-                    break
 
     # Strict chronological sort (newest published first)
-    selected.sort(key=lambda x: x["pub_dt"].timestamp(), reverse=True)
-
-    articles = []
-    fehd_article = build_weekly_fehd_opening_article()
-    if fehd_article:
-        articles.append(fehd_article)
-
-    for c in selected:
-        brand = detect_brand(c["title"], c["news_type"])
-        district = detect_district(c["title"])
-        highlight = extract_highlight_tag(c["title"], c["source_name"], c["news_type"])
-        pub_dt = c["pub_dt"]
-        if pub_dt.date() == now_hk.date():
-            update_time = f"今日 {pub_dt.strftime('%H:%M')}"
-        else:
-            update_time = f"{pub_dt.month}月{pub_dt.day}日"
-
-        hid = hashlib.md5(c["title"].encode("utf-8")).hexdigest()[:12]
-        desc = c["summary"] if c.get("summary") else (
-            f"【{c['source_name']}】{c['title']}。點擊下方按鈕查看完整優惠詳情及分店資訊。"
-        )
-        full_details = [
-            f"情報分類：{c['type_label']}",
-            f"相關地區：{district}",
-            f"新聞來源：{c['source_name']}（{pub_dt.strftime('%Y年%m月%d日 %H:%M')}）",
-        ]
-        articles.append({
-            "id": f"auto_news_{hid}",
-            "type": c["news_type"],
-            "typeLabel": c["type_label"],
-            "badgeColor": c["badge_color"],
-            "brand": brand,
-            "district": district,
-            "highlightTag": highlight,
-            "updateTime": update_time,
-            "title": c["title"],
-            "desc": desc,
-            "fullDetails": full_details,
-            "imageUrl": c["image_url"],
-            "sourceName": c["source_name"],
-            "sourceUrl": c["real_url"],
-            "publishedAt": int(pub_dt.timestamp() * 1000),
-            "updatedAt": int(pub_dt.timestamp() * 1000),
-            "_isAutoNews": True,
-        })
-
-    # Re-sort combined list strictly chronologically by publish time
     articles.sort(key=lambda x: x["publishedAt"], reverse=True)
 
     stamp_str = now_hk.strftime("%Y-%m-%d %H:%M")
     js_content = (
-        "// Pick For You (骰揀) 每日自動更新香港飲食情報快訊（真實封面相片＋實時原文摘要）\n"
-        f"// 最後更新時間：{stamp_str} (香港時間) | 收錄：{len(articles)} 篇\n"
+        "// Pick For You (骰揀) 每日飲食情報（自家原創專題＋全港飲食頭條導航｜100% 自家原創攝影封面・零外媒盜圖・零搬字過紙）\n"
+        f"// 最後更新時間：{stamp_str} (香港時間) | 收錄：{len(articles)} 篇（原創 {len(original_articles)} 篇 ＋ 頭條導航 {len(digest_articles)} 篇）\n"
         f"window.PFY_AUTO_NEWS_UPDATED_AT = {json.dumps(stamp_str, ensure_ascii=False)};\n"
         f"window.PFY_AUTO_NEWS = {json.dumps(articles, ensure_ascii=False, separators=(',', ':'))};\n"
     )
@@ -625,7 +911,11 @@ def main():
         f.write(js_content)
 
     counts = {k: sum(1 for a in articles if a["type"] == k) for k in ("new_item", "promo", "limited")}
-    print(f"Generated {OUT_JS_PATH}: {len(articles)} real-photo articles ({counts}), size={len(js_content)//1024} KB")
+    print(
+        f"Generated {OUT_JS_PATH}: {len(articles)} articles "
+        f"(original={len(original_articles)}, digest={len(digest_articles)}, cats={counts}), "
+        f"size={len(js_content)//1024} KB"
+    )
 
 
 if __name__ == "__main__":
