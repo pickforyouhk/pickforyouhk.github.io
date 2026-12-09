@@ -54,20 +54,20 @@ MEAL_PERIOD_LABELS = {
 }
 
 KNOWN_HK_MALLS = [
-    "海港城", "時代廣場", "希慎廣場", "朗豪坊", "新城市廣場", "太古城中心", "太古廣場",
+    "海港城", "屯門時代廣場", "時代廣場", "希慎廣場", "朗豪坊", "新城市廣場", "太古城中心", "太古廣場",
     "國際金融中心商場", "置地廣場", "又一城", "圓方", "K11 MUSEA", "K11 Art Mall", "K11",
     "The ONE", "美麗華廣場", "iSQUARE", "國際廣場", "MOKO新世紀廣場", "新世紀廣場", "MOKO", "奧海城",
     "德福廣場", "APM", "apm", "MegaBox", "淘大商場", "荷里活廣場", "黃埔天地", "黃埔花園",
     "荃灣廣場", "如心廣場", "荃新天地", "綠楊坊", "荃灣千色匯", "海之戀商場", "愉景新城", "南豐中心", "悅來坊", "麗城薈", "荃豐中心",
-    "新都會廣場", "葵涌廣場", "葵芳廣場", "life@KCC", "青衣城", "V city", "屯門市廣場", "H.A.N.D.S",
+    "新都會廣場", "葵涌廣場", "葵芳廣場", "life@KCC", "青衣城", "長發廣場", "翠怡商場", "V city", "屯門市廣場", "H.A.N.D.S",
     "形點", "YOHO Mall", "元朗廣場", "千色匯", "T Town", "銀座商場",
     "大埔超級城", "新達廣場", "上水廣場", "連城廣場", "沙田中心", "好運中心", "京瑞廣場", "置富第一城",
     "馬鞍山廣場", "新港城中心", "MOSTown", "圍方", "The Wai",
-    "PopCorn", "東港城", "將軍澳中心", "將軍澳廣場", "新都城中心", "MCP", "The LOHAS",
-    "東薈城", "D2 Place ONE", "D2 Place TWO", "D2 Place", "V Walk", "西九龍中心",
-    "AIRSIDE", "Mikiki", "啟德零售館", "晴朗商場", "樂富廣場", "黃大仙中心", "慈雲山中心",
+    "PopCorn", "東港城", "連理街", "都會駅", "彩明商場", "將軍澳中心", "將軍澳廣場", "新都城中心", "MCP", "The LOHAS",
+    "東薈城", "逸東商場", "D2 Place ONE", "D2 Place TWO", "D2 Place", "V Walk", "西九龍中心",
+    "AIRSIDE", "Mikiki", "啟德零售館", "晴朗商場", "麗晶商場", "樂富廣場", "黃大仙中心", "慈雲山中心",
     "世貿中心", "皇室堡", "利園", "Fashion Walk", "合和中心", "利東街", "太安樓", "港運城",
-    "北角匯", "康怡廣場", "杏花新城", "THE SOUTHSIDE", "海怡廣場", "PMQ", "元創方",
+    "北角匯", "康怡廣場", "杏花新城", "THE SOUTHSIDE", "海怡廣場", "香港仔中心", "PMQ", "元創方",
     "中環街市", "大館", "蘇豪", "蘭桂坊", "科學園", "東廣場", "寧晉中心", "鱷魚恤中心", "駱駝漆大廈",
 ]
 
@@ -144,6 +144,66 @@ DISTRICT_PREFIXES = [
     "荃灣", "葵涌", "葵芳", "葵興", "青衣", "屯門", "元朗", "天水圍", "沙田", "大圍", "火炭",
     "馬鞍山", "大埔", "太和", "粉嶺", "上水", "北區", "西貢", "將軍澳", "東涌", "香港", "九龍", "新界",
 ]
+
+# Official FEHD SEARCH01_TC district -> walkable same-side-of-water MTR stations.
+# Prevents cross-water / cross-island jumps (Rambler Channel, Aberdeen Channel, Victoria Harbour, Tolo Harbour)
+# and blocks corrupted CSDI GPS pins from landing in completely unrelated districts.
+DISTRICT_ALLOWED_STATIONS = {
+    "中西區": ["堅尼地城", "香港大學", "西營盤", "上環", "中環", "香港", "金鐘"],
+    "灣仔區": ["金鐘", "灣仔", "會展", "銅鑼灣", "天后", "炮台山"],
+    "東區": ["天后", "炮台山", "北角", "鰂魚涌", "太古", "西灣河", "筲箕灣", "杏花邨", "柴灣"],
+    "南區": ["海洋公園", "黃竹坑", "利東", "海怡半島"],
+    "油尖區": ["尖沙咀", "尖東", "柯士甸", "九龍", "佐敦", "油麻地", "紅磡", "奧運", "旺角"],
+    "旺角區": ["旺角", "旺角東", "太子", "油麻地", "奧運", "深水埗", "南昌"],
+    "深水埗區": ["深水埗", "長沙灣", "荔枝角", "美孚", "南昌", "石硤尾", "太子", "九龍塘"],
+    "九龍城區": ["黃埔", "何文田", "紅磡", "土瓜灣", "宋皇臺", "啟德", "九龍塘", "樂富", "旺角東", "油麻地"],
+    "黃大仙區": ["樂富", "黃大仙", "鑽石山", "彩虹", "啟德", "宋皇臺"],
+    "觀塘區": ["彩虹", "九龍灣", "牛頭角", "觀塘", "藍田", "油塘", "啟德"],
+    "荃灣區": ["荃灣", "荃灣西", "大窩口"],
+    "葵青區": ["大窩口", "葵興", "葵芳", "荔景", "美孚", "青衣"],
+    "屯門區": ["屯門", "兆康"],
+    "元朗區": ["天水圍", "朗屏", "元朗", "錦上路"],
+    "沙田區": ["顯徑", "大圍", "車公廟", "沙田圍", "沙田", "火炭", "第一城", "石門", "大水坑", "恆安", "馬鞍山", "烏溪沙", "大學"],
+    "大埔區": ["大埔墟", "太和", "大學"],
+    "北區": ["粉嶺", "上水"],
+    "西貢區": ["調景嶺", "將軍澳", "坑口", "寶琳", "康城"],
+    "離島區": ["東涌"],
+}
+
+HK_ISLAND_STATIONS = {
+    "堅尼地城", "香港大學", "西營盤", "上環", "中環", "香港", "金鐘", "灣仔", "會展",
+    "銅鑼灣", "天后", "炮台山", "北角", "鰂魚涌", "太古", "西灣河", "筲箕灣", "杏花邨",
+    "柴灣", "海洋公園", "黃竹坑", "利東", "海怡半島",
+}
+
+TSING_YI_ADDR_RE = re.compile(
+    r"青衣|長康|長發|長安|長亨|長宏|青敬|青綠|青怡|翠怡|盈翠|涌美|美景|牙鷹洲|担杆山|"
+    r"藍澄灣|曉峰園|宏福花園|海悅花園|青泰苑|青宏苑|青俊苑|偉景花園|灝景灣|楓樹窩|寮肚路|長輝路|清心街"
+)
+AP_LEI_CHAU_ADDR_RE = re.compile(
+    r"鴨[\u4e00-\u9fff\ue000-\uf8ff]洲|海怡|利東邨|利東商場|漁安|悅海|深灣軒|洪聖街|平瀾街|惠風街|山明街|新市街|利樂街|利南道|ap\s*lei\s*chau",
+    re.I,
+)
+TOLO_EAST_ADDR_RE = re.compile(r"馬鞍山|烏溪沙|西沙路|鞍祿街|鞍駿街|鞍誠街|恆安|耀安|頌安|錦泰|大水坑|富安|利安")
+TOLO_WEST_ADDR_RE = re.compile(r"火炭|科學園|白石角|中文大學|馬料水|穗禾|銀禧|駿景|樂景街|山尾街|坳背灣")
+
+# Unambiguous MTR-connected landmark malls/parks: corrects corrupted CSDI GPS pins inside the same district.
+# Tuple: (keyword_regex, expected_district_or_None, target_station, fallback_walk_m)
+MTR_LANDMARK_STATION_OVERRIDES = [
+    (re.compile(r"\bAIRSIDE\b|啟德協調道\s*2\s*號", re.I), "九龍城區", "啟德", 180),
+    (re.compile(r"連理街|東港城", re.I), "西貢區", "坑口", 150),
+    (re.compile(r"都會駅", re.I), "西貢區", "調景嶺", 120),
+    (re.compile(r"THE\s*LOHAS|康城路\s*1\s*號", re.I), "西貢區", "康城", 180),
+    (re.compile(r"屯門時代廣場|屯門市廣場|V\s*city", re.I), "屯門區", "屯門", 320),
+    (re.compile(r"時代廣場", re.I), "屯門區", "屯門", 360),
+    (re.compile(r"青衣城", re.I), "葵青區", "青衣", 150),
+    (re.compile(r"海怡廣場", re.I), "南區", "海怡半島", 150),
+    (re.compile(r"東薈城", re.I), "離島區", "東涌", 180),
+    (re.compile(r"THE\s*SOUTHSIDE", re.I), "南區", "黃竹坑", 150),
+    (re.compile(r"海洋公園", re.I), "南區", "海洋公園", 280),
+]
+
+EXTENDED_RADIUS_STATIONS = {"大學", "錦上路", "海洋公園", "東涌", "車公廟", "荔景", "大水坑"}
 
 
 def http_get_json(url, timeout=35, retries=3):
@@ -332,21 +392,28 @@ def clean_hk_address(addr_tc, station):
     s = str(addr_tc or "").strip()
     if not s:
         return f"{station}港鐵站附近"
+    # Normalize HKSCS PUA glyph variants (e.g. 鴨洲 -> 鴨脷洲)
+    s = re.sub(r"鴨[\u4e00-\u9fff\ue000-\uf8ff]洲", "鴨脷洲", s)
     s = re.sub(r"第\s*\d+\s*約", " ", s)
     s = re.sub(r"(?:新九龍|荃灣|沙田|屯門|元朗|大埔|西貢|香港|九龍)?(?:內地段|市地段|丈量約份|地段)\s*第?\s*[\dA-Za-z\-]+號?(?:\s*[A-Z]{1,3}\s*段|\s*餘段|\s*分段)?", " ", s)
     s = re.sub(r"及(店舖|鋪|舖|與)?(前|側|外|與鋪側)?露天座位(地方)?", "", s)
     s = re.sub(r"與露天座位", "", s)
     s = re.sub(r"[（(](大?部[份分]|小部[份分]|主要部[份分]|[A-Z]小?部[份分])[）)]", "", s)
     s = re.sub(r"(?<=[樓層地下舖鋪室])(小?部[份分])", "", s)
-    s = re.sub(r"^(香港|九龍|新界)", "", s).strip()
+    # Strip leading territory prefix without truncating 香港仔/香港大學/九龍灣/九龍城/九龍塘
+    s = re.sub(r"^(?:香港(?!仔|大學)|九龍(?!灣|城|塘|角|站)|新界)\s*", "", s).strip()
     s = re.sub(r"^([\u4e00-\u9fff]{2,3})\s+\1\s*", r"\1", s)
     s = re.sub(r"\s+", " ", s).strip(" ,，、。.")
     return s if len(s) >= 4 else f"{station}港鐵站附近"
 
 
 def extract_mall_or_street(clean_addr, station):
+    if "海濱花園" in clean_addr and station in ("荃灣西", "荃灣"):
+        return "海濱花園"
     for mall in KNOWN_HK_MALLS:
         if mall.lower() in clean_addr.lower():
+            if mall == "時代廣場" and station in ("屯門", "兆康"):
+                return "屯門時代廣場"
             return "APM" if mall == "apm" else mall
 
     for m_bldg in re.finditer(r"([\u4e00-\u9fff]{2,8}(?:購物商場|商場|廣場|中心|商業中心|商業大廈|工業大廈|熟食中心|千色匯|新天地))", clean_addr):
@@ -369,6 +436,80 @@ def extract_mall_or_street(clean_addr, station):
             return st_name
 
     return f"{station}街區"
+
+
+def resolve_mtr_station(lat, lng, addr_tc, district_tc, coords, mtr_stations):
+    """Assign a licensed restaurant to its nearest geographically reachable MTR station.
+
+    Respects Hong Kong water/island barriers (Rambler Channel, Aberdeen Channel, Victoria Harbour,
+    Tolo Harbour, Lantau) and official FEHD 18-district boundaries so straight-line Haversine
+    distance never jumps across water or assigns corrupted CSDI GPS pins to wrong districts.
+    """
+    addr = str(addr_tc or "")
+    dist = str(district_tc or "").strip()
+
+    # 1. Unambiguous MTR-connected landmark mall overrides (repairs corrupted CSDI GPS pins)
+    for pat, expected_dist, target_st, fallback_d in MTR_LANDMARK_STATION_OVERRIDES:
+        if target_st not in coords:
+            continue
+        if expected_dist and dist and dist != expected_dist:
+            continue
+        if pat.search(addr):
+            d_real = haversine_m(lat, lng, *coords[target_st])
+            eff_d = d_real if d_real <= 1200 else float(fallback_d)
+            return target_st, eff_d
+
+    # 2. Compute geographically reachable station pool for this district / island
+    is_tsing_yi = bool(TSING_YI_ADDR_RE.search(addr))
+    is_alc = bool(AP_LEI_CHAU_ADDR_RE.search(addr))
+
+    if dist == "葵青區":
+        allowed = ["青衣"] if is_tsing_yi else ["大窩口", "葵興", "葵芳", "荔景", "美孚"]
+    elif dist == "荃灣區":
+        allowed = ["荃灣", "荃灣西", "大窩口"]
+    elif dist == "南區":
+        allowed = ["利東", "海怡半島"] if is_alc else ["黃竹坑", "海洋公園"]
+    elif dist == "沙田區":
+        if TOLO_EAST_ADDR_RE.search(addr):
+            allowed = ["大水坑", "恆安", "馬鞍山", "烏溪沙"]
+        elif TOLO_WEST_ADDR_RE.search(addr):
+            allowed = ["沙田", "火炭", "大學"]
+        else:
+            allowed = DISTRICT_ALLOWED_STATIONS["沙田區"]
+    elif dist in DISTRICT_ALLOWED_STATIONS:
+        allowed = DISTRICT_ALLOWED_STATIONS[dist]
+    else:
+        # Fallback when SEARCH01_TC is absent: enforce island & Victoria Harbour guards from address
+        if is_tsing_yi:
+            allowed = ["青衣"]
+        elif is_alc:
+            allowed = ["利東", "海怡半島"]
+        elif addr.startswith("香港"):
+            allowed = [s for s in mtr_stations if s in HK_ISLAND_STATIONS and s not in ("利東", "海怡半島")]
+        elif addr.startswith(("九龍", "新界")):
+            allowed = [s for s in mtr_stations if s not in HK_ISLAND_STATIONS and s != "青衣"]
+        else:
+            allowed = [s for s in mtr_stations if s not in ("青衣", "利東", "海怡半島")]
+
+    best_st = None
+    best_d = 1e9
+    for st in allowed:
+        if st not in coords:
+            continue
+        slat, slng = coords[st]
+        d = haversine_m(lat, lng, slat, slng)
+        if d < best_d:
+            best_d = d
+            best_st = st
+
+    if not best_st:
+        return None, None
+
+    max_r = 1850 if best_st in EXTENDED_RADIUS_STATIONS else 1050
+    if best_d > max_r:
+        return None, None
+
+    return best_st, best_d
 
 
 def has_chinese_chars(s):
@@ -880,11 +1021,13 @@ def main():
         final_list.append(r)
 
     candidates = []
+    barrier_skipped = 0
     for feat in feats:
         p = feat.get("properties") or {}
         tc_raw = (p.get("NSEARCH03_TC") or "").strip()
         en_raw = (p.get("NSEARCH03_EN") or "").strip()
         addr_tc = (p.get("ADDRESS_TC") or "").strip()
+        district_tc = (p.get("SEARCH01_TC") or "").strip()
         lic_code = (p.get("NSEARCH02_TC") or "").strip()
         lic_type_tc = (p.get("NAME_TC") or "普通食肆").strip()
         exp_raw = (p.get("NSEARCH05_TC") or p.get("NSEARCH05_EN") or "").strip()
@@ -905,17 +1048,9 @@ def main():
         except Exception:
             continue
 
-        best_st = None
-        best_d = 1e9
-        for st in mtr_stations:
-            slat, slng = coords[st]
-            d = haversine_m(lat, lng, slat, slng)
-            if d < best_d:
-                best_d = d
-                best_st = st
-
-        max_r = 1850 if best_st in ("大學", "錦上路", "海洋公園", "黃竹坑", "東涌", "車公廟", "荔景", "大水坑") else 1050
-        if best_d > max_r:
+        best_st, best_d = resolve_mtr_station(lat, lng, addr_tc, district_tc, coords, mtr_stations)
+        if not best_st:
+            barrier_skipped += 1
             continue
 
         if is_closed_restaurant(best_st, name, tc_raw, en_raw, closed_exact, closed_keywords):
@@ -926,7 +1061,7 @@ def main():
         candidates.append((best_d, walk_dist, best_st, name, tc_raw, en_raw, addr_tc, lic_type_tc))
 
     candidates.sort(key=lambda x: x[0])
-    print(f"Filtered out: {expired_skipped} expired licenses, {closed_skipped} closed_restaurants matches")
+    print(f"Filtered out: {expired_skipped} expired licenses, {closed_skipped} closed_restaurants matches, {barrier_skipped} out-of-range/cross-barrier")
 
     newly_opened = []
     for _, walk_dist, st, name, tc_raw, en_raw, addr_tc, lic_type_tc in candidates:
