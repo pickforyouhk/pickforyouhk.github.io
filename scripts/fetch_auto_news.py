@@ -156,144 +156,144 @@ ORIGINAL_EDITORIAL_THEMES = [
         "station": "旺角",
         "cuisine": "日本料理",
         "type": "new_item",
-        "typeLabel": "🆕 新推餐點",
+        "typeLabel": "新推餐點",
         "badgeColor": "bg-amber-400 text-black",
         "cover": "ramen",
-        "highlightTag": "旺角站實址精選",
-        "title": "旺角搵食地圖｜精選 5 間人氣日本料理與拉麵實址推介",
-        "lead": "旺角橫街窄巷隱藏唔少高質日式拉麵同壽司小店！骰揀編輯部從自家持牌食肆庫精選 5 間旺角站附近人氣日本料理，睇啱可以直接一鍵抽旺角日本菜。",
+        "highlightTag": "旺角站周邊",
+        "title": "旺角搵食名單｜5 間日本料理與拉麵實址整理",
+        "lead": "旺角橫街有唔少日式拉麵同小店，整理 5 間近港鐵站嘅持牌日本料理，地址同人均消費一目了然。",
     },
     {
         "slug": "cwb_hk_cafe",
         "station": "銅鑼灣",
         "cuisine": "港式茶記/冰室",
         "type": "promo",
-        "typeLabel": "💰 著數優惠",
+        "typeLabel": "著數優惠",
         "badgeColor": "bg-emerald-400 text-black",
         "cover": "hk_cafe",
-        "highlightTag": "平食之選 · 約$62",
-        "title": "銅鑼灣打工仔午市救星｜5 間高 CP 值港式茶餐廳與冰室精選",
-        "lead": "喺銅鑼灣返工放飯唔想食到荷包出血？骰揀從實名持牌庫挑選出 5 間人均約 $60–$65 嘅地道冰室同茶記，快靚正又夠飽肚。",
+        "highlightTag": "人均約 $62",
+        "title": "銅鑼灣平食推介｜5 間港式茶餐廳與冰室名單",
+        "lead": "喺銅鑼灣返工放飯想搵實惠茶記，以下 5 間近站冰室人均約 $60 左右，快手又飽肚。",
     },
     {
         "slug": "tst_hotpot_bbq",
         "station": "尖沙咀",
         "cuisine": "火鍋/燒肉",
         "type": "limited",
-        "typeLabel": "🔥 期間限定",
+        "typeLabel": "期間限定",
         "badgeColor": "bg-rose-500 text-white",
         "cover": "hotpot",
-        "highlightTag": "收工聚餐首選",
-        "title": "尖沙咀晚市約飯必睇｜5 間人氣打邊爐與炭火燒肉實址清單",
-        "lead": "放工約朋友喺尖沙咀吹水打邊爐或燒肉？以下 5 間全屬尖沙咀站步行可達嘅實名持牌人氣火鍋與燒肉店，一鍵可直送抽籤舞台。",
+        "highlightTag": "晚市聚餐",
+        "title": "尖沙咀約飯清單｜5 間火鍋與炭火燒肉實址",
+        "lead": "放工約朋友喺尖沙咀打邊爐或食燒肉，整理 5 間港鐵站步行可達嘅火鍋及燒肉店。",
     },
     {
         "slug": "tw_mixian_noodles",
         "station": "荃灣",
         "cuisine": "米線/粉麵",
         "type": "promo",
-        "typeLabel": "💰 著數優惠",
+        "typeLabel": "著數優惠",
         "badgeColor": "bg-emerald-400 text-black",
         "cover": "hk_noodles",
-        "highlightTag": "街坊平食 · 約$58",
-        "title": "荃灣街坊掃街指南｜5 間必試米線與地道粉麵老店實址",
-        "lead": "講起荃灣路德圍同千色匯一帶，點少得米線同手打粉麵！骰揀嚴選 5 間荃灣站步行範圍內嘅高人氣粉麵食肆，一人快食最啱。",
+        "highlightTag": "人均約 $58",
+        "title": "荃灣粉麵地圖｜5 間米線與地道麵店實址",
+        "lead": "路德圍同千色匯一帶向來多粉麵小店，整理 5 間近荃灣站嘅米線及粉麵食肆，一人快食都方便。",
     },
     {
         "slug": "central_dimsum",
         "station": "中環",
         "cuisine": "中菜/點心",
         "type": "new_item",
-        "typeLabel": "🆕 新推餐點",
+        "typeLabel": "新推餐點",
         "badgeColor": "bg-amber-400 text-black",
         "cover": "dim_sum",
-        "highlightTag": "中環歎茶小炒",
-        "title": "中環歎茶聚餐推介｜5 間地道粵菜點心與燒味名店實址名單",
-        "lead": "無論係週末同屋企人一盅兩件，定係平日約客食飯，骰揀為你整理中環站周邊 5 間持牌粵菜點心與燒臘名店，地址一目了然。",
+        "highlightTag": "中環粵菜",
+        "title": "中環飲茶聚餐｜5 間粵菜點心與燒味實址名單",
+        "lead": "無論週末飲茶定平日約飯，整理中環站周邊 5 間持牌粵菜點心與燒臘店供參考。",
     },
     {
         "slug": "ssp_hk_noodles",
         "station": "深水埗",
         "cuisine": "米線/粉麵",
         "type": "promo",
-        "typeLabel": "💰 著數優惠",
+        "typeLabel": "著數優惠",
         "badgeColor": "bg-emerald-400 text-black",
         "cover": "roast_goose",
-        "highlightTag": "平靚正老字號",
-        "title": "深水埗平民美食巡禮｜5 間高人氣地道粉麵與街坊食肆精選",
-        "lead": "深水埗一向係香港平靚正搵食天堂！骰揀整理 5 間深水埗站附近實名持牌粉麵食店，人均 $60 左右已經食到好滿足。",
+        "highlightTag": "街坊平食",
+        "title": "深水埗街坊食店｜5 間地道粉麵與老店名單",
+        "lead": "整理 5 間近深水埗站嘅實名粉麵食肆，人均約 $60，行街經過隨時食到。",
     },
     {
         "slug": "kt_western_cafe",
         "station": "觀塘",
         "cuisine": "西餐/Cafe",
         "type": "new_item",
-        "typeLabel": "🆕 新推餐點",
+        "typeLabel": "新推餐點",
         "badgeColor": "bg-amber-400 text-black",
         "cover": "western_bistro",
-        "highlightTag": "工廈慢活 Cafe",
-        "title": "觀塘返工放Lunch推介｜5 間工廈人氣西餐與慢活 Cafe 實址",
-        "lead": "觀塘工廈同 APM 周邊臥虎藏龍！骰揀從資料庫揀出 5 間觀塘站步行可達嘅高質西餐同慢活咖啡室，歎意粉同輕食最寫意。",
+        "highlightTag": "觀塘西餐",
+        "title": "觀塘放飯參考｜5 間工廈西餐與 Cafe 實址",
+        "lead": "整理 5 間近觀塘站同工廈區嘅西餐及咖啡室，想食意粉或者坐低歎杯咖啡可以參考。",
     },
     {
         "slug": "kc_sea_food",
         "station": "九龍城",
         "cuisine": "東南亞菜",
         "type": "limited",
-        "typeLabel": "🔥 期間限定",
+        "typeLabel": "期間限定",
         "badgeColor": "bg-rose-500 text-white",
         "cover": "southeast_asian",
-        "highlightTag": "香港小泰國",
-        "title": "九龍城小泰國搵食路線｜5 間正宗泰菜與南洋料理實址精選",
-        "lead": "想食正宗泰式冬蔭功、炒金邊粉同海南雞？骰揀為你從持牌食肆庫整理 5 間宋皇臺／九龍城商圈人氣東南亞餐廳。",
+        "highlightTag": "九龍城泰菜",
+        "title": "九龍城泰菜清單｜5 間東南亞與南洋餐廳實址",
+        "lead": "想食冬蔭功、炒金邊粉或者海南雞飯，整理 5 間宋皇臺及九龍城一帶嘅東南亞食店。",
     },
     {
         "slug": "st_sushi_jp",
         "station": "沙田",
         "cuisine": "日本料理",
         "type": "limited",
-        "typeLabel": "🔥 期間限定",
+        "typeLabel": "期間限定",
         "badgeColor": "bg-rose-500 text-white",
         "cover": "sushi",
-        "highlightTag": "沙田商場精選",
-        "title": "沙田週末搵食必備｜5 間人氣壽司與日式定食餐廳名單",
-        "lead": "週末行完新城市廣場唔知食咩好？骰揀精選 5 間沙田站周邊實名持牌日本料理，壽司、拉麵、定食一次過睇晒。",
+        "highlightTag": "沙田站周邊",
+        "title": "沙田搵食名單｜5 間壽司與日式定食餐廳整理",
+        "lead": "週末喺新城市廣場一帶唔知食咩，整理 5 間沙田站周邊嘅壽司、拉麵與日式定食餐廳。",
     },
     {
         "slug": "wc_yakiniku",
         "station": "灣仔",
         "cuisine": "火鍋/燒肉",
         "type": "limited",
-        "typeLabel": "🔥 期間限定",
+        "typeLabel": "期間限定",
         "badgeColor": "bg-rose-500 text-white",
         "cover": "yakiniku",
-        "highlightTag": "灣仔放工燒肉",
-        "title": "灣仔放工食肉指南｜5 間人氣日式燒肉與打邊爐實址推介",
-        "lead": "喺灣仔返工想放工大口食肉減壓？骰揀嚴選 5 間灣仔站步行範圍內嘅持牌燒肉及火鍋名店，約同事聚餐零失手。",
+        "highlightTag": "灣仔晚市",
+        "title": "灣仔放工聚餐｜5 間日式燒肉與打邊爐實址",
+        "lead": "整理 5 間近灣仔站嘅燒肉同火鍋食肆，放工約同事或朋友食飯可以參考。",
     },
     {
         "slug": "yl_dimsum_cn",
         "station": "元朗",
         "cuisine": "中菜/點心",
         "type": "new_item",
-        "typeLabel": "🆕 新推餐點",
+        "typeLabel": "新推餐點",
         "badgeColor": "bg-amber-400 text-black",
         "cover": "roast_goose",
-        "highlightTag": "元朗大熱老店",
-        "title": "元朗搵食大熱清單｜5 間地道粵菜小炒與點心實址推介",
-        "lead": "元朗出名多隱世好野食！骰揀從資料庫挑選出 5 間元朗站周邊持牌粵菜館與點心店，週末入元朗掃街聚餐必藏。",
+        "highlightTag": "元朗粵菜",
+        "title": "元朗搵食名單｜5 間粵菜小炒與點心實址",
+        "lead": "整理 5 間元朗站周邊嘅粵菜館同點心店，週末入元朗食飯可以直接睇地址。",
     },
     {
         "slug": "tko_western",
         "station": "將軍澳",
         "cuisine": "西餐/Cafe",
         "type": "new_item",
-        "typeLabel": "🆕 新推餐點",
+        "typeLabel": "新推餐點",
         "badgeColor": "bg-amber-400 text-black",
         "cover": "western_bistro",
-        "highlightTag": "海濱慢活西餐",
-        "title": "將軍澳海濱慢活指南｜5 間人氣西餐與海傍 Cafe 實址精選",
-        "lead": "將軍澳南一帶越嚟越多高質西餐同寵物友善 Cafe！骰揀挑選出 5 間將軍澳站周邊持牌西餐，拍拖約會或週末 Brunch 最啱。",
+        "highlightTag": "將軍澳南",
+        "title": "將軍澳海濱搵食｜5 間西餐與 Cafe 實址名單",
+        "lead": "將軍澳南一帶越嚟越多西餐同海傍 Cafe，整理 5 間近站餐廳，週末食 Brunch 或約會都啱。",
     },
 ]
 
@@ -348,16 +348,16 @@ def is_relevant_hk_food(title):
 def classify_article(title, query_hint):
     low = title.lower()
     if any(k in low for k in ["買1送1", "買一送一", "折", "優惠", "早鳥", "半價", "免費派", "派$", "低至$", "任食", "生日優惠", "著數", "買1桶"]):
-        return "promo", "💰 著數優惠", "bg-emerald-400 text-black"
+        return "promo", "著數優惠", "bg-emerald-400 text-black"
     if any(k in low for k in ["期間限定", "冬日限定", "聯乘", "限定", "新登場", "第二浪", "第2彈", "驚喜", "聖誕限定"]):
-        return "limited", "🔥 期間限定", "bg-rose-500 text-white"
+        return "limited", "期間限定", "bg-rose-500 text-white"
     if any(k in low for k in ["新餐廳", "新店", "試業", "開業", "開張", "過江龍", "登陸", "進駐", "美食街", "新品", "新推", "推介", "必食", "美食逾"]):
-        return "new_item", "🆕 新推餐點", "bg-amber-400 text-black"
+        return "new_item", "新推餐點", "bg-amber-400 text-black"
     if query_hint == "promo":
-        return "promo", "💰 著數優惠", "bg-emerald-400 text-black"
+        return "promo", "著數優惠", "bg-emerald-400 text-black"
     if query_hint == "limited":
-        return "limited", "🔥 期間限定", "bg-rose-500 text-white"
-    return "new_item", "🆕 新推餐點", "bg-amber-400 text-black"
+        return "limited", "期間限定", "bg-rose-500 text-white"
+    return "new_item", "新推餐點", "bg-amber-400 text-black"
 
 
 def detect_brand(title, news_type):
@@ -611,14 +611,13 @@ def build_weekly_fehd_opening_article(used_counts):
     total_new = int(data.get("total_new") or len(shops))
     top_districts = data.get("top_districts") or []
     dist_summary = "、".join(top_districts[:3]) if top_districts else "全港各區"
-    title = f"本週香港新開 {total_new} 間持牌食肆登場！{dist_summary}最多新店已同步入抽籤庫"
+    title = f"本週香港新增 {total_new} 間持牌食肆｜{dist_summary}等地區新店名單"
     sample_lines = [
-        f"【{s['station']}】{s['name']}（{s['cuisine']} · {s['mall']}）"
+        f"{s['station']} · {s['name']}（{s['cuisine']} · {s['mall']}）"
         for s in shops[:10]
     ]
     desc = (
-        f"骰揀已從香港政府食環署（FEHD）最新持牌食肆名錄自動同步本週新登場餐廳，"
-        f"合共新增 {total_new} 間實名食店至抽籤資料庫，現在即可一鍵抽中試新店！"
+        f"根據食環署（FEHD）最新持牌食肆公開名錄，本週新增 {total_new} 間食店並已同步入名單。"
     )
     update_label = f"{dt.month}月{dt.day}日"
     aid = "auto_news_fehd_" + updated_date.replace("-", "")
@@ -626,9 +625,9 @@ def build_weekly_fehd_opening_article(used_counts):
     return {
         "id": aid,
         "type": "new_item",
-        "typeLabel": "🆕 新推餐點",
+        "typeLabel": "新推餐點",
         "badgeColor": "bg-amber-400 text-black",
-        "brand": "骰揀原創 · 新牌速報",
+        "brand": "新店速報",
         "district": top_districts[0] if top_districts else "全港各區",
         "highlightTag": f"新增 {total_new} 間新店",
         "updateTime": update_label,
@@ -636,7 +635,7 @@ def build_weekly_fehd_opening_article(used_counts):
         "desc": desc,
         "fullDetails": sample_lines,
         "imageUrl": LOCAL_COVERS["roast_goose"],
-        "sourceName": "骰揀原創（食環署 FEHD 開放數據）",
+        "sourceName": "食環署 FEHD 公開數據",
         "sourceUrl": "",
         "isOriginalEditorial": True,
         "ctaStation": top_districts[0] if top_districts else "全港隨機",
@@ -722,7 +721,7 @@ def build_original_district_guides(all_rests, now_hk, used_counts, count=6):
             f"{r['name']}（{r['mall']} · 人均約 ${r['avgPrice']}）— {r['address']}"
             for r in picks
         ]
-        details.append(f"資料來源：骰揀 Pick For You 全港持牌餐廳實名庫（點擊下方按鈕即抽 {target_stations[0]}站 {cui}）")
+        details.append(f"名單源自香港食環署持牌食肆公開資料，可按下方直接抽 {target_stations[0]}站 {cui}。")
 
         cover_key = th["cover"]
         used_counts[cover_key] = used_counts.get(cover_key, 0) + 1
@@ -732,7 +731,7 @@ def build_original_district_guides(all_rests, now_hk, used_counts, count=6):
             "type": th["type"],
             "typeLabel": th["typeLabel"],
             "badgeColor": th["badgeColor"],
-            "brand": "骰揀原創專題",
+            "brand": "地區搵食",
             "district": st,
             "highlightTag": th["highlightTag"],
             "updateTime": update_time,
@@ -740,7 +739,7 @@ def build_original_district_guides(all_rests, now_hk, used_counts, count=6):
             "desc": th["lead"],
             "fullDetails": details,
             "imageUrl": LOCAL_COVERS[cover_key],
-            "sourceName": "骰揀原創編輯部",
+            "sourceName": "骰揀整理",
             "sourceUrl": "",
             "isOriginalEditorial": True,
             "ctaStation": target_stations[0],
@@ -852,22 +851,15 @@ def main():
             cover_path = pick_original_cover(c["title"], c["news_type"], used_counts)
             hid = hashlib.md5(c["title"].encode("utf-8")).hexdigest()[:12]
 
-            # Compliant, original 1-line digest metadata (ZERO copied publisher text!)
+            # Compliant, natural 1-line digest metadata (ZERO copied publisher text!)
             if c["source_name"] not in highlight:
-                desc = (
-                    f"焦點亮點：{highlight}（{district}）。"
-                    f"由 {c['source_name']} 發佈之飲食快訊，點擊「前往原媒體閱讀」查看完整條款及實拍。"
-                )
+                desc = f"{district} · {highlight}（來源：{c['source_name']}，點擊前往原文閱讀）。"
             else:
-                desc = (
-                    f"{district}最新熱門飲食快訊，由 {c['source_name']} 發佈。"
-                    f"點擊「前往原媒體閱讀」查看完整報導、優惠條款及餐廳實拍相片。"
-                )
+                desc = f"{district}餐飲消息（來源：{c['source_name']}，點擊前往原文閱讀詳情及實拍）。"
             full_details = [
-                f"情報性質：全港飲食頭條導航（版權及完整報導歸原媒體所有）",
                 f"報導媒體：{c['source_name']}（{pub_dt.strftime('%Y年%m月%d日 %H:%M')}）",
-                f"相關地區：{district} · 焦點標籤：{highlight}",
-                "配圖說明：封面為骰揀原創美食攝影示意圖，餐廳實拍與詳情請參閱原文連結。",
+                f"地區及主題：{district} · {highlight}",
+                "封面為示意相片，完整內容、條款及餐廳實拍請參閱原文連結。",
             ]
             digest_articles.append({
                 "id": f"auto_news_{hid}",
