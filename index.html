@@ -2492,11 +2492,59 @@
         </div>
     </div>
 
+    <!-- 彈窗 6：餐廳結業回報／分類報錯／管理員一鍵下架 -->
+    <div id="restaurant-report-modal" onclick="closeReportRestaurantModal()" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="glass-card rounded-2xl max-w-sm w-full p-5 space-y-4 border border-gray-800 text-left">
+            <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1 min-w-0">
+                    <div class="text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-400">資料維護 · Report</div>
+                    <h3 id="report-modal-title" class="font-editorial text-lg font-bold text-white leading-snug truncate">回報餐廳狀態</h3>
+                    <div id="report-modal-subtitle" class="text-xs text-gray-400 truncate"></div>
+                </div>
+                <button type="button" onclick="closeReportRestaurantModal()" class="w-7 h-7 rounded-full border border-gray-800 text-gray-400 hover:text-white inline-flex items-center justify-center shrink-0 transition" aria-label="關閉">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <p id="report-modal-desc" class="text-xs text-gray-400 leading-relaxed">
+                確認後會即時從你的抽籤池移除並免費重抽；收到多位用戶回報後，系統會自動全站下架。
+            </p>
+
+            <!-- 一般用戶操作 -->
+            <div id="report-modal-user-actions" class="space-y-2">
+                <button type="button" onclick="confirmReportRestaurantClosed('closed')" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold transition">
+                    確認此餐廳已結業（立即移除）
+                </button>
+                <button type="button" onclick="confirmReportRestaurantClosed('miscategorized')" class="w-full py-2.5 px-4 rounded-xl border border-gray-800 text-xs font-medium text-gray-300 hover:text-white transition" style="background-color: var(--pfy-surface);">
+                    場景／分類有誤（移出拍拖約會池）
+                </button>
+            </div>
+
+            <!-- 管理員專屬即時全站控制 -->
+            <div id="report-modal-admin-actions" class="hidden space-y-2 pt-2 border-t border-gray-800">
+                <div class="text-[11px] font-semibold text-amber-400">管理員權限（即時全站生效）</div>
+                <button type="button" onclick="confirmReportRestaurantClosed('admin_remove')" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold transition">
+                    管理員一鍵全站永久下架
+                </button>
+                <button type="button" onclick="confirmReportRestaurantClosed('admin_exclude_date')" class="w-full py-2.5 px-4 rounded-xl border border-gray-800 text-xs font-medium text-white transition" style="background-color: var(--pfy-surface);">
+                    保留餐廳，僅全站移出「拍拖約會」池
+                </button>
+                <button type="button" onclick="copyClosedRestaurantJsonSnippet()" class="w-full py-2 px-4 rounded-xl border border-gray-800 text-[11px] font-medium text-gray-400 hover:text-white transition">
+                    複製 closed_restaurants.json 條目
+                </button>
+            </div>
+
+            <button type="button" onclick="closeReportRestaurantModal()" class="w-full py-2 rounded-xl text-xs font-medium text-gray-400 hover:text-white transition">
+                取消
+            </button>
+        </div>
+    </div>
+
     <div id="toast-box" class="fixed bottom-4 right-4 z-50 hidden px-3.5 py-2 rounded-xl bg-gray-900 border border-pink-500 text-white text-xs font-bold shadow-2xl"></div>
     <!-- 管理員卡片一鍵直接換圖隱藏上傳器 -->
     <input type="file" id="quick-card-img-upload" accept="image/*" class="hidden" onchange="handleQuickCardImageUpload(event)">
 
-    <script src="restaurants-data.js?v=3"></script>
+    <script src="restaurants-data.js?v=4"></script>
     <script src="auto-news.js?v=4"></script>
     <script>
         // ==================== 1. 全港 85 個港鐵站與座標資料庫 ====================
@@ -2642,6 +2690,238 @@
                 restaurantsDB.push({ ...item, _isStaticHKBundle: true });
             }
         })();
+
+        // ==================== 2.1 已結業餐廳過濾、用戶報錯與管理員一鍵全站下架引擎 ====================
+        const PFY_LOCAL_CLOSED_KEY = 'pfy_v6_local_closed_restaurants';
+        const PFY_LOCAL_EXCLUDE_DATE_KEY = 'pfy_v6_local_exclude_date';
+        window._pfyCloudClosedKeys = window._pfyCloudClosedKeys || new Set();
+        window._pfyCloudExcludeDateKeys = window._pfyCloudExcludeDateKeys || new Set();
+        window._pfyFreeRedrawOnce = false;
+        let _activeReportTarget = null;
+
+        function normalizeRestaurantNameKey(name) {
+            return String(name || '')
+                .toLowerCase()
+                .replace(/\s+/g, '')
+                .replace(/[（(][^）)]*[）)]/g, '')
+                .replace(/[·・‧•\-\—_.,'"’‘&/／|｜]/g, '')
+                .replace(/(有限公司|companylimited|limited|ltd|restaurant|餐廳|冰室|冰廳|茶餐廳)$/g, '');
+        }
+
+        function getRestaurantCanonicalKey(station, name) {
+            const st = String(station || '').replace(/站$/, '').trim();
+            const nk = normalizeRestaurantNameKey(name);
+            return nk ? `${st}__${nk}` : '';
+        }
+
+        function getRestaurantFirestoreDocId(station, name) {
+            const canonical = getRestaurantCanonicalKey(station, name) || `${station || 'hk'}__${name || 'shop'}`;
+            let h1 = 0x811c9dc5;
+            let h2 = 0x01000193;
+            for (let i = 0; i < canonical.length; i++) {
+                const ch = canonical.charCodeAt(i);
+                h1 ^= ch;
+                h1 = Math.imul(h1, 0x01000193) >>> 0;
+                h2 ^= (ch + i);
+                h2 = Math.imul(h2, 0x85ebca6b) >>> 0;
+            }
+            return `cr_${h1.toString(16).padStart(8, '0')}_${h2.toString(16).padStart(8, '0')}`;
+        }
+
+        function readLocalKeySet(storageKey) {
+            try {
+                const raw = localStorage.getItem(storageKey);
+                if (!raw) return new Set();
+                const parsed = JSON.parse(raw);
+                return new Set(Array.isArray(parsed) ? parsed.filter(Boolean) : []);
+            } catch (e) {
+                return new Set();
+            }
+        }
+
+        function addLocalKeySet(storageKey, key) {
+            if (!key) return;
+            const s = readLocalKeySet(storageKey);
+            s.add(key);
+            try {
+                localStorage.setItem(storageKey, JSON.stringify(Array.from(s)));
+            } catch (e) {}
+        }
+
+        let _pfyLocalClosedCache = readLocalKeySet(PFY_LOCAL_CLOSED_KEY);
+        let _pfyLocalExcludeDateCache = readLocalKeySet(PFY_LOCAL_EXCLUDE_DATE_KEY);
+
+        window.isRestaurantHiddenClosed = function(r) {
+            if (!r || !r.name) return false;
+            const key = getRestaurantCanonicalKey(r.station, r.name);
+            if (!key) return false;
+            const wildKey = `*__${normalizeRestaurantNameKey(r.name)}`;
+            return _pfyLocalClosedCache.has(key) ||
+                   _pfyLocalClosedCache.has(wildKey) ||
+                   window._pfyCloudClosedKeys.has(key) ||
+                   window._pfyCloudClosedKeys.has(wildKey);
+        };
+
+        window.isRestaurantDateExcluded = function(r) {
+            if (!r || !r.name) return false;
+            const key = getRestaurantCanonicalKey(r.station, r.name);
+            if (!key) return false;
+            const wildKey = `*__${normalizeRestaurantNameKey(r.name)}`;
+            return _pfyLocalExcludeDateCache.has(key) ||
+                   _pfyLocalExcludeDateCache.has(wildKey) ||
+                   window._pfyCloudExcludeDateKeys.has(key) ||
+                   window._pfyCloudExcludeDateKeys.has(wildKey);
+        };
+
+        window.purgeClosedRestaurantsFromMemory = function(silent = true) {
+            let removed = 0;
+            for (let i = restaurantsDB.length - 1; i >= 0; i--) {
+                if (window.isRestaurantHiddenClosed(restaurantsDB[i])) {
+                    restaurantsDB.splice(i, 1);
+                    removed++;
+                }
+            }
+            if (removed > 0 && !silent) {
+                if (typeof renderGachaMallsAndCuisines === 'function') renderGachaMallsAndCuisines();
+                if (typeof updateGachaSummary === 'function') updateGachaSummary();
+                if (typeof renderDirectoryListOnly === 'function') renderDirectoryListOnly(true);
+                if (typeof renderNearbyCandidates === 'function') renderNearbyCandidates(true);
+            }
+            return removed;
+        };
+
+        // 啟動時立即套用本機已標記結業名單，避免已回報食肆再次被抽出
+        window.purgeClosedRestaurantsFromMemory(true);
+
+        function renderReportClosedBtnHTML(r, sourceCtx = 'home', variant = 'home') {
+            if (!r || !r.name) return '';
+            const escArg = (v) => String(v || '').split('\\').join('\\\\').split("'").join("\\'");
+            const jsName = escArg(r.name);
+            const jsSt = escArg(r.station || '');
+            const isAdmin = (typeof isAdminLoggedIn !== 'undefined' && isAdminLoggedIn);
+            const label = isAdmin ? '管理員下架' : '已結業／報錯';
+            if (variant === 'home') {
+                return `<button type="button" onclick="openReportRestaurantModal('${jsName}', '${jsSt}', '${sourceCtx}')" class="px-2.5 py-1.5 rounded-full text-xs font-medium ${isAdmin ? 'text-rose-400 hover:text-rose-300' : 'text-gray-400 hover:text-white'} inline-flex items-center space-x-1 transition" title="回報已結業或場景分類有誤"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>${label}</span></button>`;
+            }
+            if (variant === 'dir') {
+                return `<button type="button" onclick="openReportRestaurantModal('${jsName}', '${jsSt}', 'dir')" class="px-2 py-1 rounded-lg bg-gray-800 hover:bg-rose-600/80 ${isAdmin ? 'text-rose-300' : 'text-gray-400'} hover:text-white text-[11px] font-medium transition" title="回報已結業或分類報錯">${isAdmin ? '下架' : '報錯'}</button>`;
+            }
+            return `<button type="button" onclick="openReportRestaurantModal('${jsName}', '${jsSt}', '${sourceCtx}')" class="px-3 py-1.5 rounded-full bg-gray-800 hover:bg-gray-700 ${isAdmin ? 'text-rose-400' : 'text-gray-400 hover:text-white'} text-xs font-medium transition" title="回報已結業或分類報錯">${label}</button>`;
+        }
+
+        window.openReportRestaurantModal = function(name, station, sourceCtx = 'home') {
+            _activeReportTarget = { name: String(name || ''), station: String(station || ''), sourceCtx };
+            const modal = document.getElementById('restaurant-report-modal');
+            const titleEl = document.getElementById('report-modal-title');
+            const subEl = document.getElementById('report-modal-subtitle');
+            const descEl = document.getElementById('report-modal-desc');
+            const userBox = document.getElementById('report-modal-user-actions');
+            const adminBox = document.getElementById('report-modal-admin-actions');
+            const isAdmin = (typeof isAdminLoggedIn !== 'undefined' && isAdminLoggedIn);
+
+            if (titleEl) titleEl.textContent = _activeReportTarget.name || '回報餐廳狀態';
+            if (subEl) subEl.textContent = _activeReportTarget.station ? `${_activeReportTarget.station}站` : '香港';
+            if (descEl) {
+                descEl.textContent = isAdmin
+                    ? '你已登入管理員帳號，以下操作會透過雲端即時同步至全站所有用戶。'
+                    : '確認後會即時從你的抽籤池移除並免費重抽；收到多位用戶回報後，系統會自動全站下架。';
+            }
+            if (userBox) userBox.classList.toggle('hidden', isAdmin);
+            if (adminBox) adminBox.classList.toggle('hidden', !isAdmin);
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        };
+
+        window.closeReportRestaurantModal = function() {
+            const modal = document.getElementById('restaurant-report-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        };
+
+        window.copyClosedRestaurantJsonSnippet = function() {
+            if (!_activeReportTarget) return;
+            const snippet = JSON.stringify({
+                station: _activeReportTarget.station || '*',
+                name: _activeReportTarget.name,
+                reason: '已結業'
+            }, null, 2);
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(snippet);
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = snippet;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                }
+                showToast('已複製 JSON 條目，可直接貼入 scripts/closed_restaurants.json');
+            } catch (e) {
+                showToast('複製失敗，請手動記錄店名');
+            }
+        };
+
+        window.confirmReportRestaurantClosed = async function(actionType = 'closed') {
+            if (!_activeReportTarget || !_activeReportTarget.name) return;
+            const { name, station, sourceCtx } = _activeReportTarget;
+            const canonicalKey = getRestaurantCanonicalKey(station, name);
+            window.closeReportRestaurantModal();
+
+            if (actionType === 'closed' || actionType === 'admin_remove') {
+                _pfyLocalClosedCache.add(canonicalKey);
+                addLocalKeySet(PFY_LOCAL_CLOSED_KEY, canonicalKey);
+                if (actionType === 'admin_remove') {
+                    window._pfyCloudClosedKeys.add(canonicalKey);
+                }
+                window.purgeClosedRestaurantsFromMemory(false);
+
+                if (typeof window.syncRestaurantReportToCloud === 'function') {
+                    window.syncRestaurantReportToCloud({ name, station, canonicalKey, actionType });
+                }
+
+                showToast(actionType === 'admin_remove'
+                    ? `已永久下架「${name}」（全站同步生效）`
+                    : `已移除「${name}」並回報結業，為你免費重抽一間`);
+
+                if (sourceCtx === 'home' && typeof triggerHomeQuickDraw === 'function') {
+                    window._pfyFreeRedrawOnce = true;
+                    setTimeout(() => triggerHomeQuickDraw(), 180);
+                } else if (sourceCtx === 'gacha' && typeof spinGacha === 'function') {
+                    window._pfyFreeRedrawOnce = true;
+                    setTimeout(() => spinGacha(), 180);
+                } else if (sourceCtx === 'nearby' && typeof spinNearbyRestaurant === 'function') {
+                    window._pfyFreeRedrawOnce = true;
+                    setTimeout(() => spinNearbyRestaurant(), 180);
+                }
+            } else if (actionType === 'miscategorized' || actionType === 'admin_exclude_date') {
+                _pfyLocalExcludeDateCache.add(canonicalKey);
+                addLocalKeySet(PFY_LOCAL_EXCLUDE_DATE_KEY, canonicalKey);
+                window._pfyCloudExcludeDateKeys.add(canonicalKey);
+
+                if (typeof window.syncRestaurantReportToCloud === 'function') {
+                    window.syncRestaurantReportToCloud({ name, station, canonicalKey, actionType });
+                }
+                if (typeof renderDirectoryListOnly === 'function') renderDirectoryListOnly(true);
+                if (typeof updateGachaSummary === 'function') updateGachaSummary();
+
+                showToast(actionType === 'admin_exclude_date'
+                    ? `已將「${name}」全站移出「拍拖約會」池`
+                    : `已記錄回報並將「${name}」移出你的「拍拖約會」池`);
+
+                const ctxFilter = filterBudgetOccasionState && filterBudgetOccasionState[sourceCtx];
+                if (ctxFilter && ctxFilter.occasion === '拍拖約會') {
+                    window._pfyFreeRedrawOnce = true;
+                    if (sourceCtx === 'home' && typeof triggerHomeQuickDraw === 'function') setTimeout(() => triggerHomeQuickDraw(), 180);
+                    else if (sourceCtx === 'gacha' && typeof spinGacha === 'function') setTimeout(() => spinGacha(), 180);
+                    else if (sourceCtx === 'nearby' && typeof spinNearbyRestaurant === 'function') setTimeout(() => spinNearbyRestaurant(), 180);
+                }
+            }
+        };
 
         // 已移除 16 間重複連鎖店保底填充機制（只顯示真實餐廳，未收錄車站支援一鍵從地圖即時抓取真實食肆）
         const CUISINE_VISUAL_MAP = {
@@ -3111,27 +3391,30 @@
                 if (/山見/.test(n)) return 220;
                 return 260;
             }
+            // 美心皇宮 / 酒樓酒家優先判定
+            if (/美心皇宮|海鮮酒家|酒樓|酒家|北京樓|翠園|稻香/.test(combined)) return 230;
             // 快餐 / 連鎖咖啡 / 滷肉飯 / 小食
-            if (/麥當勞|mcdonald|kfc|肯德基|大家樂|大快活|美心mx|薩莉亞|吉野家|sukiya|松屋|mos burger|jollibee|subway|pret|星巴克|starbucks|pacific coffee|bakehouse|合益泰|滷肉飯/i.test(combined)) return 55;
+            if (/麥當勞|mcdonald|kfc|肯德基|大家樂|cafe\s*de\s*coral|大快活|fairwood|美心|maxim|薩莉亞|saizeriya|吉野家|yoshinoya|sukiya|すき家|松屋|mos\s*(burger|caf[eé])|摩斯|jollibee|快樂蜂|subway|賽百味|\bpret\b|意樂|百份百|星巴克|starbucks|pacific coffee|bakehouse|合益泰|滷肉飯/i.test(combined)) return 58;
             // 米線 / 粉麵 / 車仔麵
             if (c === '米線/粉麵' || /米線|車仔麵|雲吞麵|麵家|粉麵|牛腩/i.test(combined)) return 60;
             // 港式茶記 / 冰室
             if (c === '港式茶記/冰室' || /冰廳|冰室|茶餐廳|茶記|牛奶公司/i.test(combined)) return 65;
             // 日本料理
             if (c === '日本料理' || /壽司|拉麵|居酒屋|刺身|日本|日式/i.test(combined)) {
-                if (/壽司郎|元氣|爭鮮/.test(n)) return 120;
-                if (/拉麵|烏冬|丼/.test(n)) return 100;
-                return 180;
+                if (/壽司郎|元氣|爭鮮/.test(n)) return 140;
+                if (/拉麵|烏冬|丼/.test(n)) return 95;
+                return 210;
             }
             // 台灣菜 / 小食
             if (c === '台灣菜/小食' || /台式|台灣|春水堂|茶木|段純貞|牛肉麵|便當/i.test(combined)) {
                 if (/台灣麵|便當|小巷弄/.test(n)) return 70;
-                return 110;
+                return 100;
             }
             // 西餐 / Cafe
             if (c === '西餐/Cafe' || /cafe|café|coffee|咖啡|bistro|eatery|西餐|意粉|delice|homeland|peko/i.test(combined)) {
+                if (/必勝客|pizza\s*hut|薄餅博士|five\s*guys|shake\s*shack/i.test(n)) return 110;
                 if (/delice|homeland|peko|bistro/i.test(n)) return 175;
-                return 120;
+                return 135;
             }
             // 中菜 / 點心 / 大排檔 / 燒臘
             if (c === '中菜/點心' || /大排檔|點心|燒鵝|煲仔飯|皇朝|酒樓|中菜/i.test(combined)) {
@@ -3140,8 +3423,20 @@
                 return 95;
             }
             // 東南亞菜
-            if (c === '東南亞菜' || /泰國|泰式|越南|越式|韓國|韓式|星洲|海南雞|叻沙|喇沙|米泰/i.test(combined)) return 120;
+            if (c === '東南亞菜' || /泰國|泰式|越南|越式|韓國|韓式|星洲|海南雞|叻沙|喇沙|米泰/i.test(combined)) return 135;
             return 95;
+        }
+
+        const PFY_NON_DATE_VENUE_RE = /(美心|maxim|大家樂|cafe\s*de\s*coral|大快活|fairwood|麥當勞|mcdonald|肯德基|\bkfc\b|吉野家|yoshinoya|sukiya|すき家|食其家|松屋|matsuya|mos\s*(burger|caf[eé])|摩斯|jollibee|快樂蜂|subway|賽百味|\bpret\b|薩莉亞|saizeriya|必勝客|pizza\s*hut|薄餅博士|\bphd\b|爭鮮|元氣壽司|元気寿司|genki\s*sushi|壽司郎|sushiro|藏壽司|丸龜|味千|一蘭|譚仔|南記|永年|一粥麵|太興|意樂|百份百|八方雲集|袁記|遇見小麵|胡椒廚房|pepper\s*lunch|yakiniku\s*like|焼肉ライク|一人一鍋|一人鍋|一人燒肉|大戶屋|和民|麻辣燙|張亮|楊國福|牛奶冰室|敏華|紅茶冰室|^紅茶$|華嫂|華星|金華|金鳳|澳牛|牛奶公司|翠華|銀龍|金記|四寶食堂|榮式|勝香園|蘭芳園|嘉樂|大排檔|熟食中心|街市|美食廣場|food\s*court|food\s*republic|food\s*opera|大食代|茶餐廳|冰室|冰廳|茶記|茶檔|茶室|餐室|茶座|快餐|外賣|小食|兩餸飯|飯餸|碟頭飯|燒味|燒臘|燒鵝|車仔麵|雲吞|粉麵|米線|米綫|牛肉粉|越式粉|湯粉|牛腩|牛雜|魚蛋|粥|腸粉|餃|鍋貼|生煎|煲仔飯|滷肉飯|便當|飯糰|飯堂|食堂|士多|麵家|麵館|麵店|麵屋|麺屋|麵匠|麺匠|麵檔|拉麵|\bramen\b|烏冬|\budon\b|沾麵|包點|麵包|西餅|餅店|三文治|多士|漢堡包|burger\s*king|five\s*guys|shake\s*shack|texas\s*burger|kabo\s*burger|嘉寶|canadian\s*pizza|薄餅叔叔|利華超級三文治|oliver'?s\s*super|toast\s*box|土司工坊|bakehouse|bhc\s*chicken|puradak|chicken\s*factory|\bdeli\b|\bsandwich\b|\bexpress\b|\bespresso\b|酒樓|酒家|茶樓|茶居|點心|點出色|翠園|稻香|廚房佬|婆婆廚房|素食|齋|華御結)/i;
+
+        function isNonDateVenueFrontend(r) {
+            if (!r) return true;
+            if (typeof window.isRestaurantDateExcluded === 'function' && window.isRestaurantDateExcluded(r)) return true;
+            const n = String(r.name || '').trim();
+            if (!n) return true;
+            if (PFY_NON_DATE_VENUE_RE.test(n)) return true;
+            if (/咖啡室/.test(n) && !/(酒店|hotel|君怡|海灣|港灣道)/i.test(n)) return true;
+            return false;
         }
 
         function parseRawOccasionsValue(val) {
@@ -3160,15 +3455,19 @@
 
         function getRestaurantOccasions(r) {
             if (!r) return ['一人快食', '朋友吹水'];
+            const blockDate = isNonDateVenueFrontend(r);
             const explicit = parseRawOccasionsValue(r.occasions || r.occasion);
-            if (explicit.length > 0) return explicit;
+            if (explicit.length > 0) {
+                const filtered = blockDate ? explicit.filter(o => o !== '拍拖約會') : explicit;
+                return filtered.length > 0 ? filtered : ['一人快食', '朋友吹水'];
+            }
 
             const n = String(r.name || '');
             const c = String(r.cuisine || '');
             const p = getRestaurantAvgPrice(r);
             const occ = new Set();
 
-            if (/yakiniku\s*like|焼肉ライク|一人燒肉|麥當勞|bakehouse|合益泰|滷肉飯|便當|拉麵|壽司郎/i.test(n)) {
+            if (/yakiniku\s*like|焼肉ライク|一人燒肉|麥當勞|bakehouse|合益泰|滷肉飯|便當|拉麵|壽司郎|美心|大家樂|大快活|吉野家|sukiya|mos\s*(burger|caf[eé])|薩莉亞|意樂|百份百/i.test(n)) {
                 occ.add('一人快食');
             }
             if (c === '港式茶記/冰室' || c === '米線/粉麵') {
@@ -3176,39 +3475,40 @@
                 occ.add('朋友吹水');
                 if (/冰室|冰廳|牛奶公司|添好運|一點心/.test(n)) occ.add('家庭聚餐');
             } else if (c === '日本料理') {
-                occ.add('拍拖約會');
+                if (!blockDate && p >= 160) occ.add('拍拖約會');
                 occ.add('朋友吹水');
-                if (/壽司郎|元氣|拉麵/.test(n)) occ.add('一人快食');
-                if (/壽司郎|居酒屋|商場/.test(`${n} ${r.mall || ''}`) || p >= 120) occ.add('家庭聚餐');
+                if (/壽司郎|元氣|爭鮮|拉麵|吉野家|sukiya|松屋|丸龜/.test(n)) occ.add('一人快食');
+                if (/壽司郎|元氣|藏壽司|大戶屋|和民|居酒屋|商場/.test(`${n} ${r.mall || ''}`) || p >= 120) occ.add('家庭聚餐');
             } else if (c === '台灣菜/小食') {
-                if (p <= 85) occ.add('一人快食');
+                if (p <= 95) occ.add('一人快食');
                 occ.add('朋友吹水');
-                if (p >= 90) { occ.add('拍拖約會'); occ.add('家庭聚餐'); }
+                if (p >= 110) occ.add('家庭聚餐');
             } else if (c === '西餐/Cafe') {
-                if (/麥當勞|bakehouse|kfc/i.test(n)) {
+                if (blockDate || p < 120) {
                     occ.add('一人快食');
                     occ.add('朋友吹水');
+                    if (/必勝客|pizza\s*hut|薩莉亞/i.test(n)) occ.add('家庭聚餐');
                 } else {
                     occ.add('拍拖約會');
                     occ.add('朋友吹水');
                     if (p >= 150) occ.add('家庭聚餐');
                 }
             } else if (c === '火鍋/燒肉') {
-                if (/yakiniku\s*like|焼肉ライク/i.test(n)) {
+                if (blockDate || /yakiniku\s*like|焼肉ライク|麻辣燙/i.test(n)) {
                     occ.add('一人快食');
                     occ.add('朋友吹水');
                 } else {
                     occ.add('朋友吹水');
                     occ.add('家庭聚餐');
-                    occ.add('拍拖約會');
+                    if (p >= 200) occ.add('拍拖約會');
                 }
             } else if (c === '中菜/點心') {
                 occ.add('家庭聚餐');
-                occ.add('朋友吹水');
-                if (/燒鵝|點心|煲仔飯/.test(n)) occ.add('一人快食');
+                if (!/美心皇宮|酒樓|酒家/.test(n)) occ.add('朋友吹水');
+                if (/燒鵝|點心|煲仔飯/.test(n) && !/美心皇宮|酒樓|酒家/.test(n)) occ.add('一人快食');
             } else if (c === '東南亞菜') {
                 occ.add('朋友吹水');
-                occ.add('拍拖約會');
+                if (!blockDate && p >= 130 && !/海南雞|雞飯|河粉|粉麵|烤雞|炸雞|小食|快餐/.test(n)) occ.add('拍拖約會');
                 occ.add('家庭聚餐');
                 if (p <= 90) occ.add('一人快食');
             } else {
@@ -3216,11 +3516,12 @@
                 occ.add('朋友吹水');
             }
 
-            if (p >= 400) {
+            if (p >= 400 && !blockDate) {
                 occ.add('拍拖約會');
                 occ.add('家庭聚餐');
             }
-            return Array.from(occ);
+            if (blockDate) occ.delete('拍拖約會');
+            return occ.size > 0 ? Array.from(occ) : ['一人快食', '朋友吹水'];
         }
 
         function formatBudgetRangeLabel(minP, maxP) {
@@ -3238,6 +3539,7 @@
         }
 
         function matchesBudgetAndOccasion(r, ctx) {
+            if (typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)) return false;
             const st = filterBudgetOccasionState[ctx];
             if (!st) return true;
             const p = getRestaurantAvgPrice(r);
@@ -4804,10 +5106,13 @@
                                             <span>餐廳詳情</span>
                                         </button>
                                     </div>
-                                    <button onclick="triggerHomeQuickDraw()" class="px-2.5 py-1.5 rounded-full text-xs font-medium text-gray-400 hover:text-white inline-flex items-center space-x-1.5 transition">
-                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-                                        <span>再抽一次</span>
-                                    </button>
+                                    <div class="flex items-center space-x-1">
+                                        ${renderReportClosedBtnHTML(winR, 'home', 'home')}
+                                        <button onclick="triggerHomeQuickDraw()" class="px-2.5 py-1.5 rounded-full text-xs font-medium text-gray-400 hover:text-white inline-flex items-center space-x-1.5 transition">
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                                            <span>再抽一次</span>
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         `;
@@ -6049,11 +6354,12 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
                                         <div class="text-xs text-gray-300">${winner.address}${hasPhone ? ' · ' + winner.phone : ''}</div>
                                     </div>
                                 </div>
-                                <div class="flex flex-wrap gap-2 pt-1">
+                                <div class="flex flex-wrap items-center gap-2 pt-1">
                                     <a href="${buildTransitMapsUrl(winner)}" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-black">地圖導航</a>
                                     <a href="${buildRestaurantSocialSearchUrl(winner.name, winner.station)}" target="_blank" rel="noopener noreferrer" data-pfy-social="1" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold">搵餐廳 IG / FB</a>
                                     <button onclick="shareResultToWhatsApp('${escW(winner.name)}', '${escW(winner.station)}', '${escW(winner.mall)}', '${winner.cuisine}', '${escW(winner.address)}', '${escW(winner.phone || '')}')" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black shadow transition">WhatsApp 分享</button>
                                     <button onclick="jumpToDirectoryRestaurant('${escW(winner.name)}', '${escW(winner.station)}')" class="px-3 py-1.5 rounded-lg bg-pink-600 text-white text-xs font-black">餐廳詳情</button>
+                                    ${renderReportClosedBtnHTML(winner, 'nearby', 'pill')}
                                 </div>
                             </div>
                         `;
@@ -6719,12 +7025,13 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
                                     </div>
                                 </div>
 
-                                <div class="flex flex-wrap gap-2 pt-2 border-t border-gray-800">
+                                <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-gray-800">
                                     <a id="gacha-transit-nav-btn" href="${transitNavUrl}" target="_blank" class="px-3.5 py-1.5 rounded-full bg-zinc-900 text-white text-xs font-semibold">地圖導航</a>
                                     <a href="${buildRestaurantSocialSearchUrl(winner.name, winner.station)}" target="_blank" rel="noopener noreferrer" data-pfy-social="1" class="px-3.5 py-1.5 rounded-full bg-gray-800 hover:bg-gray-700 text-white text-xs font-semibold">搵餐廳 IG / FB</a>
                                     <button onclick="shareResultToWhatsApp('${wNameJs}', '${winner.station}', '${wMallJs}', '${winner.cuisine}', '${wAddrJs}', '${escG(winner.phone || '')}')" class="px-3.5 py-1.5 rounded-full bg-gray-800 hover:bg-gray-700 text-white text-xs font-semibold transition">WhatsApp 分享</button>
                                     <button onclick="jumpToDirectoryRestaurant('${wNameJs}', '${winner.station}')" class="px-3.5 py-1.5 rounded-full bg-gray-800 hover:bg-gray-700 text-white text-xs font-semibold">餐廳詳情</button>
                                     <button onclick="toggleFavorite('${wNameJs}', '${winner.station}', '${wAddrJs}')" class="px-3.5 py-1.5 rounded-full bg-gray-800 hover:bg-gray-700 text-pink-400 text-xs font-semibold">收藏</button>
+                                    ${renderReportClosedBtnHTML(winner, 'gacha', 'pill')}
                                 </div>
                             </div>
                         `;
@@ -6933,6 +7240,7 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
                             <div class="flex space-x-1.5 shrink-0">
                                 <button onclick="openCommunityForRestaurant('${escD(r.name)}')" class="px-2.5 py-1 rounded-lg bg-pink-600/20 text-pink-300 font-bold hover:bg-pink-600 hover:text-white transition">📸 食評</button>
                                 <button onclick="toggleFavorite('${escD(r.name)}', '${escD(r.station)}', '${escD(r.address)}'); renderDirectoryListOnly(true);" class="px-2.5 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 font-bold">${isFav ? '❤️ 已收藏' : '🤍 收藏'}</button>
+                                ${renderReportClosedBtnHTML(r, 'dir', 'dir')}
                             </div>
                         </div>
                     </div>
@@ -8201,6 +8509,7 @@ function doPost(e) {
                         dist: distMeters
                     };
 
+                    if (typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(newRestObj)) return;
                     existingNames.add(key);
                     newlyAdded.push(newRestObj);
                 });
@@ -8684,7 +8993,8 @@ function doPost(e) {
         function isExcludedNonMealPremise(name, rawCuisine) {
             const nameStr = String(name || '');
             const combined = `${nameStr} ${rawCuisine || ''}`.toLowerCase();
-            if (/starbucks|星巴克|pacific coffee|太平洋咖啡|瑞幸咖啡|luckin coffee|庫迪咖啡|cotti coffee|flash coffee/.test(combined)) return true;
+            if (/starbucks|星巴克|pacific coffee|太平洋咖啡|瑞幸咖啡|luckin coffee|庫迪咖啡|cotti coffee|flash coffee|% arabica|fuel espresso/.test(combined)) return true;
+            if (/don don donki|一田超市|aeon style|city'super|惠康|wellcome|百佳|parknshop|7-eleven|7-11|circle k|ok便利店|bookazine|85℃|85c|85度c/.test(combined)) return true;
             if (/鮮芋仙/.test(combined) && !/麵|飯|鍋|食/.test(nameStr)) return true;
             if (/振興肉丸/.test(combined) && !/麵|粉|餐|食/.test(nameStr)) return true;
             if (/霸王茶姬|茶大椰|吃茶三千|天仁茗茶|貢茶|喜茶|奈雪|蜜雪冰城|茶百道|賞茶|迷客夏|\bmilksha\b|歇腳亭|sharetea|老虎堂|珍煮丹|一芳|鹿角巷|林香檸|茶救星球|檸季|古茗|滬上阿姨|書亦燒仙草|coco都可|丸茶手作|春陽茶事|茶理史|木衛二|不要對我尖叫|茶話弄|茉酸奶|koi the|koi thé|黑瀧堂|茶湯會|清玉|comebuy|手搖|手打檸檬|珍珠奶茶|鮮果茶|水果茶|茶飲|飲品\/手搖|飲品\/台式|飲品\/果汁|涼茶|恭和堂|仁和堂|龜苓膏|鴻福堂|海天堂|許留山|湯水\/健康食品/.test(combined)) return true;
@@ -8694,20 +9004,24 @@ function doPost(e) {
         }
 
         function inferCuisineV4(name, rawCuisine) {
-            if (rawCuisine && rawCuisine !== '全部菜式' && rawCuisine !== '港式茶記/冰室' && allCuisines.includes(rawCuisine)) return rawCuisine;
+            const nameLow = String(name || '').trim().toLowerCase();
             const rawC = String(rawCuisine || '').toLowerCase();
             const text = `${name || ''} ${rawCuisine || ''}`.toLowerCase();
+            const isHkCctOrFast = /(大家樂|cafe\s*de\s*coral|大快活|fairwood|美心\s*mx|maxim'?s\s*mx|美心快餐|美心香港地|美心[•·・\s]*港廚|maxim'?s\s*hk\s*kitchen|美心\s*food|^美心(?:\s*\(|$)|茶餐廳|冰室|冰廳|茶記|茶檔|茶室|餐室|茶座|茶冰廳|牛奶公司|澳牛|華嫂|敏華|紅茶冰室|^紅茶$|華星冰室|嘉樂冰廳|金華冰廳|金鳳|蘭芳園|勝香園|翠華|銀龍|金記冰室|四寶食堂|榮式|新釗記|港式快餐|快餐\/港式|兩餸飯|飯餸|碟頭飯|菠蘿油|常餐|cha\s*chaan\s*teng|bing\s*sutt)/.test(text)
+                || (/咖啡室/.test(nameLow) && !/(酒店|hotel|君怡|海灣|港灣道)/.test(text));
+            if (rawCuisine && rawCuisine !== '全部菜式' && rawCuisine !== '港式茶記/冰室' && allCuisines.includes(rawCuisine) && !(isHkCctOrFast && rawCuisine === '西餐/Cafe')) return rawCuisine;
             if (/sukiya|すき家|食其家|吉野家|yoshinoya|松屋|matsuya/.test(text)) return '日本料理';
+            if (/mos\s*(burger|caf[eé])|摩斯漢堡|摩斯/.test(text)) return '西餐/Cafe';
             if (/火鍋|火煱|打邊爐|雞煲|烤魚|羊腩煲|涮涮鍋|しゃぶ|shabu|sukiyaki|壽喜燒|麻辣燙|hotpot|hot pot|燒肉|焼肉|yakiniku|韓燒|韓國菜\/燒|燒烤|串燒|炭火|牛角|牛大人|牛氣|牛陣|牛繁|但馬屋|溫野菜|海底撈|湊湊|滾得棧|大滾友|炑八|新麻蒲|燒烤堂|心燒|醉燒|夜燒|好燒式/.test(text)) return '火鍋/燒肉';
-            if (/日本|日式|壽司|寿司|刺身|拉麵|沾麵|麵屋|麺屋|麵匠|麺匠|一生懸麵|烏冬|蕎麥|居酒屋|燒鳥|焼鳥|天婦羅|吉列|豚勝|豬扒專門|丼|鰻|廚師發辦|鐵板燒|鉄板燒|和食|和風|瀛|割烹|築地|博多|札幌|關西|神戶|橫濱|上野|八幡|濱松|屋台|杉玉|加賀|野郎|丸京|豚豚|武士|渡邊|山本屋|京林屋|天下茶屋|紅葉茶屋|牛舌專門|胡椒廚房|pepper lunch|壽司郎|元氣|爭鮮|千両|丸龜|味千|一蘭|豚王|一幻|大戶屋|和民|藏壽司|sushi|sashimi|ramen|udon|soba|izakaya|yakitori|omakase/.test(text)) return '日本料理';
+            if (/日本|日式|壽司|寿司|刺身|拉麵|沾麵|麵屋|麺屋|麵匠|麺匠|一生懸麵|烏冬|蕎麥|居酒屋|燒鳥|焼鳥|天婦羅|吉列|豚勝|豬扒專門|丼|鰻|廚師發辦|鐵板燒|鉄板燒|和食|和風|瀛|割烹|築地|博多|札幌|關西|神戶|橫濱|上野|八幡|濱松|屋台|杉玉|加賀|野郎|丸京|豚豚|武士|渡邊|山本屋|京林屋|天下茶屋|紅葉茶屋|牛舌專門|胡椒廚房|pepper lunch|壽司郎|元氣|爭鮮|千両|丸龜|味千|一蘭|豚王|一幻|大戶屋|和民|藏壽司|sushi|sashimi|ramen|udon|soba|izakaya|yakitori|omakase/.test(text) && !/餃子/.test(nameLow)) return '日本料理';
             if (/台灣|台式|台味|台食|台沐|灶咖|滷肉|魯肉|牛肉麵|鹽酥雞|便當|池上|度小月|茶木|春水堂|阿元來了|山見|台蔡|段純貞|kiki麵|八方雲集|taiwan/.test(text)) return '台灣菜/小食';
             if (/泰國|泰式|泰菜|泰味|泰迷你|越南|越式|越菜|越味|星馬|星洲|新加坡|馬來西亞|南洋|印尼|印度|尼泊爾|韓國|韓式|韓菜|韓味|韓食|韓樂|韓珍|韓板|韓江|首爾|釜山|東南亞|海南雞|肉骨茶|冬蔭|金邊粉|河粉|火車頭|喇沙|叻沙|咖喱|咖哩|thai|viet|pho|laksa|korean|indian|curry|米泰|大叻/.test(text)) return '東南亞菜';
             if (/米線|米綫|粉麵|雲吞|餛飩|車仔麵|牛腩|湯腩|清湯腩|牛雜|魚蛋|魚旦|魚丸|牛丸大王|墨魚丸|牛肉粉|羊肉粉|雞肉粉|肉粉|過橋|酸辣粉|螺螄粉|刀削麵|擔擔麵|撈麵|拌麵|小麵|自家麵|尚麵|樂麵|家麵|麵家|麵館|麵店|麵檔|麵食|麵皇|麵坊|粥|腸粉|餃|鍋貼|生煎|譚仔|南記|永年|麥奀|麥文記|袁記雲餃|文輝|維記|遇見小麵|noodle|wonton|dumpling|congee/.test(text) && !text.includes('翡翠拉麵小籠包')) return '米線/粉麵';
-            if (/中菜|粵菜|潮州|潮洲|潮汕|滷水|鹵水|滷味|鹵味|客家|順德|上海|滬菜|京川|四川|川菜|川味|川辣|川婆婆|川滿居|酸菜魚|水煮魚|點心|飲茶|茶居|茶樓|酒家|酒樓|海鮮|河鮮|辣蟹|避風塘|燒鵝|燒臘|燒味|燒豬|叉燒|豬肚雞|煲仔飯|湯飯|魚湯|靚雞|大排檔|小炒|小廚|小館|會館|公館|包點|豆漿大王|湯加|素食|添好運|一點心|利苑|翠園|稻香|楚撚記|太興|銷晶館|鋿晶館/.test(text) && !/西式|西餐|cafe|咖啡|自助餐/.test(rawC)) return '中菜/點心';
-            if (/西餐|西式|快餐\/西式|咖啡|星巴克|starbucks|pacific coffee|cafe|café|coffee|bistro|扒房|牛扒|石燒牛扒|steak|grill|意粉|pasta|薄餅|披薩|pizza|漢堡|burger|意大利|意式|法國|法式|西班牙|多國菜|自助餐|酒店餐廳|生蠔|意蠔|蠔屋|酒館|餐酒|麥當勞|mcdonald|肯德基|kfc|薩莉亞|必勝客|mos burger|jollibee|shake shack|five guys|pici|bakehouse|outback|牧羊少年|意樂|百份百/.test(text)) return '西餐/Cafe';
-            const cctCheckText = (rawCuisine === '港式茶記/冰室') ? String(name || '').toLowerCase() : text;
-            if (/港式|茶餐廳|冰室|冰廳|茶記|茶檔|茶室|餐室|茶座|紅茶|大快活|大家樂|美心mx|牛奶公司|澳牛|快餐|碟頭飯|兩餸飯|飯餸|菠蘿包|菠蘿油|奶茶|常餐|榮式|四寶食堂|銀龍|翠華|金記|敏華|華嫂|蘭芳園|嘉樂|金華|金鳳|新釗記|勝香園/.test(cctCheckText)) return '港式茶記/冰室';
-            if (name && !/[\u4e00-\u9fff]/.test(name) && !/\b(kee|hing|fook|wing|wah|cheung|wong|chan|leung|loong|kam|yuen|chuen|shun|kwong|ming|tung|yat)\b/.test(text)) return '西餐/Cafe';
+            if (/中菜|粵菜|潮州|潮洲|潮汕|滷水|鹵水|滷味|鹵味|客家|順德|上海|滬菜|京川|四川|川菜|川味|川辣|川婆婆|川滿居|酸菜魚|水煮魚|點心|飲茶|茶居|茶樓|酒家|酒樓|海鮮|河鮮|辣蟹|避風塘|燒鵝|燒臘|燒味|燒豬|叉燒|豬肚雞|煲仔飯|湯飯|魚湯|靚雞|大排檔|小炒|小廚|小館|會館|公館|包點|豆漿大王|湯加|素食|添好運|一點心|利苑|翠園|稻香|美心皇宮|楚撚記|太興|銷晶館|鋿晶館/.test(text) && !/西式|西餐|cafe|咖啡|自助餐/.test(rawC)) return '中菜/點心';
+            const cctCheckText = (rawCuisine === '港式茶記/冰室') ? nameLow : text;
+            if (isHkCctOrFast || (/港式|紅茶|百份百|意樂|cafe\s*100%|cafe\s*de\s*italia|快餐|菠蘿包|奶茶/.test(cctCheckText) && !/西式|西餐|意粉|漢堡|薄餅|pizza|burger|mcdonald|麥當勞|kfc|肯德基|jollibee|mos\s*burger|subway|pret/.test(text))) return '港式茶記/冰室';
+            if (/西餐|西式|快餐\/西式|咖啡|星巴克|starbucks|pacific coffee|cafe|café|coffee|bistro|扒房|牛扒|石燒牛扒|steak|grill|意粉|pasta|薄餅|披薩|pizza|漢堡|burger|意大利|意式|法國|法式|西班牙|多國菜|自助餐|酒店餐廳|生蠔|意蠔|蠔屋|酒館|餐酒|麥當勞|mcdonald|肯德基|kfc|薩莉亞|必勝客|jollibee|shake shack|five guys|pici|bakehouse|outback|牧羊少年/.test(text)) return '西餐/Cafe';
+            if (name && !/[\u4e00-\u9fff]/.test(name) && nameLow.replace(/[^a-z]/g, '').length >= 4 && !/\b(kee|hing|fook|wing|wah|cheung|wong|chan|leung|loong|kam|yuen|chuen|shun|kwong|ming|tung|yat)\b/.test(text)) return '西餐/Cafe';
             return '特色食肆';
         }
 
@@ -9345,6 +9659,7 @@ function doPost(e) {
 
             cloudList.forEach(parsed => {
                 if (!parsed || !parsed.name || !parsed.station) return;
+                if (typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(parsed)) return;
                 if (!parsed.promoBadge && isExcludedNonMealPremise(parsed.name, parsed.cuisine)) return;
                 const cleanCuisine = inferCuisineV4(parsed.name, parsed.cuisine);
                 const normalizedItem = { ...parsed, cuisine: cleanCuisine };
@@ -9368,6 +9683,9 @@ function doPost(e) {
 
             if (toUnshift.length > 0) {
                 restaurantsDB.unshift(...toUnshift);
+            }
+            if (typeof window.purgeClosedRestaurantsFromMemory === 'function') {
+                window.purgeClosedRestaurantsFromMemory(true);
             }
         }
 
@@ -10267,6 +10585,10 @@ function doPost(e) {
 
     // 0. 全站額度檢查函數（訪客每日免費 30 抽，會員與 Admin 無限任抽）
     window.checkAndConsumeQuota = function(featureKey) {
+        if (window._pfyFreeRedrawOnce) {
+            window._pfyFreeRedrawOnce = false;
+            return true;
+        }
         if (isAdminLoggedIn || isMemberLoggedIn) return true;
         const todayStr = new Date().toISOString().slice(0, 10);
         const rem = window.getGuestRemainingQuota();
@@ -11545,6 +11867,102 @@ function doPost(e) {
             }
         } catch (e) {}
     }
+
+    // ==================== 🚫 雲端已結業／場景報錯即時同步引擎 (closed_restaurants) ====================
+    // 規則：管理員一鍵下架 (status === 'admin_removed') 立即全站生效；
+    // 一般用戶回報：達 2 位不同裝置用戶回報已結業即自動全站隱藏，免手動逐間審核。
+    const CLOSED_AUTO_HIDE_THRESHOLD = 2;
+
+    try {
+        const closedCol = collection(db, "closed_restaurants");
+        onSnapshot(closedCol, (snapshot) => {
+            const nextClosed = new Set();
+            const nextExcludeDate = new Set();
+            snapshot.forEach(docSnap => {
+                const d = docSnap.data();
+                if (!d) return;
+                const key = d.canonicalKey || (typeof getRestaurantCanonicalKey === 'function' ? getRestaurantCanonicalKey(d.station, d.name) : '');
+                if (!key) return;
+                const reporters = Array.isArray(d.reporters) ? d.reporters : [];
+                const reportCount = Math.max(reporters.length, Number(d.reportCount || 0));
+                if (d.status === 'admin_removed' || reportCount >= CLOSED_AUTO_HIDE_THRESHOLD) {
+                    nextClosed.add(key);
+                }
+                const dateReporters = Array.isArray(d.dateReporters) ? d.dateReporters : [];
+                if (d.excludeDate === true || dateReporters.length >= CLOSED_AUTO_HIDE_THRESHOLD) {
+                    nextExcludeDate.add(key);
+                }
+            });
+            window._pfyCloudClosedKeys = nextClosed;
+            window._pfyCloudExcludeDateKeys = nextExcludeDate;
+            if (typeof window.purgeClosedRestaurantsFromMemory === 'function') {
+                window.purgeClosedRestaurantsFromMemory(false);
+            }
+        }, (err) => {
+            console.info('[PickForYou] closed_restaurants 雲端監聽提示（尚未設定 Firestore 規則時僅使用本機過濾）：', err && err.code ? err.code : err);
+        });
+    } catch (e) {}
+
+    window.syncRestaurantReportToCloud = async function({ name, station, canonicalKey, actionType }) {
+        if (!name || !canonicalKey) return;
+        try {
+            const docId = typeof getRestaurantFirestoreDocId === 'function'
+                ? getRestaurantFirestoreDocId(station, name)
+                : encodeURIComponent(canonicalKey).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 100);
+            const ref = doc(db, "closed_restaurants", docId);
+            const reporterId = (auth && auth.currentUser && auth.currentUser.uid)
+                ? `uid_${auth.currentUser.uid}`
+                : getOrCreatePartyClientId();
+
+            const isAdminAction = (actionType === 'admin_remove' || actionType === 'admin_exclude_date');
+            if (isAdminAction) {
+                const verified = await verifyIsWhitelistedGoogleAdmin(auth.currentUser);
+                if (!verified) {
+                    showToast('🔒 僅限已驗證管理員執行全站下架');
+                    return;
+                }
+            }
+
+            let existing = {};
+            try {
+                const snap = await getDoc(ref);
+                if (snap.exists()) existing = snap.data() || {};
+            } catch (readErr) {}
+
+            const nowIso = new Date().toISOString();
+            const payload = {
+                name: String(name).trim(),
+                station: String(station || '').trim(),
+                canonicalKey,
+                updatedAt: nowIso
+            };
+
+            if (actionType === 'admin_remove') {
+                payload.status = 'admin_removed';
+                payload.removedBy = 'admin';
+            } else if (actionType === 'admin_exclude_date') {
+                payload.excludeDate = true;
+                payload.updatedBy = 'admin';
+            } else if (actionType === 'closed') {
+                const prevReporters = Array.isArray(existing.reporters) ? existing.reporters : [];
+                const nextReporters = prevReporters.includes(reporterId) ? prevReporters : [...prevReporters, reporterId];
+                payload.reporters = nextReporters;
+                payload.reportCount = nextReporters.length;
+                if (!existing.status) payload.status = nextReporters.length >= CLOSED_AUTO_HIDE_THRESHOLD ? 'community_hidden' : 'reported';
+            } else if (actionType === 'miscategorized') {
+                const prevDateRep = Array.isArray(existing.dateReporters) ? existing.dateReporters : [];
+                const nextDateRep = prevDateRep.includes(reporterId) ? prevDateRep : [...prevDateRep, reporterId];
+                payload.dateReporters = nextDateRep;
+                if (nextDateRep.length >= CLOSED_AUTO_HIDE_THRESHOLD) {
+                    payload.excludeDate = true;
+                }
+            }
+
+            await setDoc(ref, payload, { merge: true });
+        } catch (err) {
+            console.warn('[PickForYou] closed_restaurants 寫入受限（已於本機即時隱藏；請確認 Firestore Rules 已允許 closed_restaurants 讀寫）：', err && err.code ? err.code : err);
+        }
+    };
 
     // 初始化首頁熱門食評與會員狀態
     window.updateQuotaUI();

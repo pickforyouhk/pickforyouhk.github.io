@@ -1,0 +1,223 @@
+{
+  "updated_date": "2026-12-09",
+  "total_new": 49,
+  "top_districts": [
+    "西營盤",
+    "銅鑼灣",
+    "太子",
+    "荃灣西",
+    "朗屏"
+  ],
+  "new_restaurants": [
+    {
+      "name": "大哥雞飯",
+      "station": "石門",
+      "cuisine": "東南亞菜",
+      "mall": "京瑞廣場",
+      "address": "沙田安群街3號京瑞廣場一期地下G30A號鋪"
+    },
+    {
+      "name": "小城滋味",
+      "station": "西灣河",
+      "cuisine": "特色食肆",
+      "mall": "太安樓",
+      "address": "筲箕灣筲箕灣道57-87號 太安樓地下A47號鋪"
+    },
+    {
+      "name": "阿元來了",
+      "station": "西營盤",
+      "cuisine": "台灣菜/小食",
+      "mall": "西營盤街區",
+      "address": "高街26,28,32-38號昌景閣地下5號鋪"
+    },
+    {
+      "name": "船渦",
+      "station": "銅鑼灣",
+      "cuisine": "特色食肆",
+      "mall": "維安商業大廈",
+      "address": "銅鑼灣謝斐道500號維安商業大廈3樓"
+    },
+    {
+      "name": "The Bottle & Steak",
+      "station": "西營盤",
+      "cuisine": "西餐/Cafe",
+      "mall": "第一街",
+      "address": "西營盤第一街5號地下A2號舖"
+    },
+    {
+      "name": "LAZEEZ",
+      "station": "太子",
+      "cuisine": "西餐/Cafe",
+      "mall": "太子道",
+      "address": "太子道西96-100號萬年大廈地下及一樓A鋪"
+    },
+    {
+      "name": "萬勝騄點心大牌檔",
+      "station": "牛頭角",
+      "cuisine": "中菜/點心",
+      "mall": "創業街",
+      "address": "觀塘創業街31號LT TOWER地下及1樓2號舖"
+    },
+    {
+      "name": "谷泰",
+      "station": "太古",
+      "cuisine": "東南亞菜",
+      "mall": "太古城中心",
+      "address": "太古城太古城道18號 太古城中心2樓265號舖"
+    },
+    {
+      "name": "御素居",
+      "station": "佐敦",
+      "cuisine": "特色食肆",
+      "mall": "吳松街",
+      "address": "佐敦吳松街130-142號金淞大廈地下D舖"
+    },
+    {
+      "name": "天空虎嘯",
+      "station": "天后",
+      "cuisine": "特色食肆",
+      "mall": "電器道",
+      "address": "電器道68號 金輪天地26樓"
+    },
+    {
+      "name": "Merci Cafe By Deesses",
+      "station": "上水",
+      "cuisine": "西餐/Cafe",
+      "mall": "上水廣場",
+      "address": "上水石湖墟龍琛路39號上水廣場5樓 512號舖 及相關座位區"
+    },
+    {
+      "name": "小拌伴",
+      "station": "大圍",
+      "cuisine": "西餐/Cafe",
+      "mall": "海福花園商場",
+      "address": "沙田積運街2-8號海福花園商場地下22號鋪"
+    },
+    {
+      "name": "聯記麵家",
+      "station": "太子",
+      "cuisine": "米線/粉麵",
+      "mall": "砵蘭街",
+      "address": "旺角砵蘭街364號地下A舖"
+    },
+    {
+      "name": "味千拉麵",
+      "station": "啟德",
+      "cuisine": "日本料理",
+      "mall": "啟德協調道",
+      "address": "啟德協調道10號天璽天地庫一層B145號鋪"
+    },
+    {
+      "name": "Thai Khaow Hom",
+      "station": "堅尼地城",
+      "cuisine": "東南亞菜",
+      "mall": "厚和街",
+      "address": "堅尼地城厚和街6-18號 滿發大廈地下F及G鋪"
+    },
+    {
+      "name": "名海閣",
+      "station": "灣仔",
+      "cuisine": "中菜/點心",
+      "mall": "灣仔道",
+      "address": "灣仔灣仔道83號3樓"
+    },
+    {
+      "name": "早稻米石磨腸粉",
+      "station": "土瓜灣",
+      "cuisine": "米線/粉麵",
+      "mall": "炮仗街",
+      "address": "土瓜灣炮仗街52號嘉威閣地下B鋪"
+    },
+    {
+      "name": "湯加",
+      "station": "筲箕灣",
+      "cuisine": "中菜/點心",
+      "mall": "筲箕灣道",
+      "address": "筲箕灣筲箕灣道393號形薈地下G-05鋪"
+    },
+    {
+      "name": "EBAUCHE",
+      "station": "銅鑼灣",
+      "cuisine": "西餐/Cafe",
+      "mall": "渣甸街",
+      "address": "銅鑼灣渣甸街66號亨環18樓"
+    },
+    {
+      "name": "AP Coffee",
+      "station": "利東",
+      "cuisine": "西餐/Cafe",
+      "mall": "惠風街",
+      "address": "鴨脷洲惠風街1號 COASTO地下3及4號舖"
+    },
+    {
+      "name": "燒味佬餐室",
+      "station": "太子",
+      "cuisine": "中菜/點心",
+      "mall": "界限街",
+      "address": "旺角界限街14號華生樓地下1-2及4鋪"
+    },
+    {
+      "name": "GYUFATHER",
+      "station": "荃灣西",
+      "cuisine": "西餐/Cafe",
+      "mall": "荃灣廣場",
+      "address": "荃灣大壩街4-30號荃灣廣場第3層321-323號舖"
+    },
+    {
+      "name": "三多麵食",
+      "station": "香港",
+      "cuisine": "米線/粉麵",
+      "mall": "砵典乍街",
+      "address": "中環 砵典乍街30號地下"
+    },
+    {
+      "name": "荷蘭冰室",
+      "station": "荔枝角",
+      "cuisine": "港式茶記/冰室",
+      "mall": "荔枝角道",
+      "address": "長沙灣荔枝角道873號一號.西九龍 地下1號舖"
+    },
+    {
+      "name": "信興牛什粉麵",
+      "station": "灣仔",
+      "cuisine": "米線/粉麵",
+      "mall": "巴路士街",
+      "address": "灣仔巴路士街17-21號樂景大廈地下3號舖"
+    },
+    {
+      "name": "潮牛閣",
+      "station": "葵芳",
+      "cuisine": "中菜/點心",
+      "mall": "葵芳廣場",
+      "address": "葵涌興芳路177號葵芳廣場地下19號鋪"
+    },
+    {
+      "name": "海港酒家",
+      "station": "黃大仙",
+      "cuisine": "中菜/點心",
+      "mall": "竹園廣場",
+      "address": "黃大仙竹園道15號竹園(南)邨竹園廣場2樓S229號舖"
+    },
+    {
+      "name": "WYNDHAM 44",
+      "station": "中環",
+      "cuisine": "西餐/Cafe",
+      "mall": "雲咸商業中心",
+      "address": "中環雲咸街44號雲咸商業中心地下"
+    },
+    {
+      "name": "楊國福麻辣燙",
+      "station": "觀塘",
+      "cuisine": "火鍋/燒肉",
+      "mall": "中海日升中心",
+      "address": "觀塘駿業街56號中海日升中心地下H,J及K鋪"
+    },
+    {
+      "name": "台灣郎",
+      "station": "太古",
+      "cuisine": "台灣菜/小食",
+      "mall": "英皇道",
+      "address": "鰂魚涌英皇道1048-1056號及祐民街2-32號 益發大廈地下30號鋪"
+    }
+  ]
+}

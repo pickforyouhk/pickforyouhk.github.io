@@ -1,0 +1,13 @@
+{
+  "_comment": "Pick For You (骰揀) 永久排除／已結業餐廳名單。scripts/update_hk_restaurants.py 每週自動同步時會優先讀取並永久排除此名單中的所有條目。",
+  "updated_at": "2026-12-09",
+  "closed_exact": [],
+  "closed_name_keywords": [
+    "海皇粥店",
+    "大班麵包",
+    "許留山",
+    "金裝燉奶佬",
+    "bookazine",
+    "85℃"
+  ]
+}
