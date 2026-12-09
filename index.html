@@ -1169,6 +1169,8 @@
                                     <option value="火鍋/燒肉">火鍋 / 燒肉</option>
                                     <option value="中菜/點心">中菜 / 點心</option>
                                     <option value="東南亞菜">東南亞菜</option>
+                                    <option value="酒吧">酒吧</option>
+                                    <option value="甜品糖水">甜品糖水</option>
                                     <option value="特色食肆">特色食肆</option>
                                 </select>
                             </div>
@@ -2250,6 +2252,8 @@
                                     <option value="火鍋/燒肉">火鍋 / 燒肉</option>
                                     <option value="中菜/點心">中菜 / 點心</option>
                                     <option value="東南亞菜">東南亞菜</option>
+                                    <option value="酒吧">酒吧</option>
+                                    <option value="甜品糖水">甜品糖水</option>
                                 </select>
                             </div>
                             <div class="space-y-1.5">
@@ -2623,7 +2627,7 @@
     <!-- 管理員卡片一鍵直接換圖隱藏上傳器 -->
     <input type="file" id="quick-card-img-upload" accept="image/*" class="hidden" onchange="handleQuickCardImageUpload(event)">
 
-    <script src="restaurants-data.js?v=7"></script>
+    <script src="restaurants-data.js?v=8"></script>
     <script src="auto-news.js?v=4"></script>
     <script>
         // ==================== 1. 全港 85 個港鐵站與座標資料庫 ====================
@@ -2673,8 +2677,9 @@
 
         const allCuisines = [
             "全部菜式", "港式茶記/冰室", "米線/粉麵", "日本料理",
-            "台灣菜/小食", "西餐/Cafe", "火鍋/燒肉", "中菜/點心", "東南亞菜", "特色食肆"
+            "台灣菜/小食", "西餐/Cafe", "火鍋/燒肉", "中菜/點心", "東南亞菜", "酒吧", "甜品糖水", "特色食肆"
         ];
+        const NON_MAIN_MEAL_CUISINES = new Set(["酒吧", "甜品糖水"]);
 
         // ==================== 2. 餐廳大數據庫 (包含荃灣 Google Map 及台灣菜完整名單) ====================
         const restaurantsDB = [
@@ -3047,7 +3052,9 @@
             "西餐/Cafe":    { icon: "🍔", bg: "bg-cyan-500/20 border-cyan-500/40 text-cyan-400" },
             "火鍋/燒肉":     { icon: "🥩", bg: "bg-red-500/20 border-red-500/40 text-red-400" },
             "中菜/點心":     { icon: "🥟", bg: "bg-yellow-500/20 border-yellow-500/40 text-yellow-400" },
-            "東南亞菜":     { icon: "🍲", bg: "bg-emerald-500/20 border-emerald-500/40 text-emerald-400" }
+            "東南亞菜":     { icon: "🍲", bg: "bg-emerald-500/20 border-emerald-500/40 text-emerald-400" },
+            "酒吧":         { icon: "🍸", bg: "bg-purple-500/20 border-purple-500/40 text-purple-300" },
+            "甜品糖水":     { icon: "🍨", bg: "bg-pink-500/20 border-pink-500/40 text-pink-300" }
         };
         function getCuisineVisual(cuisine) {
             return CUISINE_VISUAL_MAP[cuisine] || { icon: "🍴", bg: "bg-pink-500/20 border-pink-500/40 text-pink-400" };
@@ -3211,6 +3218,24 @@
                 sealBg: "#6B5E50",
                 stamp: "西餐"
             },
+            "酒吧": {
+                bg: "linear-gradient(148deg, #1E1929 0%, #100D17 100%)",
+                outerBorder: "rgba(226, 192, 125, 0.34)",
+                frame: "rgba(226, 192, 125, 0.36)",
+                frameHover: "rgba(226, 192, 125, 0.64)",
+                accent: "#E2C07D",
+                sealBg: "#7E2A45",
+                stamp: "酒吧"
+            },
+            "甜品糖水": {
+                bg: "linear-gradient(148deg, #2B2023 0%, #171113 100%)",
+                outerBorder: "rgba(240, 183, 164, 0.34)",
+                frame: "rgba(240, 183, 164, 0.36)",
+                frameHover: "rgba(240, 183, 164, 0.64)",
+                accent: "#F0B7A4",
+                sealBg: "#B8526A",
+                stamp: "甜品"
+            },
             "特色食肆": {
                 bg: "linear-gradient(148deg, #211F1C 0%, #141311 100%)",
                 outerBorder: "rgba(232, 224, 210, 0.28)",
@@ -3285,7 +3310,15 @@
             // 3. 第三層（所有獨立食肆）：除非已有真實實拍圖，否則一律顯示「香港餐廳招牌卡」（絕不用失實圖庫相片硬湊，亦絕不胡亂虛構未核實招牌菜）
             let badgeLabel = "主打風味";
             let hook = "";
-            if (/燒鵝|燒臘|燒味|燒豬|叉燒|乳鴿|深井/.test(nameLow)) {
+            if (cuisine === '酒吧') {
+                badgeLabel = "微醺小酌";
+                hook = `位於 ${station}（${mall}）的人氣酒吧／酒館，點擊招牌或下方按鈕查看環境氣氛及最新酒單。`;
+            } else if (cuisine === '甜品糖水') {
+                badgeLabel = "飯後甜品";
+                hook = /糖水|豆花|豆腐花|研香|佳佳|地茂館|合成|松記|聰嫂|滿記|發記|甜姨姨/.test(nameLow)
+                    ? `位於 ${station}（${mall}）的地道中式糖水／甜品舖，點擊招牌或下方按鈕查看賣相及餐牌。`
+                    : `位於 ${station}（${mall}）的人氣甜品雪糕專門店，點擊招牌或下方按鈕查看實拍相及餐牌。`;
+            } else if (/燒鵝|燒臘|燒味|燒豬|叉燒|乳鴿|深井/.test(nameLow)) {
                 hook = "主打港式燒味燒臘，點擊招牌或下方按鈕查看真實門面及餐牌。";
             } else if (/點心|飲茶|茶居|茶樓|酒家|酒樓|包點/.test(nameLow)) {
                 hook = "中式點心／酒樓茶居食店，點擊招牌或下方按鈕查看 Google 實拍及餐廳 IG／FB。";
@@ -3359,6 +3392,7 @@
             const theme = PFY_SIGNBOARD_THEMES[cuisine] || PFY_SIGNBOARD_THEMES['特色食肆'];
             let stamp = theme.stamp;
             if (cuisine === '港式茶記/冰室' && /冰室|冰廳/.test(name)) stamp = '冰室';
+            if (cuisine === '甜品糖水' && /糖水|豆花|豆腐花|芝麻|研香/.test(name)) stamp = '糖水';
 
             const isCompact = (variant === 'nearby');
             const len = name.length;
@@ -3539,6 +3573,8 @@
             }
             // 東南亞菜
             if (c === '東南亞菜' || /泰國|泰式|越南|越式|韓國|韓式|星洲|海南雞|叻沙|喇沙|米泰/i.test(combined)) return 135;
+            if (c === '酒吧') return /太平洋酒吧|bar\s*pacific|taproom|\bpub\b/i.test(n) ? 150 : 200;
+            if (c === '甜品糖水') return /venchi|haagen|häagen|lady\s*m|godiva|gelato|parfait|souffl|matcha|辻利/i.test(n) ? 85 : 55;
             return 95;
         }
 
@@ -3626,6 +3662,14 @@
                 if (!blockDate && p >= 130 && !/海南雞|雞飯|河粉|粉麵|烤雞|炸雞|小食|快餐/.test(n)) occ.add('拍拖約會');
                 occ.add('家庭聚餐');
                 if (p <= 90) occ.add('一人快食');
+            } else if (c === '酒吧') {
+                occ.add('朋友吹水');
+                if (!blockDate && p >= 180 && !/太平洋酒吧|bar\s*pacific|dart|飛鏢/i.test(n)) occ.add('拍拖約會');
+            } else if (c === '甜品糖水') {
+                occ.add('一人快食');
+                occ.add('朋友吹水');
+                if (!blockDate) occ.add('拍拖約會');
+                if (/糖水|甜品|滿記|聰嫂|松記|發記|佳佳|地茂館|合成|研香|義順|鮮芋仙|豆花/.test(n)) occ.add('家庭聚餐');
             } else {
                 occ.add('一人快食');
                 occ.add('朋友吹水');
@@ -5127,6 +5171,9 @@
                         const targetStation = stationSel ? stationSel.value : '全港隨機';
                         const selectedHomeCuisine = forcedCuisine || (cuisineSel ? cuisineSel.value : '全部菜式');
                         let pool = activeDbPool.length > 0 ? activeDbPool : restaurantsDB;
+                        if (selectedHomeCuisine === '全部菜式') {
+                            pool = pool.filter(r => !NON_MAIN_MEAL_CUISINES.has(r.cuisine));
+                        }
                         let relaxedMsg = '';
                         if (targetStation !== '全港隨機') {
                             const bySt = pool.filter(r => r.station === targetStation);
@@ -5135,7 +5182,17 @@
                         if (selectedHomeCuisine && selectedHomeCuisine !== '全部菜式') {
                             const byCuisine = pool.filter(r => r.cuisine === selectedHomeCuisine);
                             if (byCuisine.length > 0) pool = byCuisine;
-                            else relaxedMsg = `（${targetStation === '全港隨機' ? '該區' : targetStation}暫無「${selectedHomeCuisine}」，已放寬菜式）`;
+                            else if (NON_MAIN_MEAL_CUISINES.has(selectedHomeCuisine)) {
+                                const hkSame = (activeDbPool.length > 0 ? activeDbPool : restaurantsDB).filter(r => r.cuisine === selectedHomeCuisine);
+                                if (hkSame.length > 0) {
+                                    pool = hkSame;
+                                    relaxedMsg = `（${targetStation === '全港隨機' ? '該區' : targetStation}暫無「${selectedHomeCuisine}」，已改為全港抽選）`;
+                                } else {
+                                    relaxedMsg = `（${targetStation === '全港隨機' ? '該區' : targetStation}暫無「${selectedHomeCuisine}」，已放寬菜式）`;
+                                }
+                            } else {
+                                relaxedMsg = `（${targetStation === '全港隨機' ? '該區' : targetStation}暫無「${selectedHomeCuisine}」，已放寬菜式）`;
+                            }
                         }
                         const hState = filterBudgetOccasionState.home;
                         if (hState.min > 0 || hState.max < 1000) {
@@ -5469,10 +5526,13 @@
             const targetCuisine = cuisineSel ? cuisineSel.value : '全部菜式';
 
             const activePoolAll = restaurantsDB.filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)));
+            const basePoolForMode = targetCuisine === '全部菜式'
+                ? activePoolAll.filter(r => !NON_MAIN_MEAL_CUISINES.has(r.cuisine))
+                : activePoolAll;
             const tickerPool = (targetStation !== '全港隨機'
-                ? activePoolAll.filter(r => r.station === targetStation)
-                : activePoolAll);
-            const safeTickerPool = tickerPool.length > 0 ? tickerPool : activePoolAll;
+                ? basePoolForMode.filter(r => r.station === targetStation)
+                : basePoolForMode);
+            const safeTickerPool = tickerPool.length > 0 ? tickerPool : basePoolForMode;
 
             stage.innerHTML = getDiceJumpRollStageHTML(
                 `正在抽出 3 間「${targetStation}」候選餐廳`,
@@ -5493,7 +5553,7 @@
                     homeQuickDrawTimer = null;
                     homeQuickDrawRolling = false;
 
-                    let pool = activePoolAll;
+                    let pool = basePoolForMode;
                     let relaxedParts = [];
                     if (targetStation !== '全港隨機') {
                         const bySt = pool.filter(r => r.station === targetStation);
@@ -5502,7 +5562,17 @@
                     if (targetCuisine && targetCuisine !== '全部菜式') {
                         const byCui = pool.filter(r => r.cuisine === targetCuisine);
                         if (byCui.length > 0) pool = byCui;
-                        else relaxedParts.push(`暫無「${targetCuisine}」`);
+                        else if (NON_MAIN_MEAL_CUISINES.has(targetCuisine)) {
+                            const hkCui = activePoolAll.filter(r => r.cuisine === targetCuisine);
+                            if (hkCui.length > 0) {
+                                pool = hkCui;
+                                relaxedParts.push(`暫無「${targetCuisine}」（改全港抽選）`);
+                            } else {
+                                relaxedParts.push(`暫無「${targetCuisine}」`);
+                            }
+                        } else {
+                            relaxedParts.push(`暫無「${targetCuisine}」`);
+                        }
                     }
                     const hSt = filterBudgetOccasionState.home;
                     if (hSt.min > 0 || hSt.max < 1000) {
@@ -5539,8 +5609,24 @@
 
             let pool = getFilteredGachaPool();
             if (pool.length === 0) {
-                const stPool = currentGachaStation === '全港隨機' ? restaurantsDB : restaurantsDB.filter(r => r.station === currentGachaStation);
-                pool = stPool.length > 0 ? stPool : restaurantsDB;
+                const activeAll = restaurantsDB.filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)));
+                if (currentGachaCuisine !== '全部菜式') {
+                    const stSameCui = activeAll.filter(r => (currentGachaStation === '全港隨機' || r.station === currentGachaStation) && r.cuisine === currentGachaCuisine);
+                    if (stSameCui.length > 0) {
+                        pool = stSameCui;
+                    } else if (NON_MAIN_MEAL_CUISINES.has(currentGachaCuisine)) {
+                        const hkSameCui = activeAll.filter(r => r.cuisine === currentGachaCuisine);
+                        pool = hkSameCui.length > 0 ? hkSameCui : activeAll;
+                    } else {
+                        const stMain = activeAll.filter(r => (currentGachaStation === '全港隨機' || r.station === currentGachaStation) && !NON_MAIN_MEAL_CUISINES.has(r.cuisine));
+                        pool = stMain.length > 0 ? stMain : activeAll;
+                    }
+                } else {
+                    const stPool = currentGachaStation === '全港隨機'
+                        ? activeAll.filter(r => !NON_MAIN_MEAL_CUISINES.has(r.cuisine))
+                        : activeAll.filter(r => r.station === currentGachaStation && !NON_MAIN_MEAL_CUISINES.has(r.cuisine));
+                    pool = stPool.length > 0 ? stPool : activeAll;
+                }
                 showToast('當前條件組合候選較少，已自動放寬範圍抽選');
             }
 
@@ -5834,14 +5920,21 @@
             let matched = [];
             if (slotKey === 'afternoon') {
                 matched = pool.filter(r => {
+                    if (r.cuisine === '酒吧') return false;
                     const meta = getRestaurantMealMeta(r);
-                    return meta.meals.includes('breakfast') || r.cuisine === '港式茶記/冰室' || r.cuisine === '西餐/Cafe' || r.cuisine === '台灣菜/小食';
+                    return r.cuisine === '甜品糖水' || meta.meals.includes('breakfast') || r.cuisine === '港式茶記/冰室' || r.cuisine === '西餐/Cafe' || r.cuisine === '台灣菜/小食';
                 });
+            } else if (slotKey === 'supper') {
+                matched = pool.filter(r => r.cuisine === '甜品糖水' || r.cuisine === '酒吧' || getRestaurantMealMeta(r).meals.includes('supper'));
             } else {
-                matched = pool.filter(r => getRestaurantMealMeta(r).meals.includes(slotKey));
+                // 早／午／晚三餐嚴格只抽正餐食肆，排除酒吧及甜品糖水
+                matched = pool.filter(r => !NON_MAIN_MEAL_CUISINES.has(r.cuisine) && getRestaurantMealMeta(r).meals.includes(slotKey));
             }
 
-            let candidates = matched.length > 0 ? matched : pool;
+            const mainFallback = (slotKey === 'breakfast' || slotKey === 'lunch' || slotKey === 'dinner')
+                ? pool.filter(r => !NON_MAIN_MEAL_CUISINES.has(r.cuisine))
+                : pool;
+            let candidates = matched.length > 0 ? matched : (mainFallback.length > 0 ? mainFallback : pool);
             if (excludeNames && excludeNames.size > 0) {
                 const deduped = candidates.filter(r => !excludeNames.has(r.name));
                 if (deduped.length > 0) candidates = deduped;
@@ -7374,9 +7467,12 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
 
         function getFilteredGachaPool() {
             return restaurantsDB.filter(r => {
+                if (typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)) return false;
                 const matchSt = currentGachaStation === '全港隨機' || r.station === currentGachaStation;
                 const matchMall = currentGachaMall === '全部商場/街區' || r.mall === currentGachaMall;
-                const matchCui = currentGachaCuisine === '全部菜式' || r.cuisine === currentGachaCuisine;
+                const matchCui = currentGachaCuisine === '全部菜式'
+                    ? !NON_MAIN_MEAL_CUISINES.has(r.cuisine)
+                    : r.cuisine === currentGachaCuisine;
                 const matchBO = matchesBudgetAndOccasion(r, 'gacha');
                 return matchSt && matchMall && matchCui && matchBO;
             });
@@ -7407,9 +7503,29 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
 
             let pool = getFilteredGachaPool();
             if (pool.length === 0) {
-                const stPool = currentGachaStation === '全港隨機' ? restaurantsDB : restaurantsDB.filter(r => r.station === currentGachaStation);
-                pool = stPool.length > 0 ? stPool : restaurantsDB;
-                showToast('💡 當前價位/場景組合暫無完全吻合餐廳，已自動放寬條件為你抽選！');
+                const activeAll = restaurantsDB.filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)));
+                if (currentGachaCuisine !== '全部菜式') {
+                    // 先保留菜式（特別係酒吧／甜品糖水）及所選港鐵站，只放寬商場／價位／場景
+                    const stSameCui = activeAll.filter(r => (currentGachaStation === '全港隨機' || r.station === currentGachaStation) && r.cuisine === currentGachaCuisine);
+                    if (stSameCui.length > 0) {
+                        pool = stSameCui;
+                        showToast(`「${currentGachaStation}」已為你放寬商場／價位，抽選同區「${currentGachaCuisine}」`);
+                    } else if (NON_MAIN_MEAL_CUISINES.has(currentGachaCuisine)) {
+                        const hkSameCui = activeAll.filter(r => r.cuisine === currentGachaCuisine);
+                        pool = hkSameCui.length > 0 ? hkSameCui : activeAll;
+                        showToast(`「${currentGachaStation}」暫無收錄「${currentGachaCuisine}」，已改為全港抽選「${currentGachaCuisine}」`);
+                    } else {
+                        const stMain = activeAll.filter(r => (currentGachaStation === '全港隨機' || r.station === currentGachaStation) && !NON_MAIN_MEAL_CUISINES.has(r.cuisine));
+                        pool = stMain.length > 0 ? stMain : activeAll;
+                        showToast(`「${currentGachaStation}」暫無「${currentGachaCuisine}」，已放寬條件抽選同區餐廳`);
+                    }
+                } else {
+                    const stPool = currentGachaStation === '全港隨機'
+                        ? activeAll.filter(r => !NON_MAIN_MEAL_CUISINES.has(r.cuisine))
+                        : activeAll.filter(r => r.station === currentGachaStation && !NON_MAIN_MEAL_CUISINES.has(r.cuisine));
+                    pool = stPool.length > 0 ? stPool : activeAll;
+                    showToast('💡 當前價位/場景組合暫無完全吻合餐廳，已自動放寬條件為你抽選！');
+                }
             }
 
             isGachaRolling = true;
@@ -9465,11 +9581,9 @@ function doPost(e) {
             const combined = `${nameStr} ${rawCuisine || ''}`.toLowerCase();
             if (/starbucks|星巴克|pacific coffee|太平洋咖啡|瑞幸咖啡|luckin coffee|庫迪咖啡|cotti coffee|flash coffee|% arabica|fuel espresso/.test(combined)) return true;
             if (/don don donki|一田超市|aeon style|city'super|惠康|wellcome|百佳|parknshop|7-eleven|7-11|circle k|ok便利店|bookazine|85℃|85c|85度c/.test(combined)) return true;
-            if (/鮮芋仙/.test(combined) && !/麵|飯|鍋|食/.test(nameStr)) return true;
             if (/振興肉丸/.test(combined) && !/麵|粉|餐|食/.test(nameStr)) return true;
-            if (/霸王茶姬|茶大椰|吃茶三千|天仁茗茶|貢茶|喜茶|奈雪|蜜雪冰城|茶百道|賞茶|迷客夏|\bmilksha\b|歇腳亭|sharetea|老虎堂|珍煮丹|一芳|鹿角巷|林香檸|茶救星球|檸季|古茗|滬上阿姨|書亦燒仙草|coco都可|丸茶手作|春陽茶事|茶理史|木衛二|不要對我尖叫|茶話弄|茉酸奶|koi the|koi thé|黑瀧堂|茶湯會|清玉|comebuy|手搖|手打檸檬|珍珠奶茶|鮮果茶|水果茶|茶飲|飲品\/手搖|飲品\/台式|飲品\/果汁|涼茶|恭和堂|仁和堂|龜苓膏|鴻福堂|海天堂|許留山|湯水\/健康食品/.test(combined)) return true;
-            if (/美心西餅|東海堂|聖安娜|奇華|山崎麵包|a-1 bakery|a1 bakery|大班麵包|榮華餅家|chateraise|奇趣餅家|洪瑞珍|蛋撻王|nina patisserie|麵包\/西餅|餅店\/甜品|傳統餅店|甜品\/麵包/.test(combined)) return true;
-            if (/haagen dazs|häagen-dazs|godiva|lady m|mrs\. fields|零食物語|松記糖水|滿記甜品|發記甜品|聰嫂|大糖|呂宋芒|豆花|仁信傳統甜品|贊和豆品|甜品\/糖水|甜品\/雪糕|甜品\/朱古力|甜品\/蛋糕|甜品\/豆花|雪糕\/小食|港式\/甜品/.test(combined)) return true;
+            if (/霸王茶姬|茶大椰|吃茶三千|天仁茗茶|貢茶|喜茶|奈雪|蜜雪冰城|茶百道|賞茶|迷客夏|\bmilksha\b|歇腳亭|sharetea|老虎堂|珍煮丹|一芳|鹿角巷|林香檸|茶救星球|檸季|古茗|滬上阿姨|書亦燒仙草|coco都可|丸茶手作|春陽茶事|茶理史|木衛二|不要對我尖叫|茶話弄|茉酸奶|koi the|koi thé|黑瀧堂|茶湯會|清玉|comebuy|手搖|手打檸檬|珍珠奶茶|鮮果茶|水果茶|茶飲|飲品\/手搖|飲品\/台式|飲品\/果汁|涼茶|恭和堂|仁和堂|龜苓膏|鴻福堂|海天堂|湯水\/健康食品/.test(combined)) return true;
+            if (/美心西餅|東海堂|聖安娜|奇華|山崎麵包|a-1 bakery|a1 bakery|大班麵包|榮華餅家|chateraise|奇趣餅家|洪瑞珍|蛋撻王|nina patisserie|麵包\/西餅|傳統餅店|甜品\/麵包|mrs\. fields|零食物語/.test(combined)) return true;
             return false;
         }
 
@@ -9480,6 +9594,8 @@ function doPost(e) {
             const isHkCctOrFast = /(大家樂|cafe\s*de\s*coral|大快活|fairwood|美心\s*mx|maxim'?s\s*mx|美心快餐|美心香港地|美心[•·・\s]*港廚|maxim'?s\s*hk\s*kitchen|美心\s*food|^美心(?:\s*\(|$)|茶餐廳|冰室|冰廳|茶記|茶檔|茶室|餐室|茶座|茶冰廳|牛奶公司|澳牛|華嫂|敏華|紅茶冰室|^紅茶$|華星冰室|嘉樂冰廳|金華冰廳|金鳳|蘭芳園|勝香園|翠華|銀龍|金記冰室|四寶食堂|榮式|新釗記|港式快餐|快餐\/港式|兩餸飯|飯餸|碟頭飯|菠蘿油|常餐|cha\s*chaan\s*teng|bing\s*sutt)/.test(text)
                 || (/咖啡室/.test(nameLow) && !/(酒店|hotel|君怡|海灣|港灣道)/.test(text));
             if (rawCuisine && rawCuisine !== '全部菜式' && rawCuisine !== '港式茶記/冰室' && allCuisines.includes(rawCuisine) && !(isHkCctOrFast && rawCuisine === '西餐/Cafe')) return rawCuisine;
+            if (/(甜品|糖水|豆腐花|豆花|仙草|芋圓|凍圓|冰點|雪糕|雪花冰|刨冰|鮮芋仙|滿記|聰嫂|松記糖水|發記甜品|佳佳甜品|地茂館|甜姨姨|研香|阿玉豆腐花|石磨樂豆|義順牛奶|許留山|大糖|呂宋芒|合成糖水|gelato|ice\s*cream|froyo|parfait|souffl[eé]|venchi|haagen|häagen|lady\s*m|godiva|the\s*matcha\s*tokyo|辻利茶|shari\s*shari|\bdessert\b)/.test(text) && !/(酒樓|酒家|皇宮|茶餐廳|冰室|火鍋|燒肉)/.test(nameLow)) return '甜品糖水';
+            if ((/(酒吧|清吧|威士忌吧|紅酒吧|太平洋酒吧|bar\s*pacific|99\s*bottles|taproom|tavern|speakeasy|cocktail|whisky|whiskey|wine\s*bar|gastropub|\bpub\b|\bbar\b|\blounge\b)/.test(nameLow) || /吧$|酒館$/.test(nameLow)) && !/(restaurant|grill|bistro|kitchen|cafe|café|steak|burger|pizza|sushi|ramen|noodle|coffee|tea|bakery|餐廳|扒房|小廚|食堂|冰室|茶餐廳|火鍋|燒肉|麵|壽司|拉麵|居酒屋|麻辣)/.test(nameLow)) return '酒吧';
             if (/sukiya|すき家|食其家|吉野家|yoshinoya|松屋|matsuya/.test(text)) return '日本料理';
             if (/mos\s*(burger|caf[eé])|摩斯漢堡|摩斯/.test(text)) return '西餐/Cafe';
             if (/火鍋|火煱|打邊爐|雞煲|烤魚|羊腩煲|涮涮鍋|しゃぶ|shabu|sukiyaki|壽喜燒|麻辣燙|hotpot|hot pot|燒肉|焼肉|yakiniku|韓燒|韓國菜\/燒|燒烤|串燒|炭火|牛角|牛大人|牛氣|牛陣|牛繁|但馬屋|溫野菜|海底撈|湊湊|滾得棧|大滾友|炑八|新麻蒲|燒烤堂|心燒|醉燒|夜燒|好燒式/.test(text)) return '火鍋/燒肉';
@@ -10341,8 +10457,12 @@ function doPost(e) {
             const station = stSel ? stSel.value : '全港隨機';
             const cuisine = cuiSel ? cuiSel.value : '全部菜式';
 
-            let pool = restaurantsDB.slice();
+            let pool = restaurantsDB.filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)));
             let relaxedNote = '';
+
+            if (cuisine === '全部菜式') {
+                pool = pool.filter(r => !NON_MAIN_MEAL_CUISINES.has(r.cuisine));
+            }
 
             if (station !== '全港隨機') {
                 const bySt = pool.filter(r => r.station === station);
@@ -10352,7 +10472,15 @@ function doPost(e) {
             if (cuisine !== '全部菜式') {
                 const byCui = pool.filter(r => r.cuisine === cuisine);
                 if (byCui.length > 0) pool = byCui;
-                else if (!relaxedNote) relaxedNote = `（此區暫無「${cuisine}」，已自動放寬菜式）`;
+                else {
+                    const allHkCui = restaurantsDB.filter(r => r.cuisine === cuisine && !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)));
+                    if (NON_MAIN_MEAL_CUISINES.has(cuisine) && allHkCui.length > 0) {
+                        pool = allHkCui;
+                        relaxedNote = `（${station}暫無「${cuisine}」，已改為全港抽選「${cuisine}」）`;
+                    } else if (!relaxedNote) {
+                        relaxedNote = `（此區暫無「${cuisine}」，已自動放寬菜式）`;
+                    }
+                }
             }
 
             const byBudgetOcc = pool.filter(r => matchesBudgetAndOccasion(r, 'swipe'));

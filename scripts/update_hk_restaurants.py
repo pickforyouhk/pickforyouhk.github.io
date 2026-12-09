@@ -41,6 +41,8 @@ ALL_CUISINES = [
     "火鍋/燒肉",
     "中菜/點心",
     "東南亞菜",
+    "酒吧",
+    "甜品糖水",
     "特色食肆",
 ]
 
@@ -98,6 +100,7 @@ CAPPED_CHAINS = [
     ("pret", "Pret A Manger", ["pret a manger"]),
     ("subway", "Subway", ["subway", "賽百味"]),
     ("sukiya", "Sukiya すき家", ["sukiya", "すき家", "食其家"]),
+    ("barpacific", "太平洋酒吧", ["太平洋酒吧", "bar pacific"]),
 ]
 
 EXCLUDE_KEYWORDS = [
@@ -108,25 +111,20 @@ EXCLUDE_KEYWORDS = [
     "古茗", "滬上阿姨", "書亦燒仙草", "coco都可", "丸茶手作", "春陽茶事", "茶理史", "木衛二",
     "不要對我尖叫", "茶話弄", "茉酸奶", "koi the", "koi thé", "黑瀧堂",
     "手搖", "手打檸檬", "檸檬茶", "linlee", "珍珠奶茶", "鮮果茶", "水果茶", "茶飲", "涼茶", "恭和堂", "仁和堂", "龜苓膏",
-    "鴻福堂", "海天堂", "許留山", "果汁", "茶湯會", "清玉", "sharetea", "comebuy",
-    "the matcha tokyo", "tea wg", "辻利茶",
+    "鴻福堂", "海天堂", "果汁", "茶湯會", "清玉", "sharetea", "comebuy", "tea wg", "boba",
     "美心西餅", "東海堂", "聖安娜", "奇華", "山崎麵包", "a-1 bakery", "a1 bakery",
-    "大班麵包", "榮華餅家", "chateraise", "蛋撻王", "曲奇", "餅店", "西餅", "餅家", "蛋糕專門店", "北海道牛乳蛋糕", "patisserie",
-    "85℃", "85c", "85度c", "bookazine",
-    "haagen dazs", "häagen-dazs", "雪糕", "gelato", "venchi", "godiva", "mrs. fields", "零食物語",
-    "甜品", "糖水", "豆花", "石磨樂豆", "大糖", "呂宋芒", "聰嫂", "松記糖水", "滿記甜品", "發記甜品", "甜姨姨", "研香", "佳佳甜品", "地茂館", "阿玉豆腐花",
-    "lady m", "龍糖坊", "雞蛋糕", "仙草", "芋圓", "冰點", "凍圓",
+    "大班麵包", "榮華餅家", "chateraise", "蛋撻王", "曲奇", "餅店", "西餅", "餅家", "蛋糕專門店", "北海道牛乳蛋糕",
+    "85℃", "85c", "85度c", "bookazine", "mrs. fields", "零食物語", "雞蛋糕",
     "7-eleven", "7-11", "circle k", "ok便利店", "惠康", "wellcome", "百佳", "parknshop",
     "city'super", "一田超市", "aeon style", "don don donki", "超級市場", "supermarket",
     "醫院", "hospital", "員工餐廳", "職員餐廳", "員工飯堂", "學生飯堂", "staff canteen",
     "會所1號", "俱樂部一號", "club one", "clubone", "會員俱樂部", "members' club", "members club",
-    "大禮堂", "婚宴專門店", "ballroom", "function room", "banquet", "executive lounge", "meeting lounge", "urban lounge", "sky lounge",
+    "大禮堂", "婚宴專門店", "ballroom", "function room", "banquet", "executive lounge", "meeting lounge", "urban lounge", "club lounge",
     "catering", "貴賓室", "公眾運動場", "室內體育館", "體育館", "沙田馬場", "跑馬地馬場", "racecourse",
     "soho house", "馬會", "jockey club", "遊艇會", "yacht club", "高爾夫球會", "golf club",
     "鄉村俱樂部", "country club", "足球會", "木球會", "西洋波會", "警官俱樂部", "紀律部隊",
     "護老", "安老", "幼稚園", "小學", "中學", "國際學校", "懲教", "飯堂",
     "一號客運大樓", "二號客運大樓", "離境大堂", "禁區", "blueprint", "museum", "美術館",
-    "太平洋酒吧", "bar pacific", "99 bottles", "taproom", "wine bar", "boba",
     "桌球", "snooker", "娛樂城", "metime music", "studio 9", "studio 31", "studio 39",
     "卡拉ok", "karaoke", "neway", "redmr", "red mr",
     "麻雀", "夜總會", "night club", "nightclub", "戲院", "cinema", "百老匯戲院",
@@ -344,6 +342,61 @@ def clean_shop_name(tc_raw, en_raw):
     return chosen
 
 
+DESSERT_TONG_SUI_RE = re.compile(
+    r"(甜品|糖水|豆腐花|豆花|仙草|芋圓|凍圓|冰點|雪糕|雪花冰|刨冰|綿綿冰|楊枝甘露|芝麻糊|"
+    r"鮮芋仙|滿記|聰嫂|松記糖水|發記甜品|佳佳甜品|地茂館|甜姨姨|研香|阿玉豆腐花|亞玉豆腐花|石磨樂豆|"
+    r"仁信|義順牛奶|許留山|龍糖坊|大糖|呂宋芒|小甜谷|糖百府|翠苑甜品|源記甜品|公和荳品|合成糖水|"
+    r"gelato|ice\s*cream|frozen\s*yogurt|froyo|parfait|souffl[eé]|crepe|crêpe|churro|"
+    r"venchi|haagen|häagen|lady\s*m|godiva|the\s*matcha\s*tokyo|辻利茶|shari\s*shari|nana'?s\s*green\s*tea|"
+    r"\bdessert\b|sweets\s*house|tiramisu|cheesecake)",
+    re.I,
+)
+
+BAR_VENUE_RE = re.compile(
+    r"(酒吧|清吧|精釀|啤酒屋|啤酒店|威士忌吧|紅酒吧|雞尾酒|酒廊|"
+    r"太平洋酒吧|bar\s*pacific|99\s*bottles|taproom|tavern|speakeasy|cocktail|whisky|whiskey|"
+    r"brewery|brewhouse|alehouse|wine\s*bar|gastropub|\bpub\b|\bbar\b|\blounge\b)",
+    re.I,
+)
+
+BAR_NON_PUB_RESTAURANT_RE = re.compile(
+    r"(restaurant|grill|bistro|kitchen|cafe|café|steak|burger|pizza|sushi|ramen|noodle|salad|coffee|tea|bakery|"
+    r"hotpot|yakiniku|izakaya|dim\s*sum|tapas\s*bar|oyster\s*bar|canteen|diner|eatery|"
+    r"餐廳|扒房|小廚|食堂|冰室|茶餐廳|火鍋|燒肉|麵|壽司|拉麵|居酒屋|點心|麻辣|海鮮|潮東廊|巴東|牛奶)",
+    re.I,
+)
+
+
+def is_dessert_tong_sui_venue(name, tc_raw="", en_raw="", raw_cuisine_hint=""):
+    name_str = str(name or "").strip()
+    t = f"{name_str} {tc_raw} {en_raw} {raw_cuisine_hint}"
+    if str(raw_cuisine_hint or "").strip() == "甜品糖水":
+        return True
+    if not DESSERT_TONG_SUI_RE.search(t):
+        return False
+    # Keep full Chinese dim-sum/banquet restaurants or tea houses out unless explicitly named 甜品/糖水
+    if re.search(r"(酒樓|酒家|皇宮|fulum|茶餐廳|冰室|冰廳|火鍋|燒肉|壽司|拉麵|米線|燒味)", name_str, re.I):
+        if not re.search(r"(甜品|糖水|義順牛奶)", name_str):
+            return False
+    return True
+
+
+def is_bar_venue(name, tc_raw="", en_raw="", raw_cuisine_hint=""):
+    name_str = str(name or "").strip()
+    t = f"{name_str} {tc_raw} {en_raw} {raw_cuisine_hint}"
+    if str(raw_cuisine_hint or "").strip() == "酒吧":
+        return True
+    if re.search(r"(夜總會|night\s*club|nightclub|club\s*lounge|executive\s*lounge|meeting\s*lounge|urban\s*lounge)", t, re.I):
+        return False
+    # Dedicated Chinese/English bar signals
+    if re.search(r"(酒吧|清吧|威士忌吧|紅酒吧|太平洋酒吧|bar\s*pacific|99\s*bottles|taproom|tavern|speakeasy|cocktail\s*bar|wine\s*bar|gastropub|\bpub\b)", name_str, re.I):
+        if not re.search(r"(餐廳|restaurant|grill|bistro|kitchen|海鮮|麻辣)", name_str, re.I):
+            return True
+    if (BAR_VENUE_RE.search(name_str) or name_str.endswith("吧") or re.search(r"酒館$", name_str)) and not BAR_NON_PUB_RESTAURANT_RE.search(name_str):
+        return True
+    return False
+
+
 def should_exclude_premise(name, tc_raw, en_raw, addr_tc, lic_code):
     if lic_code == "MR":
         return True
@@ -351,8 +404,6 @@ def should_exclude_premise(name, tc_raw, en_raw, addr_tc, lic_code):
     if "船號" in combined or "渡輪碼頭" in combined:
         return True
 
-    if "鮮芋仙" in combined and not re.search(r"(麵|飯|鍋|食)", name):
-        return True
     if "振興肉丸" in combined and not re.search(r"(麵|粉|餐|食)", name):
         return True
 
@@ -363,7 +414,10 @@ def should_exclude_premise(name, tc_raw, en_raw, addr_tc, lic_code):
                 continue
             return True
 
-    if not is_bakehouse and re.search(r"(麵包|烘焙|bakery|patisserie|cake shop|餅屋|糕點)", combined):
+    is_dessert = is_dessert_tong_sui_venue(name, tc_raw, en_raw)
+    is_bar = is_bar_venue(name, tc_raw, en_raw)
+
+    if not is_bakehouse and not is_dessert and re.search(r"(麵包|烘焙|bakery|patisserie|cake shop|餅屋|糕點)", combined):
         if not re.search(r"(cafe|coffee|kitchen|bistro|餐廳|冰室|茶餐廳|食堂)", combined):
             return True
 
@@ -371,18 +425,13 @@ def should_exclude_premise(name, tc_raw, en_raw, addr_tc, lic_code):
         return True
 
     if re.search(r"(投資|實業|貿易|發展|集團|控股|國際|企業)$", name) and not re.search(
-        r"(飲食|餐飲|美食|酒家|酒樓|餐廳|小廚|冰室|火鍋|燒肉|麵|茶|咖啡)", name
+        r"(飲食|餐飲|美食|酒家|酒樓|餐廳|小廚|冰室|火鍋|燒肉|麵|茶|咖啡|甜品|糖水|酒吧)", name
     ):
         return True
 
-    if (re.search(r"\b(bar|pub|club)\b|酒吧", combined) or name.endswith("吧")) and not re.search(
-        r"(grill|bistro|kitchen|restaurant|cafe|扒房|餐廳|小廚|食堂|居酒屋|串燒|生蠔|oyster|tapas|pizza|sushi|ramen)", combined
-    ):
-        return True
-
-    # Exclude pure cocktail/shisha/hotel lounges unless explicitly a cafe/restaurant/bistro
-    if re.search(r"\blounge\b", name, re.I) and not re.search(
-        r"(restaurant|cafe|café|bistro|kitchen|餐廳|茶室|酒廊)", combined, re.I
+    # Block private clubs while allowing genuine public bars/pubs/lounges into the 酒吧 category
+    if re.search(r"\bclub\b", combined) and not is_bar and not re.search(
+        r"(grill|bistro|kitchen|restaurant|cafe|扒房|餐廳|小廚|食堂|火鍋|燒肉|boils|sandwich)", combined
     ):
         return True
 
@@ -552,7 +601,7 @@ def is_excluded_raw_cuisine(raw_cui):
     if not c:
         return False
     return bool(re.search(
-        r"(麵包/西餅|餅店/甜品|傳統餅店|飲品/手搖|飲品/台式|飲品/果汁|甜品/糖水|甜品/雪糕|甜品/朱古力|甜品/蛋糕|甜品/豆花|甜品/麵包|雪糕/小食|湯水/健康食品|港式/甜品)",
+        r"(麵包/西餅|傳統餅店|飲品/手搖|飲品/台式|飲品/果汁|甜品/麵包|湯水/健康食品)",
         c,
     ))
 
@@ -649,7 +698,11 @@ def classify_cuisine_price_occasions(name, tc_raw, en_raw, lic_type_tc, raw_cuis
     if raw_cuisine_hint in ALL_CUISINES and not (is_hk_cct_or_fast and raw_cuisine_hint == "西餐/Cafe"):
         cui = raw_cuisine_hint
     else:
-        if re.search(r"(sukiya|すき家|食其家|吉野家|yoshinoya|松屋|matsuya)", t):
+        if is_dessert_tong_sui_venue(name, tc_raw, en_raw, raw_cuisine_hint):
+            cui = "甜品糖水"
+        elif is_bar_venue(name, tc_raw, en_raw, raw_cuisine_hint):
+            cui = "酒吧"
+        elif re.search(r"(sukiya|すき家|食其家|吉野家|yoshinoya|松屋|matsuya)", t):
             cui = "日本料理"
         elif re.search(r"(mos\s*(burger|caf[eé])|摩斯漢堡|摩斯)", t):
             cui = "西餐/Cafe"
@@ -786,34 +839,57 @@ def classify_cuisine_price_occasions(name, tc_raw, en_raw, lic_type_tc, raw_cuis
         price = 58
     elif cui == "港式茶記/冰室":
         price = 62
+    elif cui == "酒吧":
+        if re.search(r"(太平洋酒吧|bar\s*pacific|taproom|\bpub\b|啤酒)", t):
+            price = 150
+        elif re.search(r"(whisky|whiskey|威士忌|cocktail|雞尾酒|speakeasy|wine|hotel|酒店|rooftop|sky\s*lounge)", t):
+            price = 250
+        else:
+            price = 185
+    elif cui == "甜品糖水":
+        if re.search(r"(venchi|haagen|häagen|lady\s*m|godiva|gelato|parfait|souffl|matcha|辻利|shari\s*shari|nana'?s)", t):
+            price = 85
+        else:
+            price = 55
     else:
         price = 65 if is_light else 85
 
     occs = []
-    if price <= 115 or cui in ("港式茶記/冰室", "米線/粉麵", "台灣菜/小食", "特色食肆") or is_light:
-        occs.append("一人快食")
-
-    # Strict couple-date qualification: sit-down full restaurant + non-casual venue + appropriate dining style
-    if not is_non_date_venue(name, tc_raw, en_raw, cui, lic_type_tc, price):
-        if (
-            (cui == "西餐/Cafe" and price >= 125)
-            or (cui == "日本料理" and price >= 160)
-            or (cui == "火鍋/燒肉" and price >= 200)
-            or (
-                cui == "東南亞菜"
-                and price >= 135
-                and not re.search(r"(海南雞|雞飯|河粉|粉麵|烤雞|炸雞|小食|快餐)", t)
-            )
-            or price >= 400
-        ):
-            occs.append("拍拖約會")
-
-    if cui in ("火鍋/燒肉", "西餐/Cafe", "日本料理", "東南亞菜", "特色食肆") or re.search(r"(大排檔|小炒|小廚|串燒|居酒屋|冰室|冰廳)", t):
+    if cui == "酒吧":
         occs.append("朋友吹水")
-    if cui in ("中菜/點心", "火鍋/燒肉", "東南亞菜") and price >= 120:
-        occs.append("家庭聚餐")
-    elif re.search(r"(必勝客|pizza\s*hut|壽司郎|sushiro|元氣|genki|藏壽司|大戶屋|和民|薩莉亞)", t):
-        occs.append("家庭聚餐")
+        if price >= 180 and not re.search(r"(太平洋酒吧|bar\s*pacific|dart|飛鏢)", t):
+            occs.append("拍拖約會")
+    elif cui == "甜品糖水":
+        occs.extend(["一人快食", "朋友吹水"])
+        if not re.search(r"(街市|熟食|小食亭|檔)", t):
+            occs.append("拍拖約會")
+        if re.search(r"(糖水|甜品|滿記|聰嫂|松記|發記|佳佳|地茂館|合成|研香|義順|鮮芋仙|豆花)", t):
+            occs.append("家庭聚餐")
+    else:
+        if price <= 115 or cui in ("港式茶記/冰室", "米線/粉麵", "台灣菜/小食", "特色食肆") or is_light:
+            occs.append("一人快食")
+
+        # Strict couple-date qualification: sit-down full restaurant + non-casual venue + appropriate dining style
+        if not is_non_date_venue(name, tc_raw, en_raw, cui, lic_type_tc, price):
+            if (
+                (cui == "西餐/Cafe" and price >= 125)
+                or (cui == "日本料理" and price >= 160)
+                or (cui == "火鍋/燒肉" and price >= 200)
+                or (
+                    cui == "東南亞菜"
+                    and price >= 135
+                    and not re.search(r"(海南雞|雞飯|河粉|粉麵|烤雞|炸雞|小食|快餐)", t)
+                )
+                or price >= 400
+            ):
+                occs.append("拍拖約會")
+
+        if cui in ("火鍋/燒肉", "西餐/Cafe", "日本料理", "東南亞菜", "特色食肆") or re.search(r"(大排檔|小炒|小廚|串燒|居酒屋|冰室|冰廳)", t):
+            occs.append("朋友吹水")
+        if cui in ("中菜/點心", "火鍋/燒肉", "東南亞菜") and price >= 120:
+            occs.append("家庭聚餐")
+        elif re.search(r"(必勝客|pizza\s*hut|壽司郎|sushiro|元氣|genki|藏壽司|大戶屋|和民|薩莉亞)", t):
+            occs.append("家庭聚餐")
     if not occs:
         occs = ["一人快食", "朋友吹水"]
 
@@ -875,6 +951,16 @@ def classify_meal_periods(name, tc_raw, en_raw, cui, mall="", lic_type_tc="普�
     n = str(name or "").strip()
     t = f"{n} {tc_raw} {en_raw}".lower()
     mall_str = str(mall or "")
+
+    # Dedicated bars operate evening / late-night; dessert & tong sui shops operate afternoon / evening / supper
+    if cui == "酒吧":
+        return ["dinner", "supper"]
+    if cui == "甜品糖水":
+        in_mall_des = bool(re.search(r"(商場|廣場|中心|城|坊|匯|mall|plaza|city|walk|place|k11|apm|airside|popcorn|moko)", mall_str, re.I))
+        if in_mall_des or re.search(r"(venchi|haagen|häagen|lady\s*m|godiva|義順|鮮芋仙|滿記|gelato|matcha|辻利)", t):
+            return ["lunch", "dinner", "supper"]
+        return ["dinner", "supper"]
+
     meals = []
 
     # 1. Breakfast (07:00 - 11:00): strictly verified early-opening HK chains, cha chaan teng, dim sum, congee, morning coffee/bakery
