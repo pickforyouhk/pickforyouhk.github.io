@@ -1282,6 +1282,7 @@
                                 <span id="admin-db-count-badge" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-mono-tag font-bold">📚 快訊庫：載入中（不限數量）</span>
                             </div>
                             <div class="flex flex-wrap items-center gap-1.5">
+                                <button type="button" onclick="toggleAdminPrHelperBox()" class="px-2.5 py-1 rounded bg-pink-600 hover:brightness-110 text-white text-[10px] font-black transition shadow">✉️ PR 官圖索取工具</button>
                                 <button onclick="exportBakedStandaloneHTML()" class="px-2.5 py-1 rounded bg-amber-400 hover:brightness-105 text-black text-[10px] font-black transition shadow">📦 封裝發佈版 HTML (內置新圖)</button>
                                 <button onclick="toggleCloudSyncConfig()" class="px-2.5 py-1 rounded bg-gray-800 hover:bg-gray-700 border border-cyan-500/40 text-cyan-300 text-[10px] font-bold transition">☁️ 雲端資料庫設定</button>
                                 <button onclick="exportNewsDataJSON()" class="px-2.5 py-1 rounded bg-gray-800 hover:bg-gray-700 border border-emerald-500/40 text-emerald-400 text-[10px] font-bold transition">📥 備份匯出 (.json)</button>
@@ -1290,6 +1291,34 @@
                                     <input type="file" accept=".json,application/json" class="hidden" onchange="importNewsDataJSON(event)">
                                 </label>
                                 <button onclick="resetAdminNewsForm()" id="btn-cancel-edit-news" class="hidden text-[11px] text-gray-400 hover:text-white underline">取消編輯</button>
+                            </div>
+                        </div>
+
+                        <!-- 管理員專屬：PR 官方宣傳相片一鍵索取助手（中英電郵草稿 + IG DM 範本） -->
+                        <div id="admin-pr-helper-box" class="hidden p-3.5 rounded-xl bg-gray-950/90 border border-pink-500/40 space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-black text-pink-400">✉️ 香港餐飲 PR 官圖索取助手（用你自己嘅 Email 寄出，對方會直接將高清官圖寄返你收件箱）</span>
+                                <button type="button" onclick="toggleAdminPrHelperBox()" class="text-[11px] text-gray-400 hover:text-white">收起 ✕</button>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                <select id="pr-helper-preset" onchange="onAdminPrPresetChange(this.value)" class="px-2.5 py-1.5 rounded-lg bg-gray-800 border border-gray-700 text-xs text-white">
+                                    <option value="">— 快速選擇已核實 PR 聯絡 —</option>
+                                    <option value="譚仔國際（譚仔／三哥）|sprg_tji@sprg.com.hk">譚仔雲南米線／三哥（公關 SPRG）</option>
+                                    <option value="美心集團（美心MX／翠園／元氣／千両／Shake Shack）|pcr@maxims.com.hk">美心集團企業傳訊部</option>
+                                    <option value="香港朗廷酒店 The Langham|tlhkg.info@langhamhotels.com">香港朗廷酒店（自助餐／下午茶）</option>
+                                    <option value="香港嘉里酒店 Kerry Hotel|khhk@thekerryhotels.com">香港嘉里酒店（大灣咖啡廳自助餐）</option>
+                                </select>
+                                <input id="pr-helper-brand" type="text" placeholder="目標品牌／餐廳（如：壽司郎）" class="px-2.5 py-1.5 rounded-lg bg-gray-800 border border-gray-700 text-xs text-white">
+                                <input id="pr-helper-email" type="email" placeholder="對方 PR Email（選填）" class="px-2.5 py-1.5 rounded-lg bg-gray-800 border border-gray-700 text-xs text-white">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <input id="pr-helper-topic" type="text" placeholder="想報導嘅主題（如：最新冬日限定新品／聖誕自助餐優惠）" class="px-2.5 py-1.5 rounded-lg bg-gray-800 border border-gray-700 text-xs text-white">
+                                <input id="pr-helper-sender" type="text" placeholder="你嘅聯絡稱呼／電郵（如：Pick For You 編輯部）" class="px-2.5 py-1.5 rounded-lg bg-gray-800 border border-gray-700 text-xs text-white">
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                                <button type="button" onclick="openAdminPrMailto()" class="px-3 py-1.5 rounded-lg bg-pink-600 hover:brightness-110 text-white text-xs font-black transition shadow">✉️ 一鍵開啟電郵 App 草稿</button>
+                                <button type="button" onclick="copyAdminPrTemplate('email')" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 text-xs font-bold text-white transition">📋 複製中英雙語 Email 範本</button>
+                                <button type="button" onclick="copyAdminPrTemplate('ig')" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 text-xs font-bold text-white transition">📱 複製 IG DM 索圖短訊</button>
                             </div>
                         </div>
 
@@ -1328,6 +1357,18 @@
                                 </label>
                             </div>
                         </div>
+                        <!-- 圖片來源合法標註 ＋ 餐廳官方 IG 帖文合規內嵌（選填） -->
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                            <select id="submit-news-img-credit" class="sm:col-span-4 px-2.5 py-2 rounded-lg bg-gray-800 border border-gray-700 text-xs text-white font-semibold">
+                                <option value="">🏷️ 圖片來源標註（選填）</option>
+                                <option value="官方提供">📸 圖片來源：官方提供（PR 官圖）</option>
+                                <option value="骰揀實拍">📷 圖片來源：骰揀實拍</option>
+                                <option value="品牌官方授權">✅ 圖片來源：品牌官方授權</option>
+                                <option value="街坊實拍投稿">🙋 圖片來源：街坊實拍投稿</option>
+                                <option value="原創示意攝影">🎨 圖片來源：原創示意攝影</option>
+                            </select>
+                            <input id="submit-news-ig-url" type="url" placeholder="📸 選填：貼上餐廳官方 IG 帖文連結 (如 https://www.instagram.com/p/xxxx/) 直接合規內嵌原帖" class="sm:col-span-8 px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-xs text-white">
+                        </div>
                         <!-- 管理員圖片即時預覽框 -->
                         <div id="submit-news-img-preview-wrap" class="hidden p-3 rounded-xl bg-gray-950 border border-amber-500/50 flex items-center justify-between gap-3">
                             <div class="flex items-center space-x-3 min-w-0">
@@ -1341,7 +1382,7 @@
                         </div>
                         <textarea id="submit-news-desc" rows="3" placeholder="詳細內容介紹..." class="w-full px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-xs text-white"></textarea>
                         <div class="flex justify-between items-center pt-1">
-                            <span class="text-[11px] text-gray-400">💡 已啟用圖片永久鎖定保護：上傳相片或貼上網址後按儲存即可即時生效</span>
+                            <span class="text-[11px] text-gray-400">💡 已支援 PR 官圖來源標註與官方 IG 合規內嵌；上傳相片或貼上網址後按儲存即時生效</span>
                             <button onclick="saveAdminDailyUpdate()" id="btn-submit-news-cms" class="neon-button px-4 py-2 rounded-lg text-xs font-black">⚡ 立即發佈情報</button>
                         </div>
                     </div>
@@ -3926,6 +3967,19 @@
             }, 220);
         }
 
+        function parseOfficialInstagramEmbed(rawUrl) {
+            const s = String(rawUrl || '').trim();
+            if (!s) return null;
+            const m = s.match(/^https?:\/\/(?:www\.)?instagram\.com\/(?:[^/\s?#]+\/)?(p|reel|tv)\/([A-Za-z0-9_-]{5,40})/i);
+            if (!m) return null;
+            const kind = m[1].toLowerCase();
+            const code = m[2];
+            return {
+                embedSrc: `https://www.instagram.com/${kind}/${code}/embed/captioned/`,
+                cleanUrl: `https://www.instagram.com/${kind}/${code}/`
+            };
+        }
+
         function renderHomeDailyUpdates() {
             const grid = document.getElementById('home-daily-updates-grid');
             if (!grid) return;
@@ -3937,11 +3991,17 @@
             grid.innerHTML = list.map(item => {
                 const isOriginal = Boolean(item.isOriginalEditorial);
                 const hasSource = Boolean(item.sourceUrl && /^https?:\/\//i.test(item.sourceUrl));
+                const igInfo = parseOfficialInstagramEmbed(item.igEmbedUrl);
+                const creditLabel = String(item.imageCredit || '').trim();
                 const ctaSt = item.ctaStation || item.district || '全港隨機';
                 const ctaCui = item.ctaCuisine || '全部菜式';
-                const imgBadgeText = isOriginal
-                    ? '骰揀原創專題'
-                    : (hasSource ? `示意封面 · ${item.sourceName || '頭條導航'}` : '點擊查看完整情報');
+                const imgBadgeText = creditLabel
+                    ? `圖片來源：${creditLabel}`
+                    : (igInfo
+                        ? '附品牌官方 IG 帖文'
+                        : (isOriginal
+                            ? '骰揀原創專題'
+                            : (hasSource ? `示意封面 · ${item.sourceName || '頭條導航'}` : '點擊查看完整情報')));
                 const metaLeftHtml = isOriginal
                     ? `<span class="font-bold" style="color: var(--pfy-accent);">骰揀原創</span><span class="text-gray-400"> · ${item.district} • ${item.updateTime}</span>`
                     : (hasSource
@@ -3959,7 +4019,9 @@
                         `
                         : `
                             <button onclick="event.stopPropagation(); jumpToDirectoryRestaurant('${escJs(item.brand)}', '${escJs(item.district)}')" class="font-bold text-emerald-400 hover:underline">📖 搵分店</button>
-                            <button onclick="event.stopPropagation(); openCommunityForRestaurant('${escJs(item.brand)}')" class="font-bold text-pink-400 hover:underline">📸 食評</button>
+                            ${igInfo
+                                ? `<a href="${igInfo.cleanUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="font-bold text-pink-400 hover:underline">📸 官方 IG ↗</a>`
+                                : `<button onclick="event.stopPropagation(); openCommunityForRestaurant('${escJs(item.brand)}')" class="font-bold text-pink-400 hover:underline">📸 食評</button>`}
                         `);
 
                 return `
@@ -4008,6 +4070,8 @@
             const displayImgUrl = normalizeImageUrlV5(item.imageUrl);
             const isOriginal = Boolean(item.isOriginalEditorial);
             const hasSource = Boolean(item.sourceUrl && /^https?:\/\//i.test(item.sourceUrl));
+            const igInfo = parseOfficialInstagramEmbed(item.igEmbedUrl);
+            const creditLabel = String(item.imageCredit || '').trim();
             const ctaSt = item.ctaStation || item.district || '全港隨機';
             const ctaCui = item.ctaCuisine || '全部菜式';
             const normDesc = String(item.desc || '').trim();
@@ -4028,9 +4092,30 @@
 
             const digestNoticeHtml = hasSource
                 ? `<div class="px-3 py-2 rounded-xl border border-gray-800 text-[11px] text-gray-400 leading-relaxed" style="background-color: var(--pfy-surface-muted);">
-                        ※ 本則為全港飲食頭條導航，配圖為骰揀原創美食攝影示意圖；完整優惠條款、實拍相片及版權均歸原媒體（${item.sourceName || '原報導網站'}）所有。
+                        ※ 本則為全港飲食頭條導航，配圖為${creditLabel ? `「${escapeHtmlText(creditLabel)}」` : '骰揀原創美食攝影示意圖'}；完整優惠條款、實拍相片及版權均歸原媒體（${item.sourceName || '原報導網站'}）所有。
+                   </div>`
+                : (creditLabel
+                    ? `<div class="px-3 py-1.5 rounded-xl border border-gray-800 text-[11px] text-gray-400" style="background-color: var(--pfy-surface-muted);">
+                            📸 圖片來源標註：<span class="font-semibold text-white">${escapeHtmlText(creditLabel)}</span>
+                       </div>`
+                    : '');
+
+            const igEmbedHtml = igInfo
+                ? `<div class="rounded-2xl border border-gray-800 p-3.5 space-y-2.5" style="background-color: var(--pfy-surface);">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-white">📸 品牌／餐廳官方 Instagram 原帖（合規官方內嵌）</span>
+                            <a href="${igInfo.cleanUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold hover:underline" style="color: var(--pfy-accent);">在 Instagram 開啟原帖 ↗</a>
+                        </div>
+                        <div class="flex justify-center">
+                            <iframe src="${igInfo.embedSrc}" loading="lazy" allowtransparency="true" frameborder="0" scrolling="no"
+                                    class="w-full max-w-[520px] min-h-[560px] rounded-xl border border-gray-800 bg-white"></iframe>
+                        </div>
                    </div>`
                 : '';
+
+            const coverBtnLabel = creditLabel
+                ? `圖片來源：${escapeHtmlText(creditLabel)} · 放大檢視`
+                : (hasSource ? '原創示意攝影封面 · 放大檢視' : '🖼️ 放大檢視封面');
 
             const actionsHtml = isOriginal
                 ? `
@@ -4039,6 +4124,7 @@
                 `
                 : `
                     ${hasSource ? `<a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer" class="neon-button px-4 py-2 rounded-xl text-xs font-black inline-flex items-center">🔗 前往 ${item.sourceName || '原媒體'} 閱讀完整報導 ↗</a>` : ''}
+                    ${igInfo ? `<a href="${igInfo.cleanUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold border border-gray-700 transition inline-flex items-center">📸 前往官方 IG 原帖 ↗</a>` : ''}
                     <button onclick="jumpToDirectoryRestaurant('${escJs(item.brand)}', '${escJs(item.district)}')" class="${hasSource ? 'px-4 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold border border-gray-700 transition' : 'neon-button px-4 py-2 rounded-xl text-xs font-black'}">📖 查看分店地址與電話</button>
                     <button onclick="openCommunityForRestaurant('${escJs(item.brand)}')" class="px-4 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold border border-gray-700 transition">📸 查看食評討論</button>
                 `;
@@ -4060,13 +4146,13 @@
                     </div>
                 </div>
 
-                <!-- 原創美食攝影封面區 -->
+                <!-- 封面相片區 -->
                 <div onclick="openImageLightbox('${escJs(displayImgUrl)}', '${escJs(item.title)}')" class="relative w-full rounded-2xl overflow-hidden bg-black border border-gray-800 flex items-center justify-center cursor-zoom-in group">
                     <img src="${displayImgUrl}" referrerpolicy="no-referrer"
                          onerror="this.onerror=null;this.src='assets/news-covers/hk_cafe.jpg';"
                          alt="${escapeHtmlText(item.title)}" class="w-full max-h-[460px] object-cover mx-auto">
                     <button class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-black/80 border border-white/20 text-white text-xs font-semibold shadow-lg group-hover:bg-pink-600 transition">
-                        ${hasSource ? '原創示意攝影封面 · 放大檢視' : '🖼️ 放大檢視封面'}
+                        ${coverBtnLabel}
                     </button>
                 </div>
 
@@ -4074,6 +4160,7 @@
                     <h3 class="text-lg sm:text-2xl font-black text-white leading-snug">${item.title}</h3>
                     <div class="text-xs sm:text-sm text-gray-200 leading-relaxed whitespace-pre-line">${item.desc}</div>
                     ${digestNoticeHtml}
+                    ${igEmbedHtml}
                     ${detailsHtml}
                 </div>
 
@@ -4138,11 +4225,17 @@
             container.innerHTML = sliced.map(item => {
                 const isOriginal = Boolean(item.isOriginalEditorial);
                 const hasSource = Boolean(item.sourceUrl && /^https?:\/\//i.test(item.sourceUrl));
+                const igInfo = parseOfficialInstagramEmbed(item.igEmbedUrl);
+                const creditLabel = String(item.imageCredit || '').trim();
                 const ctaSt = item.ctaStation || item.district || '全港隨機';
                 const ctaCui = item.ctaCuisine || '全部菜式';
-                const imgBadgeText = isOriginal
-                    ? '骰揀原創專題'
-                    : (hasSource ? `示意封面 · ${item.sourceName || '頭條導航'}` : '飲食情報');
+                const imgBadgeText = creditLabel
+                    ? `圖片來源：${creditLabel}`
+                    : (igInfo
+                        ? '附品牌官方 IG 帖文'
+                        : (isOriginal
+                            ? '骰揀原創專題'
+                            : (hasSource ? `示意封面 · ${item.sourceName || '頭條導航'}` : '飲食情報')));
                 const metaLeftHtml = isOriginal
                     ? `<span class="font-bold" style="color: var(--pfy-accent);">骰揀原創</span><span class="text-gray-400"> · ${item.district} • ${item.updateTime}</span>`
                     : (hasSource
@@ -4160,7 +4253,9 @@
                         `
                         : `
                             <button onclick="event.stopPropagation(); jumpToDirectoryRestaurant('${escJs(item.brand)}', '${escJs(item.district)}')" class="font-bold text-emerald-400 hover:underline">📖 搵分店</button>
-                            <button onclick="event.stopPropagation(); openCommunityForRestaurant('${escJs(item.brand)}')" class="font-bold text-pink-400 hover:underline">📸 食評</button>
+                            ${igInfo
+                                ? `<a href="${igInfo.cleanUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="font-bold text-pink-400 hover:underline">📸 官方 IG ↗</a>`
+                                : `<button onclick="event.stopPropagation(); openCommunityForRestaurant('${escJs(item.brand)}')" class="font-bold text-pink-400 hover:underline">📸 食評</button>`}
                         `);
 
                 return `
@@ -5281,16 +5376,102 @@
             });
         }
 
+        // ==================== 管理員專屬：PR 官方宣傳相片一鍵索取助手 ====================
+        function toggleAdminPrHelperBox() {
+            const box = document.getElementById('admin-pr-helper-box');
+            if (!box) return;
+            box.classList.toggle('hidden');
+        }
+
+        function onAdminPrPresetChange(val) {
+            if (!val) return;
+            const parts = String(val).split('|');
+            const brandEl = document.getElementById('pr-helper-brand');
+            const emailEl = document.getElementById('pr-helper-email');
+            if (brandEl && parts[0]) brandEl.value = parts[0];
+            if (emailEl && parts[1]) emailEl.value = parts[1];
+        }
+
+        function buildAdminPrOutreachContent() {
+            const brand = (document.getElementById('pr-helper-brand')?.value || '').trim() || '貴品牌／貴店';
+            const email = (document.getElementById('pr-helper-email')?.value || '').trim();
+            const topic = (document.getElementById('pr-helper-topic')?.value || '').trim() || '最新推出之餐飲新品及優惠推廣';
+            const sender = (document.getElementById('pr-helper-sender')?.value || '').trim() || '骰揀 Pick For You 編輯部';
+
+            const subject = `【傳媒免費報導／官方相片索取】香港搵食平台「骰揀 Pick For You」冀介紹 ${brand} ${topic} | Media Kit Request`;
+            const emailBody =
+`您好 ${brand} 公關／市務部團隊：
+
+我哋係香港本地搵食決策平台「骰揀 Pick For You」（網站：https://pickforyouhk.github.io/），專為香港食客提供全港 91 個港鐵站餐廳隨機抽籤、搵食地圖及每日飲食情報。
+
+我哋希望於網站免費推介貴品牌嘅「${topic}」，請問可否提供是次推廣之官方新聞稿及高清宣傳相片（Press Kit）作編輯報導用途？我哋刊登時會清楚標註「圖片來源：官方提供」及附上貴品牌分店／官方連結。
+
+另外，亦非常歡迎將我哋加入貴司嘅傳媒發佈名單（Media List），以便日後第一時間為香港用戶分享貴品牌最新資訊！
+
+感謝協助，祝業務蒸蒸日上！
+
+---
+Dear ${brand} PR / Marketing Team,
+
+We are Pick For You (https://pickforyouhk.github.io/), a Hong Kong dining discovery platform covering 91 MTR stations with daily food highlights for local diners.
+
+We would love to feature "${topic}" on our platform free of charge. Could you kindly share the official press release and high-resolution promotional images (credited as "Photo courtesy of ${brand}")? We would also appreciate being added to your media distribution list for future dining launches and promotions.
+
+Thank you very much for your kind assistance.
+
+Best regards,
+${sender}
+骰揀 Pick For You
+https://pickforyouhk.github.io/`;
+
+            const igDm =
+`您好 ${brand} 團隊 👋 我哋係香港搵食平台「骰揀 Pick For You」(pickforyouhk.github.io)，好想免費喺我哋網站「每日飲食情報」推介貴店嘅「${topic}」！請問可否授權轉載或提供官方宣傳相片（會標註「圖片來源：官方提供」並連結返貴店官方頁面）？感謝您！🙏`;
+
+            return { brand, email, topic, sender, subject, emailBody, igDm };
+        }
+
+        function openAdminPrMailto() {
+            const d = buildAdminPrOutreachContent();
+            const toPart = encodeURIComponent(d.email || '');
+            const mailtoUrl = `mailto:${toPart}?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(d.emailBody)}`;
+            window.location.href = mailtoUrl;
+            showToast(d.email ? `✉️ 已為「${d.brand}」開啟電郵草稿（收件人：${d.email}）` : '✉️ 已開啟電郵草稿，填入對方 PR Email 即可發送！');
+        }
+
+        async function copyAdminPrTemplate(mode) {
+            const d = buildAdminPrOutreachContent();
+            const txt = (mode === 'ig') ? d.igDm : `主旨：${d.subject}\n\n${d.emailBody}`;
+            try {
+                await navigator.clipboard.writeText(txt);
+                showToast(mode === 'ig' ? '📱 已複製 IG DM 索圖短訊！可直接貼上發送給品牌官方 IG' : '📋 已複製中英雙語 PR 索圖 Email 範本！');
+            } catch (e) {
+                const ta = document.createElement('textarea');
+                ta.value = txt;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast(mode === 'ig' ? '📱 已複製 IG DM 索圖短訊！' : '📋 已複製中英雙語 PR 索圖 Email 範本！');
+            }
+        }
+
         // 統一將單篇「每日美食快訊」寫入 Google Sheet 的 reviews 分頁並自動讀回驗證
         async function syncSingleNewsItemToSheet(item) {
             if (!item) return false;
             const sheetSafeImg = await compressDataUrlForSheetCellV6(item.imageUrl);
             const readableContent = `${item.title} ｜ ${(item.desc || '').replace(/\r?\n/g, ' ')}`;
+            const metaSegments = [
+                item.district || '全港各區',
+                item.typeLabel || '🆕 新推餐點',
+                item.highlightTag || '最新情報'
+            ];
+            if (item.imageCredit) metaSegments.push('CREDIT:' + item.imageCredit);
+            if (item.igEmbedUrl) metaSegments.push('IG:' + item.igEmbedUrl);
             const rowArr = [
                 'OFFICIAL_NEWS_' + item.id,
                 '[OFFICIAL_NEWS]',
                 item.brand || '精選食店',
-                `${item.district || '荃灣'}｜${item.typeLabel || '🆕 新推餐點'}｜${item.highlightTag || '最新情報'}`,
+                metaSegments.join('｜'),
                 item.updateTime || '剛剛更新',
                 sheetSafeImg,
                 readableContent
@@ -5397,16 +5578,23 @@
             const tag = document.getElementById('submit-news-tag').value.trim() || '最新情報';
             const title = document.getElementById('submit-news-title').value.trim();
             const rawImgInput = document.getElementById('submit-news-img').value.trim();
+            const imageCredit = (document.getElementById('submit-news-img-credit')?.value || '').trim();
+            const rawIgUrl = (document.getElementById('submit-news-ig-url')?.value || '').trim();
             const desc = document.getElementById('submit-news-desc').value.trim();
 
             if (!title || !desc) {
                 showToast('⚠️ 請填寫情報標題與內容');
                 return;
             }
+            if (rawIgUrl && !parseOfficialInstagramEmbed(rawIgUrl)) {
+                showToast('⚠️ 官方 Instagram 連結格式須為 instagram.com/p/... 或 /reel/...');
+                return;
+            }
+            const cleanIgUrl = rawIgUrl ? parseOfficialInstagramEmbed(rawIgUrl).cleanUrl : '';
 
-            // 優先順序：1. 剛上傳的相片 -> 2. 輸入框填寫的網址 -> 3. 原有文章已保存的圖片 -> 4. 預設圖
+            // 優先順序：1. 剛上傳的相片 -> 2. 輸入框填寫的網址 -> 3. 原有文章已保存的圖片 -> 4. 自家原創預設封面
             const existingItem = editId ? dailyUpdatesDB.find(n => n.id === editId) : null;
-            let finalImg = TAMJAI_CRAB_SVG;
+            let finalImg = 'assets/news-covers/hk_cafe.jpg';
             if (pendingAdminUploadedImageData) {
                 finalImg = pendingAdminUploadedImageData;
             } else if (rawImgInput && !rawImgInput.startsWith('[📷')) {
@@ -5440,6 +5628,8 @@
                 desc: desc,
                 fullDetails: [],
                 imageUrl: finalImg,
+                imageCredit: imageCredit,
+                igEmbedUrl: cleanIgUrl,
                 publishedAt: resolvedPublishedAt,
                 updatedAt: nowTs,
                 _isLocalAdminEdit: true
@@ -5487,6 +5677,10 @@
             document.getElementById('submit-news-tag').value = item.highlightTag || '';
             document.getElementById('submit-news-title').value = item.title || '';
             document.getElementById('submit-news-desc').value = item.desc || '';
+            const creditEl = document.getElementById('submit-news-img-credit');
+            if (creditEl) creditEl.value = item.imageCredit || '';
+            const igEl = document.getElementById('submit-news-ig-url');
+            if (igEl) igEl.value = item.igEmbedUrl || '';
 
             pendingAdminUploadedImageData = '';
             const imgInput = document.getElementById('submit-news-img');
@@ -5526,6 +5720,10 @@
             document.getElementById('submit-news-tag').value = '';
             document.getElementById('submit-news-title').value = '';
             document.getElementById('submit-news-img').value = '';
+            const creditEl = document.getElementById('submit-news-img-credit');
+            if (creditEl) creditEl.value = '';
+            const igEl = document.getElementById('submit-news-ig-url');
+            if (igEl) igEl.value = '';
             document.getElementById('submit-news-desc').value = '';
             const fileInput = document.getElementById('admin-news-file-input');
             if (fileInput) fileInput.value = '';
@@ -8886,6 +9084,16 @@ function doPost(e) {
                                     resolvedDesc = `${effectiveBrand || '香港人氣食店'} (${effectiveDistrict || '全港'}) 最新推介`;
                                 }
 
+                                let parsedImageCredit = '';
+                                let parsedIgEmbedUrl = '';
+                                if (Array.isArray(distParts) && distParts.length > 3) {
+                                    distParts.slice(3).forEach(seg => {
+                                        const s = String(seg || '').trim();
+                                        if (s.startsWith('CREDIT:')) parsedImageCredit = s.slice(7).trim();
+                                        else if (s.startsWith('IG:')) parsedIgEmbedUrl = s.slice(3).trim();
+                                    });
+                                }
+
                                 newsObj = {
                                     id: cleanNewsId,
                                     type: resolvedType,
@@ -8899,6 +9107,8 @@ function doPost(e) {
                                     desc: resolvedDesc,
                                     fullDetails: [],
                                     imageUrl: decodedColImg,
+                                    imageCredit: parsedImageCredit,
+                                    igEmbedUrl: parsedIgEmbedUrl,
                                     updatedAt: 0
                                 };
                             }
