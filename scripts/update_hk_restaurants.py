@@ -107,19 +107,21 @@ EXCLUDE_KEYWORDS = [
     "賞茶", "迷客夏", "歇腳亭", "老虎堂", "珍煮丹", "一芳", "鹿角巷", "林香檸", "茶救星球", "檸季",
     "古茗", "滬上阿姨", "書亦燒仙草", "coco都可", "丸茶手作", "春陽茶事", "茶理史", "木衛二",
     "不要對我尖叫", "茶話弄", "茉酸奶", "koi the", "koi thé", "黑瀧堂",
-    "手搖", "手打檸檬", "珍珠奶茶", "鮮果茶", "水果茶", "茶飲", "涼茶", "恭和堂", "仁和堂", "龜苓膏",
+    "手搖", "手打檸檬", "檸檬茶", "linlee", "珍珠奶茶", "鮮果茶", "水果茶", "茶飲", "涼茶", "恭和堂", "仁和堂", "龜苓膏",
     "鴻福堂", "海天堂", "許留山", "果汁", "茶湯會", "清玉", "sharetea", "comebuy",
-    "the matcha tokyo", "tea wg",
+    "the matcha tokyo", "tea wg", "辻利茶",
     "美心西餅", "東海堂", "聖安娜", "奇華", "山崎麵包", "a-1 bakery", "a1 bakery",
-    "大班麵包", "榮華餅家", "chateraise", "蛋撻王", "曲奇", "餅店", "西餅", "餅家", "蛋糕專門店",
+    "大班麵包", "榮華餅家", "chateraise", "蛋撻王", "曲奇", "餅店", "西餅", "餅家", "蛋糕專門店", "北海道牛乳蛋糕", "patisserie",
     "85℃", "85c", "85度c", "bookazine",
-    "haagen dazs", "häagen-dazs", "雪糕", "godiva", "mrs. fields", "零食物語",
-    "甜品", "糖水", "豆花", "大糖", "呂宋芒", "聰嫂", "松記糖水", "滿記甜品", "發記甜品",
+    "haagen dazs", "häagen-dazs", "雪糕", "gelato", "venchi", "godiva", "mrs. fields", "零食物語",
+    "甜品", "糖水", "豆花", "石磨樂豆", "大糖", "呂宋芒", "聰嫂", "松記糖水", "滿記甜品", "發記甜品", "甜姨姨", "研香", "佳佳甜品", "地茂館", "阿玉豆腐花",
     "lady m", "龍糖坊", "雞蛋糕", "仙草", "芋圓", "冰點", "凍圓",
     "7-eleven", "7-11", "circle k", "ok便利店", "惠康", "wellcome", "百佳", "parknshop",
-    "city'super", "一田超市", "aeon style", "don don donki",
+    "city'super", "一田超市", "aeon style", "don don donki", "超級市場", "supermarket",
     "醫院", "hospital", "員工餐廳", "職員餐廳", "員工飯堂", "學生飯堂", "staff canteen",
-    "會所1號", "club one", "clubone", "會員俱樂部", "members' club", "members club",
+    "會所1號", "俱樂部一號", "club one", "clubone", "會員俱樂部", "members' club", "members club",
+    "大禮堂", "婚宴專門店", "ballroom", "function room", "banquet", "executive lounge", "meeting lounge", "urban lounge", "sky lounge",
+    "catering", "貴賓室", "公眾運動場", "室內體育館", "體育館", "沙田馬場", "跑馬地馬場", "racecourse",
     "soho house", "馬會", "jockey club", "遊艇會", "yacht club", "高爾夫球會", "golf club",
     "鄉村俱樂部", "country club", "足球會", "木球會", "西洋波會", "警官俱樂部", "紀律部隊",
     "護老", "安老", "幼稚園", "小學", "中學", "國際學校", "懲教", "飯堂",
@@ -327,6 +329,8 @@ def norm_name_key(name):
 def clean_shop_name(tc_raw, en_raw):
     tc = re.sub(r"\s+", " ", str(tc_raw or "")).strip()
     en = re.sub(r"\s+", " ", str(en_raw or "")).strip()
+    tc = re.sub(r"^(?:[\(（]?(?:沒有記錄|没有記錄|no\s*record(?:\s*found)?)[\)）]?\s*[/|｜\-:：]\s*)+", "", tc, flags=re.I).strip()
+    en = re.sub(r"^(?:[\(（]?(?:沒有記錄|没有記錄|no\s*record(?:\s*found)?)[\)）]?\s*[/|｜\-:：]\s*)+", "", en, flags=re.I).strip()
     if tc.lower() in INVALID_NAME_TOKENS:
         tc = ""
     if en.lower() in INVALID_NAME_TOKENS:
@@ -376,6 +380,12 @@ def should_exclude_premise(name, tc_raw, en_raw, addr_tc, lic_code):
     ):
         return True
 
+    # Exclude pure cocktail/shisha/hotel lounges unless explicitly a cafe/restaurant/bistro
+    if re.search(r"\blounge\b", name, re.I) and not re.search(
+        r"(restaurant|cafe|café|bistro|kitchen|餐廳|茶室|酒廊)", combined, re.I
+    ):
+        return True
+
     return False
 
 
@@ -392,17 +402,25 @@ def clean_hk_address(addr_tc, station):
     s = str(addr_tc or "").strip()
     if not s:
         return f"{station}港鐵站附近"
-    # Normalize HKSCS PUA glyph variants (e.g. 鴨洲 -> 鴨脷洲)
+    # Normalize HKSCS PUA glyph variants so mobile fonts never render tofu boxes
     s = re.sub(r"鴨[\u4e00-\u9fff\ue000-\uf8ff]洲", "鴨脷洲", s)
-    s = re.sub(r"第\s*\d+\s*約", " ", s)
-    s = re.sub(r"(?:新九龍|荃灣|沙田|屯門|元朗|大埔|西貢|香港|九龍)?(?:內地段|市地段|丈量約份|地段)\s*第?\s*[\dA-Za-z\-]+號?(?:\s*[A-Z]{1,3}\s*段|\s*餘段|\s*分段)?", " ", s)
-    s = re.sub(r"及(店舖|鋪|舖|與)?(前|側|外|與鋪側)?露天座位(地方)?", "", s)
+    s = s.replace("\ue16e", "慤").replace("\ue061", "滙").replace("\ue517", "鰂")
+    # Strip land-registry lot / DD survey codes
+    s = re.sub(r"[（(]\s*(?:LOT|DD)\b[^）)]*[）)]", " ", s, flags=re.I)
+    s = re.sub(r"\bDD\s*\d+\s*LOT\s*[A-Z0-9\-\s]*", " ", s, flags=re.I)
+    s = re.sub(r"\bLOT\s*(?:NO\.?\s*)?[\dA-Z\-]+(?:\s+IN\s+D\.?D\.?\s*\d+)?", " ", s, flags=re.I)
+    s = re.sub(r"第\s*\d+\s*號?約", " ", s)
+    s = re.sub(r"(?:新九龍|荃灣|沙田|屯門|元朗|大埔|西貢|香港|九龍)?(?:內地段|市地段|丈量約份|地段)\s*第?\s*[\dA-Za-z\-]*號?(?:的?餘段|\s*[A-Z0-9]{1,3}\s*(?:段|分段|小分段|餘段))*", " ", s)
+    s = re.sub(r"第\s*[\dA-Za-z\-]+\s*號地段(?:的?餘段)?", " ", s)
+    s = re.sub(r"(?:第\s*\d+\s*小?分段|[A-Z]{0,3}\d*\s*(?:分段|餘段)|\b(?:SO|SS\d|IRP|RP)\b|短期[組租]約)", " ", s, flags=re.I)
+    s = re.sub(r"及(?:店舖|店鋪|鋪|舖|與)?(?:前|側|外|與鋪側)?(?:之)?(?:部份)?(?:露天座位|露天茶座|行人通道)(?:地方)?", "", s)
     s = re.sub(r"與露天座位", "", s)
     s = re.sub(r"[（(](大?部[份分]|小部[份分]|主要部[份分]|[A-Z]小?部[份分])[）)]", "", s)
     s = re.sub(r"(?<=[樓層地下舖鋪室])(小?部[份分])", "", s)
     # Strip leading territory prefix without truncating 香港仔/香港大學/九龍灣/九龍城/九龍塘
     s = re.sub(r"^(?:香港(?!仔|大學)|九龍(?!灣|城|塘|角|站)|新界)\s*", "", s).strip()
     s = re.sub(r"^([\u4e00-\u9fff]{2,3})\s+\1\s*", r"\1", s)
+    s = re.sub(r"\s*,\s*(?=[,，\s]|$)", " ", s)
     s = re.sub(r"\s+", " ", s).strip(" ,，、。.")
     return s if len(s) >= 4 else f"{station}港鐵站附近"
 
@@ -416,26 +434,35 @@ def extract_mall_or_street(clean_addr, station):
                 return "屯門時代廣場"
             return "APM" if mall == "apm" else mall
 
-    for m_bldg in re.finditer(r"([\u4e00-\u9fff]{2,8}(?:購物商場|商場|廣場|中心|商業中心|商業大廈|工業大廈|熟食中心|千色匯|新天地))", clean_addr):
+    for m_bldg in re.finditer(r"([\u4e00-\u9fff]{2,10}(?:購物商場|商場|廣場|中心|商業中心|商業大廈|工業大廈|熟食中心|千色匯|新天地|美食坊))", clean_addr):
         val = m_bldg.group(1)
-        val = re.sub(r"^.*[街道路邨苑號]", "", val)
+        val = re.sub(r"^.*[街道路邨苑號期區市座層段]", "", val)
         for d in sorted(DISTRICT_PREFIXES, key=len, reverse=True):
             if val.startswith(d) and len(val) >= len(d) + 3 and val not in (f"{d}廣場", f"{d}商場", f"{d}中心", f"{d}商業中心"):
                 val = val[len(d):]
                 break
-        if 3 <= len(val) <= 12:
+        if 3 <= len(val) <= 12 and not val.startswith(("號", "期", "區", "市", "之", "及", "與")):
             return val
 
-    for m_st in re.finditer(r"([\u4e00-\u9fff]{2,7}(?:街|道|路|里|坊|徑|臺|圍))", clean_addr):
+    for m_st in re.finditer(r"([\u4e00-\u9fff]{2,8}(?:街|道|路|里|坊|徑|臺|圍))", clean_addr):
         st_name = m_st.group(1)
+        if any(bad in st_name for bad in ("行人通道", "露天", "地段", "內地段", "市地段")):
+            continue
+        st_name = re.sub(r"^.*[號期區市座層樓鋪舖段]", "", st_name)
         for d in sorted(DISTRICT_PREFIXES, key=len, reverse=True):
             if st_name.startswith(d) and len(st_name) >= len(d) + 2:
                 st_name = st_name[len(d):]
                 break
-        if 2 <= len(st_name) <= 8 and not st_name.endswith(("內地段", "市地段")):
+        if 2 <= len(st_name) <= 8 and not st_name.startswith(("號", "期", "區", "市", "之", "及", "與")):
             return st_name
 
     return f"{station}街區"
+
+
+NON_MTR_OUTLYING_ADDR_RE = re.compile(
+    r"西貢海傍街|西貢市場街|萬年街|宜春街|親民街|福民路|普通道|西貢大街|沙下|"
+    r"迪士尼樂園|國泰城|逸泰居|愉景灣|昂坪|大澳|梅窩|長洲|南丫島|坪洲"
+)
 
 
 def resolve_mtr_station(lat, lng, addr_tc, district_tc, coords, mtr_stations):
@@ -447,6 +474,10 @@ def resolve_mtr_station(lat, lng, addr_tc, district_tc, coords, mtr_stations):
     """
     addr = str(addr_tc or "")
     dist = str(district_tc or "").strip()
+
+    # Block non-MTR outlying areas / restricted campuses / inside-theme-park Disneyland
+    if NON_MTR_OUTLYING_ADDR_RE.search(addr):
+        return None, None
 
     # 1. Unambiguous MTR-connected landmark mall overrides (repairs corrupted CSDI GPS pins)
     for pat, expected_dist, target_st, fallback_d in MTR_LANDMARK_STATION_OVERRIDES:
@@ -540,7 +571,7 @@ NON_DATE_VENUE_RE = re.compile(
     r"麵家|麵館|麵店|麵屋|麺屋|麵匠|麺匠|麵檔|拉麵|\bramen\b|烏冬|\budon\b|沾麵|"
     r"包點|麵包|西餅|餅店|三文治|多士|漢堡包|burger\s*king|five\s*guys|shake\s*shack|texas\s*burger|kabo\s*burger|嘉寶|"
     r"canadian\s*pizza|薄餅叔叔|利華超級三文治|oliver'?s\s*super|toast\s*box|土司工坊|bakehouse|"
-    r"bhc\s*chicken|puradak|chicken\s*factory|\bdeli\b|\bsandwich\b|\bexpress\b|\bespresso\b|"
+    r"bhc\s*chicken|puradak|chicken\s*factory|n\+\s*burger|沙嗲王|船麵|\bdeli\b|\bsandwich\b|\bexpress\b|\bespresso\b|"
     r"酒樓|酒家|茶樓|茶居|點心|點出色|翠園|稻香|廚房佬|婆婆廚房|素食|齋|華御結)",
     re.I,
 )
@@ -810,7 +841,7 @@ NO_BREAKFAST_RE = re.compile(
     r"台式|台灣|泰國|泰式|越南|越式|韓國|韓式|印度|咖喱|咖哩|海南雞|肉骨茶|冬蔭|喇沙|叻沙|"
     r"壽司郎|元氣|爭鮮|藏壽司|丸龜|味千|一蘭|大戶屋|和民|胡椒廚房|川菜|四川|酸菜魚|水煮魚|湘菜|上海|小籠包|"
     r"利苑|福臨門|天龍軒|榮式|嘉樂冰廳|牧羊少年|habitu|habitū|mos\s*(burger|caf[eé])|喰屋|caan\s*coffee|"
-    r"兩餸飯|飯餸|碟頭飯|燒鵝|燒臘|燒味|叉燒|油雞|八方雲集|袁記|遇見小麵|車仔麵|牛腩|牛雜)",
+    r"兩餸飯|飯餸|碟頭飯|燒鵝|燒臘|燒味|叉燒|油雞|八方雲集|袁記|遇見小麵|車仔麵|牛腩|牛雜|神燈海鮮酒家|蘇媽|馬來西亞|星馬)",
     re.I,
 )
 
