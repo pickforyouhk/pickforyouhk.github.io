@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>骰揀 Pick For You — 香港第一手飲食資訊與盲盒抽籤平台</title>
     <!-- Open Graph & SEO 社交預覽與 PWA 專屬圖示升級 -->
-    <meta name="description" content="專為香港選擇困難症而設嘅飲食抽籤與第一手新餐情報誌。收錄全港 85 個港鐵站餐廳、1KM 步行範圍定位與每日最新優惠。">
+    <meta name="description" content="專為香港選擇困難症而設嘅一鍵抽餐廳與第一手飲食情報誌。收錄全港 91 個港鐵站近 14,000 間持牌餐廳、1KM 附近雷達與每日最新飲食快訊。">
     <meta property="og:title" content="骰揀 Pick For You — 香港第一手飲食資訊與盲盒抽籤平台">
-    <meta property="og:description" content="隨便？是但？交俾 Pick For You 一秒拍板！全港 85 站餐廳盲盒、附近 1KM 雷達與每日美食快訊。">
+    <meta property="og:description" content="隨便？是但？交俾 Pick For You 一鍵抽餐廳拍板！收錄全港 91 個港鐵站近 14,000 間持牌餐廳、附近 1KM 雷達與每日飲食情報。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://pickforyouhk.github.io/">
     <meta property="og:image" content="https://pickforyouhk.github.io/og-banner.png?v=2">
@@ -17,7 +17,7 @@
     <meta property="og:image:height" content="600">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="骰揀 Pick For You — 香港第一手飲食資訊與盲盒抽籤平台">
-    <meta name="twitter:description" content="隨便？是但？交俾 Pick For You 一鍵抽餐廳拍板！收錄全港港鐵站近 14,000 間持牌食肆與每日美食快訊。">
+    <meta name="twitter:description" content="隨便？是但？交俾 Pick For You 一鍵抽餐廳拍板！收錄全港 91 個港鐵站近 14,000 間持牌餐廳與每日飲食情報。">
     <meta name="twitter:image" content="https://pickforyouhk.github.io/og-banner.png?v=2">
     <!-- 網頁縮圖、瀏覽器分頁圖示與 iOS / Android 主畫面 App Icon（統一採用左上角極簡骰仔標誌） -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%23E84A27%22/%3E%3Cg%20transform%3D%22translate%286.4%206.4%29%20scale%280.8%29%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%224%22/%3E%3Ccircle%20cx%3D%228.5%22%20cy%3D%228.5%22%20r%3D%221.2%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%228.5%22%20r%3D%221.2%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.3%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%228.5%22%20cy%3D%2215.5%22%20r%3D%221.2%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2215.5%22%20r%3D%221.2%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22none%22/%3E%3C/g%3E%3C/svg%3E">
@@ -1023,9 +1023,18 @@
                 </div>
             </div>
 
-            <div class="pt-4 border-t border-gray-800 text-[11px] text-gray-500 flex justify-between items-center">
-                <span>© 2026 骰揀 Pick For You</span>
-                <button onclick="toggleSideMenu(); openPrivacyModal();" class="underline hover:text-white">私隱條款</button>
+            <div class="pt-4 border-t border-gray-800 space-y-2.5 text-[11px] text-gray-500">
+                <a href="https://www.instagram.com/pickforyouhk/" target="_blank" rel="noopener noreferrer" onclick="if(window.trackPfyEvent) window.trackPfyEvent('click_official_ig', { source: 'side_menu' });" class="flex items-center justify-between px-3 py-2 rounded-xl bg-gray-900 border border-gray-800 hover:border-pink-500/40 transition">
+                    <span class="inline-flex items-center space-x-2 text-xs font-semibold text-white">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="color: var(--pfy-accent);"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        <span>官方 IG @pickforyouhk</span>
+                    </span>
+                    <span class="text-[10px] text-gray-400">↗</span>
+                </a>
+                <div class="flex justify-between items-center px-0.5">
+                    <span>© 2026 骰揀 Pick For You</span>
+                    <button onclick="toggleSideMenu(); openPrivacyModal();" class="underline hover:text-white">私隱與免責</button>
+                </div>
             </div>
         </aside>
 
@@ -1812,7 +1821,7 @@
                                 </button>
                             </div>
                             <select id="meal-planner-station-select" class="hidden px-3 py-1.5 rounded-xl bg-gray-800 border border-gray-700 text-xs font-bold text-white outline-none">
-                                <option value="全港隨機">🚇 全港隨機 (85站)</option>
+                                <option value="全港隨機">🚇 全港隨機 (91站)</option>
                             </select>
                         </div>
 
@@ -2301,6 +2310,42 @@
                     </div>
                 </div>
             </section>
+
+            <!-- 極簡雜誌風頁尾：官方 IG、資料報錯／商戶合作與食環署開放數據鳴謝 -->
+            <footer class="pt-8 mt-6 border-t text-xs space-y-4" style="border-color: var(--pfy-border);">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div class="flex items-center space-x-2.5">
+                        <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background-color: var(--pfy-accent); color: #FFFFFF !important;">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="#FFFFFF"/><circle cx="15.5" cy="8.5" r="1.2" fill="#FFFFFF"/><circle cx="12" cy="12" r="1.3" fill="#FFFFFF"/><circle cx="8.5" cy="15.5" r="1.2" fill="#FFFFFF"/><circle cx="15.5" cy="15.5" r="1.2" fill="#FFFFFF"/></svg>
+                        </div>
+                        <div class="leading-tight">
+                            <div class="flex items-baseline space-x-1.5">
+                                <span class="font-editorial text-sm font-bold text-white">骰揀</span>
+                                <span class="font-editorial text-[10px] font-semibold tracking-[0.14em] uppercase text-gray-400">Pick For You</span>
+                            </div>
+                            <div class="text-[11px] text-gray-400">香港 91 個港鐵站一鍵抽餐廳 · 免費免登入</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a href="https://www.instagram.com/pickforyouhk/" target="_blank" rel="noopener noreferrer" onclick="if(window.trackPfyEvent) window.trackPfyEvent('click_official_ig', { source: 'footer_follow' });" class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full bg-gray-800 border border-gray-800 text-[11px] font-semibold text-white transition hover:opacity-85">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--pfy-accent);"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                            <span>@pickforyouhk</span>
+                        </a>
+                        <a href="https://www.instagram.com/pickforyouhk/" target="_blank" rel="noopener noreferrer" onclick="if(window.trackPfyEvent) window.trackPfyEvent('click_official_ig', { source: 'footer_report' });" class="inline-flex items-center px-3 py-1.5 rounded-full bg-gray-900 border border-gray-800 text-[11px] font-medium text-gray-300 hover:text-white transition">
+                            餐廳報錯／商戶合作
+                        </a>
+                        <button type="button" onclick="openPrivacyModal()" class="inline-flex items-center px-3 py-1.5 rounded-full bg-gray-900 border border-gray-800 text-[11px] font-medium text-gray-300 hover:text-white transition">
+                            私隱與免責聲明
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-[11px] text-gray-400 leading-relaxed pt-3 border-t" style="border-color: var(--pfy-border);">
+                    <span>餐廳資料整合自香港政府食環署（FEHD）持牌食肆開放數據並定期更新，食肆結業或營業變動以現場為準，歡迎透過 IG DM 報錯修正。</span>
+                    <span class="shrink-0">© 2026 骰揀 Pick For You</span>
+                </div>
+            </footer>
         </main>
     </div>
 
@@ -2359,9 +2404,11 @@
                 <h3 class="text-base font-black text-white">私隱政策及免責聲明</h3>
                 <button onclick="closePrivacyModal()" class="w-7 h-7 rounded-full bg-gray-800 text-gray-400 text-xs">✕</button>
             </div>
-            <div class="text-xs text-gray-300 space-y-2 max-h-60 overflow-y-auto leading-relaxed">
-                <p>1. <strong>公平抽籤原則</strong>：本平台採用有機率隨機演算法。</p>
-                <p>2. <strong>餐廳資料免責聲明</strong>：全港餐廳地址、電話與優惠資訊謹供參考。</p>
+            <div class="text-xs text-gray-300 space-y-2.5 max-h-72 overflow-y-auto leading-relaxed">
+                <p>1. <strong>公平隨機抽籤原則</strong>：本平台採用純隨機演算法，絕不收取費用操控抽籤結果。</p>
+                <p>2. <strong>餐廳資料來源與免責聲明</strong>：全港餐廳名單整合自香港政府食物環境衞生署（FEHD）持牌食肆開放數據並每週自動同步。惟商戶結業、搬遷或營業時間變動以現場最新公布為準，資料謹供參考。</p>
+                <p>3. <strong>飲食情報與圖片版權聲明</strong>：「骰揀原創」專欄由本平台整理製作；「頭條導航」僅作新聞索引並附原媒體連結，封面採用原創攝影示意或經官方授權提供之宣傳圖片。</p>
+                <p>4. <strong>資料報錯與商戶聯絡</strong>：基本抽籤功能毋須登入或收集個人敏感資料。如發現餐廳已結業、資料有誤，或有意商戶合作／提供官方圖片，歡迎透過官方 Instagram <a href="https://www.instagram.com/pickforyouhk/" target="_blank" rel="noopener noreferrer" class="underline font-semibold" style="color: var(--pfy-accent);">@pickforyouhk</a> 聯絡我們。</p>
             </div>
             <button onclick="closePrivacyModal()" class="w-full neon-button py-2 rounded-lg text-xs font-black">明白</button>
         </div>
@@ -5402,7 +5449,7 @@
             const emailBody =
 `您好 ${brand} 公關／市務部團隊：
 
-我哋係香港本地搵食決策平台「骰揀 Pick For You」（網站：https://pickforyouhk.github.io/），專為香港食客提供全港 91 個港鐵站餐廳隨機抽籤、搵食地圖及每日飲食情報。
+我哋係香港本地搵食決策平台「骰揀 Pick For You」（網站：https://pickforyouhk.github.io/ ｜ IG：@pickforyouhk），專為香港食客提供全港 91 個港鐵站餐廳隨機抽籤、搵食地圖及每日飲食情報。
 
 我哋希望於網站免費推介貴品牌嘅「${topic}」，請問可否提供是次推廣之官方新聞稿及高清宣傳相片（Press Kit）作編輯報導用途？我哋刊登時會清楚標註「圖片來源：官方提供」及附上貴品牌分店／官方連結。
 
@@ -5413,7 +5460,7 @@
 ---
 Dear ${brand} PR / Marketing Team,
 
-We are Pick For You (https://pickforyouhk.github.io/), a Hong Kong dining discovery platform covering 91 MTR stations with daily food highlights for local diners.
+We are Pick For You (https://pickforyouhk.github.io/ | IG: @pickforyouhk), a Hong Kong dining discovery platform covering 91 MTR stations with daily food highlights for local diners.
 
 We would love to feature "${topic}" on our platform free of charge. Could you kindly share the official press release and high-resolution promotional images (credited as "Photo courtesy of ${brand}")? We would also appreciate being added to your media distribution list for future dining launches and promotions.
 
@@ -5422,10 +5469,11 @@ Thank you very much for your kind assistance.
 Best regards,
 ${sender}
 骰揀 Pick For You
-https://pickforyouhk.github.io/`;
+Website: https://pickforyouhk.github.io/
+Instagram: https://www.instagram.com/pickforyouhk/`;
 
             const igDm =
-`您好 ${brand} 團隊 👋 我哋係香港搵食平台「骰揀 Pick For You」(pickforyouhk.github.io)，好想免費喺我哋網站「每日飲食情報」推介貴店嘅「${topic}」！請問可否授權轉載或提供官方宣傳相片（會標註「圖片來源：官方提供」並連結返貴店官方頁面）？感謝您！🙏`;
+`您好 ${brand} 團隊 👋 我哋係香港搵食平台「骰揀 Pick For You」(@pickforyouhk / pickforyouhk.github.io)，好想免費喺我哋網站「每日飲食情報」推介貴店嘅「${topic}」！請問可否授權轉載或提供官方宣傳相片（會標註「圖片來源：官方提供」並連結返貴店官方頁面）？感謝您！🙏`;
 
             return { brand, email, topic, sender, subject, emailBody, igDm };
         }
