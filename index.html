@@ -1201,12 +1201,16 @@
                             </div>
                         </div>
 
-                        <!-- 唯一核心主角按鈕：克制精緻、居中聚光「一鍵抽餐廳」 -->
-                        <div class="pt-2 flex justify-center">
-                            <button onclick="triggerHomeQuickDraw()" id="btn-home-quick-draw" class="pfy-hero-cta w-full sm:w-auto sm:min-w-[300px] py-3.5 px-9 rounded-full flex items-center justify-center space-x-3 cursor-pointer">
+                        <!-- 核心抽籤操作列：主角「一鍵抽餐廳」＋ 輕量「抽 3 間群組投票」 -->
+                        <div class="pt-2 flex flex-wrap items-center justify-center gap-2.5">
+                            <button onclick="triggerHomeQuickDraw()" id="btn-home-quick-draw" class="pfy-hero-cta w-full sm:w-auto sm:min-w-[270px] py-3.5 px-8 rounded-full flex items-center justify-center space-x-3 cursor-pointer">
                                 <svg class="pfy-cta-die shrink-0" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.15" fill="#FFFFFF"/><circle cx="15.5" cy="8.5" r="1.15" fill="#FFFFFF"/><circle cx="12" cy="12" r="1.2" fill="#FFFFFF"/><circle cx="8.5" cy="15.5" r="1.15" fill="#FFFFFF"/><circle cx="15.5" cy="15.5" r="1.15" fill="#FFFFFF"/></svg>
                                 <span class="font-editorial text-lg sm:text-[21px] font-bold tracking-[0.08em]">一鍵抽餐廳</span>
                                 <svg class="pfy-cta-arrow shrink-0 opacity-85" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </button>
+                            <button type="button" onclick="triggerHomeGroupPollDraw()" id="btn-home-group-poll" class="pfy-btn-ghost w-full sm:w-auto py-3.5 px-5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center justify-center space-x-2 cursor-pointer">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+                                <span>抽 3 間群組投票</span>
                             </button>
                         </div>
 
@@ -2106,6 +2110,75 @@
                             <!-- 候選池列表（支援 Ban / 復活） -->
                             <div id="party-candidates-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1"></div>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== MODULE POLL: 群組 3 選 1 即時互動投票頁 (?poll=XXXXX) ==================== -->
+            <section id="module-poll" class="hidden space-y-5">
+                <div class="max-w-3xl mx-auto space-y-5">
+                    <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
+                        <!-- 頂部標題與分享列 -->
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-gray-800 pb-4">
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-gray-400">
+                                    <span>LIVE GROUP POLL</span>
+                                    <span>·</span>
+                                    <span id="poll-page-code" class="font-mono-tag text-white font-semibold">#-----</span>
+                                    <span id="poll-page-expiry" class="normal-case tracking-normal text-gray-400">24 小時內有效</span>
+                                </div>
+                                <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-white leading-tight">今餐食邊間？大家投票拍板</h2>
+                                <div id="poll-page-area" class="text-xs text-gray-400">載入投票內容中…</div>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <button type="button" onclick="shareActivePollToWhatsApp()" class="pfy-btn-primary px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center space-x-1.5 transition">
+                                    <span>發去 WhatsApp</span>
+                                </button>
+                                <button type="button" onclick="copyActivePollLink()" class="pfy-btn-ghost px-3.5 py-2 rounded-full text-xs font-medium transition">
+                                    複製連結
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 狀態提示（載入中／過期／找不到） -->
+                        <div id="poll-status-banner" class="hidden p-4 rounded-2xl border border-gray-800 text-xs text-gray-300 text-center space-y-2" style="background-color: var(--pfy-surface);"></div>
+
+                        <!-- 最終拍板橫幅（平手抽籤或確認拍板後顯示） -->
+                        <div id="poll-decided-banner" class="hidden p-4 sm:p-5 rounded-2xl border-2 border-pink-500 space-y-3" style="background-color: var(--pfy-surface);"></div>
+
+                        <!-- 選填暱稱與實時總票數 -->
+                        <div id="poll-voter-bar" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                            <div class="flex items-center space-x-2 flex-1 max-w-xs">
+                                <label for="poll-voter-name-input" class="text-xs font-medium text-gray-400 shrink-0">花名</label>
+                                <input id="poll-voter-name-input" type="text" maxlength="14" placeholder="選填（預設匿名飯腳）" class="w-full px-3 py-1.5 rounded-full bg-gray-900 border border-gray-800 text-xs text-white outline-none focus:border-pink-500">
+                            </div>
+                            <div class="flex items-center space-x-2 text-xs text-gray-400">
+                                <span id="poll-total-votes-badge" class="px-3 py-1 rounded-full border border-gray-800 font-semibold text-white" style="background-color: var(--pfy-surface);">目前 0 票</span>
+                                <span>免登入 · 一撳即投</span>
+                            </div>
+                        </div>
+
+                        <!-- 3 間候選餐廳投票卡 -->
+                        <div id="poll-options-container" class="space-y-3"></div>
+
+                        <!-- 領先狀態與平手抽籤拍板列 -->
+                        <div id="poll-tiebreaker-bar" class="hidden pt-4 border-t border-gray-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div id="poll-leader-summary" class="text-xs sm:text-sm font-medium text-gray-300"></div>
+                            <button type="button" id="btn-poll-tiebreak" onclick="triggerLiveGroupPollTieBreak()" class="pfy-btn-primary px-4 py-2 rounded-full text-xs font-semibold shrink-0 transition">
+                                交俾骰揀抽一間拍板
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 底部自然引流卡片 -->
+                    <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-0.5">
+                            <div class="text-sm font-bold text-white">想自己抽餐廳，或者重開新一輪投票？</div>
+                            <div class="text-xs text-gray-400">骰揀 Pick For You · 港鐵沿線食肆一鍵盲盒、滑卡配對、早午晚三餐抽抽樂，免費免登入。</div>
+                        </div>
+                        <button type="button" onclick="switchModule('home')" class="pfy-btn-primary px-5 py-2.5 rounded-full text-xs font-semibold shrink-0 transition">
+                            返回骰揀首頁 →
+                        </button>
                     </div>
                 </div>
             </section>
@@ -5193,11 +5266,28 @@
             }, 72);
         }
 
-        // ==================== 5B. 多人飯局神器：抽出 3 間候選 ➔ 一鍵複製 WhatsApp 投票清單 ====================
+        // ==================== 5B. 多人飯局神器：抽出 3 間候選 ➔ 一鍵生成即時投票連結發去 WhatsApp ====================
         let lastGroupPollText = '';
+        let lastGroupPollCode = '';
+        let lastGroupPollUrl = '';
+        let lastGroupPollCandidates = [];
+        let lastGroupPollArea = '';
+
+        function generateQuickPollCode() {
+            return String(Math.floor(10000 + Math.random() * 90000));
+        }
+
+        function getLivePollShareUrl(pollCode) {
+            const base = (window.location.origin && window.location.origin.startsWith('http') && !window.location.hostname.includes('127.0.0.1') && !window.location.hostname.includes('localhost'))
+                ? `${window.location.origin}${window.location.pathname}`
+                : 'https://pickforyouhk.github.io/';
+            return `${base}?poll=${pollCode}`;
+        }
 
         function pickThreeDiverseRestaurants(pool) {
-            const source = (Array.isArray(pool) && pool.length > 0) ? [...pool] : [...restaurantsDB];
+            const cleanPool = (Array.isArray(pool) && pool.length > 0 ? pool : restaurantsDB)
+                .filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)));
+            const source = cleanPool.length > 0 ? [...cleanPool] : [...restaurantsDB];
             // Fisher-Yates 洗牌
             for (let i = source.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -5228,6 +5318,7 @@
             if (picked.length < 3) {
                 for (const r of restaurantsDB) {
                     if (picked.length >= 3) break;
+                    if (typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)) continue;
                     if (!usedNames.has(r.name)) {
                         picked.push(r);
                         usedNames.add(r.name);
@@ -5237,75 +5328,114 @@
             return picked;
         }
 
-        function buildGroupPollWhatsAppText(candidates, areaLabel) {
-            const numEmojis = ['1️⃣', '2️⃣', '3️⃣'];
+        function buildGroupPollWhatsAppText(candidates, areaLabel, pollUrl = '') {
             const lines = candidates.map((r, idx) => {
-                const promoLine = (r.promoBadge && String(r.promoBadge).trim())
-                    ? `   🎟️ 獨家著數：${String(r.promoBadge).trim().replace(/^🎟️\s*/, '')}\n`
-                    : '';
-                const avgP = getRestaurantAvgPrice(r); const pLabel = avgP >= 1000 ? `$${avgP}+` : `約$${avgP}`; return `${numEmojis[idx] || (idx + 1) + '.'} *${r.name}*（${r.station}・${r.cuisine}・${pLabel}｜${r.mall}）\n${promoLine}   📍 ${r.address}`;
-            }).join('\n\n');
+                const avgP = getRestaurantAvgPrice(r);
+                const pLabel = avgP >= 1000 ? `$${avgP}+` : `約$${avgP}`;
+                return `${idx + 1}. ${r.name}（${r.station} · ${r.cuisine} · ${pLabel}）`;
+            }).join('\n');
 
-            return `🗳️ *【骰揀 Pick For You】今餐食邊間？大家投票拍板！*\n📌 鎖定範圍：${areaLabel}\n\n${lines}\n\n👉 請直接回覆 *1 / 2 / 3* 投票！\n🎲 我哋一齊抽籤：https://pickforyouhk.github.io/`;
+            if (pollUrl) {
+                return `【骰揀 Pick For You】今餐食邊間？撳下面連結一齊投票：\n範圍：${areaLabel}\n\n${lines}\n\n即時投票（免登入・實時睇票數）：\n${pollUrl}`;
+            }
+            return `【骰揀 Pick For You】今餐食邊間？\n範圍：${areaLabel}\n\n${lines}\n\n請直接回覆 1 / 2 / 3 投票：\nhttps://pickforyouhk.github.io/`;
         }
 
         function copyGroupPollToClipboard() {
             if (!lastGroupPollText) return;
-            const ta = document.createElement('textarea');
-            ta.value = lastGroupPollText;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            showToast('已複製投票清單，可直接貼入 WhatsApp 群組');
+            if (typeof window.ensureLiveGroupPollSaved === 'function') {
+                window.ensureLiveGroupPollSaved();
+            }
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(lastGroupPollText);
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = lastGroupPollText;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                }
+                showToast('已複製即時投票連結及餐廳清單，可直接貼去 WhatsApp 群組');
+            } catch (e) {
+                showToast('複製失敗，請直接點擊「發去 WhatsApp」');
+            }
         }
 
         function sendGroupPollToWhatsApp() {
             if (!lastGroupPollText) return;
+            if (typeof window.ensureLiveGroupPollSaved === 'function') {
+                window.ensureLiveGroupPollSaved();
+            }
             window.open(`https://wa.me/?text=${encodeURIComponent(lastGroupPollText)}`, '_blank');
         }
 
         function renderGroupPollCardsHTML(candidates, areaLabel, retryFnCallStr) {
-            const numEmojis = ['1️⃣', '2️⃣', '3️⃣'];
-            lastGroupPollText = buildGroupPollWhatsAppText(candidates, areaLabel);
+            const pollCode = generateQuickPollCode();
+            const pollUrl = getLivePollShareUrl(pollCode);
+            lastGroupPollCode = pollCode;
+            lastGroupPollUrl = pollUrl;
+            lastGroupPollCandidates = candidates;
+            lastGroupPollArea = areaLabel;
+            lastGroupPollText = buildGroupPollWhatsAppText(candidates, areaLabel, pollUrl);
+
+            // 即時於背景建立雲端即時投票頁（免等待，確保 iPhone Safari 撳 WhatsApp 連結零攔截）
+            if (typeof window.createLiveGroupPollDoc === 'function') {
+                window.createLiveGroupPollDoc(pollCode, candidates, areaLabel);
+            }
+
+            const waHref = `https://wa.me/?text=${encodeURIComponent(lastGroupPollText)}`;
+            const escP = (v) => String(v || '').split('\\').join('\\\\').split("'").join("\\'");
+
             return `
-                <div class="animate-winner-pop space-y-3 text-left">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-2.5">
-                        <div class="flex items-center space-x-1.5">
-                            <span class="px-2.5 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-black">🗳️ 群組 3 選 1 投票清單已生成</span>
-                            <span class="text-[11px] font-bold text-gray-400">(${areaLabel})</span>
+                <div class="animate-winner-pop space-y-4 text-left">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-gray-800 pb-3">
+                        <div class="space-y-0.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-zinc-900 text-white text-[11px] font-semibold">群組 3 選 1 即時投票</span>
+                                <span class="text-[11px] text-gray-400">${areaLabel}</span>
+                            </div>
+                            <div class="text-[11px] text-gray-400">朋友喺 WhatsApp 撳連結即刻免登入投票、實時睇票數，平手可一鍵拍板。</div>
                         </div>
-                        <div class="flex flex-wrap items-center gap-1.5">
-                            <button onclick="copyGroupPollToClipboard()" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:brightness-105 text-black text-xs font-black shadow transition">
-                                📋 一鍵複製投票清單
+                        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                            <a href="${waHref}" target="_blank" rel="noopener noreferrer" onclick="if(typeof window.ensureLiveGroupPollSaved==='function') window.ensureLiveGroupPollSaved();" class="pfy-btn-primary px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center space-x-1.5 transition">
+                                <span>發去 WhatsApp 即時投票</span>
+                            </a>
+                            <button type="button" onclick="openLiveGroupPoll('${pollCode}')" class="pfy-btn-ghost px-3.5 py-2 rounded-full text-xs font-medium transition">
+                                開啟投票頁
                             </button>
-                            <button onclick="sendGroupPollToWhatsApp()" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black shadow transition">
-                                🟢 直接發送 WhatsApp 投票
+                            <button type="button" onclick="copyGroupPollToClipboard()" class="pfy-btn-ghost px-3.5 py-2 rounded-full text-xs font-medium transition">
+                                複製連結
                             </button>
-                            <button onclick="${retryFnCallStr}" class="px-2.5 py-1.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-xs font-bold text-gray-200">
-                                🔄 重抽 3 間
+                            <button type="button" onclick="${retryFnCallStr}" class="px-2.5 py-2 rounded-full text-xs font-medium text-gray-400 hover:text-white transition">
+                                重抽 3 間
                             </button>
                         </div>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                        ${candidates.map((r, idx) => `
-                            <div onclick="jumpToDirectoryRestaurant('${r.name.replace(/'/g, "\\'")}', '${r.station}')" class="p-3 rounded-xl bg-gray-900 border border-gray-800 hover:border-emerald-500 flex flex-col justify-between space-y-2 cursor-pointer transition">
-                                <div class="space-y-1">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <span class="text-sm font-black text-emerald-400">${numEmojis[idx]} 候選 ${idx + 1}</span>
-                                        <span class="px-1.5 py-0.5 rounded bg-pink-500/20 text-pink-300 text-[10px] font-bold">${r.cuisine}</span>
+                        ${candidates.map((r, idx) => {
+                            const avgP = getRestaurantAvgPrice(r);
+                            const pLabel = avgP >= 1000 ? `$${avgP}+` : `約 $${avgP}`;
+                            return `
+                                <div onclick="jumpToDirectoryRestaurant('${escP(r.name)}', '${escP(r.station)}')" class="p-3.5 rounded-2xl border border-gray-800 hover:border-pink-500 flex flex-col justify-between space-y-2.5 cursor-pointer transition" style="background-color: var(--pfy-surface);">
+                                    <div class="space-y-1.5">
+                                        <div class="flex items-center justify-between gap-1">
+                                            <span class="text-[11px] font-mono-tag font-bold" style="color: var(--pfy-accent);">選項 0${idx + 1}</span>
+                                            <span class="px-2 py-0.5 rounded-full border border-gray-800 text-[10px] font-medium text-gray-400">${r.cuisine}</span>
+                                        </div>
+                                        <div class="font-editorial text-base font-bold text-white hover:text-pink-400 line-clamp-1">${r.name}</div>
+                                        <div class="text-[11px] text-gray-300 font-medium">${r.station} · ${r.mall} · ${pLabel}</div>
+                                        <div class="text-[10px] text-gray-400 line-clamp-1">${r.address}</div>
+                                        ${renderPromoBadgeHTML(r)}
                                     </div>
-                                    <div class="text-sm font-black text-white hover:text-pink-400 line-clamp-1">${r.name}</div>
-                                    <div class="text-[11px] text-amber-300 font-bold">🚇 ${r.station} • ${r.mall}</div>
-                                    <div class="text-[10px] text-gray-400 line-clamp-1">📍 ${r.address}</div>
-                                    ${renderPromoBadgeHTML(r)}
+                                    <div class="pt-2 border-t border-gray-800 flex items-center justify-between text-[11px]">
+                                        <a onclick="event.stopPropagation()" href="${buildRestaurantSocialSearchUrl(r.name, r.station)}" target="_blank" rel="noopener noreferrer" data-pfy-social="1" class="font-medium text-gray-400 hover:text-white underline">IG / FB</a>
+                                        <a onclick="event.stopPropagation()" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name + ' ' + r.address)}" target="_blank" class="font-medium text-gray-400 hover:text-white underline">地圖導航 ↗</a>
+                                    </div>
                                 </div>
-                                <div class="pt-1.5 border-t border-gray-800/80 flex items-center justify-between text-[10px]">
-                                    <a onclick="event.stopPropagation()" href="${buildRestaurantSocialSearchUrl(r.name, r.station)}" target="_blank" rel="noopener noreferrer" data-pfy-social="1" class="font-black text-amber-400 hover:underline">📸 IG / FB</a>
-                                    <a onclick="event.stopPropagation()" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name + ' ' + r.address)}" target="_blank" class="font-black text-emerald-400 hover:underline">🗺️ 導航</a>
-                                </div>
-                            </div>
-                        `).join('')}
+                            `;
+                        }).join('')}
                     </div>
                 </div>
             `;
@@ -5325,8 +5455,8 @@
             const targetCuisine = cuisineSel ? cuisineSel.value : '全部菜式';
 
             stage.innerHTML = getDiceJumpRollStageHTML(
-                `🗳️ 正在抽出 3 間「${targetStation}」群組投票候選餐廳...`,
-                `1️⃣ 候選一 ‧ 2️⃣ 候選二 ‧ 3️⃣ 候選三`
+                `正在抽出 3 間「${targetStation}」候選餐廳`,
+                `候選一 · 候選二 · 候選三`
             );
 
             let ticks = 0;
@@ -5335,13 +5465,13 @@
                 const lbl = document.getElementById('dice-rolling-candidate-label');
                 if (lbl) {
                     const tempR = restaurantsDB[Math.floor(Math.random() * restaurantsDB.length)];
-                    lbl.textContent = `🗳️ 配對候選：${tempR.name} (${tempR.station})...`;
+                    lbl.textContent = `${tempR.name} · ${tempR.station}`;
                 }
                 if (ticks >= 13) {
                     clearInterval(timer);
                     homeQuickDrawRolling = false;
 
-                    let pool = restaurantsDB;
+                    let pool = restaurantsDB.filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)));
                     if (targetStation !== '全港隨機') {
                         const bySt = pool.filter(r => r.station === targetStation);
                         if (bySt.length > 0) pool = bySt;
@@ -5368,9 +5498,9 @@
                     if (targetCuisine !== '全部菜式') areaParts.push(targetCuisine);
                     if (hSt.min > 0 || hSt.max < 1000) areaParts.push(formatBudgetRangeLabel(hSt.min, hSt.max));
                     if (hSt.occasion && hSt.occasion !== '全部場景') areaParts.push(hSt.occasion);
-                    const areaLabel = areaParts.join('・');
+                    const areaLabel = areaParts.join(' · ');
                     stage.innerHTML = renderGroupPollCardsHTML(candidates, areaLabel, 'triggerHomeGroupPollDraw()');
-                    showToast('🗳️ 已抽出 3 間候選餐廳！可一鍵複製 WhatsApp 投票清單');
+                    showToast('已建立即時投票連結，可直接發去 WhatsApp 群組');
                 }
             }, 70);
         }
@@ -5383,7 +5513,7 @@
             if (pool.length === 0) {
                 const stPool = currentGachaStation === '全港隨機' ? restaurantsDB : restaurantsDB.filter(r => r.station === currentGachaStation);
                 pool = stPool.length > 0 ? stPool : restaurantsDB;
-                showToast('💡 當前價位/場景組合暫無完全吻合餐廳，已自動放寬條件為你抽選！');
+                showToast('當前條件組合候選較少，已自動放寬範圍抽選');
             }
 
             isGachaRolling = true;
@@ -5395,18 +5525,18 @@
             const interval = setInterval(() => {
                 step++;
                 const temp = pool[Math.floor(Math.random() * pool.length)];
-                if (rollDisplay) rollDisplay.textContent = `🗳️ 正在配對群組投票候選：${temp.name}...`;
+                if (rollDisplay) rollDisplay.textContent = `抽選候選中：${temp.name}`;
                 if (step >= 12) {
                     clearInterval(interval);
                     isGachaRolling = false;
                     const candidates = pickThreeDiverseRestaurants(pool);
-                    const areaLabel = `${currentGachaStation} • ${currentGachaMall} • ${currentGachaCuisine}`;
-                    if (rollDisplay) rollDisplay.textContent = `🗳️ 已為你抽出 3 間群組投票候選餐廳！`;
+                    const areaLabel = `${currentGachaStation} · ${currentGachaMall} · ${currentGachaCuisine}`;
+                    if (rollDisplay) rollDisplay.textContent = `已抽出 3 間候選餐廳並建立即時投票`;
                     if (resultCard) {
                         resultCard.classList.remove('hidden');
                         resultCard.innerHTML = renderGroupPollCardsHTML(candidates, areaLabel, 'spinGachaGroupPoll()');
                     }
-                    showToast('🗳️ 已抽出 3 間候選餐廳！可一鍵複製 WhatsApp 投票清單');
+                    showToast('已建立即時投票連結，可直接發去 WhatsApp 群組');
                 }
             }, 65);
         }
@@ -8029,7 +8159,10 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
         }
 
         function switchModule(mod) {
-            const allMods = ['home', 'news', 'nearby', 'community', 'party', 'swipe', 1, 2, 3, 4, 8];
+            const allMods = ['home', 'news', 'nearby', 'community', 'party', 'poll', 'swipe', 1, 2, 3, 4, 8];
+            if (mod !== 'poll' && typeof window.cleanupActivePollListener === 'function') {
+                window.cleanupActivePollListener();
+            }
             allMods.forEach(m => {
                 const sec = document.getElementById(`module-${m}`);
                 if (sec) sec.classList.add('hidden');
@@ -12283,10 +12416,462 @@ function doPost(e) {
         }
     };
 
+    // ==================== 🗳️ 群組 3 選 1 即時互動投票頁引擎 (?poll=XXXXX) ====================
+    const POLL_EXPIRE_MS = 24 * 60 * 60 * 1000;
+    let activePollCode = null;
+    let activePollUnsub = null;
+    let activePollData = null;
+    let lastPollVoteClickTs = 0;
+
+    function buildQuickPollDocPayload(pollCode, candidates, areaLabel) {
+        const now = Date.now();
+        return {
+            docType: 'quick_poll',
+            pollCode: String(pollCode),
+            areaLabel: String(areaLabel || '全港隨機'),
+            options: (candidates || []).slice(0, 3).map((r, idx) => ({
+                idx,
+                name: String(r.name || ''),
+                station: String(r.station || '香港'),
+                mall: String(r.mall || `${r.station || '香港'}街區`),
+                cuisine: String(r.cuisine || '特色食肆'),
+                address: String(r.address || `${r.station || '香港'}港鐵站附近`),
+                avgPrice: typeof getRestaurantAvgPrice === 'function' ? getRestaurantAvgPrice(r) : (r.avgPrice || 100),
+                promoBadge: String(r.promoBadge || '')
+            })),
+            votes: {},
+            decidedWinnerIndex: null,
+            decidedBy: '',
+            createdAt: now,
+            updatedAt: now,
+            expiresAt: now + POLL_EXPIRE_MS
+        };
+    }
+
+    function readCachedPoll(pollCode) {
+        try {
+            const raw = sessionStorage.getItem(`pfy_quick_poll_${pollCode}`);
+            return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+    }
+
+    function writeCachedPoll(pollCode, data) {
+        try {
+            sessionStorage.setItem(`pfy_quick_poll_${pollCode}`, JSON.stringify(data));
+        } catch (e) {}
+    }
+
+    const _savedPollCodesSet = new Set();
+
+    window.createLiveGroupPollDoc = async function(pollCode, candidates, areaLabel) {
+        if (!pollCode || !Array.isArray(candidates) || candidates.length === 0) return;
+        const payload = buildQuickPollDocPayload(pollCode, candidates, areaLabel);
+        writeCachedPoll(pollCode, payload);
+        try {
+            await setDoc(doc(db, "party_rooms", `poll_${pollCode}`), payload);
+            _savedPollCodesSet.add(String(pollCode));
+        } catch (err) {
+            console.warn('[PickForYou] 即時投票寫入提示:', err);
+        }
+    };
+
+    window.ensureLiveGroupPollSaved = function() {
+        if (lastGroupPollCode && !_savedPollCodesSet.has(String(lastGroupPollCode)) && Array.isArray(lastGroupPollCandidates) && lastGroupPollCandidates.length > 0) {
+            window.createLiveGroupPollDoc(lastGroupPollCode, lastGroupPollCandidates, lastGroupPollArea);
+        }
+    };
+
+    window.cleanupActivePollListener = function() {
+        if (activePollUnsub) {
+            try { activePollUnsub(); } catch (e) {}
+            activePollUnsub = null;
+        }
+        activePollCode = null;
+        activePollData = null;
+        try {
+            const url = new URL(window.location.href);
+            if (url.searchParams.has('poll')) {
+                url.searchParams.delete('poll');
+                window.history.replaceState({}, '', url.toString());
+            }
+        } catch (e) {}
+    };
+
+    function getPollVoterNickname() {
+        const input = document.getElementById('poll-voter-name-input');
+        let nick = input ? input.value.trim() : '';
+        if (nick) {
+            nick = nick.slice(0, 14);
+            localStorage.setItem('pfy_party_nick', nick);
+            return nick;
+        }
+        const saved = localStorage.getItem('pfy_party_nick');
+        if (saved) return saved.slice(0, 14);
+        if (isMemberLoggedIn && currentMemberName && currentMemberName !== '訪客') return currentMemberName.slice(0, 14);
+        return '匿名飯腳';
+    }
+
+    function renderLiveGroupPollState(data) {
+        activePollData = data;
+        const codeEl = document.getElementById('poll-page-code');
+        const areaEl = document.getElementById('poll-page-area');
+        const expEl = document.getElementById('poll-page-expiry');
+        const statusEl = document.getElementById('poll-status-banner');
+        const decidedEl = document.getElementById('poll-decided-banner');
+        const totalEl = document.getElementById('poll-total-votes-badge');
+        const optsEl = document.getElementById('poll-options-container');
+        const tieBar = document.getElementById('poll-tiebreaker-bar');
+        const leaderEl = document.getElementById('poll-leader-summary');
+        const tieBtn = document.getElementById('btn-poll-tiebreak');
+
+        const isExpired = Boolean(data.expiresAt && Date.now() > data.expiresAt);
+        const options = Array.isArray(data.options) ? data.options : [];
+        const votesMap = (data.votes && typeof data.votes === 'object') ? data.votes : {};
+        const myClientId = getOrCreatePartyClientId();
+        const myVoteObj = votesMap[myClientId];
+        const mySelectedIdx = (myVoteObj && typeof myVoteObj.optionIndex === 'number') ? myVoteObj.optionIndex : -1;
+
+        const counts = options.map(() => 0);
+        const voterNamesByOpt = options.map(() => []);
+        let totalVotes = 0;
+
+        Object.entries(votesMap).forEach(([cid, v]) => {
+            if (!v || typeof v.optionIndex !== 'number') return;
+            const idx = v.optionIndex;
+            if (idx >= 0 && idx < options.length) {
+                counts[idx]++;
+                totalVotes++;
+                const nm = String(v.name || '匿名飯腳').trim();
+                voterNamesByOpt[idx].push(cid === myClientId ? `${nm}（你）` : nm);
+            }
+        });
+
+        const maxVotes = counts.length > 0 ? Math.max(...counts) : 0;
+        const topIndices = maxVotes > 0
+            ? counts.map((c, idx) => (c === maxVotes ? idx : -1)).filter(idx => idx !== -1)
+            : [];
+
+        if (codeEl) codeEl.textContent = `#${data.pollCode || activePollCode}`;
+        if (areaEl) areaEl.textContent = `範圍：${data.areaLabel || '全港隨機'}`;
+        if (expEl) {
+            if (isExpired) {
+                expEl.textContent = '投票已結束';
+            } else if (data.expiresAt) {
+                const hrsLeft = Math.max(1, Math.ceil((data.expiresAt - Date.now()) / 3600000));
+                expEl.textContent = `剩餘約 ${hrsLeft} 小時`;
+            }
+        }
+        if (totalEl) totalEl.textContent = `目前 ${totalVotes} 票`;
+
+        if (statusEl) {
+            if (isExpired) {
+                statusEl.classList.remove('hidden');
+                statusEl.innerHTML = `<div class="font-semibold text-white">此投票已超過 24 小時結束</div><div>以下保留最終投票結果，你亦可以返首頁發起新一輪投票。</div>`;
+            } else {
+                statusEl.classList.add('hidden');
+            }
+        }
+
+        if (decidedEl) {
+            if (typeof data.decidedWinnerIndex === 'number' && options[data.decidedWinnerIndex]) {
+                const win = options[data.decidedWinnerIndex];
+                const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(win.name + ' ' + win.address)}`;
+                decidedEl.classList.remove('hidden');
+                decidedEl.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="text-[11px] font-semibold uppercase tracking-[0.12em]" style="color: var(--pfy-accent);">FINAL DECISION · 今餐拍板</div>
+                            <div class="font-editorial text-xl sm:text-2xl font-bold text-white">${escapePartyHTML(win.name)}</div>
+                            <div class="text-xs text-gray-400">${escapePartyHTML(win.station)} · ${escapePartyHTML(win.mall)} · ${escapePartyHTML(win.cuisine)}</div>
+                            <div class="text-xs text-gray-400">${escapePartyHTML(win.address)}</div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="pfy-btn-primary px-4 py-2 rounded-full text-xs font-semibold">地圖導航 ↗</a>
+                            <button type="button" onclick="sharePollDecisionToWhatsApp()" class="pfy-btn-ghost px-3.5 py-2 rounded-full text-xs font-medium">通知 WhatsApp 群組</button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                decidedEl.classList.add('hidden');
+            }
+        }
+
+        if (optsEl) {
+            optsEl.innerHTML = options.map((opt, idx) => {
+                const count = counts[idx] || 0;
+                const pct = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
+                const isMine = (mySelectedIdx === idx);
+                const isLeading = (maxVotes > 0 && count === maxVotes);
+                const isDecided = (data.decidedWinnerIndex === idx);
+                const pLabel = opt.avgPrice >= 1000 ? `$${opt.avgPrice}+` : `約 $${opt.avgPrice || 100}`;
+                const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(opt.name + ' ' + opt.address)}`;
+                const socialUrl = typeof window.buildRestaurantSocialSearchUrl === 'function'
+                    ? window.buildRestaurantSocialSearchUrl(opt.name, opt.station)
+                    : `https://www.google.com/search?q=${encodeURIComponent(opt.name + ' ' + opt.station + ' 香港')}`;
+                const voters = voterNamesByOpt[idx] || [];
+
+                return `
+                    <div onclick="${isExpired ? '' : `castLiveGroupPollVote(${idx})`}"
+                         class="relative overflow-hidden rounded-2xl border p-4 sm:p-5 transition ${isExpired ? '' : 'cursor-pointer'} ${isMine || isDecided ? 'border-pink-500' : 'border-gray-800 hover:border-gray-600'}"
+                         style="background-color: var(--pfy-surface);">
+                        <!-- 背景實時進度條 -->
+                        <div class="absolute inset-y-0 left-0 pointer-events-none transition-all duration-500"
+                             style="width: ${pct}%; background-color: ${isMine || isDecided ? 'rgba(232, 74, 39, 0.11)' : 'rgba(120, 113, 108, 0.10)'};"></div>
+
+                        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="space-y-1.5 min-w-0 flex-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-[11px] font-mono-tag font-bold" style="color: var(--pfy-accent);">選項 0${idx + 1}</span>
+                                    <span class="px-2 py-0.5 rounded-full border border-gray-800 text-[10px] font-medium text-gray-400">${escapePartyHTML(opt.cuisine)} · ${pLabel}</span>
+                                    ${isDecided ? `<span class="px-2 py-0.5 rounded-full bg-pink-600 text-white text-[10px] font-semibold">最終拍板</span>` : (isLeading ? `<span class="px-2 py-0.5 rounded-full bg-zinc-900 text-white text-[10px] font-semibold">${topIndices.length > 1 ? '目前平手' : '目前最高票'}</span>` : '')}
+                                    ${isMine ? `<span class="text-[11px] font-semibold" style="color: var(--pfy-accent);">✓ 你已投票</span>` : ''}
+                                </div>
+                                <div class="font-editorial text-lg sm:text-xl font-bold text-white leading-snug">${escapePartyHTML(opt.name)}</div>
+                                <div class="text-xs text-gray-400">${escapePartyHTML(opt.station)} · ${escapePartyHTML(opt.mall)} · ${escapePartyHTML(opt.address)}</div>
+                                <div class="flex flex-wrap items-center gap-3 pt-0.5 text-[11px]">
+                                    <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-gray-400 hover:text-white underline">Google 睇門面相／地圖 ↗</a>
+                                    <a href="${socialUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-gray-400 hover:text-white underline">搵餐廳 IG / FB ↗</a>
+                                </div>
+                                ${voters.length > 0 ? `
+                                    <div class="flex flex-wrap items-center gap-1 pt-1">
+                                        ${voters.slice(0, 8).map(vn => `<span class="px-2 py-0.5 rounded-full border border-gray-800 text-[10px] text-gray-400" style="background-color: var(--pfy-surface-muted);">${escapePartyHTML(vn)}</span>`).join('')}
+                                        ${voters.length > 8 ? `<span class="text-[10px] text-gray-400">+${voters.length - 8} 人</span>` : ''}
+                                    </div>
+                                ` : ''}
+                            </div>
+
+                            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-800">
+                                <div class="text-left sm:text-right">
+                                    <div class="font-editorial text-xl sm:text-2xl font-bold text-white leading-none">${count} <span class="text-xs font-normal text-gray-400">票</span></div>
+                                    <div class="text-[11px] font-mono-tag text-gray-400 mt-0.5">${pct}%</div>
+                                </div>
+                                ${!isExpired ? `
+                                    <button type="button" onclick="event.stopPropagation(); castLiveGroupPollVote(${idx})"
+                                            class="${isMine ? 'pfy-btn-primary' : 'pfy-btn-ghost'} px-4 py-1.5 rounded-full text-xs font-semibold transition">
+                                        ${isMine ? '已投（取消）' : '投呢間'}
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        if (tieBar) {
+            if (!isExpired && options.length > 0) {
+                tieBar.classList.remove('hidden');
+                if (leaderEl) {
+                    if (totalVotes === 0) {
+                        leaderEl.textContent = '未有人投票，亦可以直接交俾骰揀喺 3 間中隨機抽一間。';
+                    } else if (topIndices.length > 1) {
+                        const tiedNames = topIndices.map(i => options[i].name).join('、');
+                        leaderEl.textContent = `目前 ${topIndices.length} 間同票（${maxVotes} 票）：${tiedNames}`;
+                    } else {
+                        leaderEl.textContent = `目前領先：${options[topIndices[0]].name}（${maxVotes} 票）`;
+                    }
+                }
+                if (tieBtn) {
+                    if (totalVotes === 0) tieBtn.textContent = '唔等投票，直接抽 1 間拍板';
+                    else if (topIndices.length > 1) tieBtn.textContent = '同票！由骰揀抽 1 間拍板';
+                    else tieBtn.textContent = '鎖定最高票餐廳拍板';
+                }
+            } else {
+                tieBar.classList.add('hidden');
+            }
+        }
+    }
+
+    window.openLiveGroupPoll = function(pollCode) {
+        const cleanCode = String(pollCode || '').trim();
+        if (!/^\d{4,6}$/.test(cleanCode)) return;
+
+        window.cleanupActivePollListener();
+        activePollCode = cleanCode;
+        switchModule('poll');
+
+        const nickInput = document.getElementById('poll-voter-name-input');
+        if (nickInput && !nickInput.value) {
+            const savedNick = localStorage.getItem('pfy_party_nick');
+            if (savedNick) nickInput.value = savedNick;
+            else if (isMemberLoggedIn && currentMemberName && currentMemberName !== '訪客') nickInput.value = currentMemberName;
+        }
+
+        try {
+            const url = new URL(window.location.href);
+            url.searchParams.set('poll', cleanCode);
+            window.history.replaceState({}, '', url.toString());
+        } catch (e) {}
+
+        // 先顯示快取（如發起人即時預覽），再由 Firestore 即時接管同步
+        const cached = readCachedPoll(cleanCode);
+        if (cached) {
+            renderLiveGroupPollState(cached);
+        } else {
+            const statusEl = document.getElementById('poll-status-banner');
+            if (statusEl) {
+                statusEl.classList.remove('hidden');
+                statusEl.textContent = '正在讀取即時投票資料…';
+            }
+        }
+
+        const pollRef = doc(db, "party_rooms", `poll_${cleanCode}`);
+        activePollUnsub = onSnapshot(pollRef, (snap) => {
+            if (!snap.exists()) {
+                if (!cached) {
+                    const statusEl = document.getElementById('poll-status-banner');
+                    if (statusEl) {
+                        statusEl.classList.remove('hidden');
+                        statusEl.innerHTML = `<div class="font-semibold text-white">找不到編號 #${escapePartyHTML(cleanCode)} 嘅投票</div><div>可能已過期或連結有誤，歡迎返首頁重新抽 3 間發起投票。</div>`;
+                    }
+                    const optsEl = document.getElementById('poll-options-container');
+                    if (optsEl) optsEl.innerHTML = '';
+                }
+                return;
+            }
+            const data = snap.data();
+            writeCachedPoll(cleanCode, data);
+            renderLiveGroupPollState(data);
+        }, (err) => {
+            console.warn('[PickForYou] Poll snapshot error:', err);
+            if (!cached) {
+                showToast('雲端連線受限，請稍後重試');
+            }
+        });
+    };
+
+    window.castLiveGroupPollVote = async function(optionIndex) {
+        if (!activePollCode || !activePollData) return;
+        if (activePollData.expiresAt && Date.now() > activePollData.expiresAt) {
+            showToast('此投票已超過 24 小時結束');
+            return;
+        }
+        const now = Date.now();
+        if (now - lastPollVoteClickTs < 600) return;
+        lastPollVoteClickTs = now;
+
+        const clientId = getOrCreatePartyClientId();
+        const voterName = getPollVoterNickname();
+        const prevVote = activePollData.votes && activePollData.votes[clientId];
+        const isUnvoting = prevVote && prevVote.optionIndex === optionIndex;
+        const nextVal = isUnvoting ? null : { optionIndex, name: voterName, votedAt: now };
+
+        // 樂觀更新本機畫面，觸感即時流暢
+        const localNext = {
+            ...activePollData,
+            votes: { ...(activePollData.votes || {}), [clientId]: nextVal }
+        };
+        writeCachedPoll(activePollCode, localNext);
+        renderLiveGroupPollState(localNext);
+
+        try {
+            const pollRef = doc(db, "party_rooms", `poll_${activePollCode}`);
+            await updateDoc(pollRef, {
+                [`votes.${clientId}`]: nextVal,
+                updatedAt: now
+            });
+            showToast(isUnvoting ? '已取消投票' : `已投票：${activePollData.options[optionIndex].name}`);
+        } catch (err) {
+            // 若背景 setDoc 尚未完成，改用 setDoc merge 確保寫入成功
+            try {
+                await setDoc(doc(db, "party_rooms", `poll_${activePollCode}`), localNext, { merge: true });
+                showToast(isUnvoting ? '已取消投票' : `已投票：${activePollData.options[optionIndex].name}`);
+            } catch (err2) {
+                showToast('雲端同步受限，已保留本機投票顯示');
+            }
+        }
+    };
+
+    window.triggerLiveGroupPollTieBreak = async function() {
+        if (!activePollCode || !activePollData || !Array.isArray(activePollData.options)) return;
+        const options = activePollData.options;
+        const votesMap = activePollData.votes || {};
+        const counts = options.map(() => 0);
+        Object.values(votesMap).forEach(v => {
+            if (v && typeof v.optionIndex === 'number' && v.optionIndex >= 0 && v.optionIndex < options.length) {
+                counts[v.optionIndex]++;
+            }
+        });
+        const maxV = Math.max(...counts);
+        const poolIdx = maxV > 0
+            ? counts.map((c, i) => (c === maxV ? i : -1)).filter(i => i !== -1)
+            : options.map((_, i) => i);
+        const chosenIdx = poolIdx[Math.floor(Math.random() * poolIdx.length)];
+        const decider = getPollVoterNickname();
+        const now = Date.now();
+
+        const localNext = {
+            ...activePollData,
+            decidedWinnerIndex: chosenIdx,
+            decidedBy: decider,
+            updatedAt: now
+        };
+        writeCachedPoll(activePollCode, localNext);
+        renderLiveGroupPollState(localNext);
+
+        try {
+            await updateDoc(doc(db, "party_rooms", `poll_${activePollCode}`), {
+                decidedWinnerIndex: chosenIdx,
+                decidedBy: decider,
+                updatedAt: now
+            });
+        } catch (err) {
+            try {
+                await setDoc(doc(db, "party_rooms", `poll_${activePollCode}`), localNext, { merge: true });
+            } catch (e2) {}
+        }
+        showToast(`今餐拍板：${options[chosenIdx].name}`);
+    };
+
+    window.shareActivePollToWhatsApp = function() {
+        if (!activePollCode || !activePollData) return;
+        const pollUrl = getLivePollShareUrl(activePollCode);
+        const txt = buildGroupPollWhatsAppText(activePollData.options || [], activePollData.areaLabel || '香港', pollUrl);
+        window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+    };
+
+    window.copyActivePollLink = function() {
+        if (!activePollCode || !activePollData) return;
+        const pollUrl = getLivePollShareUrl(activePollCode);
+        const txt = buildGroupPollWhatsAppText(activePollData.options || [], activePollData.areaLabel || '香港', pollUrl);
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt);
+            else {
+                const ta = document.createElement('textarea');
+                ta.value = txt;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            }
+            showToast('已複製即時投票連結及訊息');
+        } catch (e) {}
+    };
+
+    window.sharePollDecisionToWhatsApp = function() {
+        if (!activePollData || typeof activePollData.decidedWinnerIndex !== 'number') return;
+        const win = activePollData.options[activePollData.decidedWinnerIndex];
+        if (!win) return;
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(win.name + ' ' + win.address)}`;
+        const msg = `【骰揀 Pick For You】投票結果拍板！今餐食：\n${win.name}\n地區：${win.station}（${win.mall}）\n菜式：${win.cuisine}\n地址：${win.address}\nGoogle Map：${mapUrl}\n下次一齊抽：https://pickforyouhk.github.io/`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    };
+
+    function checkPollDeepLinkOnLoad() {
+        try {
+            const params = new URLSearchParams(window.location.search);
+            const pollParam = (params.get('poll') || '').trim();
+            if (/^\d{4,6}$/.test(pollParam)) {
+                window.openLiveGroupPoll(pollParam);
+            }
+        } catch (e) {}
+    }
+
     // 初始化首頁熱門食評與會員狀態
     window.updateQuotaUI();
     window.renderCommunityPosts();
     checkPartyDeepLinkOnLoad();
+    checkPollDeepLinkOnLoad();
 </script>
 </body>
 </html>
