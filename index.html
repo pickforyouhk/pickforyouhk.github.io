@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>骰揀 Pick For You — 香港第一手飲食資訊與盲盒抽籤平台</title>
     <!-- Open Graph & SEO 社交預覽與 PWA 專屬圖示升級 -->
-    <meta name="description" content="專為香港選擇困難症而設嘅一鍵抽餐廳與第一手飲食情報誌。收錄全港 91 個港鐵站近 14,000 間持牌餐廳、1KM 附近雷達與每日最新飲食快訊。">
+    <meta name="description" content="專為香港人而設嘅一鍵抽餐廳與每日飲食情報網頁。涵蓋港九新界港鐵沿線持牌食肆、附近搜尋與最新飲食快訊。">
     <meta property="og:title" content="骰揀 Pick For You — 香港第一手飲食資訊與盲盒抽籤平台">
-    <meta property="og:description" content="隨便？是但？交俾 Pick For You 一鍵抽餐廳拍板！收錄全港 91 個港鐵站近 14,000 間持牌餐廳、附近 1KM 雷達與每日飲食情報。">
+    <meta property="og:description" content="隨便、是但，不如骰揀。免費免登入，按港九新界港鐵沿線隨機抽持牌食肆，附步行路線、附近搜尋與每日香港飲食情報。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://pickforyouhk.github.io/">
     <meta property="og:image" content="https://pickforyouhk.github.io/og-banner.png?v=2">
@@ -17,7 +17,7 @@
     <meta property="og:image:height" content="600">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="骰揀 Pick For You — 香港第一手飲食資訊與盲盒抽籤平台">
-    <meta name="twitter:description" content="隨便？是但？交俾 Pick For You 一鍵抽餐廳拍板！收錄全港 91 個港鐵站近 14,000 間持牌餐廳與每日飲食情報。">
+    <meta name="twitter:description" content="隨便、是但，不如骰揀。免費免登入，按港九新界港鐵沿線隨機抽持牌食肆與每日香港飲食情報。">
     <meta name="twitter:image" content="https://pickforyouhk.github.io/og-banner.png?v=2">
     <!-- 網頁縮圖、瀏覽器分頁圖示與 iOS / Android 主畫面 App Icon（統一採用左上角極簡骰仔標誌） -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%23E84A27%22/%3E%3Cg%20transform%3D%22translate%286.4%206.4%29%20scale%280.8%29%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%224%22/%3E%3Ccircle%20cx%3D%228.5%22%20cy%3D%228.5%22%20r%3D%221.2%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%228.5%22%20r%3D%221.2%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.3%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%228.5%22%20cy%3D%2215.5%22%20r%3D%221.2%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2215.5%22%20r%3D%221.2%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22none%22/%3E%3C/g%3E%3C/svg%3E">
@@ -1398,9 +1398,9 @@
 
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
                         <div class="text-xs font-bold text-gray-400">
-                            📚 目前共收錄 <span id="news-total-counter" class="text-pink-400 font-black font-mono-tag">0</span> 篇飲食快訊
+                            每日持續整理香港各區飲食快訊與搵食名單<span id="news-total-counter" class="hidden">0</span>
                         </div>
-                        <input id="news-search-input" type="text" oninput="onNewsSearchInput()" placeholder="🔍 在數千篇情報中搜尋品牌、餐點、地區..." class="w-full sm:w-72 px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-700 text-xs text-white">
+                        <input id="news-search-input" type="text" oninput="onNewsSearchInput()" placeholder="搜尋品牌、餐點或地區..." class="w-full sm:w-72 px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-700 text-xs text-white">
                     </div>
 
                     <div id="full-news-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
@@ -1532,7 +1532,7 @@
                 <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-800 pb-3">
                         <div>
-                            <span class="text-[10px] font-mono-tag text-pink-400 font-bold">HONG KONG · 91 MTR STATIONS</span>
+                            <span class="text-[10px] font-mono-tag text-pink-400 font-bold">HONG KONG · MTR DINING</span>
                             <h2 class="text-xl font-black text-white">餐廳盲盒</h2>
                         </div>
                         <span id="gacha-quota-pill" class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-bold font-mono-tag">剩餘：1/1 抽</span>
@@ -1821,7 +1821,7 @@
                                 </button>
                             </div>
                             <select id="meal-planner-station-select" class="hidden px-3 py-1.5 rounded-xl bg-gray-800 border border-gray-700 text-xs font-bold text-white outline-none">
-                                <option value="全港隨機">全港隨機 (91站)</option>
+                                <option value="全港隨機">全港隨機</option>
                             </select>
                         </div>
 
@@ -2319,7 +2319,7 @@
                                 <span class="font-editorial text-sm font-bold text-white">骰揀</span>
                                 <span class="font-editorial text-[10px] font-semibold tracking-[0.14em] uppercase text-gray-400">Pick For You</span>
                             </div>
-                            <div class="text-[11px] text-gray-400">香港 91 個港鐵站一鍵抽餐廳 · 免費免登入</div>
+                            <div class="text-[11px] text-gray-400">港九新界港鐵沿線一鍵抽餐廳 · 免費免登入</div>
                         </div>
                     </div>
 
@@ -5453,18 +5453,18 @@
             const emailBody =
 `您好 ${brand} 公關／市務部團隊：
 
-我哋係香港本地搵食決策平台「骰揀 Pick For You」（網站：https://pickforyouhk.github.io/ ｜ IG：@pickforyouhk），專為香港食客提供全港 91 個港鐵站餐廳隨機抽籤、搵食地圖及每日飲食情報。
+我哋係香港本地搵食決策平台「骰揀 Pick For You」（網站：https://pickforyouhk.github.io/ ｜ IG：@pickforyouhk），專為香港食客提供港九新界港鐵沿線餐廳隨機抽籤、搵食地圖及每日飲食情報。
 
 我哋希望於網站免費推介貴品牌嘅「${topic}」，請問可否提供是次推廣之官方新聞稿及高清宣傳相片（Press Kit）作編輯報導用途？我哋刊登時會清楚標註「圖片來源：官方提供」及附上貴品牌分店／官方連結。
 
-另外，亦非常歡迎將我哋加入貴司嘅傳媒發佈名單（Media List），以便日後第一時間為香港用戶分享貴品牌最新資訊！
+另外，亦非常歡迎將我哋加入貴司嘅傳媒發佈名單（Media List），以便日後第一時間為香港用戶分享貴品牌最新資訊。
 
-感謝協助，祝業務蒸蒸日上！
+感謝協助，祝業務蒸蒸日上。
 
 ---
 Dear ${brand} PR / Marketing Team,
 
-We are Pick For You (https://pickforyouhk.github.io/ | IG: @pickforyouhk), a Hong Kong dining discovery platform covering 91 MTR stations with daily food highlights for local diners.
+We are Pick For You (https://pickforyouhk.github.io/ | IG: @pickforyouhk), a Hong Kong dining discovery platform covering Hong Kong's MTR network with daily food highlights for local diners.
 
 We would love to feature "${topic}" on our platform free of charge. Could you kindly share the official press release and high-resolution promotional images (credited as "Photo courtesy of ${brand}")? We would also appreciate being added to your media distribution list for future dining launches and promotions.
 
