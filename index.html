@@ -329,11 +329,15 @@
         }
 
         /* Google 登入白底按鈕 */
-        body:not(.dark-mode) .btn-google-light,
-        body:not(.dark-mode) .btn-google-light span {
+        body:not(.dark-mode) .btn-google-light {
             background-color: #FFFFFF !important;
             color: #141414 !important;
             border: 1px solid #D6D3CC !important;
+        }
+        body:not(.dark-mode) .btn-google-light span {
+            background-color: transparent !important;
+            color: #141414 !important;
+            border: none !important;
         }
 
         /* 表單輸入框與下拉選單：乾淨細框 */
@@ -10251,11 +10255,6 @@ function doPost(e) {
     const db = getFirestore(app);
     const googleProvider = new GoogleAuthProvider();
     googleProvider.setCustomParameters({ prompt: 'select_account' });
-
-    const modalTitle = document.querySelector('#auth-modal h3');
-    if (modalTitle) {
-        modalTitle.innerHTML = '🔑 會員登入 <span class="text-[10px] text-emerald-400 font-mono-tag">(🟢 雲端已連線)</span>';
-    }
 
     const GUEST_DAILY_FREE_QUOTA = 30;
 
