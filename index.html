@@ -2679,6 +2679,54 @@
         </div>
     </div>
 
+    <!-- 彈窗 4：抽出餐廳圖卡分享視窗（Pick For You 設計風格圖卡 -> WhatsApp / 儲存 / 複製 / 純文字） -->
+    <div id="pfy-share-card-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-4 overflow-y-auto" onclick="if(event.target===this) closeShareCardModal()">
+        <div class="glass-card rounded-3xl max-w-md w-full p-4 sm:p-5 space-y-3.5 shadow-2xl my-auto">
+            <div class="flex items-start justify-between gap-2 border-b border-gray-800 pb-3">
+                <div>
+                    <div class="text-[10px] font-medium uppercase tracking-[0.16em] text-gray-400">Share Dining Card</div>
+                    <h3 class="font-editorial text-lg sm:text-xl font-bold text-white leading-tight">分享餐廳圖卡到 WhatsApp</h3>
+                </div>
+                <button type="button" onclick="closeShareCardModal()" class="w-8 h-8 rounded-full bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white text-xs font-bold flex items-center justify-center transition shrink-0" aria-label="關閉">✕</button>
+            </div>
+
+            <!-- 圖卡風格切換（奶油雜誌淺色 / 深炭夜色） -->
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-medium text-gray-400">圖卡風格</span>
+                <div class="inline-flex p-0.5 rounded-full bg-gray-900 border border-gray-800">
+                    <button type="button" id="pfy-sc-theme-light" onclick="setShareCardTheme('light')" class="px-3 py-1 rounded-full text-[11px] font-semibold transition">奶油白雜誌</button>
+                    <button type="button" id="pfy-sc-theme-dark" onclick="setShareCardTheme('dark')" class="px-3 py-1 rounded-full text-[11px] font-semibold transition">深炭夜色</button>
+                </div>
+            </div>
+
+            <!-- 即時高清圖卡預覽（支援 iPhone 長按儲存／複製） -->
+            <div class="relative rounded-2xl overflow-hidden border border-gray-800 flex items-center justify-center p-2.5" style="background-color: var(--pfy-surface-muted);">
+                <img id="pfy-share-card-preview-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="骰揀餐廳分享圖卡預覽" class="w-full max-h-[430px] object-contain rounded-xl shadow-md select-auto" style="-webkit-touch-callout: default;">
+                <div id="pfy-share-card-loading" class="hidden absolute inset-0 flex items-center justify-center bg-black/40 text-xs font-semibold text-white">正在生成高清圖卡…</div>
+            </div>
+
+            <!-- 操作提示（桌面或 WebView 環境自動顯示最順手教學） -->
+            <p id="pfy-share-card-hint" class="text-[11px] text-gray-400 text-center leading-relaxed">
+                手機版按下即開啟系統分享揀選 WhatsApp 傳送圖卡；電腦版自動複製圖卡，喺 WhatsApp 按貼上（Ctrl+V / ⌘V）即傳。
+            </p>
+
+            <!-- 主要行動：以圖卡分享到 WhatsApp -->
+            <div class="space-y-2">
+                <button type="button" id="pfy-share-card-primary-btn" onclick="shareCardImageToWhatsApp()" class="neon-button w-full py-3 px-4 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center justify-center space-x-2">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    <span id="pfy-share-card-primary-label">以圖卡分享到 WhatsApp</span>
+                </button>
+
+                <!-- 輔助選項：複製圖卡 / 儲存 PNG / 純文字 WhatsApp -->
+                <div class="grid grid-cols-3 gap-1.5">
+                    <button type="button" onclick="copyPickForYouShareCard()" class="px-2.5 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-[11px] font-semibold text-white transition text-center">複製圖卡</button>
+                    <button type="button" onclick="downloadPickForYouShareCard()" class="px-2.5 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-[11px] font-semibold text-white transition text-center">儲存 PNG</button>
+                    <button type="button" onclick="shareCardTextToWhatsApp()" class="px-2.5 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-[11px] font-semibold text-emerald-400 transition text-center">純文字 WhatsApp</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- 手機版極簡底部固定導航欄 (純單色 SVG 圖示，已預留 iPhone 安全距離) -->
     <nav id="mobile-bottom-nav" class="pfy-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-40 border-t px-2 flex justify-around items-start backdrop-blur-md" style="background-color: color-mix(in srgb, var(--pfy-surface) 95%, transparent); border-color: var(--pfy-border);">
         <button onclick="switchModule('home')" id="bnav-home" class="flex flex-col items-center justify-center py-1 px-2.5 text-pink-400 font-semibold transition">
@@ -5466,8 +5514,8 @@
                                             <span>搵餐廳 IG / FB</span>
                                         </a>
                                         <button onclick="shareResultToWhatsApp('${safeName}', '${winR.station}', '${safeMall}', '${winR.cuisine}', '${safeAddr}', '${winR.phone || ''}')" class="pfy-btn-ghost px-3.5 py-2 rounded-full text-xs font-medium inline-flex items-center space-x-1.5">
-                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                                            <span>WhatsApp 分享</span>
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                            <span>圖卡／WhatsApp 分享</span>
                                         </button>
                                         <button onclick="jumpToDirectoryRestaurant('${safeName}', '${winR.station}')" class="pfy-btn-ghost px-3.5 py-2 rounded-full text-xs font-medium inline-flex items-center space-x-1.5">
                                             <span>餐廳詳情</span>
@@ -7068,7 +7116,7 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
                                 <div class="flex flex-wrap items-center gap-2 pt-1">
                                     <a href="${buildTransitMapsUrl(winner)}" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-black">地圖導航</a>
                                     <a href="${buildRestaurantSocialSearchUrl(winner.name, winner.station)}" target="_blank" rel="noopener noreferrer" data-pfy-social="1" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold">搵餐廳 IG / FB</a>
-                                    <button onclick="shareResultToWhatsApp('${escW(winner.name)}', '${escW(winner.station)}', '${escW(winner.mall)}', '${winner.cuisine}', '${escW(winner.address)}', '${escW(winner.phone || '')}')" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black shadow transition">WhatsApp 分享</button>
+                                    <button onclick="shareResultToWhatsApp('${escW(winner.name)}', '${escW(winner.station)}', '${escW(winner.mall)}', '${winner.cuisine}', '${escW(winner.address)}', '${escW(winner.phone || '')}')" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black shadow transition">圖卡／WhatsApp</button>
                                     <button onclick="jumpToDirectoryRestaurant('${escW(winner.name)}', '${escW(winner.station)}')" class="px-3 py-1.5 rounded-lg bg-pink-600 text-white text-xs font-black">餐廳詳情</button>
                                     ${renderReportClosedBtnHTML(winner, 'nearby', 'pill')}
                                 </div>
@@ -7763,7 +7811,7 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
                                 <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-gray-800">
                                     <a id="gacha-transit-nav-btn" href="${transitNavUrl}" target="_blank" class="px-3.5 py-1.5 rounded-full bg-zinc-900 text-white text-xs font-semibold">地圖導航</a>
                                     <a href="${buildRestaurantSocialSearchUrl(winner.name, winner.station)}" target="_blank" rel="noopener noreferrer" data-pfy-social="1" class="px-3.5 py-1.5 rounded-full bg-gray-800 hover:bg-gray-700 text-white text-xs font-semibold">搵餐廳 IG / FB</a>
-                                    <button onclick="shareResultToWhatsApp('${wNameJs}', '${winner.station}', '${wMallJs}', '${winner.cuisine}', '${wAddrJs}', '${escG(winner.phone || '')}')" class="px-3.5 py-1.5 rounded-full bg-gray-800 hover:bg-gray-700 text-white text-xs font-semibold transition">WhatsApp 分享</button>
+                                    <button onclick="shareResultToWhatsApp('${wNameJs}', '${winner.station}', '${wMallJs}', '${winner.cuisine}', '${wAddrJs}', '${escG(winner.phone || '')}')" class="px-3.5 py-1.5 rounded-full bg-gray-800 hover:bg-gray-700 text-white text-xs font-semibold transition">圖卡／WhatsApp 分享</button>
                                     <button onclick="jumpToDirectoryRestaurant('${wNameJs}', '${winner.station}')" class="px-3.5 py-1.5 rounded-full bg-gray-800 hover:bg-gray-700 text-white text-xs font-semibold">餐廳詳情</button>
                                     <button onclick="toggleFavorite('${wNameJs}', '${winner.station}', '${wAddrJs}')" class="px-3.5 py-1.5 rounded-full bg-gray-800 hover:bg-gray-700 text-pink-400 text-xs font-semibold">收藏</button>
                                     ${renderReportClosedBtnHTML(winner, 'gacha', 'pill')}
@@ -7776,16 +7824,584 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
             }, 70);
         }
 
-        function shareResultToWhatsApp(name, station, mall, cuisine, address, phone) {
-            if (typeof window.trackPfyEvent === 'function') {
-                window.trackPfyEvent('share_whatsapp', { station, cuisine, restaurant_name: name });
+        // ==================== 11B. 抽出餐廳「骰揀設計風格圖卡」生成與 WhatsApp 分享引擎 ====================
+        let _activeShareCardMeta = null;
+        let _activeShareCardBlob = null;
+        let _activeShareCardDataUrl = '';
+        let _shareCardTheme = (function() {
+            try {
+                const saved = localStorage.getItem('pfy_share_card_theme');
+                if (saved === 'dark' || saved === 'light') return saved;
+            } catch (e) {}
+            return 'light';
+        })();
+
+        function _pfyRoundRectPath(ctx, x, y, w, h, r) {
+            const rad = Math.min(r, w / 2, h / 2);
+            ctx.beginPath();
+            ctx.moveTo(x + rad, y);
+            ctx.lineTo(x + w - rad, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+            ctx.lineTo(x + w, y + h - rad);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+            ctx.lineTo(x + rad, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+            ctx.lineTo(x, y + rad);
+            ctx.quadraticCurveTo(x, y, x + rad, y);
+            ctx.closePath();
+        }
+
+        function _pfyWrapCanvasText(ctx, text, maxW, maxLines) {
+            const chars = Array.from(String(text || '').trim());
+            const lines = [];
+            let cur = '';
+            for (let i = 0; i < chars.length; i++) {
+                const next = cur + chars[i];
+                if (ctx.measureText(next).width > maxW && cur.length > 0) {
+                    lines.push(cur);
+                    cur = chars[i];
+                    if (lines.length >= maxLines - 1) {
+                        let rest = chars.slice(i).join('');
+                        while (rest.length > 1 && ctx.measureText(rest + '…').width > maxW) {
+                            rest = rest.slice(0, -1);
+                        }
+                        if (ctx.measureText(chars.slice(i).join('')).width > maxW) {
+                            lines.push(rest + '…');
+                        } else {
+                            lines.push(chars.slice(i).join(''));
+                        }
+                        return lines;
+                    }
+                } else {
+                    cur = next;
+                }
             }
-            const showcase = getRestaurantShowcaseMeta({ name, cuisine });
-            const dishLine = (showcase && showcase.dishes && showcase.dishes.length) ? `\n推介菜式：${showcase.dishes.join(' · ')}` : '';
-            const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name + ' ' + address);
-            const cleanPhone = (phone && !/待核實|暫無|未提供|N\/A/i.test(String(phone).trim())) ? `\n電話：${phone}` : '';
-            const text = `【骰揀 Pick For You】今餐食呢間：\n${name}\n地區：${station}站 (${mall})\n菜式：${cuisine}${dishLine}\n地址：${address}${cleanPhone}\nGoogle Map：${mapUrl}\n一齊抽餐廳：https://pickforyouhk.github.io/`;
-            window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(text), '_blank');
+            if (cur) lines.push(cur);
+            return lines;
+        }
+
+        function _pfyDrawBrandDieIcon(ctx, x, y, size, accentColor) {
+            _pfyRoundRectPath(ctx, x, y, size, size, Math.round(size * 0.26));
+            ctx.fillStyle = accentColor;
+            ctx.fill();
+            // 5 點白骰（對齊網站左上角骰仔標誌）
+            const r = size * 0.082;
+            const c = size / 2;
+            const d = size * 0.24;
+            ctx.fillStyle = '#FFFFFF';
+            [
+                [x + c - d, y + c - d],
+                [x + c + d, y + c - d],
+                [x + c, y + c],
+                [x + c - d, y + c + d],
+                [x + c + d, y + c + d]
+            ].forEach(([px, py]) => {
+                ctx.beginPath();
+                ctx.arc(px, py, r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        }
+
+        async function generatePickForYouShareCard(meta, themeMode = 'light') {
+            try {
+                if (document.fonts && document.fonts.ready) {
+                    await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 800))]);
+                }
+            } catch (e) {}
+
+            const W = 1080;
+            const H = 1350;
+            const canvas = document.createElement('canvas');
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext('2d');
+
+            const isDark = themeMode === 'dark';
+            const PAL = isDark ? {
+                outerBg: '#0E0E10',
+                cardBg: '#18181B',
+                cardBorder: '#2C2C32',
+                ink: '#F5F5F4',
+                inkSub: '#B4B4BC',
+                inkMuted: '#868690',
+                accent: '#F05D3B',
+                accentSoft: 'rgba(240, 93, 59, 0.16)',
+                chipBg: '#222228',
+                chipBorder: '#34343D',
+                divider: '#2A2A31',
+                handleBg: '#F5F5F4',
+                handleText: '#141414'
+            } : {
+                outerBg: '#F5F2EC',
+                cardBg: '#FFFFFF',
+                cardBorder: '#E6E1D8',
+                ink: '#141414',
+                inkSub: '#52525B',
+                inkMuted: '#8A877F',
+                accent: '#E84A27',
+                accentSoft: '#FEF1ED',
+                chipBg: '#F7F5F0',
+                chipBorder: '#E8E3D9',
+                divider: '#ECE8DF',
+                handleBg: '#141414',
+                handleText: '#FFFFFF'
+            };
+
+            const serifFont = '"Noto Serif TC", "Cormorant Garamond", Georgia, serif';
+            const sansFont = '"Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif';
+
+            // 1. 外層極簡溫潤紙感底色
+            ctx.fillStyle = PAL.outerBg;
+            ctx.fillRect(0, 0, W, H);
+
+            // 2. 主卡片（雜誌抽籤票券容器）
+            const cx = 48, cy = 48, cw = W - 96, ch = H - 96;
+            ctx.save();
+            ctx.shadowColor = isDark ? 'rgba(0,0,0,0.55)' : 'rgba(20,18,14,0.08)';
+            ctx.shadowBlur = 36;
+            ctx.shadowOffsetY = 14;
+            _pfyRoundRectPath(ctx, cx, cy, cw, ch, 42);
+            ctx.fillStyle = PAL.cardBg;
+            ctx.fill();
+            ctx.restore();
+
+            _pfyRoundRectPath(ctx, cx, cy, cw, ch, 42);
+            ctx.strokeStyle = PAL.cardBorder;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // 3. 頂部品牌抬頭（對齊導覽列「骰揀 PICK FOR YOU」）
+            const padX = 104;
+            _pfyDrawBrandDieIcon(ctx, padX, 98, 56, PAL.accent);
+
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = PAL.ink;
+            ctx.font = `700 40px ${serifFont}`;
+            ctx.fillText('骰揀', padX + 74, 126);
+
+            ctx.fillStyle = PAL.inkMuted;
+            ctx.font = `600 18px ${sansFont}`;
+            ctx.fillText('PICK FOR YOU', padX + 166, 128);
+
+            // 右上角狀態膠囊「今餐拍板」
+            const tagTxt = '今餐拍板';
+            ctx.font = `700 22px ${sansFont}`;
+            const tagW = ctx.measureText(tagTxt).width + 44;
+            const tagX = W - padX - tagW;
+            _pfyRoundRectPath(ctx, tagX, 102, tagW, 48, 24);
+            ctx.fillStyle = PAL.accentSoft;
+            ctx.fill();
+            ctx.fillStyle = PAL.accent;
+            ctx.textAlign = 'center';
+            ctx.fillText(tagTxt, tagX + tagW / 2, 127);
+            ctx.textAlign = 'left';
+
+            // 4. 香港特色餐廳門牌視覺區塊（沿用 PFY_SIGNBOARD_THEMES 專屬菜式色系，100% 離線不跨域）
+            const sbX = padX, sbY = 190, sbW = W - padX * 2, sbH = 420;
+            const sbTheme = (typeof PFY_SIGNBOARD_THEMES !== 'undefined' && PFY_SIGNBOARD_THEMES[meta.cuisine])
+                ? PFY_SIGNBOARD_THEMES[meta.cuisine]
+                : (typeof PFY_SIGNBOARD_THEMES !== 'undefined' ? PFY_SIGNBOARD_THEMES['特色食肆'] : null);
+            const hexMatches = sbTheme && sbTheme.bg ? sbTheme.bg.match(/#[0-9a-fA-F]{6}/g) : null;
+            const gradC1 = (hexMatches && hexMatches[0]) || '#16362F';
+            const gradC2 = (hexMatches && hexMatches[1]) || '#0C201C';
+            const sbAccent = (sbTheme && sbTheme.accent) || '#E5C98B';
+            const sbFrame = (sbTheme && sbTheme.frame) || 'rgba(229, 201, 139, 0.36)';
+            const sbSealBg = (sbTheme && sbTheme.sealBg) || '#D94826';
+            let sbStamp = (sbTheme && sbTheme.stamp) || '推介';
+            if (meta.cuisine === '港式茶記/冰室' && /冰室|冰廳/.test(meta.name)) sbStamp = '冰室';
+            if (meta.cuisine === '甜品糖水' && /糖水|豆花|豆腐花|芝麻|研香/.test(meta.name)) sbStamp = '糖水';
+
+            ctx.save();
+            _pfyRoundRectPath(ctx, sbX, sbY, sbW, sbH, 30);
+            const sbGrad = ctx.createLinearGradient(sbX, sbY, sbX + sbW * 0.85, sbY + sbH);
+            sbGrad.addColorStop(0, gradC1);
+            sbGrad.addColorStop(1, gradC2);
+            ctx.fillStyle = sbGrad;
+            ctx.fill();
+
+            // 內框雙線金邊
+            _pfyRoundRectPath(ctx, sbX + 18, sbY + 18, sbW - 36, sbH - 36, 20);
+            ctx.strokeStyle = sbFrame;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // 左上地區標記
+            ctx.fillStyle = sbAccent;
+            ctx.font = `600 22px ${sansFont}`;
+            ctx.fillText(`HK · ${meta.station || '香港'}站`, sbX + 46, sbY + 60);
+
+            // 右上傳統印章
+            const sealW = 76, sealH = 44;
+            _pfyRoundRectPath(ctx, sbX + sbW - 46 - sealW, sbY + 38, sealW, sealH, 10);
+            ctx.fillStyle = sbSealBg;
+            ctx.fill();
+            ctx.fillStyle = '#FFFDF9';
+            ctx.font = `700 22px ${serifFont}`;
+            ctx.textAlign = 'center';
+            ctx.fillText(sbStamp, sbX + sbW - 46 - sealW / 2, sbY + 61);
+
+            // 門牌中央店名（自動縮放與換行防爆格）
+            const nameLen = Array.from(meta.name || '').length;
+            const sbTitleSize = nameLen <= 7 ? 64 : (nameLen <= 12 ? 52 : (nameLen <= 18 ? 44 : 38));
+            ctx.font = `700 ${sbTitleSize}px ${serifFont}`;
+            const sbLines = _pfyWrapCanvasText(ctx, meta.name, sbW - 120, 2);
+            const sbLineH = sbTitleSize * 1.28;
+            const sbStartY = sbY + sbH / 2 - ((sbLines.length - 1) * sbLineH) / 2 - 14;
+            ctx.fillStyle = '#FFFDF9';
+            sbLines.forEach((line, idx) => {
+                ctx.fillText(line, sbX + sbW / 2, sbStartY + idx * sbLineH);
+            });
+
+            // 門牌金線分隔＋商場街區副標
+            const divY = sbStartY + (sbLines.length - 1) * sbLineH + sbTitleSize * 0.85 + 6;
+            ctx.fillStyle = sbAccent;
+            ctx.fillRect(sbX + sbW / 2 - 34, divY, 68, 3);
+
+            ctx.fillStyle = 'rgba(255, 253, 249, 0.82)';
+            ctx.font = `500 24px ${sansFont}`;
+            const mallLabel = meta.mall || `${meta.station || '香港'}街區`;
+            ctx.fillText(mallLabel.length > 26 ? mallLabel.slice(0, 25) + '…' : mallLabel, sbX + sbW / 2, divY + 40);
+            ctx.textAlign = 'left';
+            ctx.restore();
+
+            // 5. 標籤膠囊列（港鐵站・菜式・人均預算・場景）
+            let curY = 656;
+            const pills = [
+                `${meta.station || '香港'}站`,
+                meta.cuisine || '特色食肆'
+            ];
+            if (meta.priceLabel) pills.push(meta.priceLabel);
+            if (meta.occasions && meta.occasions.length > 0) pills.push(meta.occasions[0]);
+
+            let px = padX;
+            ctx.font = `600 22px ${sansFont}`;
+            pills.forEach((txt, idx) => {
+                const tw = ctx.measureText(txt).width + 36;
+                if (px + tw > W - padX) return;
+                _pfyRoundRectPath(ctx, px, curY, tw, 44, 22);
+                ctx.fillStyle = idx === 0 ? PAL.accentSoft : PAL.chipBg;
+                ctx.fill();
+                ctx.strokeStyle = idx === 0 ? 'transparent' : PAL.chipBorder;
+                ctx.lineWidth = 1.5;
+                if (idx !== 0) ctx.stroke();
+                ctx.fillStyle = idx === 0 ? PAL.accent : PAL.inkSub;
+                ctx.fillText(txt, px + 18, curY + 23);
+                px += tw + 12;
+            });
+
+            // 6. 餐廳標題（雜誌襯線大字）
+            curY = 744;
+            const titleSize = nameLen <= 13 ? 46 : 38;
+            ctx.font = `700 ${titleSize}px ${serifFont}`;
+            ctx.fillStyle = PAL.ink;
+            const titleLines = _pfyWrapCanvasText(ctx, meta.name, W - padX * 2, 2);
+            titleLines.forEach((line, idx) => {
+                ctx.fillText(line, padX, curY + idx * (titleSize * 1.28));
+            });
+            curY += titleLines.length * (titleSize * 1.28) + 14;
+
+            // 7. 招牌推介菜式（若有）或精簡地點簡介
+            if (meta.dishes && meta.dishes.length > 0) {
+                ctx.font = `700 22px ${sansFont}`;
+                ctx.fillStyle = PAL.accent;
+                const dLabel = '招牌參考';
+                ctx.fillText(dLabel, padX, curY + 18);
+                let dx = padX + ctx.measureText(dLabel).width + 16;
+                ctx.font = `500 21px ${sansFont}`;
+                meta.dishes.slice(0, 3).forEach(dish => {
+                    const dw = ctx.measureText(dish).width + 30;
+                    if (dx + dw > W - padX) return;
+                    _pfyRoundRectPath(ctx, dx, curY - 2, dw, 40, 20);
+                    ctx.fillStyle = PAL.chipBg;
+                    ctx.fill();
+                    ctx.strokeStyle = PAL.chipBorder;
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+                    ctx.fillStyle = PAL.ink;
+                    ctx.fillText(dish, dx + 15, curY + 19);
+                    dx += dw + 10;
+                });
+                curY += 62;
+            } else {
+                ctx.font = `400 24px ${sansFont}`;
+                ctx.fillStyle = PAL.inkSub;
+                const noteText = `位於 ${meta.station || '香港'}站・${meta.mall || '人氣食街'}，即刻約腳去試！`;
+                const noteLines = _pfyWrapCanvasText(ctx, noteText, W - padX * 2, 1);
+                ctx.fillText(noteLines[0] || '', padX, curY + 14);
+                curY += 50;
+            }
+
+            // 8. 幼分隔線 + 地址與電話
+            curY = Math.max(curY + 8, 932);
+            ctx.strokeStyle = PAL.divider;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(padX, curY);
+            ctx.lineTo(W - padX, curY);
+            ctx.stroke();
+
+            curY += 36;
+            // 地圖針小圖示
+            ctx.save();
+            ctx.strokeStyle = PAL.accent;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(padX + 12, curY - 2, 8, Math.PI, 0);
+            ctx.lineTo(padX + 12, curY + 13);
+            ctx.closePath();
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.font = `500 25px ${sansFont}`;
+            ctx.fillStyle = PAL.inkSub;
+            const addrLines = _pfyWrapCanvasText(ctx, meta.address || `${meta.station} ${meta.mall}`, W - padX * 2 - 42, 2);
+            addrLines.forEach((line, idx) => {
+                ctx.fillText(line, padX + 38, curY + idx * 36);
+            });
+            curY += addrLines.length * 36 + 10;
+
+            if (meta.phone) {
+                ctx.font = `500 23px ${sansFont}`;
+                ctx.fillStyle = PAL.inkMuted;
+                ctx.fillText(`電話  ${meta.phone}`, padX + 38, curY + 6);
+            }
+
+            // 9. 底部票券虛線撕口與品牌引流資訊
+            const perfY = 1138;
+            ctx.save();
+            ctx.strokeStyle = PAL.divider;
+            ctx.lineWidth = 2.5;
+            ctx.setLineDash([10, 10]);
+            ctx.beginPath();
+            ctx.moveTo(cx + 28, perfY);
+            ctx.lineTo(cx + cw - 28, perfY);
+            ctx.stroke();
+            ctx.restore();
+
+            // 左右票券半圓缺口
+            ctx.fillStyle = PAL.outerBg;
+            ctx.beginPath();
+            ctx.arc(cx, perfY, 20, -Math.PI / 2, Math.PI / 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(cx + cw, perfY, 20, Math.PI / 2, -Math.PI / 2);
+            ctx.fill();
+
+            // 底部左側標語＋網址
+            ctx.fillStyle = PAL.ink;
+            ctx.font = `700 26px ${sansFont}`;
+            ctx.fillText('唔使再諗食咩・免費擲骰抽餐廳', padX, 1200);
+            ctx.fillStyle = PAL.accent;
+            ctx.font = `600 22px ${sansFont}`;
+            ctx.fillText('pickforyouhk.github.io', padX, 1242);
+
+            // 底部右側官方 IG 膠囊
+            const handleTxt = '@pickforyouhk';
+            ctx.font = `700 22px ${sansFont}`;
+            const hw = ctx.measureText(handleTxt).width + 44;
+            const hx = W - padX - hw;
+            _pfyRoundRectPath(ctx, hx, 1192, hw, 52, 26);
+            ctx.fillStyle = PAL.handleBg;
+            ctx.fill();
+            ctx.fillStyle = PAL.handleText;
+            ctx.textAlign = 'center';
+            ctx.fillText(handleTxt, hx + hw / 2, 1219);
+            ctx.textAlign = 'left';
+
+            const dataUrl = canvas.toDataURL('image/png');
+            const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+            return { dataUrl, blob };
+        }
+
+        function _updateShareCardThemeButtonsUI() {
+            const lightBtn = document.getElementById('pfy-sc-theme-light');
+            const darkBtn = document.getElementById('pfy-sc-theme-dark');
+            if (!lightBtn || !darkBtn) return;
+            const activeCls = 'bg-pink-600 text-white';
+            const idleCls = 'text-gray-400 hover:text-white';
+            lightBtn.className = `px-3 py-1 rounded-full text-[11px] font-semibold transition ${_shareCardTheme === 'light' ? activeCls : idleCls}`;
+            darkBtn.className = `px-3 py-1 rounded-full text-[11px] font-semibold transition ${_shareCardTheme === 'dark' ? activeCls : idleCls}`;
+        }
+
+        async function _renderActiveShareCardPreview() {
+            if (!_activeShareCardMeta) return;
+            const imgEl = document.getElementById('pfy-share-card-preview-img');
+            const loadingEl = document.getElementById('pfy-share-card-loading');
+            if (loadingEl) loadingEl.classList.remove('hidden');
+            try {
+                const { dataUrl, blob } = await generatePickForYouShareCard(_activeShareCardMeta, _shareCardTheme);
+                _activeShareCardDataUrl = dataUrl;
+                _activeShareCardBlob = blob;
+                if (imgEl) imgEl.src = dataUrl;
+            } catch (err) {
+                console.warn('generatePickForYouShareCard error:', err);
+                showToast('圖卡生成失敗，可改用純文字發送 WhatsApp');
+            } finally {
+                if (loadingEl) loadingEl.classList.add('hidden');
+            }
+        }
+
+        function setShareCardTheme(mode) {
+            _shareCardTheme = mode === 'dark' ? 'dark' : 'light';
+            try { localStorage.setItem('pfy_share_card_theme', _shareCardTheme); } catch (e) {}
+            _updateShareCardThemeButtonsUI();
+            _renderActiveShareCardPreview();
+        }
+
+        function closeShareCardModal() {
+            const modal = document.getElementById('pfy-share-card-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function _buildPlainWhatsAppShareText(meta) {
+            const dishLine = (meta.dishes && meta.dishes.length) ? `\n推介菜式：${meta.dishes.join(' · ')}` : '';
+            const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${meta.name} ${meta.address}`);
+            const cleanPhone = meta.phone ? `\n電話：${meta.phone}` : '';
+            return `【骰揀 Pick For You】今餐食呢間：\n${meta.name}\n地區：${meta.station}站 (${meta.mall})\n菜式：${meta.cuisine}${dishLine}\n地址：${meta.address}${cleanPhone}\nGoogle Map：${mapUrl}\n一齊抽餐廳：https://pickforyouhk.github.io/`;
+        }
+
+        function shareResultToWhatsApp(name, station, mall, cuisine, address, phone) {
+            const cleanName = String(name || '').trim();
+            const cleanStation = String(station || '香港').trim();
+            const cleanMall = String(mall || `${cleanStation}街區`).trim();
+            const cleanCuisine = String(cuisine || '特色食肆').trim();
+            const cleanAddr = String(address || cleanMall).trim();
+            const cleanPhone = (phone && !/待核實|暫無|未提供|N\/A/i.test(String(phone).trim())) ? String(phone).trim() : '';
+
+            // 嘗試由資料庫補齊均價與場景資訊，令圖卡更完整
+            const matched = (Array.isArray(restaurantsDB) ? restaurantsDB : []).find(
+                r => r && r.name === cleanName && (!cleanStation || r.station === cleanStation)
+            ) || { name: cleanName, station: cleanStation, mall: cleanMall, cuisine: cleanCuisine, address: cleanAddr, phone: cleanPhone };
+
+            const showcase = typeof getRestaurantShowcaseMeta === 'function' ? getRestaurantShowcaseMeta(matched) : null;
+            const avgP = typeof getRestaurantAvgPrice === 'function' ? getRestaurantAvgPrice(matched) : 0;
+            const occs = typeof getRestaurantOccasions === 'function' ? getRestaurantOccasions(matched) : [];
+
+            _activeShareCardMeta = {
+                name: cleanName,
+                station: cleanStation,
+                mall: cleanMall,
+                cuisine: cleanCuisine,
+                address: cleanAddr,
+                phone: cleanPhone,
+                dishes: (showcase && Array.isArray(showcase.dishes)) ? showcase.dishes : [],
+                priceLabel: avgP ? (avgP >= 1000 ? `人均 $${avgP}+` : `人均 約 $${avgP}`) : '',
+                occasions: Array.isArray(occs) ? occs : []
+            };
+
+            const modal = document.getElementById('pfy-share-card-modal');
+            if (!modal) {
+                shareCardTextToWhatsApp();
+                return;
+            }
+            _updateShareCardThemeButtonsUI();
+
+            // 偵測原生檔案分享能力並顯示最貼切提示
+            const hintEl = document.getElementById('pfy-share-card-hint');
+            const canNativeFileShare = Boolean(typeof navigator !== 'undefined' && navigator.canShare && typeof File !== 'undefined');
+            if (hintEl) {
+                hintEl.textContent = canNativeFileShare
+                    ? '按下即開啟手機分享選單，揀 WhatsApp 即可連同文字一齊傳送高清圖卡（亦可長按圖卡直接儲存）。'
+                    : '按下會自動複製／下載高清圖卡，喺 WhatsApp 貼上（Ctrl+V / ⌘V）或上載圖片即可發送。';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            _renderActiveShareCardPreview();
+        }
+
+        async function shareCardImageToWhatsApp() {
+            if (!_activeShareCardMeta) return;
+            if (!_activeShareCardBlob) {
+                await _renderActiveShareCardPreview();
+            }
+            if (!_activeShareCardBlob) {
+                shareCardTextToWhatsApp();
+                return;
+            }
+            if (typeof window.trackPfyEvent === 'function') {
+                window.trackPfyEvent('share_whatsapp_card', {
+                    station: _activeShareCardMeta.station,
+                    cuisine: _activeShareCardMeta.cuisine,
+                    restaurant_name: _activeShareCardMeta.name
+                });
+            }
+
+            const safeFileName = `骰揀_${(_activeShareCardMeta.name || '餐廳').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 24)}.png`;
+            const captionText = `今餐拍板食「${_activeShareCardMeta.name}」（${_activeShareCardMeta.station}站）！\n一齊用骰揀抽餐廳：https://pickforyouhk.github.io/`;
+
+            // 1. 優先：手機原生 Web Share API Level 2（直接將 PNG 圖卡傳去 WhatsApp / IG）
+            try {
+                const file = new File([_activeShareCardBlob], safeFileName, { type: 'image/png' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        files: [file],
+                        title: `骰揀 Pick For You — ${_activeShareCardMeta.name}`,
+                        text: captionText
+                    });
+                    showToast('已開啟分享，揀選 WhatsApp 即可傳送圖卡');
+                    return;
+                }
+            } catch (err) {
+                if (err && err.name === 'AbortError') return; // 用戶自行取消分享，不彈錯誤
+            }
+
+            // 2. 電腦版／不支援原生檔案分享環境：先複製 PNG 圖卡到剪貼簿，同步下載備份，並引導貼上至 WhatsApp
+            let copiedImg = false;
+            try {
+                if (navigator.clipboard && window.ClipboardItem) {
+                    await navigator.clipboard.write([new ClipboardItem({ 'image/png': _activeShareCardBlob })]);
+                    copiedImg = true;
+                }
+            } catch (e) {}
+
+            if (!copiedImg) {
+                downloadPickForYouShareCard(true);
+            }
+            showToast(copiedImg
+                ? '圖卡已複製！喺 WhatsApp 對話框按貼上（Ctrl+V / ⌘V）即傳送'
+                : '圖卡已儲存至相簿／下載夾，可直接喺 WhatsApp 上載發送');
+        }
+
+        async function copyPickForYouShareCard() {
+            if (!_activeShareCardBlob) await _renderActiveShareCardPreview();
+            if (!_activeShareCardBlob) return;
+            try {
+                if (navigator.clipboard && window.ClipboardItem) {
+                    await navigator.clipboard.write([new ClipboardItem({ 'image/png': _activeShareCardBlob })]);
+                    showToast('已複製圖卡！直接喺 WhatsApp 按貼上即可發送');
+                    return;
+                }
+            } catch (e) {}
+            downloadPickForYouShareCard(true);
+            showToast('此瀏覽器唔支援直接複製圖片，已為你下載 PNG 圖卡');
+        }
+
+        function downloadPickForYouShareCard(silent = false) {
+            if (!_activeShareCardDataUrl || !_activeShareCardMeta) return;
+            const a = document.createElement('a');
+            a.href = _activeShareCardDataUrl;
+            a.download = `骰揀_${(_activeShareCardMeta.name || '餐廳').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 24)}.png`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            if (!silent) showToast('已儲存高清圖卡 PNG');
+        }
+
+        function shareCardTextToWhatsApp() {
+            if (!_activeShareCardMeta) return;
+            if (typeof window.trackPfyEvent === 'function') {
+                window.trackPfyEvent('share_whatsapp', {
+                    station: _activeShareCardMeta.station,
+                    cuisine: _activeShareCardMeta.cuisine,
+                    restaurant_name: _activeShareCardMeta.name
+                });
+            }
+            const text = _buildPlainWhatsAppShareText(_activeShareCardMeta);
+            window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
         }
 
         function shareCuisineToWhatsApp(icon, name, desc) {
@@ -11627,7 +12243,7 @@ function doPost(e) {
                     <div class="flex flex-wrap gap-2 pt-2.5 border-t border-gray-800">
                         <a href="${transitUrl}" target="_blank" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black transition">地圖導航</a>
                         <a href="${socialUrl}" target="_blank" rel="noopener noreferrer" data-pfy-social="1" class="px-3 py-2 rounded-xl bg-amber-400 hover:brightness-105 text-black text-xs font-black transition">搵餐廳 IG / FB</a>
-                        <button type="button" onclick="shareResultToWhatsApp('${jsName}', '${jsSt}', '${jsMall}', '${jsCui}', '${jsAddr}', '${jsPhone}')" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black transition">WhatsApp 分享</button>
+                        <button type="button" onclick="shareResultToWhatsApp('${jsName}', '${jsSt}', '${jsMall}', '${jsCui}', '${jsAddr}', '${jsPhone}')" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black transition">圖卡／WhatsApp</button>
                         <button type="button" onclick="jumpToDirectoryRestaurant('${jsName}', '${jsSt}')" class="px-3 py-2 rounded-xl bg-pink-600 text-white text-xs font-black transition">餐廳詳情</button>
                         <button type="button" onclick="toggleFavorite('${jsName}', '${jsSt}', '${jsAddr}')" class="px-3 py-2 rounded-xl bg-gray-800 hover:bg-rose-600 text-pink-400 hover:text-white text-xs font-black transition">收藏</button>
                     </div>
@@ -12616,7 +13232,7 @@ function doPost(e) {
                         搵餐廳 IG / FB
                     </a>
                     <button onclick="shareResultToWhatsApp('${jsName}', '${jsSt}', '${jsMall}', '${safeCui}', '${jsAddr}', '${safePhone}')" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black shadow transition">
-                        WhatsApp 分享
+                        圖卡／WhatsApp
                     </button>
                 </div>
             </div>
