@@ -971,6 +971,18 @@
         .pfy-rest-suggest-item:hover {
             background-color: var(--pfy-surface-subtle);
         }
+
+        /* Launch visibility fix: do not rely on Tailwind translate/opacity utilities for critical UI */
+        html { scroll-padding-top: 84px; }
+        #side-menu-backdrop { position: fixed; inset: 0; z-index: 70; opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+        #side-menu-backdrop.is-open { opacity: 1; pointer-events: auto; }
+        #side-menu-drawer { position: fixed; top: 0; left: 0; bottom: 0; z-index: 80; transform: translateX(-105%); visibility: hidden; transition: transform .28s ease, visibility 0s linear .28s; }
+        #side-menu-drawer.is-open { transform: translateX(0); visibility: visible; transition: transform .28s ease; }
+        .animate-winner-pop { opacity: 1 !important; animation: none !important; }
+        #gacha-result-card, #meal-card-breakfast, #meal-card-lunch, #meal-card-dinner { color: var(--pfy-ink) !important; }
+        body:not(.dark-mode) .text-gray-50, body:not(.dark-mode) .text-gray-100 { color: var(--pfy-ink) !important; }
+        #module-swipe { scroll-margin-top: 84px; }
+        .pfy-swipe-stage { margin-top: 12px; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -9522,16 +9534,12 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
             const drawer = document.getElementById('side-menu-drawer');
             const backdrop = document.getElementById('side-menu-backdrop');
             if (!drawer || !backdrop) return;
-            const isClosed = drawer.classList.contains('-translate-x-full');
-            if (isClosed) {
-                backdrop.classList.remove('hidden');
-                setTimeout(() => backdrop.classList.remove('opacity-0'), 10);
-                drawer.classList.remove('-translate-x-full');
-            } else {
-                backdrop.classList.add('opacity-0');
-                drawer.classList.add('-translate-x-full');
-                setTimeout(() => backdrop.classList.add('hidden'), 300);
-            }
+            const willOpen = !drawer.classList.contains('is-open');
+            drawer.classList.toggle('is-open', willOpen);
+            backdrop.classList.toggle('is-open', willOpen);
+            drawer.classList.remove('-translate-x-full');
+            backdrop.classList.remove('hidden', 'opacity-0');
+            drawer.setAttribute('aria-hidden', willOpen ? 'false' : 'true');
         }
 
         function toggleThemeMode() {
