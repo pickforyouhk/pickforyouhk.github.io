@@ -891,12 +891,28 @@ def main():
     # Strict chronological sort (newest published first)
     articles.sort(key=lambda x: x["publishedAt"], reverse=True)
 
+    # Hourly runs: if the article list is identical to the existing file,
+    # skip writing entirely so the timestamp alone cannot create a spam
+    # commit every hour. The workflow already no-ops on an empty diff.
+    articles_json = json.dumps(articles, ensure_ascii=False, separators=(',', ':'))
+    try:
+        with open(OUT_JS_PATH, encoding="utf-8") as f:
+            existing = f.read()
+        marker = "window.PFY_AUTO_NEWS = "
+        start = existing.index(marker) + len(marker)
+        existing_articles = existing[start:].rstrip().rstrip(";")
+        if existing_articles == articles_json:
+            print("News unchanged; preserving existing auto-news.js (no commit).")
+            return
+    except (OSError, ValueError):
+        pass
+
     stamp_str = now_hk.strftime("%Y-%m-%d %H:%M")
     js_content = (
         "// Pick For You (骰揀) 每日飲食情報（自家原創專題＋全港飲食頭條導航｜100% 自家原創攝影封面・零外媒盜圖・零搬字過紙）\n"
         f"// 最後更新時間：{stamp_str} (香港時間) | 收錄：{len(articles)} 篇（原創 {len(original_articles)} 篇 ＋ 頭條導航 {len(digest_articles)} 篇）\n"
         f"window.PFY_AUTO_NEWS_UPDATED_AT = {json.dumps(stamp_str, ensure_ascii=False)};\n"
-        f"window.PFY_AUTO_NEWS = {json.dumps(articles, ensure_ascii=False, separators=(',', ':'))};\n"
+        f"window.PFY_AUTO_NEWS = {articles_json};\n"
     )
 
     with open(OUT_JS_PATH, "w", encoding="utf-8") as f:
