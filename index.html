@@ -10843,6 +10843,15 @@ function doPost(e) {
             const tabName = (sheetName === 'review') ? 'reviews' : sheetName;
             const sep = apiUrl.includes('?') ? '&' : '?';
             const targetUrl = `${apiUrl}${sep}sheet=${encodeURIComponent(tabName)}`;
+            let idToken = null;
+            try {
+                idToken = (typeof window.getPfyIdToken === 'function')
+                    ? await window.getPfyIdToken()
+                    : null;
+            } catch (e) {
+                idToken = null;
+            }
+            if (!idToken) return false;
             try {
                 const res = await fetch(targetUrl, {
                     method: 'POST',
@@ -10850,7 +10859,7 @@ function doPost(e) {
                     credentials: 'omit',
                     redirect: 'follow',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ sheet: tabName, rows: [rowArr] })
+                    body: JSON.stringify({ sheet: tabName, rows: [rowArr], idToken })
                 });
                 if (!res.ok) return false;
                 const json = await res.json().catch(() => null);
@@ -12249,6 +12258,9 @@ function doPost(e) {
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    window.getPfyIdToken = async function() {
+        return auth.currentUser ? await auth.currentUser.getIdToken() : null;
+    };
     const db = getFirestore(app);
     const googleProvider = new GoogleAuthProvider();
     googleProvider.setCustomParameters({ prompt: 'select_account' });
