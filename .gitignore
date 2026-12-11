@@ -1,3 +1,11 @@
 __pycache__/
 *.pyc
 .DS_Store
+.env
+.env.*
+!.env.example
+*credentials*.json
+*secret*.json
+service-account*.json
+*.key
+*.pem

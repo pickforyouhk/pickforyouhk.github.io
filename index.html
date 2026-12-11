@@ -2,13 +2,17 @@
 <html lang="zh-HK">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>骰揀 Pick For You — 香港第一手飲食資訊與盲盒抽籤平台</title>
     <!-- Open Graph & SEO 社交預覽與 PWA 專屬圖示升級 -->
     <meta name="description" content="專為香港人而設嘅一鍵抽餐廳與每日飲食情報網頁。涵蓋港九新界港鐵沿線持牌食肆、附近搜尋與最新飲食快訊。">
     <meta property="og:title" content="骰揀 Pick For You — 香港第一手飲食資訊與盲盒抽籤平台">
     <meta property="og:description" content="隨便、是但，不如骰揀。免費免登入，按港九新界港鐵沿線隨機抽持牌食肆，附步行路線、附近搜尋與每日香港飲食情報。">
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_HK">
+    <meta property="og:site_name" content="骰揀 Pick For You">
+    <link rel="canonical" href="https://pickforyouhk.github.io/">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"骰揀 Pick For You","url":"https://pickforyouhk.github.io/","inLanguage":"zh-HK","description":"按港鐵站隨機抽香港持牌食肆，免費免登入。"}</script>
     <meta property="og:url" content="https://pickforyouhk.github.io/">
     <meta property="og:image" content="https://pickforyouhk.github.io/og-banner.png?v=2">
     <meta property="og:image:secure_url" content="https://pickforyouhk.github.io/og-banner.png?v=2">
@@ -1252,7 +1256,7 @@
                         <div id="home-budget-occasion-wrap" class="grid grid-cols-1 md:grid-cols-12 gap-5 pt-4 border-t border-gray-800 items-center">
                             <div class="md:col-span-6 space-y-1.5">
                                 <div class="flex items-center justify-between text-xs">
-                                    <span class="font-medium text-gray-400">人均預算</span>
+                                    <span class="font-medium text-gray-400">人均預算（估算）</span>
                                     <div class="flex items-center space-x-2">
                                         <span id="home-budget-label" class="font-semibold text-white">不限 ($0 – $1000+)</span>
                                         <button type="button" id="home-budget-reset" onclick="resetDualBudgetSlider('home')" class="hidden text-[11px] text-pink-400 underline font-medium">重設</button>
@@ -1557,7 +1561,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                         <div class="p-3.5 rounded-xl bg-gray-900/80 border border-gray-800 space-y-1.5">
                             <div class="flex items-center justify-between text-xs">
-                                <span class="font-bold text-gray-300">人均預算</span>
+                                <span class="font-bold text-gray-300">人均預算（估算）</span>
                                 <div class="flex items-center space-x-2">
                                     <span id="nearby-budget-label" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-black font-mono-tag">不限 ($0 – $1000+)</span>
                                     <button type="button" id="nearby-budget-reset" onclick="resetDualBudgetSlider('nearby')" class="hidden text-[10px] text-pink-400 underline font-bold">重設</button>
@@ -1651,7 +1655,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
                         <div class="p-3 rounded-xl bg-gray-900/70 border border-gray-800 space-y-1.5">
                             <div class="flex items-center justify-between text-xs">
-                                <label class="font-black text-gray-300">人均預算</label>
+                                <label class="font-black text-gray-300">人均預算（估算）</label>
                                 <div class="flex items-center space-x-2">
                                     <span id="gacha-budget-label" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-black font-mono-tag">不限 ($0 – $1000+)</span>
                                     <button type="button" id="gacha-budget-reset" onclick="resetDualBudgetSlider('gacha')" class="hidden text-[10px] text-pink-400 underline font-bold">重設</button>
@@ -1952,7 +1956,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                         <div class="p-3 rounded-xl bg-gray-900/70 border border-gray-800 space-y-1">
                             <div class="flex items-center justify-between text-xs">
-                                <span class="font-black text-gray-300">人均預算</span>
+                                <span class="font-black text-gray-300">人均預算（估算）</span>
                                 <div class="flex items-center space-x-2">
                                     <span id="dir-budget-label" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-black font-mono-tag">不限 ($0 – $1000+)</span>
                                     <button type="button" id="dir-budget-reset" onclick="resetDualBudgetSlider('dir')" class="hidden text-[10px] text-pink-400 underline font-bold">重設</button>
@@ -2182,13 +2186,13 @@
                                     <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black">
                                         <span>朋友加入</span>
                                     </div>
-                                    <h3 class="text-base sm:text-lg font-black text-white">已有房號？直接加入</h3>
+                                    <h3 class="text-base sm:text-lg font-black text-white">有邀請連結？直接加入</h3>
                                     <p class="text-xs text-gray-300 leading-relaxed">
-                                        輸入朋友分享嘅 4 位數房號，免登入即可睇到候選清單、提名心水餐廳或 Ban 走唔想食嘅選項。
+                                        貼上朋友分享嘅邀請連結，免登入即可睇到候選清單、提名心水餐廳或 Ban 走唔想食嘅選項。
                                     </p>
                                     <div class="space-y-2 pt-1">
-                                        <label class="block text-xs font-bold text-gray-300">4 位數房號</label>
-                                        <input id="party-join-code-input" type="text" inputmode="numeric" maxlength="4" onkeydown="if(event.key==='Enter') joinPartyRoom()" placeholder="例如：3821" class="w-full px-4 py-2.5 rounded-xl bg-gray-800 border border-gray-700 text-center text-lg font-mono-tag font-black tracking-[0.35em] text-white">
+                                        <label class="block text-xs font-bold text-gray-300">邀請連結</label>
+                                        <input id="party-join-code-input" type="text" maxlength="200" onkeydown="if(event.key==='Enter') joinPartyRoom()" placeholder="貼上邀請連結" class="w-full px-4 py-2.5 rounded-xl bg-gray-800 border border-gray-700 text-center text-lg font-mono-tag font-black tracking-[0.35em] text-white">
                                     </div>
                                 </div>
                                 <button onclick="joinPartyRoom()" id="btn-party-join" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-black shadow-lg transition">
@@ -2204,7 +2208,7 @@
                         <div class="p-4 rounded-2xl bg-gray-900 border-2 border-amber-500/50 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                             <div class="space-y-1.5">
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <span class="px-3 py-1 rounded-xl bg-amber-400 text-black text-sm sm:text-base font-mono-tag font-black tracking-widest">房號：<span id="party-room-code-badge">----</span></span>
+                                    <span class="px-3 py-1 rounded-xl bg-amber-400 text-black text-sm sm:text-base font-mono-tag font-black tracking-widest">邀請連結已建立<span id="party-room-code-badge" class="hidden"></span></span>
                                     <span id="party-room-station-badge" class="px-2.5 py-1 rounded-lg bg-pink-500/20 text-pink-300 text-xs font-black">全港隨機</span>
                                     <span id="party-room-spins-badge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-mono-tag font-bold">剩餘 5/5 抽</span>
                                 </div>
@@ -2442,7 +2446,7 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 border-t border-gray-800">
                             <div class="space-y-1.5">
                                 <div class="flex items-center justify-between text-xs">
-                                    <span class="font-medium text-gray-400">人均預算</span>
+                                    <span class="font-medium text-gray-400">人均預算（估算）</span>
                                     <div class="flex items-center space-x-2">
                                         <span id="swipe-budget-label" class="font-semibold text-white">不限 ($0 – $1000+)</span>
                                         <button type="button" id="swipe-budget-reset" onclick="resetDualBudgetSlider('swipe')" class="hidden text-[11px] text-pink-400 underline font-medium">重設</button>
@@ -2590,10 +2594,12 @@
                 </div>
 
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-[11px] text-gray-400 leading-relaxed pt-3 border-t" style="border-color: var(--pfy-border);">
+                    <p>骰揀 Pick For You 幫你按港鐵站、菜式同預算隨機抽香港持牌食肆，解決「今晚食咩」嘅選擇困難，免費免登入。新聞封面為菜式示意圖，並非餐廳實景照片；人均消費為按菜式類型推算嘅估算，並非官方餐牌價格。</p>
                     <span>餐廳資料整合自香港政府食環署（FEHD）持牌食肆開放數據並定期更新，食肆結業或營業變動以現場為準，歡迎透過 IG DM 報錯修正。</span>
                     <span class="shrink-0">© 2026 骰揀 Pick For You</span>
                 </div>
             </footer>
+            <noscript><p>骰揀 Pick For You：按港鐵站隨機抽香港持牌食肆。請啟用 JavaScript 使用抽籤功能。</p></noscript>
         </main>
     </div>
 
@@ -2604,7 +2610,7 @@
                 <h3 class="text-base font-black text-white">會員登入</h3>
                 <button onclick="closeAuthModal()" class="w-7 h-7 rounded-full bg-gray-800 text-white text-xs font-black">✕</button>
             </div>
-            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-gray-900 border border-gray-800">
+            <div class="hidden">
                 <button onclick="switchAuthTab('login')" id="auth-tab-login" class="py-1.5 rounded text-xs font-black bg-pink-600 text-white">登入</button>
                 <button onclick="switchAuthTab('register')" id="auth-tab-register" class="py-1.5 rounded text-xs font-black text-gray-400">註冊</button>
             </div>
@@ -2618,11 +2624,11 @@
 
             <div class="relative flex py-1 items-center">
                 <div class="flex-grow border-t border-gray-700"></div>
-                <span class="flex-shrink mx-2 text-[11px] text-gray-400 font-bold">或使用帳號密碼登入</span>
+                <span class="flex-shrink mx-2 text-[11px] text-gray-400 font-bold">只支援 Google 帳號登入</span>
                 <div class="flex-grow border-t border-gray-700"></div>
             </div>
 
-            <div class="space-y-2.5">
+            <div class="hidden">
                 <div>
                     <label class="block text-[11px] font-bold text-gray-300 mb-1">帳號 / 電郵地址：</label>
                     <input id="auth-email" type="email" placeholder="輸入電郵地址（例如 name@gmail.com）" class="w-full px-3 py-2 rounded-lg bg-gray-800 text-xs text-white font-bold">
@@ -3939,7 +3945,7 @@
                 `<span class="px-2.5 py-0.5 rounded-full border border-gray-800 text-gray-400 text-[11px] font-medium" style="background-color: var(--pfy-surface);">${o}</span>`
             ).join('');
             return `
-                <span class="px-2.5 py-0.5 rounded-full border border-gray-800 text-white text-[11px] font-semibold" style="background-color: var(--pfy-surface);">人均 ${priceText}</span>
+                <span class="px-2.5 py-0.5 rounded-full border border-gray-800 text-white text-[11px] font-semibold" style="background-color: var(--pfy-surface);">人均估算 ${priceText}</span>
                 ${occHtml}
             `;
         }
@@ -4727,7 +4733,7 @@
                         ? '附官方 IG 帖文'
                         : (isOriginal
                             ? '地區搵食'
-                            : (hasSource ? `示意圖 · ${item.sourceName || '外媒快訊'}` : '飲食情報')));
+                            : (hasSource ? `示意圖 · ${item.sourceName || '外媒快訊'}` : '示意圖 · 飲食情報')));
                 const metaLeftHtml = isOriginal
                     ? `<span class="font-bold" style="color: var(--pfy-accent);">骰揀整理</span><span class="text-gray-400"> · ${item.district} · ${item.updateTime}</span>`
                     : (hasSource
@@ -4961,7 +4967,7 @@
                         ? '附官方 IG 帖文'
                         : (isOriginal
                             ? '地區搵食'
-                            : (hasSource ? `示意圖 · ${item.sourceName || '外媒快訊'}` : '飲食情報')));
+                            : (hasSource ? `示意圖 · ${item.sourceName || '外媒快訊'}` : '示意圖 · 飲食情報')));
                 const metaLeftHtml = isOriginal
                     ? `<span class="font-bold" style="color: var(--pfy-accent);">骰揀整理</span><span class="text-gray-400"> · ${item.district} · ${item.updateTime}</span>`
                     : (hasSource
@@ -5444,7 +5450,7 @@
                                         <span class="text-gray-500">·</span>
                                         <span>${winR.cuisine}</span>
                                         <span class="text-gray-500">·</span>
-                                        <span>人均 ${priceDisplay}</span>
+                                        <span>人均估算 ${priceDisplay}</span>
                                     </div>
                                     <div class="flex items-center space-x-1.5">
                                         ${renderPromoBadgeHTML(winR)}
@@ -5544,8 +5550,14 @@
         let lastGroupPollCandidates = [];
         let lastGroupPollArea = '';
 
+        function generateSecureToken() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            const bytes = new Uint8Array(16);
+            crypto.getRandomValues(bytes);
+            return Array.from(bytes, b => chars[b % 62]).join('');
+        }
         function generateQuickPollCode() {
-            return String(Math.floor(10000 + Math.random() * 90000));
+            return generateSecureToken();
         }
 
         function getLivePollShareUrl(pollCode) {
@@ -7735,7 +7747,7 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
 
             if (boxStage) {
                 boxStage.innerHTML = `
-                    <div id="gacha-box-visual" class="w-12 h-12 mx-auto rounded-2xl border border-gray-800 flex items-center justify-center shadow-sm" style="background-color: var(--pfy-surface);">
+                    <div id="gacha-box-visual-2" class="w-12 h-12 mx-auto rounded-2xl border border-gray-800 flex items-center justify-center shadow-sm" style="background-color: var(--pfy-surface);">
                         <svg class="pfy-spin-die" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--pfy-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.15" fill="var(--pfy-accent)"/><circle cx="15.5" cy="15.5" r="1.15" fill="var(--pfy-accent)"/><circle cx="12" cy="12" r="1.2" fill="var(--pfy-accent)"/></svg>
                     </div>
                     <div class="w-40 h-[2px] rounded-full overflow-hidden mt-3" style="background-color: var(--pfy-border);">
@@ -8288,7 +8300,7 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
                 address: cleanAddr,
                 phone: cleanPhone,
                 dishes: (showcase && Array.isArray(showcase.dishes)) ? showcase.dishes : [],
-                priceLabel: avgP ? (avgP >= 1000 ? `人均 $${avgP}+` : `人均 約 $${avgP}`) : '',
+                priceLabel: avgP ? (avgP >= 1000 ? `人均估算 $${avgP}+` : `人均估算 約 $${avgP}`) : '',
                 occasions: Array.isArray(occs) ? occs : []
             };
 
@@ -9275,7 +9287,7 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
                                             <div class="flex flex-wrap items-center gap-1.5">
                                                 ${!hasPhoto ? `<span class="pfy-verdict-badge ${vMeta.badgeClass}">${vMeta.label}</span>` : ''}
                                                 <span class="text-[11px] font-medium text-gray-400">${safeDist}站</span>
-                                                ${safePrice ? `<span class="text-[11px] text-gray-400">· 人均 ${safePrice}</span>` : ''}
+                                                ${safePrice ? `<span class="text-[11px] text-gray-400">· 人均估算 ${safePrice}</span>` : ''}
                                             </div>
                                             <h3 onclick="jumpToDirectoryRestaurant('${safeRestJs}', '${safeDistJs}')" class="font-editorial text-lg font-bold text-white hover:text-pink-400 cursor-pointer leading-snug">
                                                 ${safeRest}
@@ -10475,14 +10487,22 @@ function doPost(e) {
             try {
                 const sep = gasUrl.includes('?') ? '&' : '?';
                 const targetUrl = `${gasUrl}${sep}sheet=${encodeURIComponent(sheetName)}&sheetName=${encodeURIComponent(sheetName)}&tab=${encodeURIComponent(sheetName)}&type=${encodeURIComponent(sheetName)}&_t=${Date.now()}`;
-                const response = await fetch(targetUrl, {
-                    method: 'GET',
-                    mode: 'cors',
-                    credentials: 'omit',
-                    redirect: 'follow'
-                });
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 8000);
+                let response;
+                try {
+                    response = await fetch(targetUrl, {
+                        method: 'GET',
+                        mode: 'cors',
+                        credentials: 'omit',
+                        redirect: 'follow',
+                        signal: controller.signal
+                    });
+                } finally { clearTimeout(timer); }
+                if (!response.ok) return { ok: false, rows: [] };
                 const text = await response.text();
                 const json = JSON.parse(text);
+                if (json && !Array.isArray(json) && json.status === 'error') return { ok: false, rows: [] };
                 let rows = [];
                 if (Array.isArray(json)) {
                     rows = json;
@@ -10539,78 +10559,39 @@ function doPost(e) {
             const gasUrl = getActiveGasWriteUrl();
 
             if (sheetName === 'reviews' || sheetName === 'review') {
-                // 先經公開 gviz JSONP 通道讀取（零 CORS 錯誤、載入最快），僅在失敗時才 fallback 至 Apps Script
-                const [gvizReviews, gvizReview] = await Promise.all([
-                    (sheetId && sheetId.length >= 40) ? fetchGoogleSheetViaGvizJSONP(sheetId, 'reviews') : Promise.resolve({ ok: false, rows: [] }),
-                    (sheetId && sheetId.length >= 40) ? fetchGoogleSheetViaGvizJSONP(sheetId, 'review') : Promise.resolve({ ok: false, rows: [] })
-                ]);
-
-                const gvizCandidates = [
-                    { tab: 'reviews', res: gvizReviews },
-                    { tab: 'review', res: gvizReview }
-                ];
-                for (const c of gvizCandidates) {
-                    if (c.res && c.res.ok && Array.isArray(c.res.rows) && !isRestaurantsFallbackTable(c.res.rows)) {
-                        if (c.res.rows.length > 0) {
-                            detectedReviewTabName = c.tab;
-                            lastCloudSyncReport.gasRevCount = c.res.rows.length;
-                            return c.res;
-                        }
-                    }
+                const gasReviews = await fetchFromDeployedGasJson(gasUrl, 'reviews');
+                if (gasReviews.ok && !isRestaurantsFallbackTable(gasReviews.rows)) {
+                    detectedReviewTabName = 'reviews';
+                    lastCloudSyncReport.gasConnected = true;
+                    lastCloudSyncReport.gasRevCount = gasReviews.rows.length;
+                    return gasReviews;
                 }
-
-                // 若其中一個分頁名稱為空白表（0行），代表該分頁正是試算表內真實存在的空白分頁
-                for (const c of gvizCandidates) {
-                    if (c.res && c.res.ok && Array.isArray(c.res.rows) && c.res.rows.length === 0) {
-                        detectedReviewTabName = c.tab;
-                        lastCloudSyncReport.gasRevCount = 0;
-                        return { ok: true, rows: [] };
-                    }
+                const gvizReviews = (sheetId && sheetId.length >= 40)
+                    ? await fetchGoogleSheetViaGvizJSONP(sheetId, 'reviews')
+                    : { ok: false, rows: [] };
+                if (gvizReviews.ok && !isRestaurantsFallbackTable(gvizReviews.rows)) {
+                    detectedReviewTabName = 'reviews';
+                    lastCloudSyncReport.gasRevCount = gvizReviews.rows.length;
+                    return gvizReviews;
                 }
-
-                // 僅當 gviz 兩條通道均失敗時，才 fallback 呼叫 GAS
-                if (!gvizReviews.ok && !gvizReview.ok) {
-                    const [gasReviews, gasReview] = await Promise.all([
-                        fetchFromDeployedGasJson(gasUrl, 'reviews'),
-                        fetchFromDeployedGasJson(gasUrl, 'review')
-                    ]);
-                    if (gasReviews.ok || gasReview.ok) {
-                        lastCloudSyncReport.gasConnected = true;
-                    }
-                    const gasCandidates = [
-                        { tab: 'review', res: gasReview },
-                        { tab: 'reviews', res: gasReviews }
-                    ];
-                    for (const c of gasCandidates) {
-                        if (c.res && c.res.ok && Array.isArray(c.res.rows) && c.res.rows.length > 0 && !isRestaurantsFallbackTable(c.res.rows)) {
-                            detectedReviewTabName = c.tab;
-                            lastCloudSyncReport.gasRevCount = c.res.rows.length;
-                            return c.res;
-                        }
-                    }
-                }
-
-                return { ok: true, rows: [] };
-            }
-
-            // 讀取 restaurants 分頁：優先用 gviz JSONP，成功即回傳（避免觸發多餘 GAS CORS 報錯）
-            const gvizRes = (sheetId && sheetId.length >= 40)
-                ? await fetchGoogleSheetViaGvizJSONP(sheetId, sheetName)
-                : { ok: false, rows: [] };
-            if (gvizRes.ok && gvizRes.rows.length > 0) return gvizRes;
-
-            if (sheetName === 'restaurants' && sheetId && sheetId.length >= 40) {
-                const fallbackFirstTab = await fetchGoogleSheetViaGvizJSONP(sheetId, '');
-                if (fallbackFirstTab.ok && fallbackFirstTab.rows.length > 0) return fallbackFirstTab;
+                return { ok: false, rows: [] };
             }
 
             const gasRes = await fetchFromDeployedGasJson(gasUrl, sheetName);
-            if (gasRes.ok) {
+            if (gasRes.ok && gasRes.rows.length > 0) {
                 lastCloudSyncReport.gasConnected = true;
                 if (sheetName === 'restaurants') lastCloudSyncReport.gasRestCount = gasRes.rows.length;
                 return gasRes;
             }
-            return gvizRes.ok ? gvizRes : gasRes;
+            const gvizRes = (sheetId && sheetId.length >= 40)
+                ? await fetchGoogleSheetViaGvizJSONP(sheetId, sheetName)
+                : { ok: false, rows: [] };
+            if (gvizRes.ok && gvizRes.rows.length > 0) return gvizRes;
+            if (sheetName === 'restaurants' && sheetId && sheetId.length >= 40) {
+                const fallbackFirstTab = await fetchGoogleSheetViaGvizJSONP(sheetId, '');
+                if (fallbackFirstTab.ok && fallbackFirstTab.rows.length > 0) return fallbackFirstTab;
+            }
+            return gasRes.ok ? gasRes : gvizRes;
         }
 
         function compressImageForCloudV4(file, callback) {
@@ -10859,84 +10840,24 @@ function doPost(e) {
 
         async function postToSheetV4(sheetName, rowArr, objFallback = {}) {
             const apiUrl = getActiveGasWriteUrl();
-            const isReviewTarget = (sheetName === 'reviews' || sheetName === 'review');
-            const singularType = isReviewTarget ? 'review' : 'restaurant';
-
-            let autoNamedFields = {};
-            if (Array.isArray(rowArr)) {
-                if (isReviewTarget) {
-                    autoNamedFields = {
-                        id: rowArr[0] || '',
-                        author: rowArr[1] || '',
-                        restaurant: rowArr[2] || '',
-                        brand: rowArr[2] || '',
-                        district: rowArr[3] || '',
-                        time: rowArr[4] || '',
-                        image: rowArr[5] || '',
-                        content: rowArr[6] || ''
-                    };
-                } else {
-                    autoNamedFields = {
-                        station: rowArr[0] || '',
-                        name: rowArr[1] || '',
-                        address: rowArr[2] || '',
-                        cuisine: rowArr[3] || '',
-                        mall: rowArr[4] || '',
-                        phone: rowArr[5] || '',
-                        dist: rowArr[6] || ''
-                    };
-                }
-            }
-
-            const targetTabsToSend = isReviewTarget
-                ? (detectedReviewTabName === 'review' ? ['review', 'reviews'] : ['reviews', 'review'])
-                : [sheetName];
-
-            let anySuccess = false;
-            for (const tabName of targetTabsToSend) {
-                const sep = apiUrl.includes('?') ? '&' : '?';
-                const targetUrlWithSheet = `${apiUrl}${sep}sheet=${encodeURIComponent(tabName)}&sheetName=${encodeURIComponent(tabName)}&tab=${encodeURIComponent(tabName)}&type=${encodeURIComponent(singularType)}`;
-
-                const payloadStr = JSON.stringify({
-                    sheet: tabName,
-                    sheetName: tabName,
-                    tab: tabName,
-                    target: tabName,
-                    type: singularType,
-                    row: rowArr,
-                    data: rowArr,
-                    values: rowArr,
-                    rows: [rowArr],
-                    ...autoNamedFields,
-                    ...objFallback
+            const tabName = (sheetName === 'review') ? 'reviews' : sheetName;
+            const sep = apiUrl.includes('?') ? '&' : '?';
+            const targetUrl = `${apiUrl}${sep}sheet=${encodeURIComponent(tabName)}`;
+            try {
+                const res = await fetch(targetUrl, {
+                    method: 'POST',
+                    mode: 'cors',
+                    credentials: 'omit',
+                    redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ sheet: tabName, rows: [rowArr] })
                 });
-
-                try {
-                    const res = await fetch(targetUrlWithSheet, {
-                        method: 'POST',
-                        mode: 'cors',
-                        credentials: 'omit',
-                        redirect: 'follow',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: payloadStr
-                    });
-                    if (res && (res.ok || res.type === 'opaque')) {
-                        anySuccess = true;
-                    }
-                } catch (corsErr) {
-                    try {
-                        await fetch(targetUrlWithSheet, {
-                            method: 'POST',
-                            mode: 'no-cors',
-                            credentials: 'omit',
-                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                            body: payloadStr
-                        });
-                        anySuccess = true;
-                    } catch (e2) {}
-                }
+                if (!res.ok) return false;
+                const json = await res.json().catch(() => null);
+                return !!(json && json.status === 'ok');
+            } catch (e) {
+                return false;
             }
-            return anySuccess;
         }
 
         // 內置預設 9 篇食評原始內文指紋
@@ -13457,14 +13378,14 @@ function doPost(e) {
         try {
             let roomCode = '';
             for (let attempt = 0; attempt < 6; attempt++) {
-                const candidateCode = String(Math.floor(1000 + Math.random() * 9000));
+                const candidateCode = generateSecureToken();
                 const checkSnap = await getDoc(doc(db, "party_rooms", candidateCode));
                 if (!checkSnap.exists() || (checkSnap.data().expiresAt && Date.now() > checkSnap.data().expiresAt)) {
                     roomCode = candidateCode;
                     break;
                 }
             }
-            if (!roomCode) roomCode = String(Math.floor(1000 + Math.random() * 9000));
+            if (!roomCode) roomCode = generateSecureToken();
 
             let initialCandidates = [];
             if (shouldPreload) {
@@ -13499,20 +13420,21 @@ function doPost(e) {
             document.getElementById('party-invite-banner')?.classList.add('hidden');
             populatePartyDbNominateDropdown(station);
             subscribeToPartyRoom(roomCode);
-            showToast(`已建立 ${roomCode} 號房，可分享連結或經 WhatsApp 邀請朋友`);
+            showToast('已建立抽籤房，可分享邀請連結或經 WhatsApp 邀請朋友');
         } catch (err) {
             console.error(err);
             showToast('⚠️ 開房失敗：請先確認已在 Firebase Firestore 規則加入 party_rooms 權限');
         } finally {
-            if (btn) { btn.disabled = false; btn.textContent = '🚀 立即開房（產生 4 位數房號）'; }
+            if (btn) { btn.disabled = false; btn.textContent = '🚀 立即開房（產生邀請連結）'; }
         }
     };
 
     window.joinPartyRoom = async function(codeOverride) {
         const inputEl = document.getElementById('party-join-code-input');
-        const roomCode = String(codeOverride || (inputEl ? inputEl.value : '')).trim();
-        if (!/^\d{4}$/.test(roomCode)) {
-            showToast('⚠️ 請輸入正確的 4 位數房號（例如 3821）');
+        let roomCode = String(codeOverride || (inputEl ? inputEl.value : '')).trim();
+        try { const u = new URL(roomCode); roomCode = u.searchParams.get('room') || roomCode; } catch (e) {}
+        if (!/^[A-Za-z0-9]{16}$/.test(roomCode)) {
+            showToast('⚠️ 請貼上朋友分享嘅完整邀請連結');
             return;
         }
         const myClientId = getOrCreatePartyClientId();
@@ -13524,13 +13446,13 @@ function doPost(e) {
             const roomRef = doc(db, "party_rooms", roomCode);
             const snap = await getDoc(roomRef);
             if (!snap.exists()) {
-                showToast(`⚠️ 找不到【${roomCode}】號抽籤房，請核對房號`);
+                showToast('⚠️ 找不到抽籤房，請核對邀請連結');
                 return;
             }
             const data = snap.data();
             // 保護鎖 3：檢查 30 分鐘過期
             if (data.expiresAt && Date.now() > data.expiresAt) {
-                showToast(`⏱️ 【${roomCode}】號房已超過 30 分鐘自動過期，請房主重開新房`);
+                showToast('⏱️ 抽籤房已超過 30 分鐘自動過期，請房主重開新房');
                 return;
             }
             const members = Array.isArray(data.members) ? [...data.members] : [];
@@ -13553,7 +13475,7 @@ function doPost(e) {
             document.getElementById('party-invite-banner')?.classList.add('hidden');
             populatePartyDbNominateDropdown(data.station || '全港隨機');
             subscribeToPartyRoom(roomCode);
-            showToast(`🎉 已免費加入【${roomCode}】號抽籤房！`);
+            showToast('🎉 已免費加入抽籤房！');
         } catch (err) {
             console.error(err);
             showToast('⚠️ 入房失敗：請確認網路連線或 Firestore 規則設定');
@@ -13788,7 +13710,7 @@ function doPost(e) {
         const st = (activePartyRoomData && activePartyRoomData.station) ? activePartyRoomData.station : '香港';
         const msg = `👯 *【骰揀 Pick For You】多人連線抽籤房開咗啦！*
 🚇 今餐地點：${st}
-🏠 房號：*${activePartyRoomCode}*
+🏠 邀請連結見下
 
 免登入直接入房提名你心水餐廳，或者 Ban 走唔想食嘅選項，齊人同步擲骰拍板！
 👉 一鍵入房：${link}`;
@@ -13801,7 +13723,7 @@ function doPost(e) {
         try {
             const params = new URLSearchParams(window.location.search);
             const roomParam = (params.get('room') || '').trim();
-            if (/^\d{4}$/.test(roomParam)) {
+            if (/^[A-Za-z0-9]{16}$/.test(roomParam)) {
                 switchModule('party');
                 const joinInput = document.getElementById('party-join-code-input');
                 const banner = document.getElementById('party-invite-banner');
@@ -14193,7 +14115,7 @@ function doPost(e) {
 
     window.openLiveGroupPoll = function(pollCode) {
         const cleanCode = String(pollCode || '').trim();
-        if (!/^\d{4,6}$/.test(cleanCode)) return;
+        if (!/^[A-Za-z0-9]{16}$/.test(cleanCode)) return;
 
         window.cleanupActivePollListener();
         activePollCode = cleanCode;
@@ -14370,7 +14292,7 @@ function doPost(e) {
         try {
             const params = new URLSearchParams(window.location.search);
             const pollParam = (params.get('poll') || '').trim();
-            if (/^\d{4,6}$/.test(pollParam)) {
+            if (/^[A-Za-z0-9]{16}$/.test(pollParam)) {
                 window.openLiveGroupPoll(pollParam);
             }
         } catch (e) {}
