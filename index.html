@@ -4256,6 +4256,20 @@
         let dailyUpdatesDB = [...defaultDailyUpdatesDB];
 
         // 解析每篇飲食情報的真實發佈時間戳，確保手動情報與自動情報統一按發佈時間由新到舊排序（不受圖片快取更新時間干擾）
+        // 顯示時間按真實 publishedAt 即時計算，避免 auto-news.js 寫死「今日 HH:MM」過午夜後變未來時間
+        function formatNewsDisplayTime(item) {
+            const ts = getNewsPublishTimestamp(item);
+            if (!ts) return String((item && item.updateTime) || '');
+            const d = new Date(Math.min(ts, Date.now()));
+            const now = new Date();
+            const sameDay = (a,b) => a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
+            const hhmm = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+            if (sameDay(d, now)) return '今日 ' + hhmm;
+            const yest = new Date(now); yest.setDate(now.getDate()-1);
+            if (sameDay(d, yest)) return '昨日 ' + hhmm;
+            return (d.getMonth()+1) + '月' + d.getDate() + '日';
+        }
+
         function getNewsPublishTimestamp(item) {
             if (!item) return 0;
             if (typeof item.publishedAt === 'number' && item.publishedAt > 1000000000000) return item.publishedAt;
@@ -4747,10 +4761,10 @@
                             ? '地區搵食'
                             : (hasSource ? `示意圖 · ${item.sourceName || '外媒快訊'}` : '示意圖 · 飲食情報')));
                 const metaLeftHtml = isOriginal
-                    ? `<span class="font-bold" style="color: var(--pfy-accent);">骰揀整理</span><span class="text-gray-400"> · ${item.district} · ${item.updateTime}</span>`
+                    ? `<span class="font-bold" style="color: var(--pfy-accent);">骰揀整理</span><span class="text-gray-400"> · ${item.district} · ${formatNewsDisplayTime(item)}</span>`
                     : (hasSource
-                        ? `<span class="font-bold text-gray-400">${item.sourceName || item.brand} · ${item.updateTime}</span>`
-                        : `<span class="font-bold text-gray-400">${item.brand} · ${item.updateTime}</span>`);
+                        ? `<span class="font-bold text-gray-400">${item.sourceName || item.brand} · ${formatNewsDisplayTime(item)}</span>`
+                        : `<span class="font-bold text-gray-400">${item.brand} · ${formatNewsDisplayTime(item)}</span>`);
                 const footerHtml = isOriginal
                     ? `
                         <button onclick="event.stopPropagation(); jumpToHomeDrawWithFilter('${escJs(ctaSt)}', '${escJs(ctaCui)}')" class="font-bold hover:underline" style="color: var(--pfy-accent);">抽${ctaSt}餐廳 →</button>
@@ -4879,7 +4893,7 @@
                         <span class="px-2.5 py-0.5 rounded-full text-xs font-black ${item.badgeColor}">${item.typeLabel}</span>
                         ${isOriginal ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-pink-600 text-white">骰揀整理</span>` : `<span class="text-sm font-black text-pink-400">${item.brand}</span>`}
                         <span class="px-2.5 py-0.5 rounded-lg bg-gray-800 text-amber-300 text-xs font-mono-tag font-bold">${item.highlightTag}</span>
-                        <span class="text-xs text-gray-400">${item.district} · ${item.updateTime}</span>
+                        <span class="text-xs text-gray-400">${item.district} · ${formatNewsDisplayTime(item)}</span>
                     </div>
                     <div class="flex items-center space-x-2">
                         ${isAdminLoggedIn ? `
@@ -4981,10 +4995,10 @@
                             ? '地區搵食'
                             : (hasSource ? `示意圖 · ${item.sourceName || '外媒快訊'}` : '示意圖 · 飲食情報')));
                 const metaLeftHtml = isOriginal
-                    ? `<span class="font-bold" style="color: var(--pfy-accent);">骰揀整理</span><span class="text-gray-400"> · ${item.district} · ${item.updateTime}</span>`
+                    ? `<span class="font-bold" style="color: var(--pfy-accent);">骰揀整理</span><span class="text-gray-400"> · ${item.district} · ${formatNewsDisplayTime(item)}</span>`
                     : (hasSource
-                        ? `<span class="font-bold text-gray-400">${item.sourceName || item.brand} · ${item.updateTime}</span>`
-                        : `<span class="font-bold text-gray-400">${item.brand} · ${item.updateTime}</span>`);
+                        ? `<span class="font-bold text-gray-400">${item.sourceName || item.brand} · ${formatNewsDisplayTime(item)}</span>`
+                        : `<span class="font-bold text-gray-400">${item.brand} · ${formatNewsDisplayTime(item)}</span>`);
                 const footerHtml = isOriginal
                     ? `
                         <button onclick="event.stopPropagation(); jumpToHomeDrawWithFilter('${escJs(ctaSt)}', '${escJs(ctaCui)}')" class="font-bold hover:underline" style="color: var(--pfy-accent);">抽${ctaSt}餐廳 →</button>

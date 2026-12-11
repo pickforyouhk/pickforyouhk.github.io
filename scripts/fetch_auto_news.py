@@ -842,7 +842,7 @@ def main():
             brand = detect_brand(c["title"], c["news_type"])
             district = detect_district(c["title"])
             highlight = extract_highlight_tag(c["title"], c["source_name"], c["news_type"])
-            pub_dt = c["pub_dt"]
+            pub_dt = min(c["pub_dt"], now_hk)  # clamp future/scheduled RSS times
             if pub_dt.date() == now_hk.date():
                 update_time = f"今日 {pub_dt.strftime('%H:%M')}"
             else:
