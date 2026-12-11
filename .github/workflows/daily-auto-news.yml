@@ -2,9 +2,8 @@ name: Daily Auto HK Food News
 
 on:
   schedule:
-    # Twice daily in Hong Kong Time (UTC+8): 08:30 HKT and 16:30 HKT
-    - cron: '30 0 * * *'
-    - cron: '30 8 * * *'
+#Hourly    
+    - cron: '0 * * * *'
   workflow_dispatch:
 
 permissions:
