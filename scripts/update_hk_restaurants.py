@@ -187,6 +187,10 @@ AP_LEI_CHAU_ADDR_RE = re.compile(
 TOLO_EAST_ADDR_RE = re.compile(r"馬鞍山|烏溪沙|西沙路|鞍祿街|鞍駿街|鞍誠街|恆安|耀安|頌安|錦泰|大水坑|富安|利安")
 TOLO_WEST_ADDR_RE = re.compile(r"火炭|科學園|白石角|中文大學|馬料水|穗禾|銀禧|駿景|樂景街|山尾街|坳背灣")
 
+# Verified per-restaurant station overrides, keyed by (normalized name, address substring).
+# Add only cases verified with >=200m advantage over the assigned station. Empty by design.
+STATION_OVERRIDES = {}
+
 # Unambiguous MTR-connected landmark malls/parks: corrects corrupted CSDI GPS pins inside the same district.
 # Tuple: (keyword_regex, expected_district_or_None, target_station, fallback_walk_m)
 MTR_LANDMARK_STATION_OVERRIDES = [
@@ -514,7 +518,7 @@ NON_MTR_OUTLYING_ADDR_RE = re.compile(
 )
 
 
-def resolve_mtr_station(lat, lng, addr_tc, district_tc, coords, mtr_stations):
+def resolve_mtr_station(lat, lng, addr_tc, district_tc, coords, mtr_stations, name_tc=""):
     """Assign a licensed restaurant to its nearest geographically reachable MTR station.
 
     Respects Hong Kong water/island barriers (Rambler Channel, Aberdeen Channel, Victoria Harbour,
@@ -538,6 +542,11 @@ def resolve_mtr_station(lat, lng, addr_tc, district_tc, coords, mtr_stations):
             d_real = haversine_m(lat, lng, *coords[target_st])
             eff_d = d_real if d_real <= 1200 else float(fallback_d)
             return target_st, eff_d
+
+    # 1b. Verified per-restaurant overrides (empty until a case is verified)
+    for (ov_name, ov_addr), ov_station in STATION_OVERRIDES.items():
+        if ov_station in coords and ov_name in str(name_tc or "") and ov_addr in addr:
+            return ov_station, haversine_m(lat, lng, *coords[ov_station])
 
     # 2. Compute geographically reachable station pool for this district / island
     is_tsing_yi = bool(TSING_YI_ADDR_RE.search(addr))
@@ -1165,7 +1174,7 @@ def main():
         except Exception:
             continue
 
-        best_st, best_d = resolve_mtr_station(lat, lng, addr_tc, district_tc, coords, mtr_stations)
+        best_st, best_d = resolve_mtr_station(lat, lng, addr_tc, district_tc, coords, mtr_stations, name_tc=name)
         if not best_st:
             barrier_skipped += 1
             continue
@@ -1242,6 +1251,7 @@ def main():
         summary = {
             "updated_date": now_hk.strftime("%Y-%m-%d"),
             "total_new": len(newly_opened),
+            "shown_count": min(30, len(newly_opened)),
             "top_districts": [st for st, _ in new_dist_counts.most_common(5)],
             "new_restaurants": [
                 {
