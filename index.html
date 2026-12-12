@@ -4259,7 +4259,25 @@
         // 顯示時間按真實 publishedAt 即時計算，避免 auto-news.js 寫死「今日 HH:MM」過午夜後變未來時間
         function formatNewsDisplayTime(item) {
             const ts = getNewsPublishTimestamp(item);
-            if (!ts) return String((item && item.updateTime) || '');
+            if (!ts) {
+                // Sheet/快取情報可能只有「今日 HH:MM」字串而無時間戳：
+                // 未來時間（排程/舊資料）絕不原樣顯示，改標「最新更新」
+                const raw = String((item && item.updateTime) || '').trim();
+                const m = raw.match(/^(今日|昨日)\s*(\d{1,2}):(\d{2})$/);
+                if (m) {
+                    const now = new Date();
+                    const cand = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (m[1] === '昨日' ? 1 : 0), Number(m[2]), Number(m[3]));
+                    if (cand.getTime() > now.getTime()) return '最新更新';
+                    return m[1] + ' ' + String(Number(m[2])).padStart(2,'0') + ':' + m[3];
+                }
+                const dm = raw.match(/^(\d{1,2})月(\d{1,2})日$/);
+                if (dm) {
+                    const now = new Date();
+                    const cand = new Date(now.getFullYear(), Number(dm[1]) - 1, Number(dm[2]), 23, 59);
+                    if (cand.getTime() > now.getTime() + 86400000) return '最新更新';
+                }
+                return raw;
+            }
             const d = new Date(Math.min(ts, Date.now()));
             const now = new Date();
             const sameDay = (a,b) => a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
@@ -4284,6 +4302,12 @@
                 const isoMatch = ut.match(/(20\d{2})[-/](\d{1,2})[-/](\d{1,2})/);
                 if (isoMatch) {
                     return new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]), 12, 0, 0).getTime();
+                }
+                const relMatch = ut.match(/^(今日|昨日)\s*(\d{1,2}):(\d{2})$/);
+                if (relMatch) {
+                    const now = new Date();
+                    const cand = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (relMatch[1] === '昨日' ? 1 : 0), Number(relMatch[2]), Number(relMatch[3]));
+                    return cand.getTime() > Date.now() ? 0 : cand.getTime();
                 }
                 const cnMatch = ut.match(/(\d{1,2})月(\d{1,2})日/);
                 if (cnMatch) {
