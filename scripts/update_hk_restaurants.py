@@ -312,6 +312,49 @@ def load_existing_restaurant_keys(mtr_stations):
         return set()
 
 
+def load_existing_pool_count():
+    """Row count of the currently committed restaurants-data.js pool (0 if unreadable)."""
+    js_path = os.path.join(REPO_DIR, "restaurants-data.js")
+    if not os.path.exists(js_path):
+        return 0
+    try:
+        with open(js_path, "r", encoding="utf-8") as f:
+            txt = f.read()
+        m_r = re.search(r"const R=(\[\[.*?\]\]);", txt, re.S)
+        if not m_r:
+            return 0
+        return len(json.loads(m_r.group(1)))
+    except Exception:
+        return 0
+
+
+# Abort if the rebuilt pool shrinks more than this fraction vs the committed
+# pool. Protects against a silently-degraded source (e.g. the founder Sheet
+# returning 401 because it is Restricted) dropping hundreds of restaurants
+# in one weekly run. Genuine week-to-week churn is far below 2%.
+POOL_SHRINK_MAX_FRACTION = 0.02
+
+
+def pool_shrink_guard(new_count, existing_count):
+    """Return an error message if the shrink is unacceptable, else None."""
+    if existing_count <= 0:
+        return None
+    floor = existing_count * (1 - POOL_SHRINK_MAX_FRACTION)
+    if new_count < floor:
+        drop = existing_count - new_count
+        pct = drop / existing_count * 100
+        return (
+            f"[ERROR] Pool-shrink guard: rebuilt pool {new_count} is {drop} "
+            f"({pct:.1f}%) below the committed pool {existing_count}, more than "
+            f"the {POOL_SHRINK_MAX_FRACTION * 100:.0f}% limit (floor {floor:.0f}). "
+            "Aborting without overwriting restaurants-data.js / CSV / weekly "
+            "openings. Likely cause: a data source silently failed (e.g. "
+            "founder Sheet 401). Fix the source, or if the shrink is genuine, "
+            "raise POOL_SHRINK_MAX_FRACTION deliberately."
+        )
+    return None
+
+
 def haversine_m(lat1, lon1, lat2, lon2):
     R = 6371000.0
     p1, p2 = math.radians(lat1), math.radians(lat2)
@@ -477,6 +520,37 @@ def clean_hk_address(addr_tc, station):
     s = re.sub(r"\s*,\s*(?=[,，\s]|$)", " ", s)
     s = re.sub(r"\s+", " ", s).strip(" ,，、。.")
     return s if len(s) >= 4 else f"{station}港鐵站附近"
+
+
+def clean_en_address(addr_en):
+    """Official FEHD ADDRESS_EN is ALL CAPS; prettify for display without
+    changing content. Returns '' when absent or not really English."""
+    s = re.sub(r"\s+", " ", str(addr_en or "")).strip(" ,")
+    if not s or not re.search(r"[A-Za-z]{3,}", s):
+        return ""
+    # Drop land-registry lot / DD survey codes, mirroring clean_hk_address
+    s = re.sub(r"\bDD\s*\d+\s*LOT\s*[A-Z0-9\-\s]*", " ", s, flags=re.I)
+    s = re.sub(r"\bLOT\s*(?:NO\.?\s*)?[\dA-Z\-]+(?:\s+IN\s+D\.?D\.?\s*\d+)?", " ", s, flags=re.I)
+    s = re.sub(r"\s+,", ",", s)
+    s = re.sub(r",\s*,+", ",", s)
+    s = re.sub(r"\s+", " ", s).strip(" ,")
+    if not s:
+        return ""
+    # Title-case word by word, preserving floor/shop tokens and acronyms
+    keep_upper = {"G/F", "B/F", "M/F", "UG/F", "LG/F", "HK", "MTR", "K11", "APM", "IFC", "ICC", "DD"}
+    out = []
+    for tok in s.split(" "):
+        core = tok.strip(",().")
+        if core.upper() in keep_upper or re.fullmatch(r"\d+(?:ST|ND|RD|TH)?/F", core, re.I) or re.fullmatch(r"[A-Z]", core):
+            out.append(tok.upper() if core.upper() in keep_upper else tok)
+        elif re.search(r"[A-Za-z]", tok) and tok.upper() == tok:
+            out.append(tok.title())
+        else:
+            out.append(tok)
+    s = " ".join(out)
+    s = re.sub(r"\bHong Kong\b", "Hong Kong", s)
+    s = s.replace("G/f", "G/F").replace("B/f", "B/F").replace("M/f", "M/F")
+    return s.strip(" ,")
 
 
 def extract_mall_or_street(clean_addr, station):
@@ -1164,6 +1238,33 @@ def main():
         print(f"[ERROR] CSDI returned only {len(feats)} features (< 10000 safety floor). Aborting to protect live DB.", file=sys.stderr)
         sys.exit(1)
 
+
+    # Curated/Sheet rows carry no English address; fill from the official
+    # FEHD ADDRESS_EN of the matching licence (same normalised name, and
+    # address prefix agreement when several licences share the name).
+    en_by_name = {}
+    for feat in feats:
+        p = feat.get("properties") or {}
+        en_addr = clean_en_address(p.get("ADDRESS_EN"))
+        if not en_addr:
+            continue
+        for raw_nm in (p.get("NSEARCH03_TC"), p.get("NSEARCH03_EN")):
+            nk2 = norm_name_key(raw_nm or "")
+            if nk2:
+                en_by_name.setdefault(nk2, []).append((str(p.get("ADDRESS_TC") or ""), en_addr))
+    for r in curated:
+        if r.get("addressEn"):
+            continue
+        cands = en_by_name.get(norm_name_key(r["name"])) or []
+        if not cands:
+            continue
+        r_prefix = re.sub(r"\s+", "", r["address"])[:6]
+        matched = [e for tc, e in cands if r_prefix and r_prefix in re.sub(r"\s+", "", tc)]
+        if matched:
+            r["addressEn"] = matched[0]
+        elif len(cands) == 1:
+            r["addressEn"] = cands[0][1]
+
     seen_keys = set()
     global_nearby_keys = set()
     station_chain_counts = defaultdict(Counter)
@@ -1196,6 +1297,7 @@ def main():
         tc_raw = (p.get("NSEARCH03_TC") or "").strip()
         en_raw = (p.get("NSEARCH03_EN") or "").strip()
         addr_tc = (p.get("ADDRESS_TC") or "").strip()
+        addr_en = clean_en_address(p.get("ADDRESS_EN"))
         district_tc = (p.get("SEARCH01_TC") or "").strip()
         lic_code = (p.get("NSEARCH02_TC") or "").strip()
         lic_type_tc = (p.get("NAME_TC") or "普通食肆").strip()
@@ -1227,13 +1329,13 @@ def main():
             continue
 
         walk_dist = max(50, int(round((best_d * 1.15) / 10.0) * 10))
-        candidates.append((best_d, walk_dist, best_st, name, tc_raw, en_raw, addr_tc, lic_type_tc))
+        candidates.append((best_d, walk_dist, best_st, name, tc_raw, en_raw, addr_tc, lic_type_tc, addr_en))
 
     candidates.sort(key=lambda x: x[0])
     print(f"Filtered out: {expired_skipped} expired licenses, {closed_skipped} closed_restaurants matches, {barrier_skipped} out-of-range/cross-barrier")
 
     newly_opened = []
-    for _, walk_dist, st, name, tc_raw, en_raw, addr_tc, lic_type_tc in candidates:
+    for _, walk_dist, st, name, tc_raw, en_raw, addr_tc, lic_type_tc, addr_en in candidates:
         ck, clean_chain_label = match_capped_chain(name, tc_raw, en_raw)
         if ck:
             if station_chain_counts[st][ck] >= 1:
@@ -1263,6 +1365,7 @@ def main():
             "mall": mall,
             "cuisine": cui,
             "address": clean_addr,
+            "addressEn": addr_en,
             "phone": "",
             "dist": walk_dist,
             "avgPrice": price,
@@ -1278,12 +1381,25 @@ def main():
         print(f"[ERROR] Filtered restaurant count {len(final_list)} < 10000 safety floor. Aborting.", file=sys.stderr)
         sys.exit(1)
 
+    # Pool-shrink guard: never silently lose >2% of the committed pool in
+    # one run (e.g. restricted Sheet 401 dropping ~449 curated rows).
+    # Runs before ANY file writes below, so aborting leaves the live
+    # restaurants-data.js, CSV and weekly-openings snapshot untouched.
+    existing_pool_count = load_existing_pool_count()
+    shrink_error = pool_shrink_guard(len(final_list), existing_pool_count)
+    if shrink_error:
+        print(shrink_error, file=sys.stderr)
+        sys.exit(1)
+    print(f"Pool-shrink guard OK: rebuilt {len(final_list)} vs committed {existing_pool_count}")
+
     st_counter = Counter(r["station"] for r in final_list)
     b_cnt = sum(1 for r in final_list if "breakfast" in r.get("meals", []))
     l_cnt = sum(1 for r in final_list if "lunch" in r.get("meals", []))
     d_cnt = sum(1 for r in final_list if "dinner" in r.get("meals", []))
     s_cnt = sum(1 for r in final_list if "supper" in r.get("meals", []))
     print(f"Total restaurants built: {len(final_list)} across {len(st_counter)} / {len(mtr_stations)} stations")
+    en_cnt = sum(1 for r in final_list if r.get("addressEn"))
+    print(f"English address (FEHD ADDRESS_EN) coverage: {en_cnt} / {len(final_list)} ({en_cnt / max(1, len(final_list)) * 100:.1f}%)")
     print(f"Meal period pools -> Breakfast: {b_cnt} | Lunch: {l_cnt} | Dinner: {d_cnt} | Supper: {s_cnt}")
     print(f"Newly licensed shops detected vs previous DB: {len(newly_opened)}")
 
@@ -1335,8 +1451,8 @@ def main():
             r["avgPrice"],
             flags_mask,
         ]
-        if r.get("promoBadge"):
-            row.append(r["promoBadge"])
+        row.append(r.get("promoBadge", ""))
+        row.append(r.get("addressEn", ""))
         compact_rows.append(row)
 
     now_stamp = datetime.datetime.now(HK_TZ).strftime("%Y-%m-%d")
@@ -1358,6 +1474,7 @@ def main():
         "  var ml=[];for(var j=0;j<4;j++){if(x[8]&(1<<(j+4)))ml.push(M[j]);}\n"
         "  var o={name:x[1],station:S[x[0]],mall:x[2],cuisine:C[x[3]],address:x[4],phone:x[5],dist:x[6],avgPrice:x[7],occasions:occ,meals:ml};\n"
         "  if(x[9])o.promoBadge=x[9];\n"
+        "  if(x[10])o.addressEn=x[10];\n"
         "  return o;\n"
         "});\n"
         "})();\n"
@@ -1378,6 +1495,7 @@ def main():
             "cuisine (菜式類別)",
             "mall (商場/街區)",
             "address (詳細地址)",
+            "address_en (英文地址)",
             "phone (電話)",
             "dist (步行距離m)",
             "avgPrice (預計人均$)",
@@ -1399,6 +1517,7 @@ def main():
                 r["cuisine"],
                 r["mall"],
                 r["address"],
+                r.get("addressEn", ""),
                 phone_disp,
                 r["dist"],
                 r["avgPrice"],
