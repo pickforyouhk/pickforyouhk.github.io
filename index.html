@@ -1165,7 +1165,7 @@
                     <!-- 置中雜誌襯線主標題（極致乾淨，零雜訊） -->
                     <div class="max-w-3xl mx-auto text-center">
                         <h1 class="font-editorial text-[26px] sm:text-5xl font-bold text-white leading-[1.22] tracking-tight">
-                            今晚食咩好？<br class="sm:hidden">隨便、是但，<span class="whitespace-nowrap">不如<span style="color: var(--pfy-accent);">骰揀</span>。</span>
+                            今晚食咩好？<br class="sm:hidden">隨便、是但，<span class="whitespace-nowrap"><span class="pfy-hero-lead">不如</span><span style="color: var(--pfy-accent);">骰揀</span><span class="pfy-hero-end">。</span></span>
                         </h1>
                     </div>
 
@@ -14472,7 +14472,7 @@ function doPost(e) {
   };
   Object.keys(STATIONS).forEach(function (k) { DICT[k] = STATIONS[k]; DICT[k + '站'] = STATIONS[k] + ' Station'; });
   var AREAS = {
-    '蘭桂坊':'Lan Kwai Fong','蘇豪':'SoHo','海港城':'Harbour City','時代廣場':'Times Square',
+    '蘭桂坊':'Lan Kwai Fong','威靈頓廣場':'Wellington Place','蘇豪':'SoHo','海港城':'Harbour City','時代廣場':'Times Square',
     '希慎廣場':'Hysan Place','朗豪坊':'Langham Place','新城市廣場':'New Town Plaza',
     '太古城中心':'Cityplaza','太古廣場':'Pacific Place','國際金融中心商場':'IFC Mall',
     '置地廣場':'LANDMARK','又一城':'Festival Walk','圓方':'Elements','德福廣場':'Telford Plaza',
@@ -14611,7 +14611,7 @@ function doPost(e) {
     '官方 Instagram 帖文':'Official Instagram post','在 Instagram 開啟 ↗':'Open in Instagram ↗',
     '示意封面 · 放大':'Illustrative cover · Enlarge','放大檢視':'Enlarge','圖片來源：':'Image source: ',
     '換圖':'Change image','編輯':'Edit','刪除':'Delete',
-    '食家網友':'Foodie','食家會員':'Foodie Member','睇餐廳':'View restaurant',
+    '食家網友':'Foodie','食家網友：':'Foodie: ','威靈頓廣場':'Wellington Place','食家會員':'Foodie Member','睇餐廳':'View restaurant',
     '寫一篇食評':'Write a review','分享你最近食過嘅餐廳':'Share a restaurant you tried recently',
     '好食推介或者中伏避雷都歡迎，純文字 30 秒即可發佈。':'Recommendations and warnings both welcome — text only, 30 seconds to post.',
     '食評牆正式開放 — 留低第一篇真實食評':'The review wall is open — leave the first real review',
@@ -14760,6 +14760,8 @@ function doPost(e) {
     [/^(\d{1,2})月(\d{1,2})日$/, function (m, a, b) { return b + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(a) - 1]; }],
     [/^(\d+)\s*日前$/, '$1 days ago'],
     [/^—\s*(食家網友|食家會員)$/, '— Foodie'],
+    [/^(👤\s*)?訪客模式\s*[(（]每日免費\s*(\d+)\s*抽[)）]$/, function (m, a, b) { return (a || '') + 'Guest mode (' + b + ' free draws/day)'; }],
+    [/^(食家網友|食家會員)[:：]$/, 'Foodie: '],
     [/^(.+?)站\s*·\s*(.+)$/, function (m, a, b) { return stationEn(a.trim()) + ' Station · ' + (DICT[b.trim()] || b.trim()); }]
 
   ];
@@ -14787,6 +14789,7 @@ function doPost(e) {
     while (p) {
       var tag = p.tagName;
       if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'NOSCRIPT' || p.isContentEditable) return true;
+      if (p.classList && (p.classList.contains('pfy-hero-lead') || p.classList.contains('pfy-hero-end'))) return true;
       p = p.parentElement;
     }
     return false;
@@ -14828,6 +14831,8 @@ function doPost(e) {
     document.documentElement.lang = lang === 'en' ? 'en' : 'zh-HK'; document.body.classList.toggle('pfy-en', lang === 'en');
     var btn = document.getElementById('pfy-lang-toggle');
     if (btn) btn.textContent = lang === 'en' ? '中文' : 'EN';
+    document.querySelectorAll('.pfy-hero-lead').forEach(function (el) { el.textContent = lang === 'en' ? 'Let ' : '不如'; });
+    document.querySelectorAll('.pfy-hero-end').forEach(function (el) { el.textContent = lang === 'en' ? ' decide.' : '。'; });
     applyTo(document.body);
   }
   window.pfyToggleLang = function () { setLang(lang === 'en' ? 'zh' : 'en'); };
