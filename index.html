@@ -3004,7 +3004,7 @@
             { name: "永年士多 (元朗總店)", station: "元朗", mall: "教育路", cuisine: "米線/粉麵", address: "元朗教育路88號寶城洋樓地舖2-4號", phone: "2477 3816", dist: 390 },
             { name: "華嫂冰室 (屏山總店)", station: "元朗", mall: "屏山坑頭村", cuisine: "港式茶記/冰室", address: "元朗屏山坑頭村", phone: "2617 2232", dist: 650 },
             // 2026-12-12 今日開幕新店（已加入抽籤池；人均為估算，店方未公布餐牌售價）
-            { name: "Le Café Louis Vuitton", station: "尖沙咀", mall: "K11 MUSEA", cuisine: "西餐/Cafe", address: "尖沙咀梳士巴利道18號K11 MUSEA地下G13及123號舖", phone: "", dist: 450, avgPrice: 350, signatureDishes: ["「Hong Kong Dream」黑芝麻蛋糕", "港式點心重新演繹"] },
+            { name: "Le Café Louis Vuitton", station: "尖沙咀", mall: "K11 MUSEA", cuisine: "西餐/Cafe", address: "尖沙咀梳士巴利道18號K11 MUSEA地下G13及123號舖", phone: "", dist: 450, avgPrice: 350, signatureDishes: ["「Hong Kong Dream」黑芝麻蛋糕", "港式點心重新演繹"], drawExcludedUntil: "2027-01-01", note: "12月預約已滿" },
             { name: "馮校長老火鍋", station: "佐敦", mall: "百誠大廈", cuisine: "火鍋/燒肉", address: "佐敦佐敦道百誠大廈2樓", phone: "", dist: 300, avgPrice: 260, signatureDishes: ["經典大紅鍋（川味牛油老火鍋）", "菌菇／三鮮白湯鴛鴦鍋"] },
             { name: "壽司郎 (屯門市廣場店)", station: "屯門", mall: "屯門市廣場", cuisine: "日本料理", address: "屯門屯順街1號屯門市廣場1期2樓2192號舖", phone: "2450 1188", dist: 240 }
         ];
@@ -3045,6 +3045,13 @@
                 restaurantsDB.push({ ...item, ...(_sigDishes.length ? { signatureDishes: _sigDishes } : {}), _isStaticHKBundle: true });
             }
         })();
+
+        // 暫時移出抽籤池（例如預約爆滿）：到期自動返回，名單仍顯示備註
+        window.isDrawTemporarilyExcluded = function(r) {
+            if (!r || !r.drawExcludedUntil) return false;
+            const until = new Date(r.drawExcludedUntil + 'T00:00:00+08:00');
+            return !isNaN(until) && new Date() < until;
+        };
 
         // ==================== 2.1 已結業餐廳過濾、用戶報錯與管理員一鍵全站下架引擎 ====================
         const PFY_LOCAL_CLOSED_KEY = 'pfy_v6_local_closed_restaurants';
@@ -5390,7 +5397,7 @@
             );
 
             // 依現時篩選條件建立動畫預覽池，並排除已回報結業餐廳
-            const activeDbPool = restaurantsDB.filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)));
+            const activeDbPool = restaurantsDB.filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r) && !window.isDrawTemporarilyExcluded(r));
             const stationSelPreview = document.getElementById('home-quick-station-select');
             const targetStationPreview = stationSelPreview ? stationSelPreview.value : '全港隨機';
             let previewPool = targetStationPreview !== '全港隨機'
@@ -5826,7 +5833,7 @@
             const targetStation = stationSel ? stationSel.value : '全港隨機';
             const targetCuisine = cuisineSel ? cuisineSel.value : '全部菜式';
 
-            const activePoolAll = restaurantsDB.filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)));
+            const activePoolAll = restaurantsDB.filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r) && !window.isDrawTemporarilyExcluded(r));
             const basePoolForMode = targetCuisine === '全部菜式'
                 ? activePoolAll.filter(r => !NON_MAIN_MEAL_CUISINES.has(r.cuisine))
                 : activePoolAll;
@@ -5910,7 +5917,7 @@
 
             let pool = getFilteredGachaPool();
             if (pool.length === 0) {
-                const activeAll = restaurantsDB.filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)));
+                const activeAll = restaurantsDB.filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r) && !window.isDrawTemporarilyExcluded(r));
                 if (currentGachaCuisine !== '全部菜式') {
                     const stSameCui = activeAll.filter(r => (currentGachaStation === '全港隨機' || r.station === currentGachaStation) && r.cuisine === currentGachaCuisine);
                     if (stSameCui.length > 0) {
@@ -6212,7 +6219,7 @@
         }
 
         function pickRestaurantForMealSlot(slotKey, targetStation, excludeNames = null) {
-            let pool = restaurantsDB.filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)));
+            let pool = restaurantsDB.filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r) && !window.isDrawTemporarilyExcluded(r));
             if (targetStation && targetStation !== '全港隨機') {
                 const stPool = pool.filter(r => r.station === targetStation);
                 if (stPool.length > 0) pool = stPool;
@@ -7769,6 +7776,7 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
         function getFilteredGachaPool() {
             return restaurantsDB.filter(r => {
                 if (typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)) return false;
+                if (window.isDrawTemporarilyExcluded(r)) return false;
                 const matchSt = currentGachaStation === '全港隨機' || r.station === currentGachaStation;
                 const matchMall = currentGachaMall === '全部商場/街區' || r.mall === currentGachaMall;
                 const matchCui = currentGachaCuisine === '全部菜式'
@@ -7804,7 +7812,7 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
 
             let pool = getFilteredGachaPool();
             if (pool.length === 0) {
-                const activeAll = restaurantsDB.filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)));
+                const activeAll = restaurantsDB.filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r) && !window.isDrawTemporarilyExcluded(r));
                 if (currentGachaCuisine !== '全部菜式') {
                     // 先保留菜式（特別係酒吧／甜品糖水）及所選港鐵站，只放寬商場／價位／場景
                     const stSameCui = activeAll.filter(r => (currentGachaStation === '全港隨機' || r.station === currentGachaStation) && r.cuisine === currentGachaCuisine);
@@ -8672,6 +8680,7 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
                                 </div>
                                 <h3 class="text-base font-black text-white truncate">${r.name}</h3>
                                 ${renderSignatureDishesLineHTML(r, 'text-xs font-semibold text-amber-300 line-clamp-1')}
+                                ${r.note && window.isDrawTemporarilyExcluded(r) ? `<p class="text-xs font-bold text-rose-400">${r.note}</p>` : ''}
                                 <p class="text-xs text-gray-400 line-clamp-1">📍 ${r.address}</p>
                                 <div class="flex flex-wrap items-center justify-between gap-1 pt-0.5">
                                     <span class="text-xs text-emerald-400 font-mono-tag font-bold">${hasPhone ? '📞 ' + r.phone : ''}</span>
@@ -11629,7 +11638,7 @@ function doPost(e) {
             const station = stSel ? stSel.value : '全港隨機';
             const cuisine = cuiSel ? cuiSel.value : '全部菜式';
 
-            let pool = restaurantsDB.filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)));
+            let pool = restaurantsDB.filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r) && !window.isDrawTemporarilyExcluded(r));
             let relaxedNote = '';
 
             if (cuisine === '全部菜式') {
