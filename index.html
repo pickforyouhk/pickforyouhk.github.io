@@ -14601,13 +14601,35 @@ function doPost(e) {
     '台式料理店，主打滷肉飯、牛肉麵及夜市小食。':'Taiwanese eatery — braised pork rice, beef noodles and night-market snacks.',
     '手工水餃及鍋貼專門店，主打即煎鍋貼及雲吞麵。':'Handmade dumpling specialist — pan-fried potstickers and wonton noodles.',
     '川湘菜餐廳，主打酸菜魚、小炒黃牛肉及川味涼菜。':'Sichuan-Hunan restaurant — pickled-fish soup, stir-fried beef and cold dishes.',
-    '人氣街坊食肆，點擊招牌或下方按鈕查看真實門面及餐牌！':'Popular neighbourhood spot — tap the signboard or buttons below for real photos and the menu.'
+    '人氣街坊食肆，點擊招牌或下方按鈕查看真實門面及餐牌！':'Popular neighbourhood spot — tap the signboard or buttons below for real photos and the menu.',
+    '地區搵食':'Where to Eat','地區名單':'Area List','骰揀整理':'Curated by Pick For You',
+    '示意圖 · 飲食情報':'Illustrative image · Food News','附官方 IG 帖文':'Official IG post',
+    '外媒快訊':'Food Wire','睇名單 →':'View list →','詳情 →':'Details →',
+    '睇該區名單':'View area list','前往原文 ↗':'Read original ↗','搵分店':'Find branches',
+    '官方 IG ↗':'Official IG ↗','前往官方 IG ↗':'Official IG ↗','查看分店地址':'View branch addresses',
+    '睇食評討論':'View reviews','實址餐廳名單':'Restaurant addresses','來源資訊':'Source info',
+    '官方 Instagram 帖文':'Official Instagram post','在 Instagram 開啟 ↗':'Open in Instagram ↗',
+    '示意封面 · 放大':'Illustrative cover · Enlarge','放大檢視':'Enlarge','圖片來源：':'Image source: ',
+    '換圖':'Change image','編輯':'Edit','刪除':'Delete',
+    '食家網友':'Foodie','食家會員':'Foodie Member','睇餐廳':'View restaurant',
+    '寫一篇食評':'Write a review','分享你最近食過嘅餐廳':'Share a restaurant you tried recently',
+    '好食推介或者中伏避雷都歡迎，純文字 30 秒即可發佈。':'Recommendations and warnings both welcome — text only, 30 seconds to post.',
+    '食評牆正式開放 — 留低第一篇真實食評':'The review wall is open — leave the first real review',
+    '啱啱出街食完飯？30 秒揀「會再食／普通／中伏避雷」，唔使強制影相，幫下一個香港人揀好嘢、避開伏店。':'Just ate out? Pick “Would Return / Average / Avoid” in 30 seconds — no photo required. Help the next diner choose well.',
+    '撰寫首篇食評':'Write the first review','先去盲盒抽一間':'Draw a restaurant first',
+    '參與討論留言…':'Join the discussion…','剛剛':'Just now','近期發佈':'Recently posted',
+    '中西區':'Central & Western','灣仔區':'Wan Chai','東區':'Eastern','南區':'Southern',
+    '油尖旺區':'Yau Tsim Mong','深水埗區':'Sham Shui Po','九龍城區':'Kowloon City',
+    '黃大仙區':'Wong Tai Sin','觀塘區':'Kwun Tong','荃灣區':'Tsuen Wan','屯門區':'Tuen Mun',
+    '元朗區':'Yuen Long','北區':'North','大埔區':'Tai Po','西貢區':'Sai Kung',
+    '沙田區':'Sha Tin','葵青區':'Kwai Tsing','離島區':'Islands'
   };
   Object.keys(EXTRA_DICT).forEach(function (k) { DICT[k] = EXTRA_DICT[k]; });
   function stationEn(name) { return STATIONS[name] || name; }
   function areaEn(name) {
     if (!name) return name;
     if (AREAS[name]) return AREAS[name];
+    if (typeof STREETS !== 'undefined' && STREETS[name]) return STREETS[name];
     if (STATIONS[name]) return STATIONS[name];
     var m = String(name).match(/^(.+?)街區$/);
     if (m) return stationEn(m[1]) + ' area';
@@ -14717,11 +14739,33 @@ function doPost(e) {
     [/^⚠️\s*此範圍／價位／場景內暫無候選食肆，請拉闊步行距離或價位$/, '⚠️ No candidates in this range/budget/occasion — widen the distance or budget'],
     [/^搜尋中…$/, 'Searching…'],
     [/^篩選中…$/, 'Filtering…'],
-    [/^電話\s+(.+)$/, 'Phone $1']
+    [/^電話\s+(.+)$/, 'Phone $1'],
+    [/^示意圖\s*·\s*(.+)$/, 'Illustrative image · $1'],
+    [/^圖片：(.+?)\s*·\s*放大$/, 'Image: $1 · Enlarge'],
+    [/^圖片：(.+)$/, 'Image: $1'],
+    [/^·\s*(.+?)\s*·\s*(今日|昨日)\s+(\d{1,2}:\d{2})$/, function (m, a, b, c) { return '· ' + (DICT[a.trim()] || a.trim()) + ' · ' + (b === '今日' ? 'Today' : 'Yesterday') + ' ' + c; }],
+    [/^·\s*(.+?)\s*·\s*最新更新$/, function (m, a) { return '· ' + (DICT[a.trim()] || a.trim()) + ' · Latest update'; }],
+    [/^·\s*(.+?)\s*·\s*(\d{1,2})月(\d{1,2})日$/, function (m, a, b, c) { return '· ' + (DICT[a.trim()] || a.trim()) + ' · ' + c + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(b) - 1]; }],
+    [/^(.+?)\s*·\s*(今日|昨日)\s+(\d{1,2}:\d{2})$/, function (m, a, b, c) { return (DICT[a.trim()] || a.trim()) + ' · ' + (b === '今日' ? 'Today' : 'Yesterday') + ' ' + c; }],
+    [/^(.+?)\s*·\s*最新更新$/, function (m, a) { return (DICT[a.trim()] || a.trim()) + ' · Latest update'; }],
+    [/^(.+?)\s*·\s*(\d{1,2})月(\d{1,2})日$/, function (m, a, b, c) { return (DICT[a.trim()] || a.trim()) + ' · ' + c + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(b) - 1]; }],
+    [/^抽(.+?)餐廳\s*→$/, function (m, a) { a = a.trim(); return a === '全港隨機' ? 'Draw a restaurant →' : 'Draw in ' + (DICT[a] || a) + ' →'; }],
+    [/^抽「(.+?)\s*·\s*(.+?)」餐廳$/, function (m, a, b) { return 'Draw in ' + (DICT[a.trim()] || a.trim()) + ' · ' + (DICT[b.trim()] || b.trim()); }],
+    [/^瀏覽(.+?)站餐廳$/, function (m, a) { return 'Browse ' + stationEn(a.trim()) + ' Station restaurants'; }],
+    [/^前往\s*(.+?)\s*閱讀原文\s*↗$/, 'Read original on $1 ↗'],
+    [/^封面為「(.+?)」；完整內容、優惠條款及餐廳實拍歸原媒體（(.+?)）所有。$/, 'Cover: “$1”. Full content, offer terms and restaurant photos belong to the original publisher ($2).'],
+    [/^封面為示意攝影；完整內容、優惠條款及餐廳實拍歸原媒體（(.+?)）所有。$/, 'Cover is an illustrative photo. Full content, offer terms and restaurant photos belong to the original publisher ($1).'],
+    [/^有用\s+(\d+)$/, 'Helpful $1'],
+    [/^參與討論\s*\((\d+)\)$/, 'Join discussion ($1)'],
+    [/^(\d{1,2})月(\d{1,2})日$/, function (m, a, b) { return b + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(a) - 1]; }],
+    [/^(\d+)\s*日前$/, '$1 days ago'],
+    [/^—\s*(食家網友|食家會員)$/, '— Foodie'],
+    [/^(.+?)站\s*·\s*(.+)$/, function (m, a, b) { return stationEn(a.trim()) + ' Station · ' + (DICT[b.trim()] || b.trim()); }]
 
   ];
   function translateText(raw) {
     var t = raw.trim();
+    if (t === '。') return raw.replace(t, '.');
     if (!t || !/[\u4e00-\u9fff]/.test(t)) return null;
     if (Object.prototype.hasOwnProperty.call(DICT, t)) return raw.replace(t, DICT[t]);
     for (var i = 0; i < PATTERNS.length; i++) {
