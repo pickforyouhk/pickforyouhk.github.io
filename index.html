@@ -988,7 +988,7 @@
         #module-swipe { scroll-margin-top: 84px; }
         .pfy-swipe-stage { margin-top: 12px; }
     </style>
-<style>body.pfy-en .pfy-brand-en{display:none!important}body.pfy-en .pfy-brand-main{font-size:1.05rem!important;white-space:nowrap;letter-spacing:-0.01em}@media(max-width:400px){body.pfy-en .pfy-brand-main{font-size:.95rem!important}}</style>
+<style>.pfy-address-en{display:none}body.pfy-en .pfy-address-en{display:block}body.pfy-en .pfy-brand-en{display:none!important}body.pfy-en .pfy-brand-main{font-size:1.05rem!important;white-space:nowrap;letter-spacing:-0.01em}@media(max-width:400px){body.pfy-en .pfy-brand-main{font-size:.95rem!important}}</style>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -3052,6 +3052,14 @@
                 } catch (e) { website = null; }
             }
             return { phone: getValidHKPhone(r) || getValidHKPhone({ phone: verified.phone }), instagram, website };
+        }
+        // 英文地址（食環署 ADDRESS_EN）：英文模式中英並列，中文保留俾的士／地圖；
+        // 無核實英文地址就唔顯示，絕不估。顯示切換靠 body.pfy-en CSS。
+        function renderAddressEnHTML(r, cls) {
+            const en = String((r && r.addressEn) || '').trim();
+            if (!en) return '';
+            const esc = (typeof escapeHtmlText === 'function') ? escapeHtmlText : (v => String(v ?? ''));
+            return `<div class="pfy-address-en ${cls || 'text-xs text-gray-400'}">${esc(en)}</div>`;
         }
         function renderContactLinksHTML(r) {
             const c = getRestaurantContactLinks(r);
@@ -5633,6 +5641,7 @@
                                                 <span>${winR.address}</span>
                                             </span>
                                             ${renderContactLinksHTML(winR)}
+                                            ${renderAddressEnHTML(winR, 'w-full text-xs text-gray-400')}
                                         </div>
                                     </div>
                                 </div>
@@ -7255,6 +7264,7 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
                                             </div>
                                         ` : `<div class="text-[11px] text-gray-400">${showcase.hook}</div>`}
                                         <div class="text-xs text-gray-300">${winner.address}${hasPhone ? ' · ' + winner.phone : ''}</div>
+                                        ${renderAddressEnHTML(winner, 'text-xs text-gray-400')}
                                     </div>
                                 </div>
                                 <div class="flex flex-wrap items-center gap-2 pt-1">
@@ -7945,6 +7955,7 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
                                         <div class="text-xs text-gray-300 space-y-0.5">
                                             <div>商場／街區：${winner.mall}</div>
                                             <div>地址：${winner.address}</div>
+                                            ${renderAddressEnHTML(winner, 'text-xs text-gray-400')}
                                             ${(winner.phone && !/待核實|暫無|未提供|N\/A/i.test(String(winner.phone).trim())) ? `<div>電話：${winner.phone}</div>` : ''}
                                         </div>
                                     </div>
@@ -8718,6 +8729,7 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
                                 ${renderSignatureDishesLineHTML(r, 'text-xs font-semibold text-amber-300 line-clamp-1')}
                                 ${r.note && window.isDrawTemporarilyExcluded(r) ? `<p class="text-xs font-bold text-rose-400">${r.note}</p>` : ''}
                                 <p class="text-xs text-gray-400 line-clamp-1">📍 ${r.address}</p>
+                                ${renderAddressEnHTML(r, 'text-xs text-gray-400 line-clamp-1')}
                                 <div class="flex flex-wrap items-center justify-between gap-1 pt-0.5">
                                     <span class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">${renderContactLinksHTML(r)}</span>
                                     <div class="flex flex-wrap items-center gap-1">
@@ -14459,6 +14471,162 @@ function doPost(e) {
     '首頁':'Home','餐廳盲盒':'Restaurant Gacha','滑卡配對':'Swipe Match','滑卡配對（單人 / 雙人）':'Swipe Match (Solo / Duo)','附近食肆':'Nearby','多人房':'Group Room','多人連線抽籤房':'Group Draw Room','飲食情報':'Food News','每日飲食情報':'Daily Food News','食評':'Reviews','街坊食評專區':'Local Reviews','餐廳名單':'Restaurants','全港餐廳名單':'All Restaurants','登入':'Log in','註冊':'Sign up','會員登入':'Member Login','使用 Google 帳號一鍵登入':'Continue with Google','只支援 Google 帳號登入':'Google sign-in only','登入或免費註冊':'Log in or sign up free','訪客模式（每日免費 30 抽）':'Guest mode (30 free draws/day)','深色':'Dark','淺色':'Light','網頁':'Web','手機':'Mobile','探索':'Explore','精選':'Featured','搵食決策':'Food Decisions','新功能':'New','附近餐廳雷達（1KM）':'Nearby Radar (1 km)','同步':'Sync','隨手小工具':'Quick Tools','一日三餐抽抽樂':'Three Meals Draw','二選一擲金幣':'Coin Flip','自訂轉盤':'Custom Wheel','我的口袋餐廳':'My Saved Restaurants','口袋餐廳':'Saved Restaurants','官方 IG @pickforyouhk':'Official IG @pickforyouhk','私隱與免責':'Privacy & Disclaimer','私隱與免責聲明':'Privacy & Disclaimer','返回首頁':'Back to Home','← 返回首頁':'← Back to Home','今晚食咩好？':'What to eat tonight?','隨便、是但，':'“Anything” again?','不如':'Let the dice decide','一鍵抽餐廳':'Draw a Restaurant','揀好地區同條件，按上面抽一間':'Pick an area and filters, then draw above','立即抽出餐廳':'Draw Now','再抽一次':'Draw Again','抽 3 間群組投票':'Draw 3 for Group Vote','全港隨機':'All Hong Kong','港鐵站地區':'MTR Station Area','選擇地鐵站':'Choose an MTR station','選擇港鐵車站':'Choose an MTR station','搜尋港鐵站、商場或街區':'Search station, mall or neighbourhood','快速搜尋':'Quick Search','商場或食街':'Mall or Food Street','菜式類型':'Cuisine','全部菜式':'All Cuisines','全部':'All','港式茶記 / 冰室':'HK Cha Chaan Teng / Cafe','港式茶記/冰室':'HK Cha Chaan Teng / Cafe','米線 / 粉麵':'Rice Noodles / Noodles','米線/粉麵':'Rice Noodles / Noodles','日本料理':'Japanese','台灣菜 / 小食':'Taiwanese / Snacks','台灣菜/小食':'Taiwanese / Snacks','西餐 / Cafe':'Western / Cafe','西餐/Cafe':'Western / Cafe','火鍋 / 燒肉':'Hotpot / BBQ','火鍋/燒肉':'Hotpot / BBQ','中菜 / 點心':'Chinese / Dim Sum','中菜/點心':'Chinese / Dim Sum','東南亞菜':'Southeast Asian','酒吧':'Bar','甜品糖水':'Desserts','特色食肆':'Specialty','人均預算（估算）':'Budget per person (est.)','人均估算':'Est. per person','不限 ($0 – $1000+)':'Any ($0 – $1000+)','飯腳場景':'Occasion','一人快食':'Solo Quick Bite','拍拖約會':'Date Night','朋友吹水':'Friends Hangout','家庭聚餐':'Family Meal','🙋 一人快食':'🙋 Solo Quick Bite','💑 拍拖約會':'💑 Date Night','🍻 朋友吹水':'🍻 Friends Hangout','重設':'Reset','睇名單':'View List','按上方全抽或下方單獨重抽':'Draw all above or redraw each meal below','新推餐點':'New Dishes','著數優惠':'Deals','期間限定':'Limited Time','🆕 新推餐點':'🆕 New Dishes','💰 著數優惠':'💰 Deals','🔥 期間限定':'🔥 Limited Time','瀏覽全部飲食情報':'Browse All Food News','每日持續整理香港各區飲食快訊與搵食名單':'Daily Hong Kong food news and where-to-eat lists','⬇️ 載入更多飲食快訊':'⬇️ Load More Food News','熱門食評討論':'Popular Reviews','發表食評':'Write a Review','全部討論':'All Discussions','街坊真實食評':'Real Local Reviews','會再食':'Would Return','普通':'Average','中伏避雷':'Avoid','撰寫實食心得':'Write Your Review','相片選填・純文字即可發佈':'Photo optional — text only is fine','發文身份':'Posting as','人均消費（選填）':'Spend per person (optional)','$50 以下':'Under $50','$400 以上':'Over $400','只接受真實用餐體驗，謝絕打手廣告':'Real dining experiences only. No paid reviews.','發佈真實食評':'Post Review','最新發佈':'Latest','最多人讚':'Most Liked','最多討論':'Most Discussed','附近餐廳地圖':'Nearby Restaurant Map','掃描周邊食肆':'Scan Nearby Restaurants','使用即時 GPS 定位':'Use Live GPS','點擊附近餐廳名稱可查看詳細名單':'Tap a nearby restaurant name for details','目前位置':'Current Location','尚未開啟 GPS 定位':'GPS not enabled yet','按上方開啟 GPS 定位，或手動選擇港鐵站':'Enable GPS above, or choose an MTR station manually','步行距離':'Walking Distance','500米內 (約6分鐘)':'Within 500 m (~6 min)','步行':'Walk','500米':'500 m','內食肆':'restaurants','正在篩選附近食肆…':'Filtering nearby restaurants…','抽出附近餐廳':'Draw a Nearby Restaurant','範圍內候選食肆':'Candidates in Range','載入餐廳名單中…':'Loading restaurants…','設定條件後點擊下方抽出餐廳':'Set your filters, then draw below','抽取模式':'Draw Mode','抽菜式':'Draw Cuisine','地區搵食名單與每日香港餐飲快訊':'Where-to-eat lists and daily Hong Kong food news','港九新界港鐵沿線一鍵抽餐廳 · 免費免登入':'Draw restaurants along MTR lines across Hong Kong · Free, no sign-up','餐廳報錯／商戶合作':'Report an Error / Partner With Us','功能選單':'Menu','開啟功能選單':'Open menu','切換深淺色模式':'Toggle dark/light mode','招牌推介':'Signature Picks','適合':'Good for','地址':'Address','電話':'Phone','網站':'Website','餐廳 IG':'Restaurant IG','營業時間':'Opening Hours','距離':'Distance','來源':'Source','示意圖':'Illustrative image','最新更新':'Latest update','今日':'Today','昨日':'Yesterday','分享':'Share','查看地圖':'View Map','導航':'Directions','收藏':'Save','已收藏':'Saved','取消':'Cancel','確定':'Confirm','關閉':'Close','收起':'Collapse','收起 ✕':'Collapse ✕','載入中':'Loading','載入中…':'Loading…','尚未讀取':'Not loaded yet','顯示全部':'Show All','篩選中':'Filtering','單人速選':'Solo Quick Pick','新增餐廳':'Add Restaurant','➕ 新增餐廳':'➕ Add Restaurant','下載 CSV':'Download CSV','同步 Sheet':'Sync Sheet','管理情報':'Manage News','清理舊示範帖':'Clear Old Demo Posts','舉報不當或廣告食評':'Report a Review','廣告／疑似打手內容':'Ads / suspected paid review','內容或圖片與該餐廳無關':'Content unrelated to this restaurant','人身攻擊／不當言論':'Personal attacks / inappropriate language','明顯失實或惡意抹黑':'Clearly false or malicious','掃描此站食肆':'Scan Restaurants at This Station','移除相片':'Remove Photo','上載實拍相片（選填）':'Upload a Photo (optional)','📷 上傳相片':'📷 Upload Photo','已上載實拍相片':'Photo uploaded','帳號 / 電郵地址：':'Account / Email:','輸入電郵地址（例如 name@gmail.com）':'Enter email (e.g. name@gmail.com)','登入密碼：':'Password:','請輸入密碼':'Enter password','顯示暱稱：':'Display name:','顯示暱稱':'Display name','取消編輯':'Cancel Editing','✕ 清除圖片':'✕ Clear Image','已準備好更新圖片':'New image ready','封裝發佈版 HTML':'Packaged HTML','檢測中...':'Checking...','已鎖定':'Locked','複製 Apps Script 代碼':'Copy Apps Script Code','檢測並同步':'Check & Sync','實測寫入':'Test Write','寫入餐廳至 Sheet':'Write Restaurants to Sheet','寫入快訊至 Sheet':'Write News to Sheet','下載 CSV 備份':'Download CSV Backup','雲端診斷':'Cloud Diagnostics','強制同步':'Force Sync','試算表直連':'Sheet Direct Link','Apps Script 部署':'Apps Script Deployment','檢測部署中...':'Checking deployment...','Sheet 餐廳數':'Sheet Restaurants','Sheet 快訊及食評':'Sheet News & Reviews','正在連接 Google Sheet...':'Connecting to Google Sheet...','正在寫入 Google Sheet...':'Writing to Google Sheet...','正在同步餐廳到 Google Sheet...':'Syncing restaurants to Google Sheet...','支援雙向讀寫':'Two-way sync supported','📥 下載完整名單 (.csv)':'📥 Download Full List (.csv)','📋 複製此區食肆 (直貼 Google Sheet)':'📋 Copy Area List (paste into Google Sheet)','📥 匯出此區 Excel (.csv)':'📥 Export Area Excel (.csv)','📋 複製名單貼入 Sheet':'📋 Copy List into Sheet','📥 匯出 Excel (.csv)':'📥 Export Excel (.csv)','同步至 Google Sheet':'Sync to Google Sheet','匯出 CSV':'Export CSV','👥 飯腳場景：':'👥 Occasion:','🚀 立即新增並寫入 Google Sheet':'🚀 Add & Write to Google Sheet','發佈及管理飲食情報':'Publish & Manage Food News','📚 快訊庫：載入中（不限數量）':'📚 News Library: Loading (unlimited)','✉️ PR 官圖索取工具':'✉️ PR Photo Request Tool','📦 封裝發佈版 HTML (內置新圖)':'📦 Packaged HTML (with new images)','☁️ 雲端資料庫設定':'☁️ Cloud Database Settings','📥 備份匯出 (.json)':'📥 Export Backup (.json)','📤 匯入備份 (.json)':'📤 Import Backup (.json)','➕ 管理員發佈：今日最新推出餐點 / 優惠':'➕ Admin Post: New Dishes / Deals Today','⚡ 立即發佈情報':'⚡ Publish Now','🏷️ 圖片來源標註（選填）':'🏷️ Image Source Label (optional)','📸 圖片來源：官方提供（PR 官圖）':'📸 Source: Official PR photo','📷 圖片來源：骰揀實拍':'📷 Source: Pick For You photo','✅ 圖片來源：品牌官方授權':'✅ Source: Brand-authorised','🙋 圖片來源：街坊實拍投稿':'🙋 Source: Community photo','🎨 圖片來源：原創示意攝影':'🎨 Source: Original illustrative photo','✅ 新圖片已載入預覽（點擊右下角「儲存/發佈」即可生效）':'✅ New image loaded (tap Save/Publish to apply)','💡 已支援 PR 官圖來源標註與官方 IG 合規內嵌；上傳相片或貼上網址後按儲存即時生效':'💡 PR photo source labels and official IG embeds supported; upload or paste a URL, then save.','✉️ 一鍵開啟電郵 App 草稿':'✉️ Open Email Draft','📋 複製中英雙語 Email 範本':'📋 Copy Bilingual Email Template','📱 複製 IG DM 索圖短訊':'📱 Copy IG DM Message','☁️ Google Sheet 雲端資料庫雙向同步':'☁️ Google Sheet Two-way Sync','已啟用 IndexedDB 快取保護 (刷新免重讀)':'IndexedDB cache enabled (no reload on refresh)','🔄 強制從雲端讀取最新資料':'🔄 Force Reload from Cloud','骰揀 Pick For You 幫你按港鐵站、菜式同預算隨機抽香港持牌食肆，解決「今晚食咩」嘅選擇困難，免費免登入。新聞封面為菜式示意圖，並非餐廳實景照片；人均消費為按菜式類型推算嘅估算，並非官方餐牌價格。本站使用 Cloudflare Web Analytics 收集匿名訪客統計（例如瀏覽量同來源），不使用追蹤 Cookie，亦不收集個人身份資料。':'Pick For You randomly draws licensed Hong Kong restaurants by MTR station, cuisine and budget — free, no sign-up. News covers are illustrative food images, not photos of the restaurants. Spend per person is an estimate by cuisine type, not official menu prices. This site uses Cloudflare Web Analytics for anonymous visit statistics (e.g. views and sources), with no tracking cookies and no personal identity data collected.','餐廳資料整合自香港政府食環署（FEHD）持牌食肆開放數據並定期更新，食肆結業或營業變動以現場為準，歡迎透過 IG DM 報錯修正。':'Restaurant data is compiled from Hong Kong FEHD licensed-restaurant open data and updated regularly. Closures and changes are subject to on-site conditions — report errors via IG DM.',"骰揀":"Pick For You","© 2026 骰揀 Pick For You":"© 2026 Pick For You","切換語言 / Switch language":"Switch language","骰揀 Pick For You — 香港第一手飲食資訊與盲盒抽籤平台":"Pick For You — Hong Kong Food News & Restaurant Gacha","全部場景":"All Occasions","✨ 全部場景":"✨ All Occasions","盲盒":"Gacha","滑卡":"Swipe","附近":"Nearby","🔑 登入":"🔑 Log in","🔑 立即登入 / 免費註冊":"🔑 Log in / Sign up free","🛡️ 管理員 (Admin) • 🚪 登出":"🛡️ Admin • 🚪 Log out","登出":"Log out","訪客":"Guest","立即登入":"Log in now","關閉選單":"Close menu","剩餘 30/30":"30 / 30 draws left","剩餘 5/5 抽":"5 / 5 draws left","剩餘：1/1 抽":"1 / 1 draws left","第 1 / 1 頁":"Page 1 / 1","Google Sheet 雲端資料庫連線診斷":"Google Sheet Connection Diagnostics","試算表直連通道：":"Sheet direct link:","Apps Script 雙向讀寫端點：":"Apps Script endpoint:","點擊下方按鈕可將餐廳名單及美食快訊寫入 Google Sheet 並自動驗證。":"Use the buttons below to write restaurants and news to Google Sheet and verify automatically.","✉️ 香港餐飲 PR 官圖索取助手（用你自己嘅 Email 寄出，對方會直接將高清官圖寄返你收件箱）":"✉️ PR Photo Request Helper (sent from your own email; replies go to your inbox)","— 快速選擇已核實 PR 聯絡 —":"— Verified PR contacts —","譚仔雲南米線／三哥（公關 SPRG）":"TamJai / SamGor (SPRG PR)","美心集團企業傳訊部":"Maxim’s Corporate Communications","香港朗廷酒店（自助餐／下午茶）":"The Langham Hong Kong (buffet / afternoon tea)","香港嘉里酒店（大灣咖啡廳自助餐）":"Kerry Hotel Hong Kong (Big Bay Café buffet)","系統會將你的 Google Sheet 完整網址與所有餐廳及快訊圖片同步緩存於 `window.name`、IndexedDB 及 LocalStorage，刷新網頁時 0.01 秒直接載入並自動同步新餐廳。":"Your Google Sheet URL, restaurants and news images are cached in window.name, IndexedDB and LocalStorage for instant reload and auto-sync.","目前範圍：":"Current scope:","（Admin：共":" (Admin: ","間）":" restaurants)","☁️ Google Sheet 餐廳資料庫同步中心 (管理員專用)":"☁️ Google Sheet Sync Centre (Admin only)","可一鍵將網站現有餐廳直接寫入你的 Google Sheet `restaurants` 分頁，或下載 CSV 匯入。":"Write site restaurants to your Google Sheet restaurants tab in one click, or download a CSV.","☁️ 匯出精選真實餐廳至 Google Sheet":"☁️ Export Restaurants to Google Sheet","➕ 新增餐廳到網站及 Google Sheet `restaurants` 分頁：":"➕ Add a restaurant to the site and Google Sheet:","唔買打手、唔強迫影相，30 秒留低真實評價幫大家揀好嘢、避伏店":"No paid reviews, no forced photos — 30 seconds to help others pick well and avoid duds","抽餐廳":"Draw Restaurant","可切換抽菜式或抽餐廳，一次抽齊早、午、晚三餐，亦可逐餐重抽。":"Draw by cuisine or restaurant — breakfast, lunch and dinner at once, or redraw each meal.","抽出今日三餐":"Draw Today's Three Meals","早餐 BREAKFAST":"BREAKFAST","等待抽取早餐":"Waiting to draw breakfast","單獨抽早餐":"Draw breakfast only","午餐 LUNCH":"LUNCH","等待抽取午餐":"Waiting to draw lunch","單獨抽午餐":"Draw lunch only","晚餐 DINNER":"DINNER","等待抽取晚餐":"Waiting to draw dinner","單獨抽晚餐":"Draw dinner only","下午茶與宵夜":"Afternoon Tea & Late Night","按右邊按鈕隨機抽下午茶或宵夜。":"Tap the button to draw afternoon tea or a late-night bite.","抽下午茶":"Draw Afternoon Tea","抽宵夜":"Draw Late Night","擲金幣":"Flip Coin","自訂抽籤轉盤":"Custom Wheel","開始轉動":"Spin","等待轉動…":"Waiting to spin…","免登入 · 實時同步":"No sign-up · Live sync","朋友邀請你加入多人抽籤房，填好暱稱即可直接進入":"A friend invited you to a group draw room — enter a nickname to join","房內顯示暱稱（免登入）":"Nickname in room (no sign-up)","最多 12 人 · 房間有效 30 分鐘":"Up to 12 people · Room valid for 30 minutes","房主開房":"Host a Room","開新抽籤房，約齊朋友一齊揀":"Start a new draw room and pick together","只有":"Only the ","房主":"host","按「全員同步抽籤」時會扣除 1 次額度（每房最多重抽 5 次）；朋友入房提名或 Ban 走餐廳均免登入。":" tapping “Group Draw” uses 1 draw (max 5 redraws per room); friends can nominate or ban restaurants without signing up.","飯局地區":"Meal Area","開房時先隨機加入 3 間此區餐廳":"Start with 3 random restaurants in this area","建立抽籤房":"Create Room","朋友加入":"Join as Friend","有邀請連結？直接加入":"Have an invite link? Join directly","貼上朋友分享嘅邀請連結，免登入即可睇到候選清單、提名心水餐廳或 Ban 走唔想食嘅選項。":"Paste the invite link to see candidates, nominate favourites or ban options — no sign-up needed.","邀請連結":"Invite link","加入房間":"Join Room","邀請連結已建立":"Invite link created","房主：載入中 · 房間 30 分鐘內有效":"Host: loading · Room valid for 30 minutes","複製邀請連結":"Copy Invite Link","WhatsApp 邀請朋友":"Invite via WhatsApp","離開房間":"Leave Room","房內飯腳（":"In room (","/ 12 人）":"/ 12 people)","同步中…":"Syncing…","等大家提名同 Ban 完唔想食嘅餐廳，再由房主按掣同步抽籤":"Let everyone nominate and ban, then the host starts the group draw","全員同步抽籤":"Group Draw","只會從未被 Ban 嘅餐廳中隨機抽出 · 每次冷卻 5 秒":"Draws only from non-banned restaurants · 5-second cooldown","等待房主開始抽籤（你可以喺下方繼續提名或 Ban 走餐廳）":"Waiting for the host to draw (you can keep nominating or banning below)","候選餐廳（":"Candidates (","/ 15 間 ·":"/ 15 ·","間有效）":" valid)","隨機加 1 間此區餐廳":"Add 1 Random Local Restaurant","加入":"Add","提名":"Nominate","24 小時內有效":"Valid for 24 hours","今餐食邊間？大家投票拍板":"Where to eat? Vote to decide","載入投票內容中…":"Loading poll…","發去 WhatsApp":"Send to WhatsApp","複製連結":"Copy Link","花名":"Nickname","目前 0 票":"0 votes so far","免登入 · 一撳即投":"No sign-up · One tap to vote","交俾骰揀抽一間拍板":"Let Pick For You draw the winner","想自己抽餐廳，或者重開新一輪投票？":"Want to draw yourself, or start a new poll?","骰揀 Pick For You · 港鐵沿線食肆一鍵盲盒、滑卡配對、早午晚三餐抽抽樂，免費免登入。":"Pick For You · Restaurant gacha, swipe match and three-meals draw along MTR lines. Free, no sign-up.","返回骰揀首頁 →":"Back to Pick For You home →","滑卡揀食配對":"Swipe Food Match","重設條件":"Reset Filters","已選擇":"Selected","左滑略過、右滑留低心水餐廳，最後從中抽出一間。":"Swipe left to skip, right to keep — then draw one winner.","雙人同機配對":"Two-player Same Device","輪流滑卡":"Take Turns","兩人輪流滑同一批餐廳，找出雙方都想食嘅選擇。":"Take turns swiping the same restaurants to find a match.","第一位玩家暱稱":"Player 1 nickname","第二位玩家暱稱":"Player 2 nickname","篩選菜式":"Filter Cuisine","每局張數":"Cards per round","選好條件後，按右方開始滑卡。":"Set your filters, then start swiping.","開始單人速選":"Start Solo Swipe","第 1 / 8 張":"Card 1 / 8","已留低 0":"Kept 0","左右拖曳卡片或點擊按鈕":"Drag the card or tap a button","· 支援鍵盤左右方向鍵":"· Arrow keys supported","Pass & Play · 交棒":"Pass & Play","飯腳 A 已完成選擇":"Player A has finished","已隱藏上一位嘅選擇。請將手機交給下一位，準備好後按下方開始。":"Previous choices are hidden. Pass the phone to the next player, then tap below.","我係飯腳 B，開始滑卡":"I'm Player B — Start Swiping","候選心水清單":"Shortlist","點選任何餐廳直接拍板":"Tap any restaurant to decide","雙方各自獨自留低的餐廳":"Kept by one player only","換批新餐廳再滑":"Swipe a New Batch","修改條件或模式":"Change Filters or Mode","唔食（左滑）":"Skip (swipe left)","唔食":"Skip","撤回上一張":"Undo last card","撤回":"Undo","留低（右滑）":"Keep (swipe right)","留低":"Keep","我同意":"I agree to the ","私隱與免責條款":"Privacy & Disclaimer","私隱政策及免責聲明":"Privacy Policy & Disclaimer","公平隨機抽籤原則":"Fair Random Draw","：本平台採用純隨機演算法，絕不收取費用操控抽籤結果。":": Purely random algorithm — payment never influences draw results.","餐廳資料來源與免責聲明":"Restaurant Data & Disclaimer","：全港餐廳名單整合自香港政府食物環境衞生署（FEHD）持牌食肆開放數據並每週自動同步。惟商戶結業、搬遷或營業時間變動以現場最新公布為準，資料謹供參考。":": Compiled from Hong Kong FEHD licensed-restaurant open data, synced weekly. Closures, moves and hours are subject to on-site announcements.","飲食情報與圖片版權聲明":"Food News & Image Copyright","：「骰揀原創」專欄由本平台整理製作；「頭條導航」僅作新聞索引並附原媒體連結，封面採用原創攝影示意或經官方授權提供之宣傳圖片。":": Original columns are produced by Pick For You; headline digests link to source media, with original or authorised cover images.","資料報錯與商戶聯絡":"Corrections & Business Contact","：基本抽籤功能毋須登入或收集個人敏感資料。如發現餐廳已結業、資料有誤，或有意商戶合作／提供官方圖片，歡迎透過官方 Instagram":": Basic draws need no sign-up or sensitive personal data. For closures, errors or partnerships, contact us via official Instagram ","聯絡我們。":".","明白":"Got it","從口袋名單隨機抽一間":"Draw from Saved List","分享餐廳圖卡到 WhatsApp":"Share Restaurant Card to WhatsApp","圖卡風格":"Card Style","奶油白雜誌":"Cream Editorial","深炭夜色":"Charcoal Night","正在生成高清圖卡…":"Generating HD card…","手機版按下即開啟系統分享揀選 WhatsApp 傳送圖卡；電腦版自動複製圖卡，喺 WhatsApp 按貼上（Ctrl+V / ⌘V）即傳。":"On mobile, opens the share sheet for WhatsApp; on desktop, copies the card to paste into WhatsApp (Ctrl+V / ⌘V).","以圖卡分享到 WhatsApp":"Share Card to WhatsApp","複製圖卡":"Copy Card","儲存 PNG":"Save PNG","純文字 WhatsApp":"Text-only WhatsApp","是否允許「Pick For You」取用你的位置？":"Allow “Pick For You” to use your location?","開啟 GPS 定位後，系統會根據你目前所在的真實經緯度，自動鎖定最近的港鐵站街區，並計算距離你":"With GPS, we find your nearest MTR neighbourhood and restaurants ","100米 至 1公里":"100 m to 1 km","內的附近餐廳。":" away.","✅ 允許開啟定位功能 (使用即時 GPS)":"✅ Allow Location (Live GPS)","暫不開啟，我手動選擇地區":"Not now — choose area manually","✕ 關閉大圖":"✕ Close Image","資料維護 · Report":"Data Maintenance · Report","回報餐廳狀態":"Report Restaurant Status","確認後會即時從你的抽籤池移除並免費重抽；收到多位用戶回報後，系統會自動全站下架。":"Confirmed reports remove it from your pool with a free redraw; multiple reports remove it site-wide.","確認此餐廳已結業（立即移除）":"Confirm closed (remove now)","早餐時段未開門（移出早餐池）":"Not open at breakfast (remove from breakfast pool)","場景／分類有誤（移出拍拖約會池）":"Wrong occasion/category (remove from Date Night pool)","管理員權限（即時全站生效）":"Admin (applies site-wide now)","管理員一鍵全站永久下架":"Admin: remove site-wide permanently","保留餐廳，僅全站移出「早餐」池":"Keep restaurant, remove from Breakfast pool site-wide","保留餐廳，僅全站移出「拍拖約會」池":"Keep restaurant, remove from Date Night pool site-wide","複製 closed_restaurants.json 條目":"Copy closed_restaurants.json entry","貼上 Apps Script 網址":"Paste Apps Script URL","目標品牌／餐廳（如：壽司郎）":"Target brand / restaurant (e.g. Sushiro)","對方 PR Email（選填）":"PR email (optional)","想報導嘅主題（如：最新冬日限定新品／聖誕自助餐優惠）":"Story topic (e.g. winter limited items / Christmas buffet)","你嘅聯絡稱呼／電郵（如：Pick For You 編輯部）":"Your name / email (e.g. Pick For You Editorial)","貼上完整 Google Sheet 或 Apps Script 網址...":"Paste full Google Sheet or Apps Script URL...","餐廳品牌 (如：譚仔雲南米線)":"Restaurant brand (e.g. TamJai)","地區 (如：荃灣)":"Area (e.g. Tsuen Wan)","標籤 (如：官方發佈)":"Tag (e.g. Official)","情報標題...":"News headline...","貼上圖片網址 URL / Google Drive 連結，或點擊右側上傳":"Paste image URL / Google Drive link, or upload","📸 選填：貼上餐廳官方 IG 帖文連結 (如 https://www.instagram.com/p/xxxx/) 直接合規內嵌原帖":"📸 Optional: paste official IG post link to embed","詳細內容介紹...":"Details...","搜尋品牌、餐點或地區...":"Search brand, dish or area...","自動掃描此港鐵站範圍內的真實地圖食肆並匯入候選池":"Auto-scan map restaurants near this station into the pool","複製後可直接在 Google Sheet 按 Ctrl+V 貼上整批餐廳":"Copy, then paste the whole list into Google Sheet with Ctrl+V","輸入「葵芳」、「新都會」、「旺角」、「銅鑼灣」...":"Enter “Kwai Fong”, “Metroplaza”, “Mong Kok”, “Causeway Bay”...","請先登入會員發表食評":"Log in to write a review","輸入餐廳名稱（自動配對全港名單，亦可自由輸入）":"Restaurant name (auto-matched, or free text)","食評取態":"Verdict","必試／避雷菜式（選填，例：滑蛋叉燒飯）":"Must-try / avoid dish (optional)","講兩句真實食後感：味道、份量、排隊時間、服務都可以，幫下一個香港人參考…":"Share your real experience: taste, portions, queues, service…","搜尋餐廳、地區或菜式…":"Search restaurant, area or cuisine…","自動從地圖抓取目前所選港鐵站周邊食肆並加入候選池":"Auto-fetch map restaurants near the selected station","一鍵複製精選及已掃描餐廳，直接在 Google Sheet 按 Ctrl+V 即可貼上":"Copy selected and scanned restaurants to paste into Google Sheet","🔍 搜尋餐廳、商場...":"🔍 Search restaurant or mall...","餐廳名稱 (必填，如：華記小食)":"Restaurant name (required)","商場 / 街區 (如：路德圍)":"Mall / neighbourhood","詳細地址":"Full address","電話 (如：2388 1234)":"Phone (e.g. 2388 1234)","🎟️ 獨家著數（選填，如：出示本頁送凍飲）":"🎟️ Exclusive offer (optional)","💰 人均消費 HK$（選填，如 120；千蚊以上填 1200）":"💰 Spend per person HK$ (optional)","輸入花名（例：阿明）":"Enter nickname","貼上邀請連結":"Paste invite link","或輸入其他餐廳名（例：樓下茶記）":"Or enter another restaurant name","選填（預設匿名飯腳）":"Optional (default: anonymous)","例如：阿明":"e.g. Alex","例如：阿美":"e.g. Amy","👨‍👩‍👧‍👦 家庭聚餐":"👨‍👩‍👧‍👦 Family Meal","今餐拍板":"Final Pick","FINAL DECISION · 今餐拍板":"FINAL DECISION"
   };
   Object.keys(STATIONS).forEach(function (k) { DICT[k] = STATIONS[k]; DICT[k + '站'] = STATIONS[k] + ' Station'; });
+  var AREAS = {
+    '蘭桂坊':'Lan Kwai Fong','蘇豪':'SoHo','海港城':'Harbour City','時代廣場':'Times Square',
+    '希慎廣場':'Hysan Place','朗豪坊':'Langham Place','新城市廣場':'New Town Plaza',
+    '太古城中心':'Cityplaza','太古廣場':'Pacific Place','國際金融中心商場':'IFC Mall',
+    '置地廣場':'LANDMARK','又一城':'Festival Walk','圓方':'Elements','德福廣場':'Telford Plaza',
+    '新都會廣場':'Metroplaza','如心廣場':'Nina Mall','荃灣廣場':'Tsuen Wan Plaza',
+    '海之戀商場':'OP Mall','愉景新城':'Discovery Park','綠楊坊':'Luk Yeung Galleria',
+    '千色匯':'KOLOUR','南豐中心':'Nan Fung Centre','路德圍':'Lo Tak Court',
+    'apm':'apm','MOKO新世紀廣場':'MOKO','新世紀廣場':'MOKO','荷里活廣場':'Plaza Hollywood',
+    '黃大仙中心':'Temple Mall','樂富廣場':'Lok Fu Place','彩虹邨':'Choi Hung Estate',
+    '淘大商場':'Amoy Plaza','德福花園':'Telford Gardens','九龍灣國際展貿中心':'KITEC',
+    'MegaBox':'MegaBox','觀塘廣場':'Kwun Tong Plaza','裕民坊':'Yue Man Square',
+    '藍田匯景花園':'Sceneway Garden','油塘大本型':'Domain','將軍澳中心':'Park Central',
+    '將軍澳廣場':'Tseung Kwan O Plaza','東港城':'East Point City','寶琳新都城中心':'Metro City Plaza',
+    '康城':'LOHAS Park','沙田中心':'Sha Tin Centre','好運中心':'Lucky Plaza',
+    '沙田廣場':'Sha Tin Plaza','希爾頓中心':'Hilton Plaza','置富第一城':'Fortune City One',
+    '馬鞍山廣場':'Ma On Shan Plaza','新港城中心':'Sunshine City Plaza','大埔超級城':'Tai Po Mega Mall',
+    '大埔中心':'Tai Po Centre','粉嶺中心':'Fanling Centre','上水廣場':'Landmark North',
+    '上水中心':'Sheung Shui Centre','元朗廣場':'Yuen Long Plaza','形點':'YOHO Mall',
+    '屯門市廣場':'tmtplaza','屯門時代廣場':'Trend Plaza','V city':'V city','錦薈坊':'Kam Wing',
+    '青衣城':'Maritime Square','東涌東薈城':'Citygate Outlets','東薈城':'Citygate Outlets',
+    '奧海城':'Olympian City','海富商場':'Hoi Fu Shopping Centre','始創中心':'Pioneer Centre',
+    '旺角中心':'Argyle Centre','銀城廣場':'Ginza Plaza','好望角大廈':'Good Hope Building',
+    '荷李活商業中心':'Hollywood Plaza','兆萬中心':'CTMA Centre','金雞廣場':'Golden Era Plaza',
+    '嘉禾大廈':'Gary Building','百利達廣場':'President Commercial Centre','登打士廣場':'Dundas Square',
+    '油麻地':'Yau Ma Tei','廟街':'Temple Street','女人街':'Ladies Market','波鞋街':'Sneaker Street',
+    '金魚街':'Goldfish Market','花園街':'Fa Yuen Street','通菜街':'Tung Choi Street',
+    '西洋菜南街':'Sai Yeung Choi Street South','彌敦道':'Nathan Road','尖沙咀海港城':'Harbour City',
+    'K11 MUSEA':'K11 MUSEA','K11 Art Mall':'K11 Art Mall','K11':'K11','1881':'1881 Heritage',
+    '美麗華廣場':'Mira Place','The ONE':'The ONE','iSQUARE':'iSQUARE','重慶大廈':'Chungking Mansions',
+    '海防道':'Haiphong Road','加拿芬道':'Carnarvon Road','金巴利道':'Kimberley Road',
+    '諾士佛臺':'Knutsford Terrace','柯士甸道':'Austin Road','佐敦道':'Jordan Road',
+    '德己立街':'D\'Aguilar Street','雲咸街':'Wyndham Street','荷李活道':'Hollywood Road',
+    '中環街市':'Central Market','石板街':'Pottinger Street','大館':'Tai Kwun',
+    '元創方':'PMQ','上環街市':'Sheung Wan Market','西港城':'Western Market',
+    '堅尼地城':'Kennedy Town','西環':'Sai Wan','石塘咀':'Shek Tong Tsui','山道':'Hill Road',
+    '灣仔道':'Wan Chai Road','莊士敦道':'Johnston Road','利東街':'Lee Tung Avenue',
+    '太原街':'Tai Yuen Street','交加街':'Cross Street','春園街':'Spring Garden Lane',
+    '銅鑼灣廣場':'Causeway Bay Plaza','世貿中心':'World Trade Centre','皇室堡':'Windsor House',
+    '禮頓中心':'Leighton Centre','利舞臺廣場':'Lee Theatre Plaza','翡翠明珠廣場':'Pearl City Mansion',
+    '金百利商場':'Island Beverley','名店坊':'Fashion Walk','百德新街':'Paterson Street',
+    '記利佐治街':'Great George Street','怡和街':'Yee Wo Street','軒尼詩道':'Hennessy Road',
+    '英皇道':'King\'s Road','電氣道':'Electric Road','渣華道':'Java Road','北角匯':'Harbour North',
+    '太古坊':'Taikoo Place','鰂魚涌街市':'Quarry Bay Market','康怡廣場':'Kornhill Plaza',
+    '西灣河文娛中心':'Sai Wan Ho Civic Centre','筲箕灣東大街':'Shau Kei Wan Main Street East',
+    '杏花新城':'Paradise Mall','柴灣新翠商場':'New Jade Shopping Arcade','環翠商場':'Wan Tsui Shopping Centre',
+    '海洋公園':'Ocean Park','黃竹坑新圍村':'Wong Chuk Hang','利東商場':'Lei Tung Shopping Centre',
+    '海怡半島':'South Horizons','鴨脷洲大街':'Ap Lei Chau Main Street','香港仔中心':'Aberdeen Centre',
+    '深水埗':'Sham Shui Po','鴨寮街':'Apliu Street','福榮街':'Fuk Wing Street','桂林街':'Kweilin Street',
+    '長沙灣廣場':'Cheung Sha Wan Plaza','長沙灣道':'Cheung Sha Wan Road','青山道':'Castle Peak Road',
+    '荔枝角道':'Lai Chi Kok Road','南昌街':'Nam Cheong Street','石硤尾邨':'Shek Kip Mei Estate',
+    '又一村':'Yau Yat Chuen','九龍塘又一城':'Festival Walk','根德道':'Kent Road',
+    '黃大仙祠':'Wong Tai Sin Temple','鑽石山荷里活廣場':'Plaza Hollywood','新蒲崗':'San Po Kong',
+    '啟德':'Kai Tak','AIRSIDE':'AIRSIDE','宋皇臺':'Sung Wong Toi','土瓜灣':'To Kwa Wan',
+    '紅磡廣場':'Hung Hom Square','黃埔天地':'The Whampoa','何文田廣場':'Ho Man Tin Plaza',
+    '愛民商場':'Oi Man Shopping Centre','旺角東':'Mong Kok East','新世紀廣場MOKO':'MOKO'
+  };
+  Object.keys(AREAS).forEach(function (k) { if (!DICT[k]) DICT[k] = AREAS[k]; });
+  var EXTRA_DICT = {
+    '西餐':'Western','茶記':'HK Cafe','冰室':'HK Cafe','冰廳':'HK Cafe','日料':'Japanese',
+    '中菜':'Chinese','燒鍋':'Hotpot','粉麵':'Noodles','台味':'Taiwanese','南洋':'SE Asian',
+    '甜品':'Desserts','食肆':'Restaurant','糖水':'Tong Sui',
+    '招牌必點推介':'Must-try signatures','主打風味':'House specialties','微醺小酌':'Drinks & bites',
+    '飯後甜品':'Sweet finish','餐廳簡介':'About','實拍相片':'Real photo','招牌參考圖片':'Reference photo',
+    'Google 睇門面／食物相 ↗':'Google photos / storefront ↗','Google 睇實拍 ↗':'Google photos ↗',
+    'Google 睇門面相／地圖 ↗':'Google photos / map ↗','搵餐廳 IG / FB':'Find on IG / FB',
+    '📸 搵餐廳 IG / FB':'📸 Find on IG / FB','地圖導航':'Directions','餐廳詳情':'Details',
+    '圖卡／WhatsApp 分享':'Share card / WhatsApp','圖卡／WhatsApp':'Share card / WhatsApp',
+    '鄰近':'Near','讀取位置計路線':'Use my location for directions',
+    '讀取位置計算路線':'Use my location for directions','查巴士 / 小巴':'Bus / minibus',
+    '查巴士 / 小巴 →':'Bus / minibus →','查看巴士 / 小巴實時班次 →':'Live bus / minibus times →',
+    '建議公共交通路線':'Suggested public transport','建議交通路線':'Suggested route',
+    '重新定位':'Relocate','更新定位':'Update location','轉乘':'Transfer','直達':'direct',
+    '或手動揀你而家喺邊區出發...':'Or pick your starting area manually...',
+    '已結業／報錯':'Closed / Report','管理員下架':'Admin remove','下架':'Remove','報錯':'Report',
+    '🤍 收藏':'🤍 Save','❤️ 已收藏':'❤️ Saved','📖 名單':'📖 List','🗺️ 導航':'🗺️ Directions',
+    '收藏至口袋餐廳':'Save to favourites','回報已結業或場景分類有誤':'Report closed or wrong category',
+    '回報已結業或分類報錯':'Report closed or wrong category',
+    '今餐推薦菜系':'Cuisine pick','順便抽一間餐廳':'Draw a restaurant too','分享給飯腳':'Share with friends',
+    '荃灣線':'Tsuen Wan Line','觀塘線':'Kwun Tong Line','港島線':'Island Line','屯馬線':'Tuen Ma Line',
+    '東鐵線':'East Rail Line','東涌線':'Tung Chung Line','將軍澳線':'Tseung Kwan O Line',
+    '將軍澳線(康城)':'Tseung Kwan O Line (LOHAS Park)','南港島線':'South Island Line',
+    '招牌煳辣湯底米線配土匪雞翼，日常午晚市常客。':'Signature scorched-chilli mixian with Tufei chicken wings — a lunch and dinner staple.',
+    '酸辣及麻辣湯底米線，配料選擇多。':'Hot-and-sour and mala mixian with plenty of toppings.',
+    '日本過江龍迴轉壽司，主打吞拿魚系列及季節限定壽司。':'Japanese conveyor-belt sushi chain, known for tuna and seasonal specials.',
+    '日本迴轉壽司店，食完餐盤可玩抽扭蛋。':'Japanese conveyor-belt sushi — finished plates enter a capsule-toy draw.',
+    '佐敦老牌茶餐廳，出餐快，主打炒蛋多士與蛋白燉鮮奶。':'Old-school Jordan cha chaan teng, fast service, famous for scrambled-egg toast and steamed milk pudding.',
+    '港式燒味老字號，招牌脆皮燒鵝配瀨粉或白飯。':'Classic Cantonese roast-meat house — crispy roast goose with lai fun or rice.',
+    '人氣港式大排檔，適合約朋友食鑊氣小炒。':'Popular dai pai dong for wok-fired stir-fries with friends.',
+    '灣仔避風塘海鮮老店，主打炒辣蟹及宵夜小炒。':'Wan Chai typhoon-shelter seafood veteran — spicy crab and late-night stir-fries.',
+    '一人一爐無煙炭烤燒肉，快速歎日式燒肉定食。':'Solo smokeless charcoal yakiniku sets, quick and satisfying.',
+    '日式燒肉連鎖店，主打和牛部位、厚切牛舌及牛角飯。':'Japanese yakiniku chain — wagyu cuts, thick-cut ox tongue and Gyu-Kaku rice.',
+    '韓式烤肉店，配爐邊芝士粟米蛋及泡菜。':'Korean BBQ with cheesy corn egg around the grill and kimchi.',
+    '任食火鍋放題，湯底與肉類選擇齊全，適合多人聚餐。':'All-you-can-eat hotpot with wide broth and meat choices — great for groups.',
+    '川式火鍋店，營業至深夜，主打番茄及牛油鍋底。':'Sichuan hotpot open late, known for tomato and beef-tallow broths.',
+    '自選配料秤重麻辣燙，可選骨湯或麻醬乾拌。':'Pick-your-own mala tang by weight, in bone broth or sesame dry-mix.',
+    '連鎖漢堡快餐店，供應全日套餐及期間限定新品。':'Burger fast-food chain with all-day sets and limited-time items.',
+    '炸雞快餐連鎖，招牌炸雞配蘑菇飯或葡撻。':'Fried-chicken chain — signature chicken with mushroom rice or egg tarts.',
+    '本地連鎖快餐店，主打焗豬扒飯、燒味及鐵板餐。':'Local fast-food chain — baked pork chop rice, roast meats and sizzling plates.',
+    '港式連鎖快餐，主打咖喱牛腩飯及焗飯系列。':'HK fast-food chain known for curry beef brisket rice and baked rice.',
+    '港式粥麵連鎖店，早午晚供應雲吞麵、生滾粥及蒸飯。':'HK congee-and-noodle chain serving wonton noodles, congee and steamed rice all day.',
+    '本地燒味茶餐廳，主打叉燒燒肉配冰鎮奶茶。':'Local roast-meat cha chaan teng — char siu, roast pork and iced milk tea.',
+    '港式冰廳，主打叉燒煎蛋飯、鐵板雜扒及奶茶。':'HK bing sutt — char siu fried-egg rice, mixed grill and milk tea.',
+    '地道港式冰室茶餐廳，主打滑蛋、菠蘿油及絲襪奶茶。':'Classic HK bing sutt — silky scrambled eggs, pineapple bun and silk-stocking milk tea.',
+    '深水埗老字號粉麵茶記，招牌豬潤麵配咖央西多士。':'Sham Shui Po noodle veteran — pork liver noodles with kaya French toast.',
+    '街坊港式西餐廳，供應焗飯、意粉及常餐。':'Neighbourhood HK-style Western cafe — baked rice, pasta and set meals.',
+    '平價意式家庭餐廳，主打意粉、薄餅及焗飯。':'Affordable Italian family restaurant — pasta, pizza and baked rice.',
+    '連鎖薄餅及意粉餐廳，適合朋友或家庭分食。':'Pizza and pasta chain, good for sharing with friends or family.',
+    '日式拉麵專門店，可自選麵質硬度及湯底濃淡。':'Japanese ramen specialist — choose noodle firmness and broth richness.',
+    '手打讚岐烏冬專門店，配自選即炸天婦羅。':'Handmade Sanuki udon with pick-your-own fresh tempura.',
+    '日式牛丼快餐店，出餐快，主打牛肉飯及咖喱飯。':'Fast Japanese beef-bowl shop — gyudon and curry rice.',
+    '日式鐵板餐廳，即席炒熱黑椒牛肉飯及鐵板牛扒。':'Japanese teppanyaki — sizzling black-pepper beef rice and steak.',
+    '日式家庭定食餐廳，主打炭烤魚肉定食及鍋物。':'Japanese family set-meal restaurant — charcoal-grilled fish sets and hot pots.',
+    '連鎖壽司店，即點即製壽司及手卷。':'Sushi chain with made-to-order sushi and hand rolls.',
+    '港式點心及粵菜食府，主打即蒸點心及飲茶小菜。':'Cantonese dim sum house — steamed-to-order dim sum and yum cha dishes.',
+    '滬式麵點餐廳，主打小籠包、擔擔麵及京滬涼菜。':'Shanghainese noodle house — xiaolongbao, dan dan noodles and cold dishes.',
+    '福建菜餐廳，主打百秒黃花魚及海鮮滷麵。':'Fujian restaurant known for hundred-second yellow croaker and seafood lor mee.',
+    '香港傳統粉麵老店，主打鮮蝦雲吞麵或清湯牛腩。':'Traditional HK noodle shop — shrimp wonton noodles and clear beef brisket.',
+    '重慶小麵連鎖店，主打豌雜麵、酸辣粉及川味小食。':'Chongqing noodle chain — pea-and-pork noodles, hot-and-sour glass noodles and Sichuan snacks.',
+    '即製牛肉漢堡專門店，配炸薯條及奶昔。':'Made-to-order beef burgers with fries and milkshakes.',
+    '本地人氣手工意粉餐廳，主打新鮮意粉及 Tiramisu。':'Popular local handmade-pasta spot — fresh pasta and tiramisu.',
+    '手工酸種烘焙店，主打酸種蛋撻、酥點及咖啡。':'Artisan sourdough bakery — sourdough egg tarts, pastries and coffee.',
+    '本地旅遊主題 Cafe，供應全日早餐、意粉及咖啡。':'Travel-themed local cafe — all-day breakfast, pasta and coffee.',
+    '美式牛扒餐廳，主打炭燒牛扒、黑糖包及洋蔥花。':'American steakhouse — charcoal steaks, brown-sugar bread and onion blossom.',
+    '台式料理店，主打滷肉飯、牛肉麵及夜市小食。':'Taiwanese eatery — braised pork rice, beef noodles and night-market snacks.',
+    '手工水餃及鍋貼專門店，主打即煎鍋貼及雲吞麵。':'Handmade dumpling specialist — pan-fried potstickers and wonton noodles.',
+    '川湘菜餐廳，主打酸菜魚、小炒黃牛肉及川味涼菜。':'Sichuan-Hunan restaurant — pickled-fish soup, stir-fried beef and cold dishes.',
+    '人氣街坊食肆，點擊招牌或下方按鈕查看真實門面及餐牌！':'Popular neighbourhood spot — tap the signboard or buttons below for real photos and the menu.'
+  };
+  Object.keys(EXTRA_DICT).forEach(function (k) { DICT[k] = EXTRA_DICT[k]; });
+  function stationEn(name) { return STATIONS[name] || name; }
+  function areaEn(name) {
+    if (!name) return name;
+    if (AREAS[name]) return AREAS[name];
+    if (STATIONS[name]) return STATIONS[name];
+    var m = String(name).match(/^(.+?)街區$/);
+    if (m) return stationEn(m[1]) + ' area';
+    if (name.indexOf('/') > -1) return name.split('/').map(function (x) { return areaEn(x.trim()); }).join(' / ');
+    return name;
+  }
+  var HOOK_PREFIX = {
+    '主打港式燒味燒臘':'Cantonese roast meats','中式點心／酒樓茶居食店':'Dim sum / Cantonese tea house',
+    '惹味川湘／麻辣風味食店':'Sichuan-Hunan / mala flavours','鑊氣十足嘅地道粵式／潮州風味':'Wok-fired Cantonese / Chiu Chow flavours',
+    '京川滬點心及麵食風味':'Northern / Shanghainese dim sum and noodles','熱辣辣火鍋打邊爐食店':'Hotpot',
+    '炭烤燒肉／串燒專門店':'Charcoal yakiniku / skewers','日式麵屋／拉麵烏冬食店':'Japanese ramen / udon',
+    '日式魚生壽司專門店':'Japanese sushi and sashimi','地道日本定食／居酒屋料理':'Japanese set meals / izakaya',
+    '惹味米線／粉麵專門店':'Mixian / noodle specialist','手工餃子／鍋貼專門店':'Handmade dumplings / potstickers',
+    '香港地道粉麵粥品':'Classic HK noodles and congee','地道台灣風味麵飯及小食':'Taiwanese noodles, rice and snacks',
+    '正宗泰國料理':'Authentic Thai','清甜湯底越南河粉及越式小食':'Vietnamese pho and snacks',
+    '人氣韓國料理食店':'Popular Korean','星馬南洋風味食店':'Singaporean-Malaysian flavours',
+    '香料咖喱及烤餅料理':'Curries and flatbreads','美式漢堡專門店':'American burgers',
+    '香脆薄餅專門店':'Pizza specialist','意式麵食及輕西餐料理':'Italian pasta and light Western dishes',
+    '西式扒房／生蠔餐酒館':'Western steakhouse / oyster bistro','寫意慢活 Cafe 輕食':'Relaxed cafe light meals',
+    '地道港式茶餐廳／冰室':'Classic HK cha chaan teng / bing sutt'
+  };
+
   var PATTERNS = [
     [/^人均估算\s*約\s*\$?([\d,]+)$/, 'Est. ~HK$$$1 per person'],
     [/^人均估算\s*\$?([\d,]+\+?)$/, 'Est. HK$$$1 per person'],
@@ -14476,9 +14644,77 @@ function doPost(e) {
     [/^共\s*([\d,]+)\s*間$/, '$1 restaurants'],
     [/^([\d,]+)\s*間餐廳$/, '$1 restaurants'],
     [/^招牌推介[:：]\s*(.+)$/, 'Signature Picks: $1'],
-    [/^適合[:：]\s*(.+)$/, function (m, g) { return 'Good for: ' + (DICT[g.trim()] || g); }],
     [/^來源[:：]\s*(.+)$/, 'Source: $1'],
-    [/^示意圖\s*·\s*來源[:：]?\s*(.*)$/, 'Illustrative image · Source: $1']
+    [/^示意圖\s*·\s*來源[:：]?\s*(.*)$/, 'Illustrative image · Source: $1'],
+    [/^HK · (.+)站$/, function (m, g) { return 'HK · ' + stationEn(g.trim()) + ' Station'; }],
+    [/^適合[:：]\s*(.+)$/, function (m, g) { return 'Good for: ' + g.split('·').map(function (x) { x = x.trim(); return DICT[x] || x; }).join(' · '); }],
+    [/^招牌推介[:：]\s*(.+)$/, 'Signature Picks: $1'],
+    [/^招牌必點推介[:：]\s*(.+)$/, 'Must-try signatures: $1'],
+    [/^·\s*出站步行約\s*(\d+)\s*分鐘$/, '· ~$1 min walk from station'],
+    [/^（出站步行約\s*(\d+)\s*分鐘）。開啟定位即可計算步行或港鐵路線。$/, '(~$1 min walk from station). Enable location for walking or MTR directions.'],
+    [/^🚶\s*步行約\s*(\d+)\s*分鐘\s*\((\d+)m\)$/, '🚶 ~$1 min walk ($2 m)'],
+    [/^步行約\s*(\d+)\s*分鐘\s*\((\d+)m\)$/, '~$1 min walk ($2 m)'],
+    [/^距離約\s*(\d+)m$/, 'About $1 m away'],
+    [/^🚇\s*(.+?)\s*•\s*(.+)$/, function (m, a, b) { return '🚇 ' + stationEn(a.trim()) + ' • ' + areaEn(b.trim()); }],
+    [/^🚇\s*(.+?)站\s*•\s*(.+)$/, function (m, a, b) { return '🚇 ' + stationEn(a.trim()) + ' Station • ' + (DICT[b.trim()] || b.trim()); }],
+    [/^(.+?)\s*·\s*(港式茶記\/冰室|米線\/粉麵|日本料理|台灣菜\/小食|西餐\/Cafe|火鍋\/燒肉|中菜\/點心|東南亞菜|酒吧|甜品糖水|特色食肆)$/, function (m, a, b) { return stationEn(a.trim()) + ' · ' + DICT[b]; }],
+    [/^商場／街區[:：]\s*(.+)$/, function (m, g) { return 'Area: ' + areaEn(g.trim()); }],
+    [/^地址[:：]\s*(.+)$/, 'Address: $1'],
+    [/^電話[:：]\s*(.+)$/, 'Phone: $1'],
+    [/^獨家著數\s*·\s*(.+)$/, 'Exclusive offer · $1'],
+    [/^顯示更多餐廳（目前顯示\s*([\d,]+)\s*\/\s*共\s*([\d,]+)\s*間）$/, 'Show more restaurants ($1 / $2 shown)'],
+    [/^顯示更多附近餐廳（尚有\s*([\d,]+)\s*間）$/, 'Show more nearby restaurants ($1 more)'],
+    [/^搜尋「(.+?)」結果(.*)$/, function (m, a) { return 'Results for “' + a + '”'; }],
+    [/^「(.+?)站」\((.+?)\)\s*暫未有手動收錄食肆$/, function (m, a, b) { return 'No hand-listed restaurants at ' + stationEn(a) + ' Station (' + (DICT[b] || b) + ') yet'; }],
+    [/^點擊下方按鈕即可免費從地圖即時抓取「(.+?)站」周邊真實餐廳並加入候選池！$/, function (m, a) { return 'Tap below to fetch real restaurants near ' + stationEn(a) + ' Station from the map, free.'; }],
+    [/^掃描「(.+?)站」周邊食肆$/, function (m, a) { return 'Scan restaurants near ' + stationEn(a) + ' Station'; }],
+    [/^📍\s*由\s*(.+?)站\s*出發$/, function (m, a) { return '📍 From ' + stationEn(a.trim()) + ' Station'; }],
+    [/^建議路線\s*·\s*由(.+?)出發$/, function (m, a) {
+        a = a.trim();
+        var mm = a.match(/^目前位置（(.+?)一帶）$/);
+        if (mm) return 'Suggested route · from your location (near ' + stationEn(mm[1]) + ')';
+        var ms = a.match(/^(.+?)站$/);
+        return 'Suggested route · from ' + (ms ? stationEn(ms[1]) + ' Station' : a);
+      }],
+    [/^出發[:：](.+?)\s*→\s*目的地[:：](.+?)站$/, function (m, a, b) {
+        a = a.trim();
+        var mm = a.match(/^目前位置（(.+?)一帶）$/);
+        var from = mm ? 'your location (near ' + stationEn(mm[1]) + ')' : a.replace(/站$/, '');
+        if (!mm && STATIONS[from]) from = STATIONS[from] + ' Station';
+        return 'From: ' + from + ' → To: ' + stationEn(b.trim()) + ' Station';
+      }],
+    [/^目前位置（(.+?)一帶）$/, function (m, a) { return 'Your location (near ' + stationEn(a) + ')'; }],
+    [/^步行直達\s*·\s*約\s*([\d,]+)\s*米（步行約\s*(\d+)\s*分鐘）$/, 'Walk there · about $1 m (~$2 min walk)'],
+    [/^—\s*位於你附近\s*(.+?)站區$/, function (m, a) { return '— near you, ' + stationEn(a.trim()) + ' Station area'; }],
+    [/^直線約\s*([\d.]+)\s*km\s*·\s*$/, 'About $1 km direct · '],
+    [/^車程約$/, 'Ride about'],
+    [/^(\d+)\s*分鐘$/, '$1 min'],
+    [/^（(\d+)\s*站\s*·\s*(直達|轉線\s*(\d+)\s*次)）＋\s*出站步行約\s*(\d+)\s*分鐘$/, function (m, a, b, c, d) { return '(' + a + ' stops · ' + (c ? c + ' transfer' + (c === '1' ? '' : 's') : 'direct') + ') + ~' + d + ' min walk from station'; }],
+    [/^建議由$/, 'Take public transport from'],
+    [/^乘公共交通前往$/, 'to'],
+    [/^位於\s*(.+?)（(.+?)）的人氣酒吧／酒館，點擊.*$/, function (m, a, b) { return 'A popular bar near ' + stationEn(a.trim()) + ' (' + areaEn(b.trim()) + '). Tap the signboard or buttons below for the vibe and latest drinks list.'; }],
+    [/^位於\s*(.+?)（(.+?)）的地道中式糖水／甜品舖，點擊.*$/, function (m, a, b) { return 'A local tong sui / dessert shop near ' + stationEn(a.trim()) + ' (' + areaEn(b.trim()) + '). Tap the signboard or buttons below for photos and the menu.'; }],
+    [/^位於\s*(.+?)（(.+?)）的人氣甜品雪糕專門店，點擊.*$/, function (m, a, b) { return 'A popular dessert and ice-cream shop near ' + stationEn(a.trim()) + ' (' + areaEn(b.trim()) + '). Tap the signboard or buttons below for photos and the menu.'; }],
+    [/^位於\s*(.+?)（(.+?)）的\s*(.+?)，點擊.*$/, function (m, a, b, c) { return 'A ' + (DICT[c.trim()] || c.trim()) + ' spot near ' + stationEn(a.trim()) + ' (' + areaEn(b.trim()) + '). Tap the signboard or buttons below for real photos and social links.'; }],
+    [/^(.+?)，點擊(招牌|下方按鈕|招牌或下方按鈕).*查看.*。$/, function (m, a) { return (HOOK_PREFIX[a.trim()] || 'Local favourite') + ' — tap the signboard or buttons below to see real photos and the menu on Google.'; }],
+    [/^在 Google 地圖查看「(.+?)」真實門面及美食相片$/, 'See real storefront and food photos of “$1” on Google Maps'],
+    [/^已抽出[:：](.+)$/, 'Drawn: $1'],
+    [/^已抽出菜系[:：](.+)$/, function (m, g) { return 'Cuisine drawn: ' + (DICT[g.trim()] || g.trim()); }],
+    [/^（已放寬預算範圍）$/, '(budget range relaxed)'],
+    [/^（已放寬場景條件）$/, '(occasion filter relaxed)'],
+    [/^（已自動放寬條件為你抽選！）$/, '(filters relaxed for your draw)'],
+    [/^💡\s*當前價位\/場景組合暫無完全吻合餐廳，已自動放寬條件為你抽選！$/, '💡 No exact match for this budget/occasion — filters relaxed for your draw.'],
+    [/^📖\s*已定位至「(.+?)」餐廳名單$/, function (m, a) { return '📖 Showing “' + a.replace(/站$/, ' Station') + '” in the directory'; }],
+    [/^🟢\s*已鎖定[:：](.+?)站附近$/, function (m, a) { return '🟢 Locked: near ' + stationEn(a) + ' Station'; }],
+    [/^📡\s*已定位至最近港鐵站[:：](.+)$/, function (m, a) { return '📡 Nearest MTR station: ' + stationEn(a.trim()); }],
+    [/^⚠️\s*瀏覽器不支援 GPS$/, '⚠️ Browser does not support GPS'],
+    [/^📡\s*正在定位中\.\.\.$/, '📡 Locating...'],
+    [/^⚠️\s*定位請求被拒絕或超時$/, '⚠️ Location request denied or timed out'],
+    [/^⚠️\s*無法取得 GPS，可手動選擇車站$/, '⚠️ GPS unavailable — choose a station manually'],
+    [/^⚠️\s*此範圍／價位／場景內暫無候選食肆，請拉闊步行距離或價位$/, '⚠️ No candidates in this range/budget/occasion — widen the distance or budget'],
+    [/^搜尋中…$/, 'Searching…'],
+    [/^篩選中…$/, 'Filtering…']
+
   ];
   function translateText(raw) {
     var t = raw.trim();
