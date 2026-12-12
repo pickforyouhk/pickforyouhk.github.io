@@ -1,7 +1,908 @@
 {
-  "_comment": "Pick For You (骰揀) 永久排除／已結業餐廳名單。scripts/update_hk_restaurants.py 每週自動同步時會優先讀取並永久排除此名單中的所有條目。",
-  "updated_at": "2026-12-09",
-  "closed_exact": [],
+  "_comment": "Pick For You (骰揀) 永久排除／已結業餐廳名單。scripts/update_hk_restaurants.py 每週自動同步時會優先讀取並永久排除此名單中的所有條目。2026-12-12 逐間核實後加入：已確認結業 + 明確非餐廳（卡拉OK/零售/酒店本身/活動場地/佔位名稱等）；POSSIBLE-CLOSED 待覆核個案唔喺呢度。",
+  "updated_at": "2026-12-12",
+  "closed_exact": [
+    {
+      "station": "上環",
+      "name": "99 BOTTLES",
+      "address": "上環卑利街59,59A及59B號 及伊利近街14D,14E及14F號 福和大廈地下底層B鋪",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "上環",
+      "name": "Bangkok Cafe",
+      "address": "上環畢街17號地下",
+      "reason": "closed"
+    },
+    {
+      "station": "上環",
+      "name": "CHIFA",
+      "address": "中環卑利街26號地下",
+      "reason": "closed"
+    },
+    {
+      "station": "上環",
+      "name": "DROP",
+      "address": "中環 荷李活道39-43號 安樂樓地庫",
+      "reason": "closed"
+    },
+    {
+      "station": "上環",
+      "name": "Marks And Spencer",
+      "address": "中環荷李活道32號建業榮基中心1樓",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "上環",
+      "name": "Menya Newold",
+      "address": "中環歌賦街9號地下",
+      "reason": "closed"
+    },
+    {
+      "station": "上環",
+      "name": "Next Shikaku",
+      "address": "中環歌賦街11號 地下及閣樓",
+      "reason": "closed"
+    },
+    {
+      "station": "上環",
+      "name": "Ya Jang",
+      "address": "上環文咸西街52號恒發貿易大廈地下A舖",
+      "reason": "closed"
+    },
+    {
+      "station": "上環",
+      "name": "浦和日本料亭",
+      "address": "德輔道中244-252號東協商業大廈地庫及地下通往地庫 的入口範圍",
+      "reason": "closed"
+    },
+    {
+      "station": "上環",
+      "name": "順逆咖啡酒館",
+      "address": "上環荷李活道192號地下",
+      "reason": "closed"
+    },
+    {
+      "station": "中環",
+      "name": "Cloud 39",
+      "address": "中環美利道2號THE HENDERSON 39樓及39M樓",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "中環",
+      "name": "EKO",
+      "address": "中環雲咸街33號 LKF TOWER 1樓",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "中環",
+      "name": "HANYANG",
+      "address": "中環雲咸街43-55號余悅禮行地下D及E鋪",
+      "reason": "closed"
+    },
+    {
+      "station": "中環",
+      "name": "Indonesian Restaurant 1968",
+      "address": "中環閣麟街37號祥興商業大廈地下低層",
+      "reason": "closed"
+    },
+    {
+      "station": "中環",
+      "name": "Niccolo Room",
+      "address": "中環紅棉路22號25樓",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "中環",
+      "name": "OB",
+      "address": "中環奧卑利街3-5號荷李活商業大廈地下低層",
+      "reason": "closed"
+    },
+    {
+      "station": "中環",
+      "name": "One Piece",
+      "address": "中環蘭桂芳15-16號協興大廈4樓B號鋪",
+      "reason": "closed"
+    },
+    {
+      "station": "中環",
+      "name": "Royal Italian",
+      "address": "中環利源西街7號1樓",
+      "reason": "closed"
+    },
+    {
+      "station": "中環",
+      "name": "The Parallel",
+      "address": "中環奧卑利街9號地下",
+      "reason": "closed"
+    },
+    {
+      "station": "中環",
+      "name": "Vsing Central",
+      "address": "中環威靈頓街1號 荊威廣場2樓整層",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "中環",
+      "name": "Watson's Wine",
+      "address": "中環長江中心地庫2樓10號檔",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "中環",
+      "name": "burgundy etc",
+      "address": "中環畢打街1-3號中建大廈1樓108鋪A部份",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "中環",
+      "name": "屈臣氏酒窖",
+      "address": "中環德己立街1-13號世紀廣場地下低層3號鋪",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "中環",
+      "name": "星聚會",
+      "address": "中環德己立街32號 加州大廈2樓",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "中環",
+      "name": "至醇酒庫",
+      "address": "中環皇后大道中36號 興瑋大廈2樓",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "中環",
+      "name": "魅香港蘭桂坊旗艦店",
+      "address": "中環德己立街32號 加州大廈4樓",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "九龍",
+      "name": "M+",
+      "address": "博物館道38號西九文化區 M+ 地庫1樓B D及E單位 地下D單位部份及A單位講堂 及2樓D單位",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "九龍",
+      "name": "沒有紀錄",
+      "address": "博物館道38號西九文化區 M+ 3樓",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "九龍塘",
+      "name": "Hap Coffee",
+      "address": "九龍塘聯合道320號建新中心地下9號及16號舖",
+      "reason": "closed"
+    },
+    {
+      "station": "佐敦",
+      "name": "Cigar Land",
+      "address": "尖沙咀山林道38號 銀座38 2樓",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "佐敦",
+      "name": "Season Plus",
+      "address": "尖沙咀山林道52號 環海大廈地下A&E舖",
+      "reason": "closed"
+    },
+    {
+      "station": "佐敦",
+      "name": "The Bhaktapur",
+      "address": "佐敦廟街235號地下",
+      "reason": "closed"
+    },
+    {
+      "station": "佐敦",
+      "name": "夏銘記",
+      "address": "佐敦白加士街 1,1A,3-11號 康寧大廈地下D鋪",
+      "reason": "closed"
+    },
+    {
+      "station": "佐敦",
+      "name": "小玉家嚐",
+      "address": "南京街23號地下",
+      "reason": "closed"
+    },
+    {
+      "station": "佐敦",
+      "name": "明珠卡拉 OK",
+      "address": "佐敦吳松街118號2樓",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "佐敦",
+      "name": "牛屋餐廳",
+      "address": "油麻地吳松街143號地下",
+      "reason": "closed"
+    },
+    {
+      "station": "佐敦",
+      "name": "餓媽家姐",
+      "address": "尖沙咀柯士甸路15號 金巴利大廈E座地下J鋪",
+      "reason": "closed"
+    },
+    {
+      "station": "佐敦",
+      "name": "馬華餐廳",
+      "address": "佐敦佐敦道12號 地下及閣樓",
+      "reason": "closed"
+    },
+    {
+      "station": "何文田",
+      "name": "橋田臺灣牛肉麵",
+      "address": "崇潔街30號地下",
+      "reason": "closed"
+    },
+    {
+      "station": "元朗",
+      "name": "咖哩至尊餐廳小廚",
+      "address": "元朗鳳翔路70號冠豐大廈地下15號鋪",
+      "reason": "closed"
+    },
+    {
+      "station": "元朗",
+      "name": "輝記香港仔魚蛋粉",
+      "address": "元朗水車館街8號地下",
+      "reason": "closed"
+    },
+    {
+      "station": "北角",
+      "name": "雅頌",
+      "address": "北角渣華道67-75號香港粵華酒店 1樓(A部份及B部份)",
+      "reason": "closed"
+    },
+    {
+      "station": "啟德",
+      "name": "Pick And Match",
+      "address": "啟德協調道2號AIRSIDE 6樓L601鋪A及B部份 及7樓L701鋪",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "啟德",
+      "name": "啟慶匯",
+      "address": "啟德承啟道39號主場館部分2樓",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "土瓜灣",
+      "name": "泛亞飲食",
+      "address": "亞皆老街147B醫管局大樓2樓食堂",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "大圍",
+      "name": "Hello Kitchen",
+      "address": "沙田 田心村252號 地下及店鋪前的露天茶座",
+      "reason": "closed"
+    },
+    {
+      "station": "大學",
+      "name": "The Grand 盛宴",
+      "address": "沙田白石角香港科學園科技大道西12號12W地下 S061-63,S065-66鋪",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "天后",
+      "name": "沒有紀錄",
+      "address": "北角天后廟道16號 龍景花園地下低層A鋪",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "太和",
+      "name": "苑記粉麵茶餐廳",
+      "address": "大埔 安慈路4號 昌運中心 地下82-83號鋪",
+      "reason": "closed"
+    },
+    {
+      "station": "太子",
+      "name": "Simply Thai",
+      "address": "旺角基隆街32號地下",
+      "reason": "closed"
+    },
+    {
+      "station": "太子",
+      "name": "叠記咖喱",
+      "address": "旺角花園街224A號地下",
+      "reason": "closed"
+    },
+    {
+      "station": "太子",
+      "name": "榮記牛什",
+      "address": "旺角花園街226號地下",
+      "reason": "closed"
+    },
+    {
+      "station": "太子",
+      "name": "牧羊少年咖啡館",
+      "address": "深水埗白楊街27-29號嘉安大廈地下1,3,4及5號鋪",
+      "reason": "closed"
+    },
+    {
+      "station": "太子",
+      "name": "第一腸粉專門店",
+      "address": "旺角砵蘭街384號地下",
+      "reason": "closed"
+    },
+    {
+      "station": "宋皇臺",
+      "name": "Cove 88",
+      "address": "九龍城啟德啟德體育園美食海灣 DC-001-004B號鋪",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "將軍澳",
+      "name": "名果店",
+      "address": "西貢將軍澳 POP CORN 2 1樓F85號鋪",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "尖東",
+      "name": "Conference Centre",
+      "address": "尖沙咀梳士巴利道半島酒店6樓南翼",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "尖東",
+      "name": "The Royal Garden",
+      "address": "尖沙咀東麽地道69號帝苑酒店第一層地庫",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "尖東",
+      "name": "沒有中文記錄",
+      "address": "尖沙咀梳士巴利道 半島酒店地庫一樓 BL1舖及BL2舖",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "尖沙咀",
+      "name": "BOX",
+      "address": "尖沙咀 諾士佛臺 諾士佛臺一號10樓",
+      "reason": "closed"
+    },
+    {
+      "station": "尖沙咀",
+      "name": "HONBO",
+      "address": "海港城港威商場2樓2602舖",
+      "reason": "closed"
+    },
+    {
+      "station": "尖沙咀",
+      "name": "Maze Grill",
+      "address": "尖沙咀海港城海運大廈4樓OTE 401號鋪",
+      "reason": "closed"
+    },
+    {
+      "station": "尖沙咀",
+      "name": "My Day",
+      "address": "尖沙咀彌敦道132號美麗華廣場第一期食四方6樓601號舖",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "尖沙咀",
+      "name": "Sake Moment",
+      "address": "尖沙咀梳士巴利道18號 K11 MUSEA 第2層地庫 B201號舖(15及16單位)",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "尖沙咀",
+      "name": "沒有紀錄",
+      "address": "尖沙咀河內道18號 K11 ART MALL G樓26,28舖及1樓119舖",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "尖沙咀",
+      "name": "金利小食",
+      "address": "尖沙咀樂道36-50號華源大廈地下1A & 9B鋪",
+      "reason": "closed"
+    },
+    {
+      "station": "屯門",
+      "name": "拾號公社",
+      "address": "屯門明藝街6-14號安全樓地下及閣樓C號舖",
+      "reason": "closed"
+    },
+    {
+      "station": "屯門",
+      "name": "鮮芋仙",
+      "address": "屯門 屯盛街一號 屯門市廣場一期 1樓 小食亭C",
+      "reason": "closed"
+    },
+    {
+      "station": "康城",
+      "name": "樂天經典",
+      "address": "西貢將軍澳康城路1號THE LOHAS康城4樓 415A號舖",
+      "reason": "closed"
+    },
+    {
+      "station": "旺角",
+      "name": "King Wah 12F",
+      "address": "旺角彌敦道628號瓊華中心12樓",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "旺角",
+      "name": "King Wah 7F",
+      "address": "旺角彌敦道628號瓊華中心7樓",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "旺角",
+      "name": "NeNe Chicken",
+      "address": "旺角亞皆老街8號朗豪坊11樓1101號舖",
+      "reason": "closed"
+    },
+    {
+      "station": "旺角",
+      "name": "Running BBQ",
+      "address": "彌敦道726號726 NATHAN ROAD 9樓",
+      "reason": "closed"
+    },
+    {
+      "station": "旺角",
+      "name": "Texas Burger",
+      "address": "旺角亞皆老街8號朗豪坊12樓01A號舖",
+      "reason": "closed"
+    },
+    {
+      "station": "旺角",
+      "name": "The Spaghetti House",
+      "address": "旺角彌敦道639號雅蘭中心1樓",
+      "reason": "closed"
+    },
+    {
+      "station": "旺角",
+      "name": "半熟工房",
+      "address": "旺角亞皆老街8號朗豪坊地下B2層35號舖",
+      "reason": "closed"
+    },
+    {
+      "station": "旺角",
+      "name": "新華苑酒家",
+      "address": "旺角道1號旺角道壹號商業中心地下及1樓全層",
+      "reason": "closed"
+    },
+    {
+      "station": "旺角",
+      "name": "花園餐廳",
+      "address": "旺角彌敦道636號銀行中心2樓10-23,25-27號舖",
+      "reason": "closed"
+    },
+    {
+      "station": "旺角",
+      "name": "茶木 (朗豪坊)",
+      "address": "旺角亞皆老街8號朗豪坊4樓F5號舖",
+      "reason": "closed"
+    },
+    {
+      "station": "旺角",
+      "name": "酒筷子",
+      "address": "九龍塘尾道51號地下A舖及1樓",
+      "reason": "closed"
+    },
+    {
+      "station": "旺角",
+      "name": "銀津點心茶餐廳",
+      "address": "旺角花園街108號地下",
+      "reason": "closed"
+    },
+    {
+      "station": "旺角東",
+      "name": "吉豚屋",
+      "address": "旺角通菜街142-146號地下A舖",
+      "reason": "closed"
+    },
+    {
+      "station": "旺角東",
+      "name": "香田日式料理",
+      "address": "太子道西193號帝京酒店1樓",
+      "reason": "closed"
+    },
+    {
+      "station": "會展",
+      "name": "Poolhouse",
+      "address": "灣仔港灣道1號 香港君悅酒店11樓主要部份",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "會展",
+      "name": "RETAIL",
+      "address": "灣仔港灣道1號萬麗海景酒店1樓",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "柯士甸",
+      "name": "Ubs Ag",
+      "address": "匯民道1號環球匯2B座20樓A區",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "沙田",
+      "name": "Kiztopia",
+      "address": "沙田新城市廣場第一期地庫底層 LB08-LB09號鋪B部份",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "沙田",
+      "name": "YATA Wine",
+      "address": "沙田沙田正街2-8號新城市廣場第三期第一層 ST-01-124號鋪",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "油麻地",
+      "name": "大惠旺中西美食",
+      "address": "油麻地廣東道881號地下",
+      "reason": "closed"
+    },
+    {
+      "station": "油麻地",
+      "name": "星廚",
+      "address": "油麻地 廟街2-8號 昆鏡大廈2樓",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "油麻地",
+      "name": "海島雞煲.烤魚.米線專門店",
+      "address": "油麻地上海街349號地下",
+      "reason": "closed"
+    },
+    {
+      "station": "油麻地",
+      "name": "牛腩公司",
+      "address": "旺角登打士街36號恒威商業中心2樓",
+      "reason": "closed"
+    },
+    {
+      "station": "深水埗",
+      "name": "OHM",
+      "address": "深水埗汝州街152號地下",
+      "reason": "closed"
+    },
+    {
+      "station": "深水埗",
+      "name": "The Bridge Plus",
+      "address": "深水埗鴨寮街82及84號地下A部分",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "深水埗",
+      "name": "坤記",
+      "address": "北河街 56 號地下",
+      "reason": "closed"
+    },
+    {
+      "station": "深水埗",
+      "name": "捌哥 捌哥",
+      "address": "深水埗汝州街188號地下",
+      "reason": "closed"
+    },
+    {
+      "station": "深水埗",
+      "name": "標記樂園潮州粉麵餐廳",
+      "address": "深水埗福華街149號地下",
+      "reason": "closed"
+    },
+    {
+      "station": "深水埗",
+      "name": "陞爺三餸飯",
+      "address": "深水埗荔枝角道384號地下",
+      "reason": "closed"
+    },
+    {
+      "station": "灣仔",
+      "name": "Century Room 1-2",
+      "address": "灣仔謝斐道238號香港諾富特世紀酒店 第二層地庫",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "灣仔",
+      "name": "Delaney's The Irish Pub",
+      "address": "灣仔駱克道57-73號地庫",
+      "reason": "closed"
+    },
+    {
+      "station": "灣仔",
+      "name": "HANU",
+      "address": "灣仔活道18號萃峯地下2號舖",
+      "reason": "closed"
+    },
+    {
+      "station": "灣仔",
+      "name": "TGX Golf",
+      "address": "灣仔皇后大道東163號 163 QRE 5樓主部份",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "灣仔",
+      "name": "The Nooch Bar",
+      "address": "灣仔皇后大道東375-377號地下",
+      "reason": "closed"
+    },
+    {
+      "station": "灣仔",
+      "name": "喜瑪拉雅餐廳",
+      "address": "灣仔大王東街22-30號A鋪地下及1樓",
+      "reason": "closed"
+    },
+    {
+      "station": "灣仔",
+      "name": "峯景匯 58",
+      "address": "灣仔堅尼地道15號 合和酒店58樓(行政酒廊)",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "灣仔",
+      "name": "香港演藝學院",
+      "address": "灣仔告士打道1號香港演藝學院地下高層及 1字樓",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "烏溪沙",
+      "name": "泮利居",
+      "address": "沙田馬鞍山烏溪沙路8號迎海薈地下3A號鋪",
+      "reason": "closed"
+    },
+    {
+      "station": "牛頭角",
+      "name": "Golfzon Kowloon Bay",
+      "address": "觀塘海濱道77號海濱匯1樓11號鋪A部份",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "石硤尾",
+      "name": "水手快餐店",
+      "address": "大坑東窩仔街 5 號 仁寶大廈地下",
+      "reason": "closed"
+    },
+    {
+      "station": "石門",
+      "name": "Courtyard by Marriott Hong Kong Sha Tin",
+      "address": "沙田安平街1號香港沙田萬怡酒店一樓",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "筲箕灣",
+      "name": "鯉魚門公園",
+      "address": "柴灣 鯉魚門公園第4座",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "紅磡",
+      "name": "Golfzon",
+      "address": "尖沙咀科學館道14號 新文華中心1樓147-153及155-156號鋪",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "荃灣",
+      "name": "松記",
+      "address": "荃灣荃興徑3-5號海壩街83-93號荃好景大廈地下B舖",
+      "reason": "closed"
+    },
+    {
+      "station": "荃灣",
+      "name": "松記糖水 (荃灣店)",
+      "address": "荃灣海壩街85號地下",
+      "reason": "closed"
+    },
+    {
+      "station": "荃灣",
+      "name": "素悅軒",
+      "address": "荃灣兆和街23號海晴軒地下15號舖",
+      "reason": "closed"
+    },
+    {
+      "station": "荃灣西",
+      "name": "The Busking Corner",
+      "address": "荃灣柴灣角街11號國際企業中心1期地下1舖",
+      "reason": "closed"
+    },
+    {
+      "station": "荔景",
+      "name": "香港西廚學院",
+      "address": "葵涌敬祖路6號祖堯邨祖堯商場C座一樓106-108鋪",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "葵芳",
+      "name": "Simplylife Bakery Cafe (葵芳)",
+      "address": "葵涌興芳路223號新都會廣場5樓547-565號舖",
+      "reason": "closed"
+    },
+    {
+      "station": "葵芳",
+      "name": "The Spaghetti House (新都會廣場)",
+      "address": "葵涌興芳路223號新都會廣場3樓308號舖",
+      "reason": "closed"
+    },
+    {
+      "station": "葵芳",
+      "name": "又一戟",
+      "address": "葵涌葵富路7號葵涌廣場3樓85B號舖",
+      "reason": "closed"
+    },
+    {
+      "station": "葵芳",
+      "name": "葵芳閣龍寶酒家",
+      "address": "葵涌380 葵芳閣1樓",
+      "reason": "closed"
+    },
+    {
+      "station": "西營盤",
+      "name": "Bonham 49",
+      "address": "中環般咸道49及49A地下及地下低層",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "西營盤",
+      "name": "Tmk & Honjo",
+      "address": "上環皇后大道西77-91號荷李活中心 地下及閣樓及一樓全層G及H鋪",
+      "reason": "closed"
+    },
+    {
+      "station": "西營盤",
+      "name": "越北牛肉粉專門店",
+      "address": "皇后大道西389-391號地下",
+      "reason": "closed"
+    },
+    {
+      "station": "觀塘",
+      "name": "Sushi Taka Oreryu Tei",
+      "address": "觀塘觀塘道418號 創紀之城第5期APM第2層美食廣場G舖",
+      "reason": "closed"
+    },
+    {
+      "station": "觀塘",
+      "name": "花園餐廳",
+      "address": "觀塘康寧道7-9號晨光大廈2樓",
+      "reason": "closed"
+    },
+    {
+      "station": "金鐘",
+      "name": "2026 香港美酒佳餚巡禮",
+      "address": "中環龍和道9號中環海濱活動空間品味館",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "金鐘",
+      "name": "Mr Tomahawk",
+      "address": "中環添美道1號中信大廈3樓302號舖",
+      "reason": "closed"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "Bellota-Bellota",
+      "address": "銅鑼灣勿地臣街1號時代廣場 第一層地庫B110號舖B部分",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "Bg Steak & Pasta",
+      "address": "銅鑼灣登龍街28號永光中心20樓",
+      "reason": "closed"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "Holiday Inn",
+      "address": "東院道55號香港大球場商務層(東翼)及高層",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "Le Gourmet",
+      "address": "銅鑼灣勿地臣街1號時代廣場 第一層地庫B110號舖C部分",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "Luna x Panda Camera",
+      "address": "銅鑼灣軒尼詩道500號希慎廣場 5樓516-517號舖A部份",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "MEMOIR",
+      "address": "銅鑼灣登龍街28號永光中心17樓",
+      "reason": "closed"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "Ra Shell Japanese Lounge",
+      "address": "銅鑼灣軒尼詩道499號永光商業大廈16樓",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "Savor Kitchen",
+      "address": "銅鑼灣登龍街28號永光中心13樓",
+      "reason": "closed"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "The CLOAKROOM",
+      "address": "銅鑼灣駱克道487-489號駱克駅15樓",
+      "reason": "closed"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "和府撈麵",
+      "address": "銅鑼灣羅素街2-4號 PLAZA 2000 地下1鋪",
+      "reason": "closed"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "日本清酒藏所",
+      "address": "銅鑼灣名店坊百德新街66-72號地下C及D舖及舖前 露天座位1及2",
+      "reason": "closed"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "星聚會",
+      "address": "銅鑼灣登龍街18號 V POINT 3樓",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "渝痴漁醉",
+      "address": "銅鑼灣記利佐治街1號金百利8樓R-1鋪",
+      "reason": "closed"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "野火",
+      "address": "銅鑼灣軒尼詩道500號 希慎廣場地庫1樓B104號鋪",
+      "reason": "closed"
+    },
+    {
+      "station": "長沙灣",
+      "name": "Dancing Kettle",
+      "address": "福榮街218號美居中心地下59號鋪",
+      "reason": "closed"
+    },
+    {
+      "station": "長沙灣",
+      "name": "老街坊菜館",
+      "address": "深水埗青山道260-266號地下D舖及1樓B舖",
+      "reason": "closed"
+    },
+    {
+      "station": "香港",
+      "name": "Four Seasons Hotel",
+      "address": "中環金融街8號 香港四季酒店6層裙樓A部份",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "香港",
+      "name": "Palace ifc Kiosk",
+      "address": "中環金融街8號國際金融中心商場地下 A部份及B部份",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "香港",
+      "name": "金蛇軒",
+      "address": "中環8號碼頭 下層A號鋪",
+      "reason": "closed"
+    },
+    {
+      "station": "香港大學",
+      "name": "Super Farm",
+      "address": "西環德輔道西418號太平洋廣場 地下G05號舖",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "黃埔",
+      "name": "TIDES",
+      "address": "紅磡德安街1號黃埔花園第6期高層1樓B部份",
+      "reason": "non-restaurant"
+    },
+    {
+      "station": "黃竹坑",
+      "name": "Arca Assembly",
+      "address": "黃竹坑香葉道43號二樓",
+      "reason": "non-restaurant"
+    }
+  ],
   "closed_name_keywords": [
     "海皇粥店",
     "大班麵包",

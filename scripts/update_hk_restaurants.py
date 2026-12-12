@@ -24,6 +24,7 @@ from collections import Counter, defaultdict
 REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WEEKLY_OPENINGS_PATH = os.path.join(REPO_DIR, "scripts", "weekly_new_openings.json")
 CLOSED_LIST_PATH = os.path.join(REPO_DIR, "scripts", "closed_restaurants.json")
+SIGNATURE_DISHES_PATH = os.path.join(REPO_DIR, "scripts", "signature_dishes.json")
 
 CSDI_WFS_BASE = (
     "https://portal.csdi.gov.hk/server/services/common/"
@@ -655,6 +656,46 @@ def load_closed_restaurants():
     except Exception as e:
         print(f"[WARN] Could not parse {CLOSED_LIST_PATH}: {e}", file=sys.stderr)
     return exact, keywords
+
+
+def write_signature_dishes_js():
+    """由 scripts/signature_dishes.json（已核實招牌菜）+ closed_restaurants.json
+    （已確認結業／明確非餐廳）生成 signature-dishes.js 俾網站載入。
+    未核實餐廳唔會出現，網站留空唔顯示，唔估菜式。"""
+    dishes_map = {}
+    if os.path.exists(SIGNATURE_DISHES_PATH):
+        try:
+            with open(SIGNATURE_DISHES_PATH, "r", encoding="utf-8") as f:
+                sig = json.load(f)
+            for item in sig.get("dishes") or []:
+                st = str(item.get("station") or "").strip()
+                nm = str(item.get("name") or "").strip()
+                ds = [str(d).strip() for d in (item.get("dishes") or []) if str(d).strip()][:2]
+                if st and nm and ds:
+                    dishes_map[f"{st}|{nm}"] = ds
+        except Exception as e:
+            print(f"[WARN] Could not parse {SIGNATURE_DISHES_PATH}: {e}", file=sys.stderr)
+    excluded = []
+    if os.path.exists(CLOSED_LIST_PATH):
+        try:
+            with open(CLOSED_LIST_PATH, "r", encoding="utf-8") as f:
+                closed = json.load(f)
+            for item in closed.get("closed_exact") or []:
+                st = str(item.get("station") or "").strip()
+                nm = str(item.get("name") or "").strip()
+                if st and nm:
+                    excluded.append({"station": st, "name": nm})
+        except Exception as e:
+            print(f"[WARN] Could not parse {CLOSED_LIST_PATH}: {e}", file=sys.stderr)
+    excluded.sort(key=lambda x: (x["station"], x["name"]))
+    out_path = os.path.join(REPO_DIR, "signature-dishes.js")
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write("// Pick For You (骰揀) 已核實招牌菜 + 已確認結業/非餐廳排除名單\n")
+        f.write(f"// 招牌菜 {len(dishes_map)} 間（逐間搜尋核實）；未核實餐廳唔喺呢度，網站留空。\n")
+        f.write("// 由 scripts/update_hk_restaurants.py 根據 scripts/signature_dishes.json + scripts/closed_restaurants.json 生成，唔好手改。\n")
+        f.write("window.PFY_SIGNATURE_DISHES=" + json.dumps(dishes_map, ensure_ascii=False, separators=(",", ":")) + ";\n")
+        f.write("window.PFY_EXCLUDED_RESTAURANTS=" + json.dumps(excluded, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    print(f"Wrote {out_path} ({len(dishes_map)} signature-dish entries, {len(excluded)} excluded)")
 
 
 def is_closed_restaurant(station, name, tc_raw, en_raw, closed_exact, closed_keywords):
@@ -1365,6 +1406,9 @@ def main():
             ])
 
     print(f"Wrote {js_out_path} ({os.path.getsize(js_out_path)//1024} KB) and {csv_out_path} ({os.path.getsize(csv_out_path)//1024} KB)")
+
+    # 3. Regenerate signature-dishes.js from verified signature dishes + exclusion list
+    write_signature_dishes_js()
 
 
 if __name__ == "__main__":
