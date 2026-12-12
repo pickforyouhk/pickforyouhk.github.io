@@ -2873,7 +2873,7 @@
 
     <script src="restaurants-data.js?v=8"></script>
     <script src="signature-dishes.js?v=1"></script>
-    <script src="contacts.js?v=1"></script>
+    <script src="contacts.js?v=2"></script>
     <script src="auto-news.js?v=4"></script>
     <script>
         // ==================== 1. 全港 85 個港鐵站與座標資料庫 ====================
@@ -3023,7 +3023,7 @@
             return `<div class="${cls || 'text-xs text-amber-300'}">招牌推介：${ds.map(d => esc(d)).join(' · ')}</div>`;
         }
 
-        // 已核實聯絡資料（contacts.js 嘅 IG + 餐廳本身 phone/website 欄位）：邊樣有就顯示邊樣，
+        // 已核實聯絡資料（contacts.js 嘅 phone/IG/website + 餐廳本身 phone/website 欄位）：邊樣有就顯示邊樣，
         // 無就留空，絕不估。電話只接受香港 8 位格式，placeholder／無效號碼一律隱藏。
         function getValidHKPhone(r) {
             const raw = String((r && r.phone) || '').trim();
@@ -3051,7 +3051,7 @@
                     if (u.hostname.includes('.')) website = u.href;
                 } catch (e) { website = null; }
             }
-            return { phone: getValidHKPhone(r), instagram, website };
+            return { phone: getValidHKPhone(r) || getValidHKPhone({ phone: verified.phone }), instagram, website };
         }
         function renderContactLinksHTML(r) {
             const c = getRestaurantContactLinks(r);
