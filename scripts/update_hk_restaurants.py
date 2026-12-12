@@ -838,7 +838,9 @@ def classify_cuisine_price_occasions(name, tc_raw, en_raw, lic_type_tc, raw_cuis
             cui = "特色食肆"
 
     # Pricing calibration
-    if re.search(r"(omakase|廚師發辦|鐵板燒|鉄板燒|teppanyaki|fine dining|steakhouse|cristal room|福臨門|利苑|天龍軒|鮑魚)", t):
+    if re.search(r"(le café louis vuitton|louis vuitton café|lv café)", t):
+        price = 350  # 人均估算：店方未公布餐牌售價
+    elif re.search(r"(omakase|廚師發辦|鐵板燒|鉄板燒|teppanyaki|fine dining|steakhouse|cristal room|福臨門|利苑|天龍軒|鮑魚)", t):
         price = 550
     elif re.search(r"(自助餐|buffet|酒店餐廳)", t):
         price = 420

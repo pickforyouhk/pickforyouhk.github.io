@@ -1,7 +1,7 @@
 {
  "_comment": "Pick For You 已核實招牌菜（逐間搜尋，2026-12-12）。只收錄有來源嘅 1-2 項招牌菜；未核實餐廳唔喺呢度，網站留空唔顯示。scripts/update_hk_restaurants.py 每週由呢個檔案生成 signature-dishes.js。",
  "updated_at": "2026-12-12",
- "verified_count": 7165,
+ "verified_count": 7167,
  "dishes": [
   {
    "station": "九龍灣",
@@ -77364,6 +77364,28 @@
    ],
    "confidence": "medium",
    "source_url": "https://ufood.com.hk/restaurant/news/detail/2982345/morearticle/page=1?ids=2982345&appPage=0"
+  },
+  {
+   "station": "尖沙咀",
+   "name": "Le Café Louis Vuitton",
+   "address": "尖沙咀梳士巴利道18號K11 MUSEA地下G13及123號舖",
+   "dishes": [
+    "「Hong Kong Dream」黑芝麻蛋糕",
+    "港式點心重新演繹"
+   ],
+   "confidence": "medium",
+   "source_url": "https://hk.ulifestyle.com.hk/activity/detail/20121729"
+  },
+  {
+   "station": "佐敦",
+   "name": "馮校長老火鍋",
+   "address": "佐敦佐敦道百誠大廈2樓",
+   "dishes": [
+    "經典大紅鍋（川味牛油老火鍋）",
+    "菌菇／三鮮白湯鴛鴦鍋"
+   ],
+   "confidence": "medium",
+   "source_url": "https://hk.ulifestyle.com.hk/activity/detail/20121729"
   }
  ]
 }
