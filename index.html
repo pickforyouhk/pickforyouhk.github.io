@@ -2869,6 +2869,7 @@
     <input type="file" id="quick-card-img-upload" accept="image/*" class="hidden" onchange="handleQuickCardImageUpload(event)">
 
     <script src="restaurants-data.js?v=8"></script>
+    <script src="signature-dishes.js?v=1"></script>
     <script src="auto-news.js?v=4"></script>
     <script>
         // ==================== 1. 全港 85 個港鐵站與座標資料庫 ====================
@@ -3002,17 +3003,40 @@
             { name: "壽司郎 (屯門市廣場店)", station: "屯門", mall: "屯門市廣場", cuisine: "日本料理", address: "屯門屯順街1號屯門市廣場1期2樓2192號舖", phone: "2450 1188", dist: 240 }
         ];
 
+        // 已核實招牌菜（signature-dishes.js，逐間搜尋核實）：未核實餐廳回傳空陣列，留空唔顯示
+        function getVerifiedSignatureDishes(r) {
+            if (!r || !window.PFY_SIGNATURE_DISHES) return [];
+            const ds = window.PFY_SIGNATURE_DISHES[`${r.station}|${r.name}`];
+            return Array.isArray(ds) ? ds.slice(0, 2) : [];
+        }
+        function renderSignatureDishesLineHTML(r, cls) {
+            const ds = (Array.isArray(r && r.signatureDishes) && r.signatureDishes.length) ? r.signatureDishes.slice(0, 2) : getVerifiedSignatureDishes(r);
+            if (!ds.length) return '';
+            const esc = (typeof escapeHtmlText === 'function') ? escapeHtmlText : (v => String(v ?? ''));
+            return `<div class="${cls || 'text-xs text-amber-300'}">招牌推介：${ds.map(d => esc(d)).join(' · ')}</div>`;
+        }
+
         // 載入全港港鐵站持牌真實餐廳高速數據庫 (restaurants-data.js) 並與內置精選名單無縫去重合併
         (function hydrateFullHKRestaurantsBundle() {
+            // 已確認結業／明確非餐廳（signature-dishes.js 排除名單）：即時移出抽籤池同名單，
+            // 每週更新亦會經 scripts/closed_restaurants.json 由 updater 永久排除
+            const excludedKeys = new Set((Array.isArray(window.PFY_EXCLUDED_RESTAURANTS) ? window.PFY_EXCLUDED_RESTAURANTS : []).map(x => `${x.station}|${x.name}`));
+            if (excludedKeys.size) {
+                for (let i = restaurantsDB.length - 1; i >= 0; i--) {
+                    if (excludedKeys.has(`${restaurantsDB[i].station}|${restaurantsDB[i].name}`)) restaurantsDB.splice(i, 1);
+                }
+            }
             if (!Array.isArray(window.PFY_FULL_HK_RESTAURANTS) || window.PFY_FULL_HK_RESTAURANTS.length === 0) return;
             const seenBuiltin = new Set(restaurantsDB.map(r => `${r.station}__${String(r.name || '').trim().toLowerCase()}`));
             for (let i = 0; i < window.PFY_FULL_HK_RESTAURANTS.length; i++) {
                 const item = window.PFY_FULL_HK_RESTAURANTS[i];
                 if (!item || !item.name || !item.station) continue;
+                if (excludedKeys.has(`${item.station}|${item.name}`)) continue;
                 const sig = `${item.station}__${String(item.name).trim().toLowerCase()}`;
                 if (seenBuiltin.has(sig)) continue;
                 seenBuiltin.add(sig);
-                restaurantsDB.push({ ...item, _isStaticHKBundle: true });
+                const _sigDishes = getVerifiedSignatureDishes(item);
+                restaurantsDB.push({ ...item, ...(_sigDishes.length ? { signatureDishes: _sigDishes } : {}), _isStaticHKBundle: true });
             }
         })();
 
@@ -3527,6 +3551,9 @@
                 if (matchedPost) exactPhoto = matchedPost.image;
             }
 
+            // 逐間核實招牌菜（signature-dishes.js）優先過連鎖通用招牌；未核實就留空
+            const verifiedDishes = getVerifiedSignatureDishes(r);
+
             // 2. 第二優先：已核實香港知名連鎖／名店（100% 吻合嘅真實招牌菜及對應相片）
             for (let i = 0; i < PFY_BRAND_SHOWCASE.length; i++) {
                 const b = PFY_BRAND_SHOWCASE[i];
@@ -3534,8 +3561,8 @@
                     return {
                         visualMode: "photo",
                         photo: exactPhoto || b.photo,
-                        dishes: b.dishes,
-                        badgeLabel: "招牌必點推介",
+                        dishes: verifiedDishes.length ? verifiedDishes : b.dishes,
+                        badgeLabel: verifiedDishes.length ? "招牌推介" : "招牌必點推介",
                         hook: b.hook,
                         isExactPhoto: Boolean(exactPhoto),
                         isVerifiedBrand: true
@@ -3545,8 +3572,8 @@
 
             // 若商戶或管理員在資料庫明確填寫了 signatureDishes，優先採用
             const explicitDishes = (Array.isArray(r.signatureDishes) && r.signatureDishes.length > 0)
-                ? r.signatureDishes.slice(0, 4)
-                : null;
+                ? r.signatureDishes.slice(0, 2)
+                : (verifiedDishes.length ? verifiedDishes : null);
 
             // 3. 第三層（所有獨立食肆）：除非已有真實實拍圖，否則一律顯示「香港餐廳招牌卡」（絕不用失實圖庫相片硬湊，亦絕不胡亂虛構未核實招牌菜）
             let badgeLabel = "主打風味";
@@ -5525,6 +5552,7 @@
                                                     ${winR.name}
                                                 </h3>
                                             </div>
+                                            ${renderSignatureDishesLineHTML(winR, 'text-sm font-semibold text-amber-300')}
                                             <div class="flex flex-wrap items-center gap-1.5">
                                                 ${occs.map(o => `<span class="px-2.5 py-0.5 rounded-full border border-gray-800 text-[11px] font-medium text-gray-400" style="background-color: var(--pfy-surface);">${o}</span>`).join('')}
                                             </div>
@@ -8637,6 +8665,7 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
                                     <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-mono-tag font-bold">🚶 步行約 ${walkMins} 分鐘 (${r.dist || 300}m)</span>
                                 </div>
                                 <h3 class="text-base font-black text-white truncate">${r.name}</h3>
+                                ${renderSignatureDishesLineHTML(r, 'text-xs font-semibold text-amber-300 line-clamp-1')}
                                 <p class="text-xs text-gray-400 line-clamp-1">📍 ${r.address}</p>
                                 <div class="flex flex-wrap items-center justify-between gap-1 pt-0.5">
                                     <span class="text-xs text-emerald-400 font-mono-tag font-bold">${hasPhone ? '📞 ' + r.phone : ''}</span>
