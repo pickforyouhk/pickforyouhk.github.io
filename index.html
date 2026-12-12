@@ -1044,6 +1044,8 @@
                         <span id="theme-label" class="hidden md:inline text-xs">深色</span>
                     </button>
 
+                    <button onclick="pfyToggleLang()" id="pfy-lang-toggle" class="whitespace-nowrap px-3 py-2 rounded-full border border-gray-800 hover:bg-gray-800 text-xs font-semibold transition shrink-0" title="切換語言 / Switch language" aria-label="切換語言 / Switch language">EN</button>
+
                     <button onclick="handleAuthClick()" id="header-auth-btn" class="whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition shrink-0 bg-zinc-900 text-white hover:opacity-90">
                         登入
                     </button>
@@ -14397,5 +14399,130 @@ function doPost(e) {
     checkPollDeepLinkOnLoad();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8735ced6149d46d3816b2ef8a7bd608f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- PFY bilingual ZH/EN toggle (default Chinese) -->
+<script>
+(function () {
+  var STATIONS = {
+    '荃灣':'Tsuen Wan','荃灣西':'Tsuen Wan West','大窩口':'Tai Wo Hau','葵興':'Kwai Hing','葵芳':'Kwai Fong','荔景':'Lai King','美孚':'Mei Foo','荔枝角':'Lai Chi Kok','長沙灣':'Cheung Sha Wan','深水埗':'Sham Shui Po','太子':'Prince Edward','旺角':'Mong Kok','油麻地':'Yau Ma Tei','佐敦':'Jordan','尖沙咀':'Tsim Sha Tsui','金鐘':'Admiralty','中環':'Central','灣仔':'Wan Chai','銅鑼灣':'Causeway Bay','天后':'Tin Hau','炮台山':'Fortress Hill','北角':'North Point','鰂魚涌':'Quarry Bay','太古':'Tai Koo','西灣河':'Sai Wan Ho','筲箕灣':'Shau Kei Wan','杏花邨':'Heng Fa Chuen','柴灣':'Chai Wan','堅尼地城':'Kennedy Town','香港大學':'HKU','西營盤':'Sai Ying Pun','上環':'Sheung Wan','黃埔':'Whampoa','何文田':'Ho Man Tin','石硤尾':'Shek Kip Mei','九龍塘':'Kowloon Tong','樂富':'Lok Fu','黃大仙':'Wong Tai Sin','鑽石山':'Diamond Hill','彩虹':'Choi Hung','九龍灣':'Kowloon Bay','牛頭角':'Ngau Tau Kok','觀塘':'Kwun Tong','藍田':'Lam Tin','油塘':'Yau Tong','調景嶺':'Tiu Keng Leng','屯門':'Tuen Mun','兆康':'Siu Hong','天水圍':'Tin Shui Wai','朗屏':'Long Ping','元朗':'Yuen Long','錦上路':'Kam Sheung Road','南昌':'Nam Cheong','柯士甸':'Austin','尖東':'East Tsim Sha Tsui','紅磡':'Hung Hom','土瓜灣':'To Kwa Wan','宋皇臺':'Sung Wong Toi','啟德':'Kai Tak','顯徑':'Hin Keng','大圍':'Tai Wai','車公廟':'Che Kung Temple','沙田圍':'Sha Tin Wai','第一城':'City One','石門':'Shek Mun','大水坑':'Tai Shui Hang','恆安':'Heng On','馬鞍山':'Ma On Shan','烏溪沙':'Wu Kai Sha','會展':'Exhibition Centre','旺角東':'Mong Kok East','沙田':'Sha Tin','火炭':'Fo Tan','大學':'University','大埔墟':'Tai Po Market','太和':'Tai Wo','粉嶺':'Fanling','上水':'Sheung Shui','香港':'Hong Kong','九龍':'Kowloon','奧運':'Olympic','青衣':'Tsing Yi','東涌':'Tung Chung','將軍澳':'Tseung Kwan O','坑口':'Hang Hau','寶琳':'Po Lam','康城':'LOHAS Park','海洋公園':'Ocean Park','黃竹坑':'Wong Chuk Hang','利東':'Lei Tung','海怡半島':'South Horizons'
+  };
+  var DICT = {
+    '首頁':'Home','餐廳盲盒':'Restaurant Gacha','滑卡配對':'Swipe Match','滑卡配對（單人 / 雙人）':'Swipe Match (Solo / Duo)','附近食肆':'Nearby','多人房':'Group Room','多人連線抽籤房':'Group Draw Room','飲食情報':'Food News','每日飲食情報':'Daily Food News','食評':'Reviews','街坊食評專區':'Local Reviews','餐廳名單':'Restaurants','全港餐廳名單':'All Restaurants','登入':'Log in','註冊':'Sign up','會員登入':'Member Login','使用 Google 帳號一鍵登入':'Continue with Google','只支援 Google 帳號登入':'Google sign-in only','登入或免費註冊':'Log in or sign up free','訪客模式（每日免費 30 抽）':'Guest mode (30 free draws/day)','深色':'Dark','淺色':'Light','網頁':'Web','手機':'Mobile','探索':'Explore','精選':'Featured','搵食決策':'Food Decisions','新功能':'New','附近餐廳雷達（1KM）':'Nearby Radar (1 km)','同步':'Sync','隨手小工具':'Quick Tools','一日三餐抽抽樂':'Three Meals Draw','二選一擲金幣':'Coin Flip','自訂轉盤':'Custom Wheel','我的口袋餐廳':'My Saved Restaurants','口袋餐廳':'Saved Restaurants','官方 IG @pickforyouhk':'Official IG @pickforyouhk','私隱與免責':'Privacy & Disclaimer','私隱與免責聲明':'Privacy & Disclaimer','返回首頁':'Back to Home','← 返回首頁':'← Back to Home','今晚食咩好？':'What to eat tonight?','隨便、是但，':'“Anything” again?','不如':'Let the dice decide','一鍵抽餐廳':'Draw a Restaurant','揀好地區同條件，按上面抽一間':'Pick an area and filters, then draw above','立即抽出餐廳':'Draw Now','再抽一次':'Draw Again','抽 3 間群組投票':'Draw 3 for Group Vote','全港隨機':'All Hong Kong','港鐵站地區':'MTR Station Area','選擇地鐵站':'Choose an MTR station','選擇港鐵車站':'Choose an MTR station','搜尋港鐵站、商場或街區':'Search station, mall or neighbourhood','快速搜尋':'Quick Search','商場或食街':'Mall or Food Street','菜式類型':'Cuisine','全部菜式':'All Cuisines','全部':'All','港式茶記 / 冰室':'HK Cha Chaan Teng / Cafe','港式茶記/冰室':'HK Cha Chaan Teng / Cafe','米線 / 粉麵':'Rice Noodles / Noodles','米線/粉麵':'Rice Noodles / Noodles','日本料理':'Japanese','台灣菜 / 小食':'Taiwanese / Snacks','台灣菜/小食':'Taiwanese / Snacks','西餐 / Cafe':'Western / Cafe','西餐/Cafe':'Western / Cafe','火鍋 / 燒肉':'Hotpot / BBQ','火鍋/燒肉':'Hotpot / BBQ','中菜 / 點心':'Chinese / Dim Sum','中菜/點心':'Chinese / Dim Sum','東南亞菜':'Southeast Asian','酒吧':'Bar','甜品糖水':'Desserts','特色食肆':'Specialty','人均預算（估算）':'Budget per person (est.)','人均估算':'Est. per person','不限 ($0 – $1000+)':'Any ($0 – $1000+)','飯腳場景':'Occasion','一人快食':'Solo Quick Bite','拍拖約會':'Date Night','朋友吹水':'Friends Hangout','家庭聚餐':'Family Meal','🙋 一人快食':'🙋 Solo Quick Bite','💑 拍拖約會':'💑 Date Night','🍻 朋友吹水':'🍻 Friends Hangout','重設':'Reset','睇名單':'View List','按上方全抽或下方單獨重抽':'Draw all above or redraw each meal below','新推餐點':'New Dishes','著數優惠':'Deals','期間限定':'Limited Time','🆕 新推餐點':'🆕 New Dishes','💰 著數優惠':'💰 Deals','🔥 期間限定':'🔥 Limited Time','瀏覽全部飲食情報':'Browse All Food News','每日持續整理香港各區飲食快訊與搵食名單':'Daily Hong Kong food news and where-to-eat lists','⬇️ 載入更多飲食快訊':'⬇️ Load More Food News','熱門食評討論':'Popular Reviews','發表食評':'Write a Review','全部討論':'All Discussions','街坊真實食評':'Real Local Reviews','會再食':'Would Return','普通':'Average','中伏避雷':'Avoid','撰寫實食心得':'Write Your Review','相片選填・純文字即可發佈':'Photo optional — text only is fine','發文身份':'Posting as','人均消費（選填）':'Spend per person (optional)','$50 以下':'Under $50','$400 以上':'Over $400','只接受真實用餐體驗，謝絕打手廣告':'Real dining experiences only. No paid reviews.','發佈真實食評':'Post Review','最新發佈':'Latest','最多人讚':'Most Liked','最多討論':'Most Discussed','附近餐廳地圖':'Nearby Restaurant Map','掃描周邊食肆':'Scan Nearby Restaurants','使用即時 GPS 定位':'Use Live GPS','點擊附近餐廳名稱可查看詳細名單':'Tap a nearby restaurant name for details','目前位置':'Current Location','尚未開啟 GPS 定位':'GPS not enabled yet','按上方開啟 GPS 定位，或手動選擇港鐵站':'Enable GPS above, or choose an MTR station manually','步行距離':'Walking Distance','500米內 (約6分鐘)':'Within 500 m (~6 min)','步行':'Walk','500米':'500 m','內食肆':'restaurants','正在篩選附近食肆…':'Filtering nearby restaurants…','抽出附近餐廳':'Draw a Nearby Restaurant','範圍內候選食肆':'Candidates in Range','載入餐廳名單中…':'Loading restaurants…','設定條件後點擊下方抽出餐廳':'Set your filters, then draw below','抽取模式':'Draw Mode','抽菜式':'Draw Cuisine','地區搵食名單與每日香港餐飲快訊':'Where-to-eat lists and daily Hong Kong food news','港九新界港鐵沿線一鍵抽餐廳 · 免費免登入':'Draw restaurants along MTR lines across Hong Kong · Free, no sign-up','餐廳報錯／商戶合作':'Report an Error / Partner With Us','功能選單':'Menu','開啟功能選單':'Open menu','切換深淺色模式':'Toggle dark/light mode','招牌推介':'Signature Picks','適合':'Good for','地址':'Address','電話':'Phone','營業時間':'Opening Hours','距離':'Distance','來源':'Source','示意圖':'Illustrative image','最新更新':'Latest update','今日':'Today','昨日':'Yesterday','分享':'Share','查看地圖':'View Map','導航':'Directions','收藏':'Save','已收藏':'Saved','取消':'Cancel','確定':'Confirm','關閉':'Close','收起':'Collapse','收起 ✕':'Collapse ✕','載入中':'Loading','載入中…':'Loading…','尚未讀取':'Not loaded yet','顯示全部':'Show All','篩選中':'Filtering','單人速選':'Solo Quick Pick','新增餐廳':'Add Restaurant','➕ 新增餐廳':'➕ Add Restaurant','下載 CSV':'Download CSV','同步 Sheet':'Sync Sheet','管理情報':'Manage News','清理舊示範帖':'Clear Old Demo Posts','舉報不當或廣告食評':'Report a Review','廣告／疑似打手內容':'Ads / suspected paid review','內容或圖片與該餐廳無關':'Content unrelated to this restaurant','人身攻擊／不當言論':'Personal attacks / inappropriate language','明顯失實或惡意抹黑':'Clearly false or malicious','掃描此站食肆':'Scan Restaurants at This Station','移除相片':'Remove Photo','上載實拍相片（選填）':'Upload a Photo (optional)','📷 上傳相片':'📷 Upload Photo','已上載實拍相片':'Photo uploaded','帳號 / 電郵地址：':'Account / Email:','輸入電郵地址（例如 name@gmail.com）':'Enter email (e.g. name@gmail.com)','登入密碼：':'Password:','請輸入密碼':'Enter password','顯示暱稱：':'Display name:','顯示暱稱':'Display name','取消編輯':'Cancel Editing','✕ 清除圖片':'✕ Clear Image','已準備好更新圖片':'New image ready','封裝發佈版 HTML':'Packaged HTML','檢測中...':'Checking...','已鎖定':'Locked','複製 Apps Script 代碼':'Copy Apps Script Code','檢測並同步':'Check & Sync','實測寫入':'Test Write','寫入餐廳至 Sheet':'Write Restaurants to Sheet','寫入快訊至 Sheet':'Write News to Sheet','下載 CSV 備份':'Download CSV Backup','雲端診斷':'Cloud Diagnostics','強制同步':'Force Sync','試算表直連':'Sheet Direct Link','Apps Script 部署':'Apps Script Deployment','檢測部署中...':'Checking deployment...','Sheet 餐廳數':'Sheet Restaurants','Sheet 快訊及食評':'Sheet News & Reviews','正在連接 Google Sheet...':'Connecting to Google Sheet...','正在寫入 Google Sheet...':'Writing to Google Sheet...','正在同步餐廳到 Google Sheet...':'Syncing restaurants to Google Sheet...','支援雙向讀寫':'Two-way sync supported','📥 下載完整名單 (.csv)':'📥 Download Full List (.csv)','📋 複製此區食肆 (直貼 Google Sheet)':'📋 Copy Area List (paste into Google Sheet)','📥 匯出此區 Excel (.csv)':'📥 Export Area Excel (.csv)','📋 複製名單貼入 Sheet':'📋 Copy List into Sheet','📥 匯出 Excel (.csv)':'📥 Export Excel (.csv)','同步至 Google Sheet':'Sync to Google Sheet','匯出 CSV':'Export CSV','👥 飯腳場景：':'👥 Occasion:','🚀 立即新增並寫入 Google Sheet':'🚀 Add & Write to Google Sheet','發佈及管理飲食情報':'Publish & Manage Food News','📚 快訊庫：載入中（不限數量）':'📚 News Library: Loading (unlimited)','✉️ PR 官圖索取工具':'✉️ PR Photo Request Tool','📦 封裝發佈版 HTML (內置新圖)':'📦 Packaged HTML (with new images)','☁️ 雲端資料庫設定':'☁️ Cloud Database Settings','📥 備份匯出 (.json)':'📥 Export Backup (.json)','📤 匯入備份 (.json)':'📤 Import Backup (.json)','➕ 管理員發佈：今日最新推出餐點 / 優惠':'➕ Admin Post: New Dishes / Deals Today','⚡ 立即發佈情報':'⚡ Publish Now','🏷️ 圖片來源標註（選填）':'🏷️ Image Source Label (optional)','📸 圖片來源：官方提供（PR 官圖）':'📸 Source: Official PR photo','📷 圖片來源：骰揀實拍':'📷 Source: Pick For You photo','✅ 圖片來源：品牌官方授權':'✅ Source: Brand-authorised','🙋 圖片來源：街坊實拍投稿':'🙋 Source: Community photo','🎨 圖片來源：原創示意攝影':'🎨 Source: Original illustrative photo','✅ 新圖片已載入預覽（點擊右下角「儲存/發佈」即可生效）':'✅ New image loaded (tap Save/Publish to apply)','💡 已支援 PR 官圖來源標註與官方 IG 合規內嵌；上傳相片或貼上網址後按儲存即時生效':'💡 PR photo source labels and official IG embeds supported; upload or paste a URL, then save.','✉️ 一鍵開啟電郵 App 草稿':'✉️ Open Email Draft','📋 複製中英雙語 Email 範本':'📋 Copy Bilingual Email Template','📱 複製 IG DM 索圖短訊':'📱 Copy IG DM Message','☁️ Google Sheet 雲端資料庫雙向同步':'☁️ Google Sheet Two-way Sync','已啟用 IndexedDB 快取保護 (刷新免重讀)':'IndexedDB cache enabled (no reload on refresh)','🔄 強制從雲端讀取最新資料':'🔄 Force Reload from Cloud','骰揀 Pick For You 幫你按港鐵站、菜式同預算隨機抽香港持牌食肆，解決「今晚食咩」嘅選擇困難，免費免登入。新聞封面為菜式示意圖，並非餐廳實景照片；人均消費為按菜式類型推算嘅估算，並非官方餐牌價格。本站使用 Cloudflare Web Analytics 收集匿名訪客統計（例如瀏覽量同來源），不使用追蹤 Cookie，亦不收集個人身份資料。':'Pick For You randomly draws licensed Hong Kong restaurants by MTR station, cuisine and budget — free, no sign-up. News covers are illustrative food images, not photos of the restaurants. Spend per person is an estimate by cuisine type, not official menu prices. This site uses Cloudflare Web Analytics for anonymous visit statistics (e.g. views and sources), with no tracking cookies and no personal identity data collected.','餐廳資料整合自香港政府食環署（FEHD）持牌食肆開放數據並定期更新，食肆結業或營業變動以現場為準，歡迎透過 IG DM 報錯修正。':'Restaurant data is compiled from Hong Kong FEHD licensed-restaurant open data and updated regularly. Closures and changes are subject to on-site conditions — report errors via IG DM.'
+  };
+  Object.keys(STATIONS).forEach(function (k) { DICT[k] = STATIONS[k]; DICT[k + '站'] = STATIONS[k] + ' Station'; });
+  var PATTERNS = [
+    [/^人均估算約\s*\$?([\d,]+)$/, 'Est. ~HK$$$1 per person'],
+    [/^人均預算（估算）\s*\$?([\d,]+)$/, 'Budget (est.) HK$$$1 per person'],
+    [/^剩餘\s*([\d,]+)\s*\/\s*([\d,]+)$/, '$1 / $2 draws left'],
+    [/^剩餘：([\d,]+)\/([\d,]+)\s*抽$/, '$1 / $2 draws left'],
+    [/^第\s*([\d,]+)\s*\/\s*([\d,]+)\s*頁$/, 'Page $1 / $2'],
+    [/^步行約\s*([\d.]+)\s*分鐘$/, '~$1 min walk'],
+    [/^距離\s*([\d,.]+)\s*(米|m)$/, '$1 m away'],
+    [/^([\d,.]+)\s*米$/, '$1 m'],
+    [/^今日\s+(\d{1,2}:\d{2})$/, 'Today $1'],
+    [/^昨日\s+(\d{1,2}:\d{2})$/, 'Yesterday $1'],
+    [/^(\d+)\s*分鐘前$/, '$1 min ago'],
+    [/^(\d+)\s*小時前$/, '$1 hr ago'],
+    [/^共\s*([\d,]+)\s*間$/, '$1 restaurants'],
+    [/^([\d,]+)\s*間餐廳$/, '$1 restaurants'],
+    [/^招牌推介[:：]\s*(.+)$/, 'Signature Picks: $1'],
+    [/^適合[:：]\s*(.+)$/, function (m, g) { return 'Good for: ' + (DICT[g.trim()] || g); }],
+    [/^來源[:：]\s*(.+)$/, 'Source: $1'],
+    [/^示意圖\s*·\s*來源[:：]?\s*(.*)$/, 'Illustrative image · Source: $1']
+  ];
+  function translateText(raw) {
+    var t = raw.trim();
+    if (!t || !/[\u4e00-\u9fff]/.test(t)) return null;
+    if (Object.prototype.hasOwnProperty.call(DICT, t)) return raw.replace(t, DICT[t]);
+    for (var i = 0; i < PATTERNS.length; i++) {
+      var m = t.match(PATTERNS[i][0]);
+      if (m) {
+        var rep = PATTERNS[i][1];
+        var out = (typeof rep === 'function') ? rep.apply(null, m) : t.replace(PATTERNS[i][0], rep);
+        return raw.replace(t, out);
+      }
+    }
+    return null;
+  }
+  var originals = new WeakMap();
+  var attrOriginals = new WeakMap();
+  var lang = 'zh';
+  try { lang = localStorage.getItem('pfy-lang') === 'en' ? 'en' : 'zh'; } catch (e) {}
+  function skipNode(node) {
+    var p = node.parentElement;
+    while (p) {
+      var tag = p.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'NOSCRIPT' || p.isContentEditable) return true;
+      p = p.parentElement;
+    }
+    return false;
+  }
+  function applyTo(root) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      if (skipNode(node)) return;
+      if (lang === 'en') {
+        if (!originals.has(node)) originals.set(node, node.nodeValue);
+        var src = originals.get(node);
+        var out = translateText(src);
+        if (out !== null && node.nodeValue !== out) node.nodeValue = out;
+      } else if (originals.has(node)) {
+        node.nodeValue = originals.get(node);
+      }
+    });
+    var els = root.querySelectorAll ? root.querySelectorAll('[placeholder],[title],[aria-label]') : [];
+    els.forEach(function (el) {
+      ['placeholder', 'title', 'aria-label'].forEach(function (attr) {
+        if (!el.hasAttribute(attr)) return;
+        var store = attrOriginals.get(el) || {};
+        if (lang === 'en') {
+          if (!(attr in store)) { store[attr] = el.getAttribute(attr); attrOriginals.set(el, store); }
+          var out = translateText(store[attr]);
+          if (out !== null) el.setAttribute(attr, out);
+        } else if (attr in store) {
+          el.setAttribute(attr, store[attr]);
+        }
+      });
+    });
+  }
+  var observer = null;
+  function setLang(next) {
+    lang = next === 'en' ? 'en' : 'zh';
+    try { localStorage.setItem('pfy-lang', lang); } catch (e) {}
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-HK';
+    var btn = document.getElementById('pfy-lang-toggle');
+    if (btn) btn.textContent = lang === 'en' ? '中文' : 'EN';
+    applyTo(document.body);
+  }
+  window.pfyToggleLang = function () { setLang(lang === 'en' ? 'zh' : 'en'); };
+  function init() {
+    setLang(lang);
+    observer = new MutationObserver(function (mutations) {
+      if (lang !== 'en') return;
+      mutations.forEach(function (mu) {
+        mu.addedNodes.forEach(function (n) {
+          if (n.nodeType === 1) applyTo(n);
+          else if (n.nodeType === 3 && !skipNode(n)) {
+            if (!originals.has(n)) originals.set(n, n.nodeValue);
+            var out = translateText(originals.get(n));
+            if (out !== null) n.nodeValue = out;
+          }
+        });
+        if (mu.type === 'characterData' && !skipNode(mu.target)) {
+          var cur = mu.target.nodeValue;
+          if (originals.get(mu.target) !== cur) {
+            var out2 = translateText(cur);
+            if (out2 !== null && out2 !== cur) { originals.set(mu.target, cur); mu.target.nodeValue = out2; }
+          }
+        }
+      });
+    });
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
 </body>
 </html>
