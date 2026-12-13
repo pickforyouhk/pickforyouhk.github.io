@@ -1,6 +1,6 @@
 {
-  "_comment": "Pick For You (骰揀) 永久排除／已結業餐廳名單。scripts/update_hk_restaurants.py 每週自動同步時會優先讀取並永久排除此名單中的所有條目。2026-12-12 逐間核實後加入：已確認結業 + 明確非餐廳（卡拉OK/零售/酒店本身/活動場地/佔位名稱等）；POSSIBLE-CLOSED 待覆核個案唔喺呢度。",
-  "updated_at": "2026-12-12",
+  "_comment": "Pick For You (骰揀) 永久排除／已結業餐廳名單。scripts/update_hk_restaurants.py 每週自動同步時會優先讀取並永久排除此名單中的所有條目。2026-12-12 逐間核實後加入：已確認結業 + 明確非餐廳（卡拉OK/零售/酒店本身/活動場地/佔位名稱等）；POSSIBLE-CLOSED 待覆核個案唔喺呢度。 2026-12-13 POSSIBLE-CLOSED 覆核：496 間中 67 間有明確結業證據加入（附 evidence/source_url）；181 間確認仍營業、248 間證據不足保留（其中 126 間因搜尋限流未完成覆核，待補查）。",
+  "updated_at": "2026-12-13",
   "closed_exact": [
     {
       "station": "上環",
@@ -901,6 +901,542 @@
       "name": "Arca Assembly",
       "address": "黃竹坑香葉道43號二樓",
       "reason": "non-restaurant"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "和牛研究所",
+      "address": "銅鑼灣謝斐道535號 TOWER 535 1樓101-102號舖",
+      "reason": "closed",
+      "evidence": "同一101-102號舖現為YAKINIKU KAKURA銅鑼灣店（官方頁）",
+      "source_url": "https://www.esconcept.com.hk/zh/blank-1"
+    },
+    {
+      "station": "尖沙咀",
+      "name": "雞記",
+      "address": "尖沙咀加拿分道15-19號立誠大厦地下C舖",
+      "reason": "closed",
+      "evidence": "星島報道雞記潮州麵食最後營業日2026-08-31，OpenRice標已結業",
+      "source_url": "https://www.stheadline.com/food/3599990/%E5%B0%96%E6%B2%99%E5%92%80%E9%9B%9E%E8%A8%98%E6%BD%AE%E5%B7%9E%E9%BA%B5%E9%A3%9F%E7%B5%90%E6%A5%AD26%E5%B9%B4%E8%80%81%E5%AD%97%E8%99%9F%E4%B8%BB%E6%89%93%E6%89%8B%E6%89%93%E7%B4%AB%E8%8F%9C%E5%A2%A8%E9%AD%9A%E4%B8%B8-%E7%B6%B2%E6%B0%91%E9%A9%9A%E8%A8%9D%E5%92%81%E5%A5%BD%E7%94%9F%E6%84%8F%E9%83%BD%E5%9F%B7"
+    },
+    {
+      "station": "尖沙咀",
+      "name": "老上海餛飩舖",
+      "address": "尖沙咀 加拿分道15-19號 立誠大廈地下B舖",
+      "reason": "closed",
+      "evidence": "OpenRice裕興老上海餛飩鋪（加拿分道19號地舖）標已結業",
+      "source_url": "https://www.openrice.com/zh/hongkong/r-%E8%A3%95%E8%88%88%E8%80%81%E4%B8%8A%E6%B5%B7%E9%A4%9B%E9%A3%A9%E9%8B%AA-%E5%B0%96%E6%B2%99%E5%92%80-%E6%BB%AC%E8%8F%9C-%E4%B8%8A%E6%B5%B7-%E7%B2%89%E9%BA%B5-%E7%B1%B3%E7%B7%9A-r636587"
+    },
+    {
+      "station": "尖沙咀",
+      "name": "蒲仙味滷麵",
+      "address": "尖沙咀堪富利士道5號地下",
+      "reason": "closed",
+      "evidence": "2024年食記追記尖沙咀蒲仙味滷麵已閉店（其他分店仍營業）",
+      "source_url": "https://www.travelhongkongmacau.com/entry/hk_pousinmei"
+    },
+    {
+      "station": "灣仔",
+      "name": "陽明燒腊飯店",
+      "address": "灣仔石水渠街21號地下",
+      "reason": "closed",
+      "evidence": "OpenRice陽明燒臘飯店（石水渠街21號）標已結業，同址現列陽明燒味餐室",
+      "source_url": "https://www.openrice.com/zh/hongkong/r-%E9%99%BD%E6%98%8E%E7%87%92%E8%87%98%E9%A3%AF%E5%BA%97-%E7%81%A3%E4%BB%94-%E6%B8%AF%E5%BC%8F-%E7%87%92%E8%87%98-r30871"
+    },
+    {
+      "station": "油麻地",
+      "name": "80后",
+      "address": "旺角砵蘭街109-113號偉華商業大廈地下B鋪",
+      "reason": "closed",
+      "evidence": "OpenRice將同址80后串燒標示為(Closed)，且同址B舖現列福記",
+      "source_url": "https://www.openrice.com/en/hongkong/r-80%E5%90%8E%E4%B8%B2%E7%87%92-mong-kok-hong-kong-style-skewer-r901054"
+    },
+    {
+      "station": "鰂魚涌",
+      "name": "四方城",
+      "address": "鰂魚涌英皇道881號地下",
+      "reason": "closed",
+      "evidence": "OpenRice將英皇道881號四方城標示為已結業",
+      "source_url": "https://www.openrice.com/zh/hongkong/r-%E5%9B%9B%E6%96%B9%E5%9F%8E-%E9%B0%82%E9%AD%9A%E6%B6%8C-%E6%B8%AF%E5%BC%8F-%E8%BB%8A%E4%BB%94%E9%BA%B5-r488816"
+    },
+    {
+      "station": "元朗",
+      "name": "德記小廚",
+      "address": "元朗鳳琴街18號玉龍樓地下2,7號鋪",
+      "reason": "closed",
+      "evidence": "OpenRice標示已結業，2026-10酒牌公告亦將同址德記小廚改名為芭堤雅爽泰菜館",
+      "source_url": "https://www.openrice.com/zh/hongkong/r-%E5%BE%B7%E8%A8%98%E5%B0%8F%E5%BB%9A-%E5%85%83%E6%9C%97-%E6%B8%AF%E5%BC%8F-r849341"
+    },
+    {
+      "station": "屯門",
+      "name": "小曼谷泰國餐廳",
+      "address": "屯門青山公路麒麟徑5號幸福大廈第3期地下26號舖",
+      "reason": "closed",
+      "evidence": "OpenRice將屯門小曼谷泰國美食標示為(Closed)，地圖名單亦標示Permanently Closed",
+      "source_url": "https://www.openrice.com/en/hongkong/r-%E5%B1%AF%E9%96%80%E5%B0%8F%E6%9B%BC%E8%B0%B7%E6%B3%B0%E5%9C%8B%E7%BE%8E%E9%A3%9F-tuen-mun-thai-r699862/reviews"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "牛骨仔",
+      "address": "銅鑼灣渣甸坊48號 采怡閣地下1號鋪C部份",
+      "reason": "closed",
+      "evidence": "Listing for Jardine's Bazaar 48 explicitly states Operating Status: Permanently Closed.",
+      "source_url": "https://www.instagram.com/ngau_gwui_jai/"
+    },
+    {
+      "station": "灣仔",
+      "name": "The Baker & The Bottleman",
+      "address": "灣仔皇后大道東200號利東街 地下G14及G15號舖(主部份)及1樓F15A號舖",
+      "reason": "closed",
+      "evidence": "Relocation reporting/shop announcement: 2026-10-28 last day at Lee Tung Street before moving to Causeway Bay.",
+      "source_url": "https://www.foodyas.com/HK/Wan-Chai/102687665560095/The-Baker-and-The-Bottleman"
+    },
+    {
+      "station": "中環",
+      "name": "Mama Tay'S",
+      "address": "中環德己立街21號 THE PLAZA 3樓及4樓",
+      "reason": "closed",
+      "evidence": "Same D'Aguilar Street 21 THE PLAZA 3-4/F unit now listed/reported as Sam Fancy incl. 2026-11-24 Esquire HK bar guide (licence still shows Mama Tay's, possible trading-name change).",
+      "source_url": "https://www.esquirehk.com/lifestyle/central-cocktail-bar-2026"
+    },
+    {
+      "station": "中環",
+      "name": "馬祖",
+      "address": "中環和安里6號地下",
+      "reason": "closed",
+      "evidence": "OpenRice explicitly marks Mazu Taiwanese noodles Wo On Lane 6-7 as Closed.",
+      "source_url": "https://www.openrice.com/en/hongkong/r-taiwanese-mazu-lifestyle-noodles-central-taiwan-noodles-rice-noodles-r641169"
+    },
+    {
+      "station": "佐敦",
+      "name": "睲目仔",
+      "address": "佐敦廟街192號地下",
+      "reason": "closed",
+      "evidence": "OpenRice marks Smart Boy Noodles at Temple Street 192 G/F as closed (licence name variant).",
+      "source_url": "https://www.openrice.com/zh/hongkong/r-%E9%86%92%E7%9B%AE%E4%BB%94%E7%B1%B3%E7%B7%9A%E9%A4%A8-%E4%BD%90%E6%95%A6-%E6%B9%98%E8%8F%9C-%E6%B9%96%E5%8D%97-%E6%B9%AF%E5%93%81-r574656"
+    },
+    {
+      "station": "佐敦",
+      "name": "新光粥店",
+      "address": "佐敦寶靈街44號地下",
+      "reason": "closed",
+      "evidence": "OpenRice explicitly marks it Closed at Bowring Street 44 G/F despite last review 2025-12-27.",
+      "source_url": "https://www.openrice.com/en/hongkong/r-%E6%96%B0%E5%85%89%E7%B2%A5%E5%BA%97-jordan-hong-kong-style-congee-r730274"
+    },
+    {
+      "station": "葵芳",
+      "name": "越棧 (葵芳)",
+      "address": "葵涌盛芳街17號地下",
+      "reason": "closed",
+      "evidence": "2024-11-03 Sing Tao report: Viet's Choice down to only Diamond Hill branch remaining, covering closure of Kwai Fong branch.",
+      "source_url": "https://www.stheadline.com/lifetips/3397508/Pho%E7%95%8C%E4%B8%80%E5%93%A5%E8%B6%8A%E6%A3%A7%E5%9F%B7%E5%89%A9%E9%91%BD%E7%9F%B3%E5%B1%B1%E5%BA%97%E9%AB%98%E5%B3%B0%E6%9C%9F%E9%80%BE20%E9%96%93%E5%BA%97%E5%B8%82%E5%80%BC50%E5%84%84-%E7%B6%B2%E6%B0%91%E5%88%86%E6%9E%903%E5%A4%A7%E7%B5%90%E6%A5%AD%E5%8E%9F%E5%9B%A0"
+    },
+    {
+      "station": "太子",
+      "name": "花園餐廳",
+      "address": "旺角西洋菜街218-220號地庫",
+      "reason": "closed",
+      "evidence": "am730/HK01報西洋菜南街分店2026-11-10最後營業，OpenRice亦標已結業",
+      "source_url": "https://www.am730.com.hk/%E8%B2%A1%E7%B6%93/1063043/%E7%B5%90%E6%A5%AD%E6%BD%AE-%E8%8A%B1%E5%9C%92%E9%A4%90%E5%BB%B3%E5%83%85%E9%A4%98%E5%8C%97%E8%A7%92%E5%BA%97-%E8%81%B7%E5%93%A1%E8%A7%A3%E9%87%8B%E4%B8%80%E5%8E%9F%E5%9B%A0-%E6%96%99%E4%B8%8D%E6%9C%83%E5%85%A8%E7%B7%9A%E7%B5%90%E6%A5%AD"
+    },
+    {
+      "station": "尖沙咀",
+      "name": "ANKOMA",
+      "address": "尖沙咀赫德道2號金麟商業中心5樓全層",
+      "reason": "closed",
+      "evidence": "2026年10月報道Ankôma已由尖沙咀遷至銅鑼灣Cubus，OpenRice尖沙咀頁標已搬遷",
+      "source_url": "https://popbee.com/lifestyle/food/ankoma-causeway-bay-new-opening-tasting-menu"
+    },
+    {
+      "station": "旺角",
+      "name": "老鍋台式火鍋",
+      "address": "旺角彌敦道601號創興廣場2樓",
+      "reason": "closed",
+      "evidence": "創興廣場2樓現為牛站麻辣火鍋放題（2025年7月推介及OpenRice列址），同單位已換租戶",
+      "source_url": "https://holidaysmart.io/hk/article/458517/%E5%89%B5%E8%88%88%E5%BB%A3%E5%A0%B4"
+    },
+    {
+      "station": "旺角",
+      "name": "鼎王麻辣鍋",
+      "address": "旺角彌敦道601號創興廣場6樓",
+      "reason": "closed",
+      "evidence": "鼎王香港官方網站明言所有官方授權香港海外分店已經結業",
+      "source_url": "https://www.tripodking.com.hk/"
+    },
+    {
+      "station": "朗屏",
+      "name": "Wood Sage",
+      "address": "元朗福田徑2-16樂富大廈地下7鋪",
+      "reason": "closed",
+      "evidence": "OpenRice lists Woodsage (已結業) at this address; closure notice said ends 2026-01-31.",
+      "source_url": "https://www.openrice.com/zh/hongkong/r-woodsage-%E5%85%83%E6%9C%97-%E8%A5%BF%E5%BC%8F-r645373"
+    },
+    {
+      "station": "宋皇臺",
+      "name": "TT Bar",
+      "address": "九龍城打鼓嶺道69號地下",
+      "reason": "closed",
+      "evidence": "Same unit 打鼓嶺道69號地下 listed as Vol.69 in 2025 guide and 2026 liquor list; TT Bar replaced.",
+      "source_url": "https://www.sundaykiss.com/%e8%a6%aa%e5%ad%90%e9%a4%90%e5%bb%b3/%e4%b9%9d%e9%be%8d%e5%9f%8e%e9%85%92%e5%90%a7-%e9%85%92%e5%90%a7%e9%a4%90%e5%bb%b3-aplt-1192328/"
+    },
+    {
+      "station": "九龍灣",
+      "name": "魚木丼飯便當",
+      "address": "九龍灣常悅道21號EASTMARK一樓6號鋪",
+      "reason": "closed",
+      "evidence": "Same Shop 6, 1/F Eastmark now 白浜家 (official site, ©2026).",
+      "source_url": "https://shirahamaya.com.hk/"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "牛舞",
+      "address": "銅鑼灣 波斯富街99號 利舞臺廣場 8樓A鋪",
+      "reason": "closed",
+      "evidence": "Official Gyumai site 2026-09-28: 所有分店暫停營業; place listing Permanently Closed for CWB branch.",
+      "source_url": "https://www.gyumai.com.hk/%e6%89%80%e6%9c%89%e5%88%86%e5%ba%97%e6%9a%ab%e5%81%9c%e7%87%9f%e6%a5%ad/"
+    },
+    {
+      "station": "長沙灣",
+      "name": "龍寶酒樓",
+      "address": "元州街 280 - 288 號、青山道 183-191號及 東沙島街 167B - E 號地下及1樓及2樓",
+      "reason": "closed",
+      "evidence": "2026-10-21 news: 元州街店喬遷及結業通告, last day 2026-10-15, relocated to 長沙灣貿易廣場.",
+      "source_url": "https://www.wenweipo.com/a/202610/21/AP6ad8a0c9e4b0fa894989cb1c.html"
+    },
+    {
+      "station": "佐敦",
+      "name": "Show Time",
+      "address": "尖沙咀 諾士佛臺10號3樓",
+      "reason": "closed",
+      "evidence": "OpenRice (CN) lists ShowTime Sports Bar (已結業) at 諾士佛臺10號3樓; place listing Permanently Closed.",
+      "source_url": "https://www.openrice.com.cn/zh/hongkong/r-showtime-sports-bar-%E5%B0%96%E6%B2%99%E5%92%80-%E5%A4%9A%E5%9C%8B%E8%8F%9C-%E9%85%92-r526180/photos"
+    },
+    {
+      "station": "九龍灣",
+      "name": "Grove Sandwiches",
+      "address": "九龍灣宏照道33號國際交易中心地下13號舖",
+      "reason": "closed",
+      "evidence": "OpenRice lists Grove Sandwiches Kowloon Bay branch (已結業); official branch list omits it.",
+      "source_url": "https://www.openrice.com/zh/hongkong/r-grove-sandwiches-%E4%B9%9D%E9%BE%8D%E7%81%A3-%E8%A5%BF%E5%BC%8F-%E7%84%A1%E8%82%89%E9%A4%90%E5%96%AE-r75908"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "潮盛園",
+      "address": "銅鑼灣駱克道442號地下",
+      "reason": "closed",
+      "evidence": "Foodmap360 lists 潮盛園 at 駱克道442號地下 as 已結業 (nearby 452號 shop is a different unit).",
+      "source_url": "https://foodmap360.com/zh-hk/restaurant/53925/%E6%BD%AE%E7%9B%9B%E5%9C%92"
+    },
+    {
+      "station": "上環",
+      "name": "Vacay",
+      "address": "上環東街12號太盛樓地下A舖",
+      "reason": "closed",
+      "evidence": "OpenRice lists Vacay Coffee & Bread, 12 Tung Street as (Closed).",
+      "source_url": "https://www.openrice.com/en/hongkong/r-vacay-coffee-bread-sheung-wan-western-all-day-breakfast-r764875"
+    },
+    {
+      "station": "尖沙咀",
+      "name": "大樹燒烤",
+      "address": "尖沙咀厚福街8號H8 12樓",
+      "reason": "closed",
+      "evidence": "H8 directory: 12/F now Y Show Tasty, different tenant; 大樹燒烤 listing Temporarily Closed.",
+      "source_url": "https://www.shoppinggai.com/H8"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "Little Bao Diner",
+      "address": "銅鑼灣京士頓街9號名店坊地下H1號鋪",
+      "reason": "closed",
+      "evidence": "News 2026-04-23: Little Bao permanently shut Causeway Bay diner 2026-05-17; OpenRice 已結業.",
+      "source_url": "https://www.dimsumdaily.hk/little-bao-to-exit-causeway-bay-on-17th-may-and-refocus-on-central/"
+    },
+    {
+      "station": "太和",
+      "name": "好好",
+      "address": "大埔靖遠街31號地下",
+      "reason": "closed",
+      "evidence": "同址已由海南仔東南亞美食餐廳經營多年，foodpanda評價2025-03-18",
+      "source_url": "https://www.foodpanda.hk/zh/restaurant/x3lg/hainan-jai-asian-food-restaurant"
+    },
+    {
+      "station": "太和",
+      "name": "芝加哥",
+      "address": "大埔翠樂街11號美豐花園地下10號鋪",
+      "reason": "closed",
+      "evidence": "OpenRice芝加哥串燒(美豐花園)同址標示(已結業)，舖位現為龍亭",
+      "source_url": "https://www.openrice.com/zh/hongkong/r-%E8%8A%9D%E5%8A%A0%E5%93%A5%E4%B8%B2%E7%87%92-%E5%A4%A7%E5%9F%94-%E5%A4%9A%E5%9C%8B%E8%8F%9C-%E4%B8%B2%E7%87%92-r556271/menus"
+    },
+    {
+      "station": "尖東",
+      "name": "星御薈",
+      "address": "尖沙咀東麼地道65號 安達中心地庫B1樓5號舖",
+      "reason": "closed",
+      "evidence": "OpenRice星御薈(安達中心B1樓5號舖)標示(已結業)",
+      "source_url": "https://www.openrice.com/zh/hongkong/r-%E6%98%9F%E5%BE%A1%E8%96%88-%E5%B0%96%E6%B2%99%E5%92%80-%E6%B8%AF%E5%BC%8F-%E6%B5%B7%E9%AE%AE-r803472"
+    },
+    {
+      "station": "炮台山",
+      "name": "Brew Note Coffee Roaster",
+      "address": "北角堡壘街19-19A號景文樓地下2號舖",
+      "reason": "closed",
+      "evidence": "2022-12-21報道宣布2022年12月24日結業，OpenRice標(已結業)",
+      "source_url": "https://www.andthen.hk/learn/70390_%E5%8C%97%E8%A7%92-brewnote-%E5%92%96%E5%95%A1%E5%BA%97-%E6%96%87%E5%8C%96%E6%B2%99%E9%BE%8D-%E7%B5%90%E6%A5%AD/"
+    },
+    {
+      "station": "柯士甸",
+      "name": "WT Cafe Hong Kong",
+      "address": "佐敦文匯街46號文景樓地下",
+      "reason": "closed",
+      "evidence": "OpenRice WT Café Hong Kong同址標示(Closed)，泊街名錄亦指可能已永久結業",
+      "source_url": "https://www.openrice.com/en/hongkong/r-wt-cafe-hong-kong-jordan-western-r894814"
+    },
+    {
+      "station": "尖東",
+      "name": "花月居酒屋",
+      "address": "尖沙咀東加連威老道96號希爾頓大廈1樓2A號舖",
+      "reason": "closed",
+      "evidence": "OpenRice花月居酒屋同址標示(已結業)，營運狀態Permanently Closed",
+      "source_url": "https://www.openrice.com/en/hongkong/r-hanatsuki-izakaya-tsim-sha-tsui-japanese-sushi-sashimi-r503865"
+    },
+    {
+      "station": "天后",
+      "name": "Taylor Shellfish Farms",
+      "address": "大坑新村街42至43號地下",
+      "reason": "closed",
+      "evidence": "OpenRice Taylor Shellfish Farms(新村街)標示(已結業)，營運狀態Permanently Closed",
+      "source_url": "https://www.openrice.com/zh/hongkong/r-taylor-shellfish-farms-%E5%A4%A7%E5%9D%91-%E5%A4%9A%E5%9C%8B%E8%8F%9C-%E6%B5%B7%E9%AE%AE-r190197"
+    },
+    {
+      "station": "旺角",
+      "name": "佳記小食",
+      "address": "旺角登打士街41號地下",
+      "reason": "closed",
+      "evidence": "登打士街41號店被列為Permanently Closed，2026年9月更新指南稱佳記小食店已經永久歇業。",
+      "source_url": "https://jayhellola.com/jia-ji-xiao-shi/"
+    },
+    {
+      "station": "鰂魚涌",
+      "name": "叁點3",
+      "address": "鰂魚涌 海光街13至15號 海光苑地下3號及4號鋪",
+      "reason": "closed",
+      "evidence": "海光街13-15號海光苑地下3-4號舖現為另一租戶Lilium並可於OpenRice訂座。",
+      "source_url": "https://ph.openrice.com/zh/hongkong/r-lilium-%E9%B0%82%E9%AD%9A%E6%B6%8C-%E5%8F%B0%E7%81%A3%E8%8F%9C-%E7%87%92%E7%83%A4-r719933"
+    },
+    {
+      "station": "元朗",
+      "name": "松記燒鵝飯店",
+      "address": "元朗 鳳翔路偉發大廈地下19-20號鋪",
+      "reason": "closed",
+      "evidence": "鳳翔路偉發大廈19-20號舖因租約期滿宣布2025-01-28結業，之後以松記燒鵝大王之名於別處重開。",
+      "source_url": "https://topick.hket.com/article/3881801/%E7%B5%90%E6%A5%AD%E6%BD%AE%EF%B8%B1%E5%85%83%E6%9C%9730%E5%B9%B4%E8%80%81%E5%BA%97%E6%9D%BE%E8%A8%98%E7%87%92%E9%B5%9D%E9%A3%AF%E5%BA%97%E9%81%8E%E5%B9%B4%E5%89%8D%E7%B5%90%E6%A5%AD%E3%80%80%E6%9B%BE%E5%9B%A0%E4%B8%80%E4%BA%8B%E6%83%B9%E7%88%AD%E8%AD%B0%EF%BC%9F%E3%80%90%E9%99%84%E5%9C%B0%E5%9D%80%E3%80%91"
+    },
+    {
+      "station": "葵芳",
+      "name": "穴",
+      "address": "葵涌興芳路223號新都會廣場5樓531及540號舖",
+      "reason": "closed",
+      "evidence": "新都會廣場5樓531-540號舖現於OpenRice列為The Pantry Cafe，與穴的531及540號舖同一舖位。",
+      "source_url": "https://tw.openrice.com/zh/hongkong/restaurants?landmarkId=68"
+    },
+    {
+      "station": "尖沙咀",
+      "name": "Royal Pacific Hotel (Chalet)",
+      "address": "尖沙咀廣東道33號 中港城皇家太平洋酒店 L7 1座9樓",
+      "reason": "closed",
+      "evidence": "南華早報指皇家太平洋酒店瑞士餐廳Chalet已於亞洲金融風暴時結業，酒店現時餐飲為堤岸。",
+      "source_url": "https://www.scmp.com/article/986410/if-you-want-eat-well-my-restaurant-say-cheese"
+    },
+    {
+      "station": "尖沙咀",
+      "name": "CARNIVAL",
+      "address": "尖沙咀天文台道8號6樓1室",
+      "reason": "closed",
+      "evidence": "天文臺道8號6樓1號舖Carnival於OpenRice標示為(Closed)，最新食評為2019-2020年。",
+      "source_url": "https://www.openrice.com/en/hongkong/r-carnival-tsim-sha-tsui-international-r522446"
+    },
+    {
+      "station": "馬鞍山",
+      "name": "老爹",
+      "address": "馬鞍山西沙路628號新港城中心G10-13 號地下",
+      "reason": "closed",
+      "evidence": "新港城中心(5期)地下G11-13號舖老爹茶居於OpenRice標示已結業，與目標G10-13重疊。",
+      "source_url": "https://www.openrice.com/en/hongkong/r-daddys-kitchen-ma-on-shan-western-r464657"
+    },
+    {
+      "station": "兆康",
+      "name": "青葉海鮮酒家",
+      "address": "屯門青棉徑3號好勝大廈地下高層 2-7 及 27-32號鋪",
+      "reason": "closed",
+      "evidence": "屯門好勝大廈青葉海鮮酒家分店於2026-04-19突然結業，多間媒體報道。",
+      "source_url": "https://www.stheadline.com/food/3563879/%E5%B1%AF%E9%96%80%E8%80%81%E7%89%8C%E9%85%92%E5%AE%B6%E7%AA%81%E7%B5%AD%E6%A5%AD%E9%9D%92%E8%91%89%E6%B5%B7%E9%AE%AE%E9%85%92%E5%AE%B640%E5%B9%B4%E5%93%81%E7%89%8C%E5%A4%B1%E6%93%9A%E9%BB%9E-%E9%BE%8D%E9%B3%B3%E7%A6%AE%E5%BB%82%E6%87%B7%E8%88%8A%E9%BB%9E%E5%BF%83%E6%88%90%E7%B5%95%E9%9F%BF"
+    },
+    {
+      "station": "火炭",
+      "name": "穗禾餐廳",
+      "address": "沙田 穗禾苑商場 1樓F16至17號鋪",
+      "reason": "closed",
+      "evidence": "穗禾苑商場1樓F16-17號舖現為另一租戶穗興，商場租戶名單及2026-11更新名錄均作穗興。",
+      "source_url": "https://www.feehk.com/%E6%B2%99%E7%94%B0%E9%A4%90%E5%BB%B3/%E7%A9%97%E8%88%88-3366"
+    },
+    {
+      "station": "沙田圍",
+      "name": "Pub Solution",
+      "address": "沙田沙角街8-12號沙田花園城第一期第一層4A,4B 4C&4D鋪",
+      "reason": "closed",
+      "evidence": "沙田花園城第一期4A-4D舖現為另一租戶PUB ST（2024-07-26開業，酒牌名單2026-10仍列該址）。",
+      "source_url": "https://www.bars10.com/HK/Hong-Kong/374355465761564/PUB-ST"
+    },
+    {
+      "station": "上環",
+      "name": "Pampas Argentinian Steak House",
+      "address": "中環 伊利近街36號地下",
+      "reason": "closed",
+      "evidence": "伊利近街36號地舖Pampas於OpenRice標示已結業，食肆牌照2026-11-19屆滿。",
+      "source_url": "https://www.openrice.com/zh/hongkong/r-pampas-%E4%B8%AD%E7%92%B0-%E9%98%BF%E6%A0%B9%E5%BB%B7%E8%8F%9C-r108912"
+    },
+    {
+      "station": "藍田",
+      "name": "榮華",
+      "address": "茶果嶺大街106A號地下(前部份)",
+      "reason": "closed",
+      "evidence": "茶果嶺榮華冰室因村落清拆於2026-10-04/05最後營業，多間媒體報道並交回鎖匙。",
+      "source_url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60396201/%E8%8C%B6%E6%9E%9C%E5%B6%BA%E6%9D%91%E5%B0%87%E6%B8%85%E6%8B%86-64%E5%B9%B4%E6%A6%AE%E8%8F%AF%E5%86%B0%E5%AE%A4%E7%B5%90%E6%A5%AD-%E9%A3%9F%E5%AE%A2%E6%8E%92%E9%95%B7%E9%BE%8D-%E8%80%81%E9%97%86%E9%9B%A3%E6%8D%A8%E8%A1%97%E5%9D%8A%E6%83%85"
+    },
+    {
+      "station": "坑口",
+      "name": "DAVINCI COOK",
+      "address": "西貢坑口村33號地下",
+      "reason": "closed",
+      "evidence": "坑口村33號地舖Davinci Cook於OpenRice標示已結業，最新食評為2024-01。",
+      "source_url": "https://www.openrice.com/zh/hongkong/r-davinci-cook-%E5%B0%87%E8%BB%8D%E6%BE%B3-%E6%84%8F%E5%A4%A7%E5%88%A9%E8%8F%9C-r57960"
+    },
+    {
+      "station": "石門",
+      "name": "美苑",
+      "address": "沙田小瀝源村21號地下 第953",
+      "reason": "closed",
+      "evidence": "小瀝源村21號地下美苑粉麵小炒王於OpenRice標示已結業，最新食評為2021年。",
+      "source_url": "https://www.openrice.com/zh/hongkong/r-%E7%BE%8E%E8%8B%91%E7%B2%89%E9%BA%B5%E5%B0%8F%E7%82%92%E7%8E%8B-%E6%B2%99%E7%94%B0-%E6%B8%AF%E5%BC%8F-%E9%9B%B2%E5%90%9E-%E9%A4%83%E5%AD%90-r18036"
+    },
+    {
+      "station": "兆康",
+      "name": "圓圈社",
+      "address": "屯門建生邨建生購物中心地下125號鋪",
+      "reason": "closed",
+      "evidence": "建生購物中心地下125號舖現為另一租戶盤子工房By The Tray，OpenRice有2026-08食評。",
+      "source_url": "https://www.openrice.com/zh/hongkong/r-%E7%9B%A4%E5%AD%90%E5%B7%A5%E6%88%BF-%E5%B1%AF%E9%96%80-%E5%A4%9A%E5%9C%8B%E8%8F%9C-all-day-breakfast-r853996"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "友義氣",
+      "address": "銅鑼灣記利佐治街1號金百利商場7樓R3室",
+      "reason": "closed",
+      "evidence": "OpenRice marks the restaurant (Closed) at Windsor House 7/F shop R3",
+      "source_url": "https://www.openrice.com/en/hongkong/r-%E5%8F%8B%E7%BE%A9%E6%B0%A3-%E9%85%B8%E8%8F%9C%E9%AD%9A-causeway-bay-sichuan-r757852"
+    },
+    {
+      "station": "尖沙咀",
+      "name": "尖沙咀私房菜",
+      "address": "尖沙咀堪富利士道11號堪富利士大廈3樓",
+      "reason": "closed",
+      "evidence": "Building directory shows 3/F of Humphreys Building now occupied by a different hotpot tenant operating 17:00-03:00",
+      "source_url": "https://www.shoppinggai.com/HumphreysBuilding"
+    },
+    {
+      "station": "油麻地",
+      "name": "宏興",
+      "address": "油麻地廟街10號地下",
+      "reason": "closed",
+      "evidence": "OpenRice marks Wang Hing Restaurant at 10 Temple Street as closed",
+      "source_url": "https://www.openrice.com/en/hongkong/r-wang-hing-restaurant-yau-ma-tei-guangdong-r11636"
+    },
+    {
+      "station": "佐敦",
+      "name": "五谷漁粉",
+      "address": "白加士街31號地下",
+      "reason": "closed",
+      "evidence": "OpenRice chain list marks the Pak Ka Street (Carnarvon Plaza) branch as closed; other branches remain open",
+      "source_url": "https://www.openrice.com/zh/hongkong/restaurants?chainId=10007763"
+    },
+    {
+      "station": "葵芳",
+      "name": "三重芝士撈麵",
+      "address": "葵涌葵富路7號葵涌廣場3樓TOP世界3069-T5號舖",
+      "reason": "closed",
+      "evidence": "Mar 2026 guide places a different pudding shop at Kwai Chung Plaza 3/F shop 3069 T5-T6",
+      "source_url": "https://eatwo.info/?p=911108"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "雄館私房菜",
+      "address": "灣仔軒尼詩道340-342號2樓",
+      "reason": "closed",
+      "evidence": "OpenRice marks Hung's Kitchen private dining at 340-342 Hennessy Road 2/F as closed",
+      "source_url": "https://www.openrice.com/en/hongkong/r-hungs-kitchen-wan-chai-hong-kong-style-r871553"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "LUXE",
+      "address": "灣仔灣仔道230號佳誠大廈18樓",
+      "reason": "closed",
+      "evidence": "Nov 2026 government liquor list shows DELIGHT, not LUXE, at Great Smart Tower 18/F under same licence number",
+      "source_url": "https://hkbcc.com/shop-finder/%E9%85%92%E7%89%8C/%E7%81%A3%E4%BB%94/"
+    },
+    {
+      "station": "紅磡",
+      "name": "最云味過橋小鍋米線",
+      "address": "尖沙咀亞士厘道21號 21 ASHLEY 地下3號鋪",
+      "reason": "closed",
+      "evidence": "OpenRice marks the Tsim Sha Tsui branch as closed (reviews to Nov 2025)",
+      "source_url": "https://www.openrice.com/zh/hongkong/r-%E6%9C%80%E4%BA%91%E5%91%B3%E9%81%8E%E6%A9%8B%E5%B0%8F%E9%8D%8B%E7%B1%B3%E7%B7%9A-%E5%B0%96%E6%B2%99%E5%92%80-%E6%BB%87%E8%8F%9C-%E9%9B%B2%E5%8D%97-%E7%B2%89%E9%BA%B5-%E7%B1%B3%E7%B7%9A-r877215/reviews"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "漁火海鮮刺身火鍋",
+      "address": "駱克道491-499號8樓",
+      "reason": "closed",
+      "evidence": "OpenRice marks the Kyoto Plaza 8/F restaurant as relocated away from this address",
+      "source_url": "https://www.openrice.com/zh/hongkong/r-%E6%BC%81%E7%81%AB%E6%B5%B7%E9%AE%AE%E5%88%BA%E8%BA%AB%E7%81%AB%E9%8D%8B-%E9%8A%85%E9%91%BC%E7%81%A3-%E7%B2%B5%E8%8F%9C-%E5%BB%A3%E6%9D%B1-%E7%81%AB%E9%8D%8B-r513292"
+    },
+    {
+      "station": "中環",
+      "name": "DALLOYAU",
+      "address": "中環皇后大道中30號娛樂行地下C鋪A部份",
+      "reason": "closed",
+      "evidence": "OpenRice marks Entertainment Building branch closed; Oct 2026 report says shop C leased to a securities firm",
+      "source_url": "https://www.openrice.com/zh/hongkong/r-dalloyau-%E4%B8%AD%E7%92%B0-%E6%B3%95%E5%9C%8B%E8%8F%9C-%E7%94%9C%E5%93%81-%E7%B3%96%E6%B0%B4-r637128"
+    },
+    {
+      "station": "佐敦",
+      "name": "香江花月",
+      "address": "佐敦佐敦道31-37號及白加士街75號 百誠大廈2樓",
+      "reason": "closed",
+      "evidence": "OpenRice marks Pak Shing Building 2/F branch as closed (reviews to Aug 2026)",
+      "source_url": "https://www.openrice.com/zh/hongkong/review/--e6549585"
+    },
+    {
+      "station": "尖沙咀",
+      "name": "咕嚕啦牛肉麵",
+      "address": "尖沙咀彌敦道36-44號重慶大廈地庫36號舖",
+      "reason": "closed",
+      "evidence": "OpenRice marks KuLuLa Beef Noodles at Heath basement as closed",
+      "source_url": "https://www.openrice.com/zh/hongkong/r-%E5%92%95%E5%9A%95%E5%95%A6%E7%89%9B%E8%82%89%E9%BA%B5-%E5%B0%96%E6%B2%99%E5%92%80-%E5%8F%B0%E7%81%A3%E8%8F%9C-%E7%B2%89%E9%BA%B5-%E7%B1%B3%E7%B7%9A-r802423/menus"
+    },
+    {
+      "station": "尖沙咀",
+      "name": "Karaikudi Akka Restaurant",
+      "address": "尖沙咀彌敦道36-44號重慶大廈 地下19 & 20號舖",
+      "reason": "closed",
+      "evidence": "Diversity Hub Apr 2025: restaurant has now closed in Chungking Mansions; farewell posts Mar 2025",
+      "source_url": "https://www.diversityhub.hk/post/discover-diverse-cultural-exhibitions-in-tsim-sha-tsui-gallery"
+    },
+    {
+      "station": "中環",
+      "name": "新可樂",
+      "address": "中環昭隆街17號地下",
+      "reason": "closed",
+      "evidence": "Unit at 17 Chiu Lung Street now occupied by a different siu mei cha chaan teng (Nov 2026 listing)",
+      "source_url": "https://www.feehk.com/%E4%B8%AD%E7%92%B0%E9%A4%90%E5%BB%B3/%E6%98%AD%E9%9A%86%E7%87%92%E5%91%B3%E8%8C%B6%E9%A4%90%E5%BB%B3-55481"
     }
   ],
   "closed_name_keywords": [
