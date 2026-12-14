@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 Pick For You (骰揀) — Weekly Automated Hong Kong MTR Restaurant Database Updater
-Fetches all active licensed HK restaurants from HK Gov CSDI/FEHD WFS + founder's Google Sheet,
+Fetches all active licensed HK restaurants from HK Gov CSDI/FEHD WFS + repo-curated snapshot,
 rebuilds restaurants-data.js and pickforyou_hk_restaurants_full.csv, and records newly licensed
 restaurants in scripts/weekly_new_openings.json so fetch_auto_news.py can surface new openings.
 
@@ -30,7 +30,7 @@ CSDI_WFS_BASE = (
     "https://portal.csdi.gov.hk/server/services/common/"
     "fehd_rcd_1630036390312_58893/MapServer/WFSServer"
 )
-GOOGLE_SHEET_ID = "1REcmrEQrp69tcVkqjAQZhOk5gdS-8AtqcO3yMAInDew"
+CURATED_SHEET_PATH = os.path.join(REPO_DIR, "scripts", "curated_sheet_restaurants.json")
 HK_TZ = datetime.timezone(datetime.timedelta(hours=8))
 
 ALL_CUISINES = [
@@ -256,20 +256,47 @@ def fetch_all_csdi_fehd_features():
     return all_feats
 
 
-def fetch_google_sheet_restaurants():
-    url = f"https://docs.google.com/spreadsheets/d/{GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json&sheet=restaurants"
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        txt = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", errors="ignore")
-        m = re.search(r"setResponse\((.*)\);?\s*$", txt, re.S)
-        if not m:
-            return []
-        d = json.loads(m.group(1))
-        return d.get("table", {}).get("rows") or []
-    except Exception as e:
-        print(f"[WARN] Could not fetch Google Sheet rows ({e}); proceeding with CSDI + curated list.", file=sys.stderr)
-        return []
+def load_curated_sheet_restaurants(mtr_stations):
+    """Curated rows snapshotted into the repo (scripts/curated_sheet_restaurants.json).
 
+    The founder Google Sheet is Restricted, so the unauthenticated weekly
+    updater cannot read it (401) and must not depend on it. This fixed
+    snapshot is the source of truth for those curated rows; edit it in the
+    repo to add/remove curated restaurants. The Sheet itself stays private.
+    """
+    try:
+        with open(CURATED_SHEET_PATH, "r", encoding="utf-8") as f:
+            doc = json.load(f)
+    except Exception as e:
+        print(f"[ERROR] Could not load curated snapshot {CURATED_SHEET_PATH} ({e}). Aborting.", file=sys.stderr)
+        sys.exit(1)
+    rows = doc.get("restaurants") if isinstance(doc, dict) else doc
+    curated = []
+    for r in rows or []:
+        st = str(r.get("station") or "").replace("站", "").strip()
+        name = str(r.get("name") or "").strip()
+        addr = str(r.get("address") or "").strip()
+        if st not in mtr_stations or not name or not addr:
+            continue
+        cui = r.get("cuisine") if r.get("cuisine") in ALL_CUISINES else classify_cuisine_price_occasions(name, name, "", "普通食肆", r.get("cuisine") or "")[0]
+        _, price, occs = classify_cuisine_price_occasions(name, name, "", "普通食肆", cui)
+        rec = {
+            "name": name,
+            "station": st,
+            "mall": str(r.get("mall") or extract_mall_or_street(addr, st))[:18],
+            "cuisine": cui,
+            "address": addr,
+            "addressEn": str(r.get("addressEn") or ""),
+            "phone": str(r.get("phone") or ""),
+            "dist": max(50, min(1500, int(r.get("dist") or 300))),
+            "avgPrice": int(r.get("avgPrice") or price),
+            "occasions": occs,
+            "meals": classify_meal_periods(name, name, "", cui, str(r.get("mall") or ""), "普通食肆"),
+        }
+        if r.get("promoBadge"):
+            rec["promoBadge"] = str(r["promoBadge"])
+        curated.append(rec)
+    return curated
 
 def load_station_coords():
     with open(os.path.join(REPO_DIR, "index.html"), "r", encoding="utf-8") as f:
@@ -348,8 +375,8 @@ def pool_shrink_guard(new_count, existing_count):
             f"({pct:.1f}%) below the committed pool {existing_count}, more than "
             f"the {POOL_SHRINK_MAX_FRACTION * 100:.0f}% limit (floor {floor:.0f}). "
             "Aborting without overwriting restaurants-data.js / CSV / weekly "
-            "openings. Likely cause: a data source silently failed (e.g. "
-            "founder Sheet 401). Fix the source, or if the shrink is genuine, "
+            "openings. Likely cause: a data source silently failed. "
+            "Fix the source, or if the shrink is genuine, "
             "raise POOL_SHRINK_MAX_FRACTION deliberately."
         )
     return None
@@ -1126,73 +1153,7 @@ def classify_meal_periods(name, tc_raw, en_raw, cui, mall="", lic_type_tc="普�
 
 
 def parse_curated_sources(mtr_stations, html_txt):
-    curated = []
-    rows = fetch_google_sheet_restaurants()
-
-    station_rescue = {
-        "石蔭": ("葵興", "石蔭商圈"),
-        "石籬": ("葵興", "石籬商圈"),
-        "葵涌": ("大窩口", "葵涌商場"),
-    }
-
-    for idx, r in enumerate(rows):
-        if idx == 0:
-            continue
-        cells = [str((c or {}).get("v") if (c and c.get("v") is not None) else "").strip() for c in r.get("c", [])]
-        if len(cells) < 2 or not cells[0] or not cells[1]:
-            continue
-        raw_st = cells[0]
-        raw_name = cells[1]
-        if raw_st.lower() == "station" or raw_name.lower() == "name":
-            continue
-
-        rescue_mall = ""
-        if raw_st in station_rescue:
-            st, rescue_mall = station_rescue[raw_st]
-        else:
-            st = raw_st.replace("站", "").strip()
-        if st not in mtr_stations:
-            continue
-
-        combined = cells[2] if len(cells) > 2 else ""
-        parts = [p.strip() for p in re.split(r"[｜|]", combined)] if ("|" in combined or "｜" in combined) else []
-        addr = parts[0] if len(parts) >= 1 and parts[0] else (cells[4] if len(cells) > 4 and cells[4] else f"{st}港鐵站附近")
-        raw_cui = parts[1] if len(parts) >= 2 and parts[1] else (cells[3] if len(cells) > 3 else "")
-        mall = parts[2] if len(parts) >= 3 and parts[2] else (cells[2] if not parts and len(cells) > 2 else "")
-        if rescue_mall and (not mall or mall in ("石蔭", "石籬", "葵涌")):
-            mall = rescue_mall
-        if not mall:
-            mall = extract_mall_or_street(addr, st)
-        phone = parts[3] if len(parts) >= 4 else (cells[5] if len(cells) > 5 else "")
-        if re.search(r"待核實|暫無|未提供|n/a|2388\s*8888", phone, re.I):
-            phone = ""
-        dist_str = parts[4] if len(parts) >= 5 else (cells[6] if len(cells) > 6 else "300")
-        dist_m = int(re.sub(r"[^\d]", "", dist_str) or "300")
-        dist_m = max(50, min(1500, dist_m))
-        promo = parts[5].replace("🎟️", "").strip() if len(parts) >= 6 else ""
-
-        # Filter out pure non-meal premises (Starbucks, Pacific Coffee, bubble tea, bakeries, tong sui)
-        # from Google Sheet too unless explicitly tagged as a featured promo partner
-        if not promo and (should_exclude_premise(raw_name, raw_name, "", addr, "") or is_excluded_raw_cuisine(raw_cui)):
-            continue
-
-        cui, price, occs = classify_cuisine_price_occasions(raw_name, raw_name, "", "普通食肆", raw_cui)
-        meals = classify_meal_periods(raw_name, raw_name, "", cui, mall, "普通食肆")
-        rec = {
-            "name": raw_name,
-            "station": st,
-            "mall": mall[:18],
-            "cuisine": cui,
-            "address": addr,
-            "phone": phone,
-            "dist": dist_m,
-            "avgPrice": price,
-            "occasions": occs,
-            "meals": meals,
-        }
-        if promo:
-            rec["promoBadge"] = promo
-        curated.append(rec)
+    curated = load_curated_sheet_restaurants(mtr_stations)
 
     # Dynamically parse built-in curated restaurantsDB seed list from index.html
     m_cur = re.search(r"const restaurantsDB\s*=\s*\[(.*?)\];", html_txt, re.S)
@@ -1228,9 +1189,9 @@ def main():
     today_hk_str = datetime.datetime.now(HK_TZ).strftime("%Y-%m-%d")
     print(f"Existing restaurants-data.js keys: {len(existing_keys)} | Closed rules: {len(closed_exact)} exact, {len(closed_keywords)} keywords")
 
-    print("Fetching Google Sheet + curated restaurants...")
+    print("Loading repo-curated snapshot + seed restaurants...")
     curated = parse_curated_sources(mtr_stations, html_txt)
-    print(f"Curated + Sheet rows loaded: {len(curated)}")
+    print(f"Curated snapshot + seed rows loaded: {len(curated)}")
 
     print("Fetching HK Gov CSDI/FEHD licensed restaurants...")
     feats = fetch_all_csdi_fehd_features()
