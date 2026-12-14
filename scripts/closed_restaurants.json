@@ -1,6 +1,6 @@
 {
-  "_comment": "Pick For You (骰揀) 永久排除／已結業餐廳名單。scripts/update_hk_restaurants.py 每週自動同步時會優先讀取並永久排除此名單中的所有條目。2026-12-12 逐間核實後加入：已確認結業 + 明確非餐廳（卡拉OK/零售/酒店本身/活動場地/佔位名稱等）；POSSIBLE-CLOSED 待覆核個案唔喺呢度。 2026-12-13 POSSIBLE-CLOSED 覆核：496 間中 67 間有明確結業證據加入（附 evidence/source_url）；181 間確認仍營業、248 間證據不足保留（其中 126 間因搜尋限流未完成覆核，待補查）。",
-  "updated_at": "2026-12-13",
+  "_comment": "Pick For You (骰揀) 永久排除／已結業餐廳名單。scripts/update_hk_restaurants.py 每週自動同步時會優先讀取並永久排除此名單中的所有條目。2026-12-12 逐間核實後加入：已確認結業 + 明確非餐廳（卡拉OK/零售/酒店本身/活動場地/佔位名稱等）；POSSIBLE-CLOSED 待覆核個案唔喺呢度。 2026-12-13 POSSIBLE-CLOSED 覆核：496 間中 67 間有明確結業證據加入（附 evidence/source_url）；181 間確認仍營業、248 間證據不足保留（其中 126 間因搜尋限流未完成覆核，待補查）。 2026-12-14 補查先前因搜尋限流未完成嘅126間：7間有明確結業證據加入（附 evidence/source_url）；20間確認仍營業、99間證據不足保留。",
+  "updated_at": "2026-12-14",
   "closed_exact": [
     {
       "station": "上環",
@@ -1437,6 +1437,62 @@
       "reason": "closed",
       "evidence": "Unit at 17 Chiu Lung Street now occupied by a different siu mei cha chaan teng (Nov 2026 listing)",
       "source_url": "https://www.feehk.com/%E4%B8%AD%E7%92%B0%E9%A4%90%E5%BB%B3/%E6%98%AD%E9%9A%86%E7%87%92%E5%91%B3%E8%8C%B6%E9%A4%90%E5%BB%B3-55481"
+    },
+    {
+      "station": "灣仔",
+      "name": "家鄉寧波麵食",
+      "address": "大王西街3號地下",
+      "reason": "closed",
+      "evidence": "地點列表顯示大王西街3號「家鄉寧波麵食」營運狀態為永久結業。",
+      "source_url": "https://meta.ai?place_id=924205569825949"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "Sushi Kazu Ishoukuya",
+      "address": "銅鑼灣登龍街28號永光中心7樓",
+      "reason": "closed",
+      "evidence": "Instagram地點資料列明該店位於登龍街28號永光中心7樓，營運狀態為永久結業。",
+      "source_url": "https://www.instagram.com/explore/locations/2471121976233795"
+    },
+    {
+      "station": "九龍灣",
+      "name": "利華超級三文治",
+      "address": "九龍灣德福廣場第二期 第4層413-414號鋪",
+      "reason": "closed",
+      "evidence": "維基百科分店列表將九龍灣德福廣場2期分店列入已結業分店。",
+      "source_url": "https://zh.wikipedia.org/wiki/%E5%88%A9%E8%8F%AF%E8%B6%85%E7%B4%9A%E4%B8%89%E6%96%87%E6%B2%BB"
+    },
+    {
+      "station": "上環",
+      "name": "Taste Kitchen",
+      "address": "中環鴨巴甸街35號 元創方B座1樓,H113-H114號鋪",
+      "reason": "closed",
+      "evidence": "PMQ元創方官網現列H113-114號舖為YAU VEGGIE BRASSERIE，原Taste Kitchen同址已被另一食肆取代。",
+      "source_url": "https://www.pmq.org.hk/?lang=zh-hant"
+    },
+    {
+      "station": "灣仔",
+      "name": "88 Bar",
+      "address": "灣仔灣仔道197-199號13樓",
+      "reason": "closed",
+      "evidence": "灣仔88 Bar的列表標示為Permanently Closed（永久結業）。",
+      "source_url": "http://www.seewide.com/%E5%AE%A4%E5%85%A7-88%E9%85%92%E5%90%A7-%E7%81%A3%E4%BB%94-12596"
+    },
+    {
+      "station": "長沙灣",
+      "name": "初麵",
+      "address": "長沙灣元州街498號青華閣地下I號舖",
+      "reason": "closed",
+      "evidence": "2024年的帖文顯示元州街498號青華閣地下I號舖已由另一食肆元洲牛肉麵營運。",
+      "source_url": "https://hk.trip.com/moments/detail/hong-kong-38-123715517/"
+    },
+    {
+      "station": "啟德",
+      "name": "Mum 日常野菜料理",
+      "address": "新蒲崗仁愛街34號地下B舖",
+      "reason": "closed",
+      "evidence": "仁愛街34號地舖的Mum日常野菜料理列表標示為Permanently Closed（永久結業）。",
+      "source_url": "https://calendly.com/jour-jour/dinner-reservations"
     }
   ],
   "closed_name_keywords": [
