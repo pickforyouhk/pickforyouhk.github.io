@@ -25,6 +25,7 @@ REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WEEKLY_OPENINGS_PATH = os.path.join(REPO_DIR, "scripts", "weekly_new_openings.json")
 CLOSED_LIST_PATH = os.path.join(REPO_DIR, "scripts", "closed_restaurants.json")
 SIGNATURE_DISHES_PATH = os.path.join(REPO_DIR, "scripts", "signature_dishes.json")
+OPENING_HOURS_PATH = os.path.join(REPO_DIR, "scripts", "opening_hours.json")
 
 CSDI_WFS_BASE = (
     "https://portal.csdi.gov.hk/server/services/common/"
@@ -799,6 +800,25 @@ def write_signature_dishes_js():
     print(f"Wrote {out_path} ({len(dishes_map)} signature-dish entries, {len(excluded)} excluded)")
 
 
+def write_opening_hours_js():
+    """由 scripts/opening_hours.json（逐間核實營業時間，high/medium）
+    生成 opening-hours.js。未核實/低信心餐廳唔會出現，網站標示未核實、唔過濾。"""
+    hours_map = {}
+    if os.path.exists(OPENING_HOURS_PATH):
+        try:
+            with open(OPENING_HOURS_PATH, "r", encoding="utf-8") as f:
+                hours_map = json.load(f)
+        except Exception as e:
+            print(f"[WARN] Could not parse {OPENING_HOURS_PATH}: {e}", file=sys.stderr)
+    out_path = os.path.join(REPO_DIR, "opening-hours.js")
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write("// Pick For You (骰揀) 已核實營業時間（逐間查核 high/medium）\n")
+        f.write(f"// {len(hours_map)} 間；未核實/低信心唔喺呢度，網站標示未核實、抽籤唔過濾。\n")
+        f.write("// 由 scripts/update_hk_restaurants.py 根據 scripts/opening_hours.json 生成，唔好手改。\n")
+        f.write("window.PFY_OPENING_HOURS=" + json.dumps(hours_map, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    print(f"Wrote {out_path} ({len(hours_map)} opening-hours entries)")
+
+
 def is_closed_restaurant(station, name, tc_raw, en_raw, closed_exact, closed_keywords):
     nk = norm_name_key(name)
     if nk and ((station, nk) in closed_exact or ("*", nk) in closed_exact):
@@ -1491,6 +1511,7 @@ def main():
 
     # 3. Regenerate signature-dishes.js from verified signature dishes + exclusion list
     write_signature_dishes_js()
+    write_opening_hours_js()
 
 
 if __name__ == "__main__":
