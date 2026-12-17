@@ -194,6 +194,19 @@ TOLO_WEST_ADDR_RE = re.compile(r"火炭|科學園|白石角|中文大學|馬料�
 # Add only cases verified with >=200m advantage over the assigned station. Empty by design.
 STATION_OVERRIDES = {}
 
+# Verified display-name corrections, keyed by (source name, address substring).
+# FEHD licence names can differ from the restaurant's actual trading name.
+NAME_OVERRIDES = {
+    ("焚燒鳥居酒屋", "彌敦道560號譽發廣場22樓"): "焚 YAKEDO",
+}
+
+
+def apply_name_override(name, address):
+    for (source_name, address_part), display_name in NAME_OVERRIDES.items():
+        if name == source_name and address_part in str(address or ""):
+            return display_name
+    return name
+
 # Unambiguous MTR-connected landmark malls/parks: corrects corrupted CSDI GPS pins inside the same district.
 # Tuple: (keyword_regex, expected_district_or_None, target_station, fallback_walk_m)
 MTR_LANDMARK_STATION_OVERRIDES = [
@@ -1309,7 +1322,7 @@ def main():
             expired_skipped += 1
             continue
 
-        name = clean_shop_name(tc_raw, en_raw)
+        name = apply_name_override(clean_shop_name(tc_raw, en_raw), addr_tc)
         if not name or len(name) < 2:
             continue
         if should_exclude_premise(name, tc_raw, en_raw, addr_tc, lic_code):
