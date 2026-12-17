@@ -2875,6 +2875,7 @@
     <script src="signature-dishes.js?v=1"></script>
     <script src="contacts.js?v=6"></script>
     <script src="opening-hours.js?v=1"></script>
+    <script src="old-shops.js?v=1"></script>
     <script src="auto-news.js?v=202612171300"></script>
     <script>
         // ==================== 1. 全港 85 個港鐵站與座標資料庫 ====================
@@ -3090,6 +3091,59 @@
 
         // 已核實聯絡資料（contacts.js 嘅 phone/IG/website + 餐廳本身 phone/website 欄位）：邊樣有就顯示邊樣，
         // 無就留空，絕不估。電話只接受香港 8 位格式，placeholder／無效號碼一律隱藏。
+
+        // 老店分類（old-shops.js，20年以上逐品牌核實）：連鎖全入，
+        // 抽籤以品牌為單位均等——先均等抽品牌，再喺該品牌分店入面抽一間，
+        // 分店多唔會提高抽中機率。
+        const _oldShopCache = new Map();
+        function _normOldName(v) { return String(v || '').toLowerCase().replace(/[\s·・\-_]/g, ''); }
+        function getOldShopInfo(r) {
+            if (!r || !Array.isArray(window.PFY_OLD_SHOPS)) return null;
+            const key = `${r.station}|${r.name}`;
+            if (_oldShopCache.has(key)) return _oldShopCache.get(key);
+            const n = _normOldName(r.name);
+            let found = null;
+            for (const b of window.PFY_OLD_SHOPS) {
+                if ((b.exclude || []).some(e => n.includes(_normOldName(e)))) continue;
+                const hit = (b.match || []).some(m => {
+                    if (m.includes('@')) {
+                        const parts = m.split('@');
+                        return n.startsWith(_normOldName(parts[0])) && r.station === parts[1];
+                    }
+                    if (m.startsWith('*')) return n.includes(_normOldName(m.slice(1)));
+                    return n.startsWith(_normOldName(m));
+                });
+                if (hit) { found = b; break; }
+            }
+            _oldShopCache.set(key, found);
+            return found;
+        }
+        window.getOldShopInfo = getOldShopInfo;
+        function isOldShop(r) { return !!getOldShopInfo(r); }
+        function renderOldShopHTML(r, cls) {
+            const info = getOldShopInfo(r);
+            if (!info) return '';
+            const esc = (typeof escapeHtmlText === 'function') ? escapeHtmlText : (v => String(v ?? ''));
+            return `<div class="${cls || 'text-xs'} font-semibold" style="color:#d97706;">🏮 老店 · ${esc(info.founded)}</div>`;
+        }
+        // 品牌均等抽選：pool 全部係老店時，先均等抽品牌，再抽該品牌一間分店
+        function pickBrandEqualRestaurant(pool) {
+            const byBrand = new Map();
+            for (const r of pool) {
+                const info = getOldShopInfo(r);
+                const brand = info ? info.brand : r.name;
+                if (!byBrand.has(brand)) byBrand.set(brand, []);
+                byBrand.get(brand).push(r);
+            }
+            const brands = Array.from(byBrand.keys());
+            const brand = brands[Math.floor(Math.random() * brands.length)];
+            const branches = byBrand.get(brand);
+            return branches[Math.floor(Math.random() * branches.length)];
+        }
+        function isAllOldShopPool(pool) {
+            return Array.isArray(pool) && pool.length > 0 && pool.every(r => isOldShop(r));
+        }
+
         function getValidHKPhone(r) {
             const raw = String((r && r.phone) || '').trim();
             if (!raw || /待核實|暫無|未提供|詳見|N\/A|^-+$/i.test(raw)) return null;
@@ -3876,7 +3930,8 @@
             { id: '拍拖約會', label: '拍拖約會', icon: '💑' },
             { id: '朋友吹水', label: '朋友吹水', icon: '🍻' },
             { id: '家庭聚餐', label: '家庭聚餐', icon: '👨‍👩‍👧‍👦' },
-            { id: '掃街', label: '掃街', icon: '🍡' }
+            { id: '掃街', label: '掃街', icon: '🍡' },
+            { id: '老店', label: '老店', icon: '🏮' }
         ];
 
         // 掃街地點：以商場/地址關鍵字判定（池內實數 2026-12-13：葵涌廣場53、登打士街42、路德圍20、成業街20、又新街19、好運中心19、大明里10、渣甸坊9）
@@ -3910,7 +3965,8 @@
             '拍拖約會': '💑',
             '朋友吹水': '🍻',
             '家庭聚餐': '👨‍👩‍👧‍👦',
-            '掃街': '🍡'
+            '掃街': '🍡',
+            '老店': '🏮'
         };
 
         const filterBudgetOccasionState = {
@@ -4034,7 +4090,8 @@
             if (explicit.length > 0) {
                 const filtered = blockDate ? explicit.filter(o => o !== '拍拖約會') : explicit;
                 const base = filtered.length > 0 ? filtered : ['一人快食', '朋友吹水'];
-                return isStreetFoodRestaurant(r) && !base.includes('掃街') ? [...base, '掃街'] : base;
+                const withStreet = isStreetFoodRestaurant(r) && !base.includes('掃街') ? [...base, '掃街'] : base;
+                return isOldShop(r) && !withStreet.includes('老店') ? [...withStreet, '老店'] : withStreet;
             }
 
             const n = String(r.name || '');
@@ -4105,6 +4162,7 @@
             }
             if (blockDate) occ.delete('拍拖約會');
             if (isStreetFoodRestaurant(r)) occ.add('掃街');
+            if (isOldShop(r)) occ.add('老店');
             return occ.size > 0 ? Array.from(occ) : ['一人快食', '朋友吹水'];
         }
 
@@ -4140,9 +4198,12 @@
             const p = getRestaurantAvgPrice(r);
             const priceText = p >= 1000 ? `$${p}+` : `約 $${p}`;
             const occs = getRestaurantOccasions(r);
-            const shownOccs = compact ? occs.slice(0, 2) : occs.slice(0, 3);
+            const orderedOccs = occs.includes('老店') ? ['老店', ...occs.filter(o => o !== '老店')] : occs;
+            const shownOccs = compact ? orderedOccs.slice(0, 2) : orderedOccs.slice(0, 3);
             const occHtml = shownOccs.map(o => {
-                const label = o === '掃街' ? `掃街 · ${getStreetFoodCluster(r) || ''}`.trim() : o;
+                const oldInfo = o === '老店' ? getOldShopInfo(r) : null;
+                const label = o === '掃街' ? `掃街 · ${getStreetFoodCluster(r) || ''}`.trim()
+                    : (oldInfo ? `🏮 老店 · ${oldInfo.founded}` : o);
                 return `<span class="px-2.5 py-0.5 rounded-full border border-gray-800 text-gray-400 text-[11px] font-medium" style="background-color: var(--pfy-surface);">${label}</span>`;
             }).join('');
             return `
@@ -5507,7 +5568,7 @@
                 fresh = pool.filter(r => `${r.station}__${r.name}` !== lastSig);
                 if (fresh.length === 0) fresh = pool;
             }
-            const picked = fresh[Math.floor(Math.random() * fresh.length)];
+            const picked = isAllOldShopPool(fresh) ? pickBrandEqualRestaurant(fresh) : fresh[Math.floor(Math.random() * fresh.length)];
             const sig = `${picked.station}__${picked.name}`;
             _recentDrawnRestaurantSigs.push(sig);
             if (_recentDrawnRestaurantSigs.length > 8) _recentDrawnRestaurantSigs.shift();
@@ -5616,7 +5677,7 @@
                         const targetStation = stationSel ? stationSel.value : '全港隨機';
                         const selectedHomeCuisine = forcedCuisine || (cuisineSel ? cuisineSel.value : '全部菜式');
                         let pool = activeDbPool.length > 0 ? activeDbPool : restaurantsDB;
-                        if (selectedHomeCuisine === '全部菜式' && filterBudgetOccasionState.home.occasion !== '掃街') {
+                        if (selectedHomeCuisine === '全部菜式' && filterBudgetOccasionState.home.occasion !== '掃街' && filterBudgetOccasionState.home.occasion !== '老店') {
                             pool = pool.filter(r => !NON_MAIN_MEAL_CUISINES.has(r.cuisine));
                         }
                         let relaxedMsg = '';
@@ -5651,6 +5712,11 @@
                         if (hState.occasion && hState.occasion !== '全部場景') {
                             const byOcc = pool.filter(r => getRestaurantOccasions(r).includes(hState.occasion));
                             if (byOcc.length > 0) pool = byOcc;
+                            else if (hState.occasion === '老店') {
+                                const oldAtStation = targetStation !== '全港隨機' ? activeDbPool.filter(r => r.station === targetStation && isOldShop(r)) : [];
+                                pool = oldAtStation.length > 0 ? oldAtStation : activeDbPool.filter(r => isOldShop(r));
+                                relaxedMsg = oldAtStation.length > 0 ? '（已放寬菜式／預算，只抽老店）' : '（該區暫無老店，已改為全港老店）';
+                            }
                             else if (!relaxedMsg) relaxedMsg = '（已放寬場景條件）';
                         }
                         if (pool.length === 0) pool = activeDbPool.length > 0 ? activeDbPool : restaurantsDB;
@@ -5711,6 +5777,7 @@
                                                 </h3>
                                             </div>
                                             ${renderSignatureDishesLineHTML(winR, 'text-sm font-semibold text-amber-300')}
+                                            ${renderOldShopHTML(winR, 'text-sm')}
                                             ${renderOpeningHoursHTML(winR, 'text-sm')}
                                             <div class="flex flex-wrap items-center gap-1.5">
                                                 ${occs.map(o => `<span class="px-2.5 py-0.5 rounded-full border border-gray-800 text-[11px] font-medium text-gray-400" style="background-color: var(--pfy-surface);">${o}</span>`).join('')}
@@ -5808,7 +5875,17 @@
         function pickThreeDiverseRestaurants(pool) {
             const cleanPool = (Array.isArray(pool) && pool.length > 0 ? pool : restaurantsDB)
                 .filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)));
-            const source = cleanPool.length > 0 ? [...cleanPool] : [...restaurantsDB];
+            let source = cleanPool.length > 0 ? [...cleanPool] : [...restaurantsDB];
+            if (isAllOldShopPool(source)) {
+                // 老店群組投票：每品牌只出一間代表，品牌均等，唔俾分店數佔便宜
+                const byBrand = new Map();
+                for (const r of source) {
+                    const brand = getOldShopInfo(r).brand;
+                    if (!byBrand.has(brand)) byBrand.set(brand, []);
+                    byBrand.get(brand).push(r);
+                }
+                source = Array.from(byBrand.values()).map(branches => branches[Math.floor(Math.random() * branches.length)]);
+            }
             // Fisher-Yates 洗牌
             for (let i = source.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -5947,6 +6024,7 @@
                                         </div>
                                         <div class="font-editorial text-base font-bold text-white hover:text-pink-400 line-clamp-1">${r.name}</div>
                                         <div class="text-[11px] text-gray-300 font-medium">${r.station} · ${r.mall} · ${pLabel}</div>
+                                        ${renderOldShopHTML(r, 'text-[11px]')}
                                         <div class="text-[10px] text-gray-400 line-clamp-1">${r.address}</div>
                                         ${renderPromoBadgeHTML(r)}
                                     </div>
@@ -5976,7 +6054,7 @@
             const targetCuisine = cuisineSel ? cuisineSel.value : '全部菜式';
 
             const activePoolAll = restaurantsDB.filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)) && !window.isDrawTemporarilyExcluded(r) && !window.isVerifiedClosedNow(r));
-            const basePoolForMode = (targetCuisine === '全部菜式' && filterBudgetOccasionState.home.occasion !== '掃街')
+            const basePoolForMode = (targetCuisine === '全部菜式' && filterBudgetOccasionState.home.occasion !== '掃街' && filterBudgetOccasionState.home.occasion !== '老店')
                 ? activePoolAll.filter(r => !NON_MAIN_MEAL_CUISINES.has(r.cuisine))
                 : activePoolAll;
             const tickerPool = (targetStation !== '全港隨機'
@@ -6036,6 +6114,11 @@
                     if (hSt.occasion && hSt.occasion !== '全部場景') {
                         const byOcc = pool.filter(r => getRestaurantOccasions(r).includes(hSt.occasion));
                         if (byOcc.length > 0) pool = byOcc;
+                        else if (hSt.occasion === '老店') {
+                            const oldAtStation = targetStation !== '全港隨機' ? activePoolAll.filter(r => r.station === targetStation && isOldShop(r)) : [];
+                            pool = oldAtStation.length > 0 ? oldAtStation : activePoolAll.filter(r => isOldShop(r));
+                            relaxedParts.push(oldAtStation.length > 0 ? '已放寬菜式／預算，只抽老店' : '該區暫無老店，改全港老店');
+                        }
                         else relaxedParts.push('已放寬場景');
                     }
 
@@ -6058,6 +6141,12 @@
             if (!checkAndConsumeQuota('group_poll')) return;
 
             let pool = getFilteredGachaPool();
+            if (pool.length === 0 && filterBudgetOccasionState.gacha.occasion === '老店') {
+                const activeOld = restaurantsDB.filter(r => isOldShop(r) && !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)) && !window.isDrawTemporarilyExcluded(r) && !window.isVerifiedClosedNow(r));
+                const oldAtStation = currentGachaStation !== '全港隨機' ? activeOld.filter(r => r.station === currentGachaStation) : [];
+                pool = oldAtStation.length > 0 ? oldAtStation : activeOld;
+                showToast(oldAtStation.length > 0 ? '已放寬商場／菜式／價位，只抽老店' : '該區暫無老店，已改為全港老店');
+            }
             if (pool.length === 0) {
                 const activeAll = restaurantsDB.filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)) && !window.isDrawTemporarilyExcluded(r) && !window.isVerifiedClosedNow(r));
                 if (currentGachaCuisine !== '全部菜式') {
@@ -7360,6 +7449,7 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
                                                 ${showcase.dishes.map(d => `<span class="px-2 py-0.5 rounded-full border border-gray-800 text-[10px] font-semibold text-white" style="background-color: var(--pfy-surface-muted);">${d}</span>`).join('')}
                                             </div>
                                         ` : `<div class="text-[11px] text-gray-400">${showcase.hook}</div>`}
+                                        ${renderOldShopHTML(winner, 'text-xs')}
                                         <div class="text-xs text-gray-300">${winner.address}${hasPhone ? ' · ' + winner.phone : ''}</div>
                                         ${renderAddressEnHTML(winner, 'text-xs text-gray-400')}
                                     </div>
@@ -7924,7 +8014,7 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
                 const matchSt = currentGachaStation === '全港隨機' || r.station === currentGachaStation;
                 const matchMall = currentGachaMall === '全部商場/街區' || r.mall === currentGachaMall;
                 const matchCui = currentGachaCuisine === '全部菜式'
-                    ? (filterBudgetOccasionState.gacha.occasion === '掃街' || !NON_MAIN_MEAL_CUISINES.has(r.cuisine))
+                    ? (filterBudgetOccasionState.gacha.occasion === '掃街' || filterBudgetOccasionState.gacha.occasion === '老店' || !NON_MAIN_MEAL_CUISINES.has(r.cuisine))
                     : r.cuisine === currentGachaCuisine;
                 const matchBO = matchesBudgetAndOccasion(r, 'gacha');
                 return matchSt && matchMall && matchCui && matchBO;
@@ -7955,6 +8045,12 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
             if (!checkAndConsumeQuota('gacha_85')) return;
 
             let pool = getFilteredGachaPool();
+            if (pool.length === 0 && filterBudgetOccasionState.gacha.occasion === '老店') {
+                const activeOld = restaurantsDB.filter(r => isOldShop(r) && !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)) && !window.isDrawTemporarilyExcluded(r) && !window.isVerifiedClosedNow(r));
+                const oldAtStation = currentGachaStation !== '全港隨機' ? activeOld.filter(r => r.station === currentGachaStation) : [];
+                pool = oldAtStation.length > 0 ? oldAtStation : activeOld;
+                showToast(oldAtStation.length > 0 ? '已放寬商場／菜式／價位，只抽老店' : '該區暫無老店，已改為全港老店');
+            }
             if (pool.length === 0) {
                 const activeAll = restaurantsDB.filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)) && !window.isDrawTemporarilyExcluded(r) && !window.isVerifiedClosedNow(r));
                 if (currentGachaCuisine !== '全部菜式') {
@@ -8053,6 +8149,7 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
                                         <div class="text-xs text-gray-300 space-y-0.5">
                                             <div>商場／街區：${winner.mall}</div>
                                             <div>地址：${winner.address}</div>
+                                            ${renderOldShopHTML(winner, 'text-xs')}
                                             ${renderOpeningHoursHTML(winner, 'text-xs')}
                                             ${renderAddressEnHTML(winner, 'text-xs text-gray-400')}
                                             ${(winner.phone && !/待核實|暫無|未提供|N\/A/i.test(String(winner.phone).trim())) ? `<div>電話：${winner.phone}</div>` : ''}
@@ -8826,6 +8923,7 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
                                 </div>
                                 <h3 class="text-base font-black text-white truncate">${r.name}</h3>
                                 ${renderSignatureDishesLineHTML(r, 'text-xs font-semibold text-amber-300 line-clamp-1')}
+                                ${renderOldShopHTML(r, 'text-xs')}
                                 ${renderOpeningHoursHTML(r, 'text-xs')}
                                 ${r.note && window.isDrawTemporarilyExcluded(r) ? `<p class="text-xs font-bold text-rose-400">${r.note}</p>` : ''}
                                 <p class="text-xs text-gray-400 line-clamp-1">📍 ${r.address}</p>
@@ -11789,7 +11887,7 @@ function doPost(e) {
             let pool = restaurantsDB.filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)) && !window.isDrawTemporarilyExcluded(r) && !window.isVerifiedClosedNow(r));
             let relaxedNote = '';
 
-            if (cuisine === '全部菜式') {
+            if (cuisine === '全部菜式' && filterBudgetOccasionState.swipe.occasion !== '老店') {
                 pool = pool.filter(r => !NON_MAIN_MEAL_CUISINES.has(r.cuisine));
             }
 
@@ -11812,6 +11910,16 @@ function doPost(e) {
                 }
             }
 
+            if (filterBudgetOccasionState.swipe.occasion === '老店') {
+                const oldPool = pool.filter(r => isOldShop(r) && matchesBudgetAndOccasion(r, 'swipe'));
+                if (oldPool.length > 0) return { pool: oldPool, station, cuisine, relaxedNote };
+                const oldAtStation = station !== '全港隨機'
+                    ? restaurantsDB.filter(r => r.station === station && isOldShop(r) && !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)) && !window.isDrawTemporarilyExcluded(r) && !window.isVerifiedClosedNow(r))
+                    : [];
+                const allOld = restaurantsDB.filter(r => isOldShop(r) && !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)) && !window.isDrawTemporarilyExcluded(r) && !window.isVerifiedClosedNow(r));
+                return { pool: oldAtStation.length > 0 ? oldAtStation : allOld, station, cuisine,
+                         relaxedNote: oldAtStation.length > 0 ? '（已放寬菜式／預算，只抽老店）' : '（該區暫無老店，已改為全港老店）' };
+            }
             const byBudgetOcc = pool.filter(r => matchesBudgetAndOccasion(r, 'swipe'));
             if (byBudgetOcc.length >= Math.min(3, pool.length)) {
                 pool = byBudgetOcc;
@@ -11880,6 +11988,16 @@ function doPost(e) {
             swipeState.p2Name = (p2Input && p2Input.value.trim()) ? p2Input.value.trim() : '飯腳 B';
 
             let candidates = pool.slice();
+            if (isAllOldShopPool(candidates)) {
+                // 老店滑卡：每品牌只出一張卡，品牌均等，唔俾分店數佔便宜
+                const byBrand = new Map();
+                for (const r of candidates) {
+                    const brand = getOldShopInfo(r).brand;
+                    if (!byBrand.has(brand)) byBrand.set(brand, []);
+                    byBrand.get(brand).push(r);
+                }
+                candidates = Array.from(byBrand.values()).map(branches => branches[Math.floor(Math.random() * branches.length)]);
+            }
             if (preferFreshBatch && swipeState.seenKeys.size > 0) {
                 const unseen = candidates.filter(r => !swipeState.seenKeys.has(`${r.name}__${r.station}`));
                 if (unseen.length >= Math.min(swipeState.deckSize, candidates.length)) {
@@ -12376,7 +12494,7 @@ function doPost(e) {
                 if (ticks >= maxTicks) {
                     clearInterval(timer);
                     swipeState.rollingFinal = false;
-                    const winR = pool[Math.floor(Math.random() * pool.length)];
+                    const winR = isAllOldShopPool(pool) ? pickBrandEqualRestaurant(pool) : pool[Math.floor(Math.random() * pool.length)];
                     const badge = poolType === 'matches' ? '共同心水抽出' : (poolType === 'union' ? '雙方心水抽出' : '抽出結果');
                     showSwipeFinalWinnerCard(winR, badge);
                 }
@@ -12410,6 +12528,7 @@ function doPost(e) {
                         <div onclick="jumpToDirectoryRestaurant('${jsName}', '${jsSt}')" class="text-lg sm:text-2xl font-black text-white hover:text-pink-400 cursor-pointer transition leading-snug">
                             ${escapeSwipeHTML(winR.name)}
                         </div>
+                        ${renderOldShopHTML(winR, 'text-xs')}
                         <div class="text-xs text-gray-300 leading-relaxed">${escapeSwipeHTML(winR.address || winR.mall)}${winR.phone ? ' · ' + escapeSwipeHTML(winR.phone) : ''}</div>
                         <div class="w-full">${typeof renderLiveRouteBoxHTML === 'function' ? renderLiveRouteBoxHTML(winR, true) : ''}</div>
                     </div>
