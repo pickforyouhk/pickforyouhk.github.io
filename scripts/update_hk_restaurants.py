@@ -26,6 +26,7 @@ WEEKLY_OPENINGS_PATH = os.path.join(REPO_DIR, "scripts", "weekly_new_openings.js
 CLOSED_LIST_PATH = os.path.join(REPO_DIR, "scripts", "closed_restaurants.json")
 SIGNATURE_DISHES_PATH = os.path.join(REPO_DIR, "scripts", "signature_dishes.json")
 OPENING_HOURS_PATH = os.path.join(REPO_DIR, "scripts", "opening_hours.json")
+OLD_SHOPS_PATH = os.path.join(REPO_DIR, "scripts", "old_shops.json")
 
 CSDI_WFS_BASE = (
     "https://portal.csdi.gov.hk/server/services/common/"
@@ -819,6 +820,26 @@ def write_opening_hours_js():
     print(f"Wrote {out_path} ({len(hours_map)} opening-hours entries)")
 
 
+
+def write_old_shops_js():
+    """由 scripts/old_shops.json（20年以上老店，逐品牌核實開業年份）
+    生成 old-shops.js。連鎖全入，抽籤以品牌為單位均等。"""
+    brands = []
+    if os.path.exists(OLD_SHOPS_PATH):
+        try:
+            with open(OLD_SHOPS_PATH, "r", encoding="utf-8") as f:
+                brands = json.load(f)
+        except Exception as e:
+            print(f"[WARN] Could not parse {OLD_SHOPS_PATH}: {e}", file=sys.stderr)
+    out_path = os.path.join(REPO_DIR, "old-shops.js")
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write("// Pick For You 老店分類（20年以上，逐品牌核實開業年份，2026-12-17）\n")
+        f.write("// 連鎖全入；抽籤以品牌為單位均等，分店多唔會提高抽中機率。\n")
+        f.write("// 由 scripts/update_hk_restaurants.py 根據 scripts/old_shops.json 生成，唔好手改。\n")
+        f.write("window.PFY_OLD_SHOPS=" + json.dumps(brands, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    print(f"Wrote {out_path} ({len(brands)} old-shop brands)")
+
+
 def is_closed_restaurant(station, name, tc_raw, en_raw, closed_exact, closed_keywords):
     nk = norm_name_key(name)
     if nk and ((station, nk) in closed_exact or ("*", nk) in closed_exact):
@@ -1512,6 +1533,7 @@ def main():
     # 3. Regenerate signature-dishes.js from verified signature dishes + exclusion list
     write_signature_dishes_js()
     write_opening_hours_js()
+    write_old_shops_js()
 
 
 if __name__ == "__main__":
