@@ -1,7 +1,7 @@
 {
  "_comment": "Pick For You 已核實招牌菜（逐間搜尋，2026-12-12）。只收錄有來源嘅 1-2 項招牌菜；未核實餐廳唔喺呢度，網站留空唔顯示。scripts/update_hk_restaurants.py 每週由呢個檔案生成 signature-dishes.js。",
- "updated_at": "2026-12-12",
- "verified_count": 7167,
+ "updated_at": "2026-12-17",
+ "verified_count": 7199,
  "dishes": [
   {
    "station": "九龍灣",
@@ -77386,6 +77386,343 @@
    ],
    "confidence": "medium",
    "source_url": "https://hk.ulifestyle.com.hk/activity/detail/20121729"
+  },
+  {
+   "station": "荃灣",
+   "name": "花萼樓 (荃灣千色匯)",
+   "address": "荃灣眾安街68號荃灣千色匯I期5樓",
+   "dishes": [
+    "招牌陳年鹽水鵝",
+    "文昌貴妃雞"
+   ],
+   "confidence": "medium",
+   "source_url": "https://ufood.com.hk/restaurant/news/detail/20098565/%E4%BA%BA%E6%B0%A3%E4%B8%AD%E8%8F%9C%E8%A1%97%E5%9D%8A%E9%85%92%E6%A8%93%E6%8E%A8-%E6%AD%8E%E6%B8%85%E8%92%B8%E8%99%8E%E6%96%91%E9%BE%8D%E8%BA%89-%E7%94%9F%E7%8C%9B%E6%B5%B7%E8%9D%A6-%E7%94%9F%E7%82%B8bb%E4%B9%B3%E9%B4%BF"
+  },
+  {
+   "station": "荃灣",
+   "name": "Rooot",
+   "address": "荃灣白田壩街45號南豐紗廠1樓119號舖",
+   "dishes": [
+    "港式梅菜豚肉丸和風咖喱飯"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.openrice.com/en/hongkong/review/--e6613918"
+  },
+  {
+   "station": "荃灣",
+   "name": "百份百餐廳 (麗城薈)",
+   "address": "荃灣青山公路荃灣段625號麗城薈3期1樓127號舖",
+   "dishes": [
+    "咖喱牛坑腩飯"
+   ],
+   "confidence": "medium",
+   "source_url": "https://ufood.com.hk/restaurant/news/detail/2397915/%E7%99%BE%E4%BB%BD%E7%99%BE%E9%A4%90%E5%BB%B3-%E6%B8%AF%E5%BC%8F%E5%84%AA%E8%B3%AA%E5%91%B3%E9%81%93"
+  },
+  {
+   "station": "荃灣",
+   "name": "元氣壽司 (荃灣廣場)",
+   "address": "荃灣大壩街4-30號荃灣廣場B1樓B105-B108號舖",
+   "dishes": [
+    "軟殼蟹手卷",
+    "赤海蝦壽司"
+   ],
+   "confidence": "medium",
+   "source_url": "https://ufood.com.hk/restaurant/gallery/%E8%8D%83%E7%81%A3/%E5%85%83%E6%B0%A3%E5%A3%BD%E5%8F%B8/10107100051"
+  },
+  {
+   "station": "旺角",
+   "name": "元氣壽司 (MOKO店)",
+   "address": "旺角太子道西193號MOKO新世紀廣場4樓416-417號舖",
+   "dishes": [
+    "蒲燒鰻魚芝士卷",
+    "吉列蝦壽司"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.openrice.com/zh/hongkong/review/genki-%E6%9C%83%E5%93%A1%E6%97%A5-e3551193"
+  },
+  {
+   "station": "上環",
+   "name": "星月樓",
+   "address": "中環德輔道中267-275號龍記大廈2-5樓﹐1樓及 地下",
+   "dishes": [
+    "北京片皮鴨"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.etnet.com.hk/www/tc/diva/351550/%E8%A1%97%E5%9D%8A%E9%85%92%E6%A8%93%E5%98%86%E5%85%A9%E9%A3%9F%E7%89%87%E7%9A%AE%E9%B4%A8"
+  },
+  {
+   "station": "尖沙咀",
+   "name": "大班會館",
+   "address": "尖沙咀樂道21號A龍華大廈1樓",
+   "dishes": [
+    "35年陳年花雕麻醉花甲王",
+    "大班茅台燒雞"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.openrice.com/zh/hongkong/r-大班會館-尖沙咀-粵菜-廣東-r871341"
+  },
+  {
+   "station": "灣仔",
+   "name": "那個",
+   "address": "灣仔軒尼詩道179號及181號地下",
+   "dishes": [
+    "招牌巨大滷排骨",
+    "古早滷肉飯"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.kkday.com/zh-hk/product/581689"
+  },
+  {
+   "station": "觀塘",
+   "name": "利華超級三文治",
+   "address": "觀塘道418號創紀之城5期2層L2-13號舖",
+   "dishes": [
+    "英式鄰家三文治",
+    "焗薯"
+   ],
+   "confidence": "medium",
+   "source_url": "https://zh.wikipedia.org/wiki/%E5%88%A9%E8%8F%AF%E8%B6%85%E7%B4%9A%E4%B8%89%E6%96%87%E6%B2%BB"
+  },
+  {
+   "station": "中環",
+   "name": "Le Clos",
+   "address": "中環畢打街12號畢打行1樓 101 101A 101B 103,104及105號鋪",
+   "dishes": [
+    "檳城炒貴刁"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.tatlerasia.com/dining/food/club-batard-central-hong-kong"
+  },
+  {
+   "station": "銅鑼灣",
+   "name": "街頭火鍋",
+   "address": "銅鑼灣謝斐道496號 金利文廣場2樓",
+   "dishes": [
+    "茅台新鮮牛頸脊",
+    "花膠雞湯"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.openrice.com/zh/hongkong/r-街頭火鍋-銅鑼灣-港式-火鍋-r732212"
+  },
+  {
+   "station": "灣仔",
+   "name": "The Bridge",
+   "address": "灣仔謝斐道98-108號仁文大廈地下4及5號舖",
+   "dishes": [
+    "Fried Prawn w/Herb（泰式香草蝦）",
+    "Larb（泰式肉碎沙律）"
+   ],
+   "confidence": "medium",
+   "source_url": "https://thebridge.hk/food-drinks/"
+  },
+  {
+   "station": "銅鑼灣",
+   "name": "泰國大城船麵",
+   "address": "銅鑼灣謝斐道483-499號新城大廈地下G及H舖",
+   "dishes": [
+    "泰式濃湯船麵",
+    "泰式椰皇雪糕"
+   ],
+   "confidence": "high",
+   "source_url": "https://ufood.com.hk/restaurant/news/detail/20018144/%E9%8A%85%E9%91%BC%E7%81%A3%E9%AB%98CP%E5%80%BC%E6%B3%B0%E8%8F%9C-%E6%B3%B0%E5%9C%8B%E5%A4%A7%E5%9F%8E%E8%88%B9%E9%BA%B5-%E6%8B%9B%E7%89%8C%E6%83%B9%E5%91%B3%E8%88%B9%E9%BA%B5-%E5%86%AC%E8%94%AD%E5%8A%9F%E8%9F%B9%E8%82%89%E6%B9%AF-%E6%B3%B0%E5%BC%8F%E6%A4%B0%E7%9A%87%E9%9B%AA%E7%B3%95-%E6%96%91%E8%98%AD%E6%A4%B0%E5%AD%90%E6%B9%AF%E5%9C%93"
+  },
+  {
+   "station": "銅鑼灣",
+   "name": "Ramie",
+   "address": "銅鑼灣景隆街15-27號 海都大廈地下11號鋪",
+   "dishes": [
+    "Espresso + Chocolate - Bicerin",
+    "招牌單品朱古力"
+   ],
+   "confidence": "high",
+   "source_url": "https://www.openrice.com/zh/hongkong/article/香港5大必試朱古力推介-單品可可豆-特濃朱古力布甸-venchi朱古力cocktail-a9058"
+  },
+  {
+   "station": "旺角",
+   "name": "山下菓子",
+   "address": "旺角彌敦道700號3樓315鋪",
+   "dishes": [
+    "卡邦尼意粉",
+    "明太子雞翼"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.weekendhk.com/restaurant/%e5%b1%b1%e4%b8%8b%e8%8f%93%e5%ad%90-%e6%97%ba%e8%a7%92-cafe-%e6%97%a5%e6%9c%ac%e8%8f%9c-%e5%92%96%e5%96%b1-%e6%84%8f%e5%a4%a9%e5%88%a9%e8%8f%9c-%e7%94%9c%e5%93%81-2361501/"
+  },
+  {
+   "station": "沙田",
+   "name": "感味思路",
+   "address": "沙田新城市廣場第一期第七層706鋪",
+   "dishes": [
+    "痴_線朱古力",
+    "蒲燒三層鰻魚滑蛋飯"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.weekendhk.com/restaurant/%E6%B2%99%E7%94%B0cafe%E5%BF%85%E9%A3%9F%E6%8E%A8%E4%BB%8B-2963572/"
+  },
+  {
+   "station": "銅鑼灣",
+   "name": "鮨月",
+   "address": "銅鑼灣告士打道279號 海殿大廈地下1號鋪",
+   "dishes": [
+    "金箔碎蔥拖羅手卷"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.openrice.com/zh/hongkong/review/%E5%95%A4%E5%95%A4%E5%8A%A9%E8%88%88%E5%BB%9A%E5%B8%AB%E7%99%BC%E8%BE%A6-e5950471"
+  },
+  {
+   "station": "旺角",
+   "name": "如一",
+   "address": "旺角花園街75-77號花園商業大廈1樓",
+   "dishes": [
+    "招牌片皮鵝"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.openrice.com/zh-cn/hongkong/review/%E6%97%BA%E8%A7%92%E3%80%8C%E5%A6%82%E4%B8%80%E3%80%8D-%E8%B6%85%E9%AB%98%E8%B3%AA-%E7%A7%81%E9%9A%B1%E4%B8%96%E6%88%BF%E8%8F%9C-e4814202"
+  },
+  {
+   "station": "灣仔",
+   "name": "Coffeelin Espresso",
+   "address": "灣仔謝斐道104號仁文大廈地下3號舖",
+   "dishes": [
+    "馬來自製蝦麵摻摻",
+    "咖央提拉米蘇"
+   ],
+   "confidence": "medium",
+   "source_url": "https://ufood.com.hk/restaurant/news/detail/20099297/%E7%81%A3%E4%BB%94%E5%85%A8%E6%96%B0%E5%8D%97%E6%B4%8B%E9%A3%B2%E9%A3%9F%E4%BC%81%E5%8A%83%E6%8E%A8%E6%AD%A3%E5%AE%97%E9%A6%AC%E4%BE%86%E8%8F%9C-%E9%A6%99%E8%8C%85%E9%9B%9E%E8%9D%A6%E7%B1%B3%E6%92%88%E9%BA%B5-%E6%80%A1%E4%BF%9D%E9%9B%9E%E7%B5%B2%E6%B2%B3-%E5%92%96%E5%A4%AE%E6%8F%90%E6%8B%89%E7%B1%B3%E8%98%87"
+  },
+  {
+   "station": "尖沙咀",
+   "name": "Coffee Corner",
+   "address": "尖沙咀彌敦道19-21號地面部份A鋪",
+   "dishes": [
+    "港式絲滑奶茶"
+   ],
+   "confidence": "high",
+   "source_url": "https://www.harbour-plaza.com/Info/KLNH/KLNH_Service_Directory.pdf"
+  },
+  {
+   "station": "尖沙咀",
+   "name": "頂好酒樓",
+   "address": "尖沙咀彌敦道90-94號 地庫,地下M室及1樓M和L室",
+   "dishes": [
+    "燒鵝雙拼（叉燒配燒鵝）"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.openrice.com/zh/hongkong/review/%E6%87%B7%E8%88%8A%E4%B8%80%E4%B8%8B%E7%9A%84%E5%BB%A3%E6%9D%B1%E6%B5%B7%E9%AE%AE%E8%8F%9C%E9%A4%A8-e5784232"
+  },
+  {
+   "station": "觀塘",
+   "name": "ICHIJUISSAI",
+   "address": "觀塘開源道64號源成中心地下",
+   "dishes": [
+    "豆乳雞肉濃湯"
+   ],
+   "confidence": "medium",
+   "source_url": "https://ph.openrice.com/zh/hongkong/r-%E4%B8%80%E6%B1%81%E4%B8%80%E8%8F%9C-%E8%A7%80%E5%A1%98-%E8%A5%BF%E5%BC%8F-%E6%B9%AF%E5%93%81-r815280"
+  },
+  {
+   "station": "中環",
+   "name": "福和雍",
+   "address": "皇后大道中30號娛樂行2樓C,D,G舖",
+   "dishes": [
+    "韭菜炸蟹盒",
+    "鵲巢黃金蛋"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.ulifestyle.com.hk/video/2919?page=19"
+  },
+  {
+   "station": "尖沙咀",
+   "name": "京笹日本料理",
+   "address": "尖沙咀海防道32-34號寶豐大廈1樓1A至F號舖",
+   "dishes": [
+    "銀鱈魚西京燒"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.openrice.com/zh-cn/hongkong/dish/%E9%8A%80%E9%B1%88%E9%AD%9A%E8%A5%BF%E4%BA%AC%E7%87%92-%E4%BA%AC%E7%AC%B9%E5%B1%85%E9%85%92%E5%B1%8B-d461040"
+  },
+  {
+   "station": "旺角",
+   "name": "The Sky Bar",
+   "address": "旺角亞皆老街8號朗豪坊13樓1號舖",
+   "dishes": [
+    "生蠔拼盤",
+    "烤龍蝦海鮮手捲意大利麵"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.weekendhk.com/restaurant/%e4%b9%9d%e9%be%8d%e8%a5%bf%e9%85%92%e5%90%a7%e5%bf%85%e9%a3%9f%e6%8e%a8%e4%bb%8b-2972809/"
+  },
+  {
+   "station": "銅鑼灣",
+   "name": "丼丼亭",
+   "address": "銅鑼灣百德新街22-36號翡翠明珠廣場一樓6號舖",
+   "dishes": [
+    "天丼"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.ubereats.com/store/%E3%81%A8%E3%82%93%E3%81%B5%E3%82%8A%E5%B0%82%E9%96%80%E5%BA%97-%E4%B8%BC%E4%B8%BC%E4%BA%AD-%E6%B5%9C%E6%9D%BE%E7%94%BA%E8%B2%BF%E6%98%93%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%92%E3%83%AB%E5%BA%97-dondon-tei-hamamatsucho-world-trade-center-bldg/tTvENOgcQ6mImlMMFYwycQ?mod=selectLanguage&ps=1"
+  },
+  {
+   "station": "銅鑼灣",
+   "name": "Brisa",
+   "address": "銅鑼灣希慎道33號利園一期 3樓301A號鋪及301A號鋪對面座位間",
+   "dishes": [
+    "75% Whipped Chocolate"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.fridayclubmag.com/new-cafes-in-hong-kong-to-visit-this-month-latte-love/"
+  },
+  {
+   "station": "銅鑼灣",
+   "name": "蟹膳",
+   "address": "銅鑼灣希慎道33號利園1期1樓105號",
+   "dishes": [
+    "日本蟹懷石料理"
+   ],
+   "confidence": "medium",
+   "source_url": "http://www.kanizen.hk/"
+  },
+  {
+   "station": "元朗",
+   "name": "王子私房菜",
+   "address": "元朗朗日路 9 號形點 I 一樓 1045-1046 號 鋪",
+   "dishes": [
+    "北京烤鴨"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.princerestaurant.com.hk/mb/en/index.aspx"
+  },
+  {
+   "station": "中環",
+   "name": "山下",
+   "address": "中環都爹利街13號樂成行地下G2號舖",
+   "dishes": [
+    "和牛西冷",
+    "日本鮑魚"
+   ],
+   "confidence": "medium",
+   "source_url": "https://you.ctrip.com/food/hongkong38/10349628.html"
+  },
+  {
+   "station": "上環",
+   "name": "大戶屋",
+   "address": "皇后大道中139號THE L. PLACE10樓",
+   "dishes": [
+    "大戶屋招牌定食",
+    "雞肉蔬菜燴黑醋醬定食"
+   ],
+   "confidence": "medium",
+   "source_url": "https://donna.tw/ootoyatw/"
+  },
+  {
+   "station": "尖沙咀",
+   "name": "壹番屋",
+   "address": "尖沙咀廣東道30號新港中心3樓302號舖",
+   "dishes": [
+    "吉列豬扒咖喱飯"
+   ],
+   "confidence": "medium",
+   "source_url": "https://brand.com/brandpedia/coco-ichibanya"
   }
  ]
 }
