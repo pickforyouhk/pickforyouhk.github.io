@@ -1,7 +1,7 @@
 {
  "_comment": "Pick For You 已核實招牌菜（逐間搜尋，2026-12-12）。只收錄有來源嘅 1-2 項招牌菜；未核實餐廳唔喺呢度，網站留空唔顯示。scripts/update_hk_restaurants.py 每週由呢個檔案生成 signature-dishes.js。",
  "updated_at": "2026-12-18",
- "verified_count": 7211,
+ "verified_count": 7223,
  "dishes": [
   {
    "station": "九龍灣",
@@ -77430,6 +77430,17 @@
    "source_url": "https://ufood.com.hk/restaurant/gallery/%E8%8D%83%E7%81%A3/%E5%85%83%E6%B0%A3%E5%A3%BD%E5%8F%B8/10107100051"
   },
   {
+   "station": "旺角",
+   "name": "元氣壽司 (MOKO店)",
+   "address": "旺角太子道西193號MOKO新世紀廣場5樓505A號舖",
+   "dishes": [
+    "蒲燒鰻魚芝士卷",
+    "吉列蝦壽司"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.openrice.com/zh/hongkong/review/genki-%E6%9C%83%E5%93%A1%E6%97%A5-e3551193"
+  },
+  {
    "station": "上環",
    "name": "星月樓",
    "address": "中環德輔道中267-275號龍記大廈2-5樓﹐1樓及 地下",
@@ -77841,15 +77852,132 @@
    "source_url": "http://www.fukee.com/"
   },
   {
-   "station": "旺角",
-   "name": "元氣壽司 (MOKO店)",
-   "address": "旺角太子道西193號MOKO新世紀廣場5樓505A號舖",
+   "station": "荃灣",
+   "name": "Longbridge Cafe",
+   "address": "荃灣眾安街55號大鴻輝(荃灣)中心地下G01號鋪",
    "dishes": [
-    "蒲燒鰻魚芝士卷",
-    "吉列蝦壽司"
+    "招牌自家製甜品",
+    "全日早餐"
    ],
    "confidence": "medium",
-   "source_url": "https://www.openrice.com/zh/hongkong/review/genki-%E6%9C%83%E5%93%A1%E6%97%A5-e3551193"
+   "source_url": "https://www.hk01.com/食玩買/60420536/荃灣cafe推介7大-早餐咖啡店-坐得耐-自家烘焙-1間開到23-30"
+  },
+  {
+   "station": "上環",
+   "name": "The Old Man and The Sea",
+   "address": "上環鴨巴甸街37號地下低層",
+   "dishes": [
+    "Father & Son雞尾酒",
+    "Foe雞尾酒"
+   ],
+   "confidence": "medium",
+   "source_url": "https://topinasia.com/6-best-themed-bars-in-hong-kong-from-hidden-libraries-to-a-glowworm-cave/"
+  },
+  {
+   "station": "灣仔",
+   "name": "Seoul Recipe",
+   "address": "灣仔皇后大道東70號地下及閣樓",
+   "dishes": [
+    "Seoul Recipe Signature Kimchi（招牌泡菜）"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.luxuriousmagazine.com/seoul-recipe-causeway-bay/amp/"
+  },
+  {
+   "station": "上環",
+   "name": "Soiree Bar",
+   "address": "中環伊利近街15-19號大利樓地下C號鋪",
+   "dishes": [
+    "Soirée Sensations雞尾酒"
+   ],
+   "confidence": "medium",
+   "source_url": "http://www.soireebar.com/"
+  },
+  {
+   "station": "上環",
+   "name": "Bar Mind",
+   "address": "中環伊利近街11號地下",
+   "dishes": [
+    "Whispering Blooms",
+    "Taste of Home"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.cathaypacific.com/cx/en_ZA/inspiration/hong-kong/best-new-hong-kong-restaurants-2025.html"
+  },
+  {
+   "station": "尖沙咀",
+   "name": "The Vigor",
+   "address": "尖沙咀金巴利道35號金巴利中心地下B舖",
+   "dishes": [
+    "Spicy crispy chicken leg"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.openrice.com/zh-cn/hongkong/review/endless-choice-for-a-takeaway-stall-e4164822"
+  },
+  {
+   "station": "上環",
+   "name": "COURTROOM",
+   "address": "中環嘉咸街52-54號地下A部份",
+   "dishes": [
+    "The Alimony",
+    "Sworn Affidavit"
+   ],
+   "confidence": "medium",
+   "source_url": "https://thebeat.asia/hong-kong/delish/people/courtrom-saan-dhakal"
+  },
+  {
+   "station": "旺角",
+   "name": "表叔刺身海鮮火鍋",
+   "address": "大角咀福全街17-19號 福康大樓地下E F G 及H舖",
+   "dishes": [
+    "招牌酸菜魚煲",
+    "牛什拼盤"
+   ],
+   "confidence": "medium",
+   "source_url": "http://ifoodcourt.com.hk/unclehotpot"
+  },
+  {
+   "station": "上環",
+   "name": "YARDLEYS",
+   "address": "中環卑利街62-64號發利樓地下A舖",
+   "dishes": [
+    "Lamma Island IPA",
+    "Hong Kong Bastard Imperial IPA"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.travelandleisureasia.com/hk/dining/drink/craft-beer-best-drinking-spots-hong-kong/"
+  },
+  {
+   "station": "銅鑼灣",
+   "name": "笑林寺",
+   "address": "灣仔摩理臣山道33號地下",
+   "dishes": [
+    "Caffe Banana"
+   ],
+   "confidence": "medium",
+   "source_url": "https://sg.trip.com/moments/detail/hong-kong-38-133999889/"
+  },
+  {
+   "station": "荃灣",
+   "name": "必勝客",
+   "address": "荃灣青山公路398號愉景新城第一層1019室",
+   "dishes": [
+    "超級至尊",
+    "海鮮至尊"
+   ],
+   "confidence": "medium",
+   "source_url": "https://eathealthy365.com/the-official-pizza-hut-hong-kong-menu/"
+  },
+  {
+   "station": "中環",
+   "name": "Two Macdonnell Road",
+   "address": "麥當奴道2號8樓",
+   "dishes": [
+    "Slow Cooked M9 Wagyu Beef with Porcini Sauce",
+    "Baked Pork Chop Rice"
+   ],
+   "confidence": "medium",
+   "source_url": "https://blog.eatigo.com/hong-kong-en/cafe-bar-on-8/"
   }
  ]
 }
