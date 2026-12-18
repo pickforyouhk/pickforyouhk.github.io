@@ -1,7 +1,7 @@
 {
  "_comment": "Pick For You 已核實招牌菜（逐間搜尋，2026-12-12）。只收錄有來源嘅 1-2 項招牌菜；未核實餐廳唔喺呢度，網站留空唔顯示。scripts/update_hk_restaurants.py 每週由呢個檔案生成 signature-dishes.js。",
- "updated_at": "2026-12-17",
- "verified_count": 7199,
+ "updated_at": "2026-12-18",
+ "verified_count": 7211,
  "dishes": [
   {
    "station": "九龍灣",
@@ -77723,6 +77723,133 @@
    ],
    "confidence": "medium",
    "source_url": "https://brand.com/brandpedia/coco-ichibanya"
+  },
+  {
+   "station": "銅鑼灣",
+   "name": "芽莊越式料理",
+   "address": "銅鑼灣勿地臣街1號 時代廣場 13/F 1303室",
+   "dishes": [
+    "芽莊招牌小食拼盤"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.openrice.com/en/hongkong/menu/142749/ORCM-1"
+  },
+  {
+   "station": "尖沙咀",
+   "name": "研香",
+   "address": "尖沙咀厚福街7號地下",
+   "dishes": [
+    "開心果露"
+   ],
+   "confidence": "medium",
+   "source_url": "https://lolleroll.com/sweet-spot-over-10-must-try-dessert-destinations-in-tsim-sha-tsui-from-traditional-tong-sui-to-artisanal-cream-puffs/"
+  },
+  {
+   "station": "銅鑼灣",
+   "name": "農圃飯店",
+   "address": "銅鑼灣新寧道8號中國太平大廈I期1字樓",
+   "dishes": [
+    "是但",
+    "糯米釀鷄翼"
+   ],
+   "confidence": "high",
+   "source_url": "http://www.farmhouse.com.hk/"
+  },
+  {
+   "station": "旺角",
+   "name": "木屋燒烤 - 旺角店",
+   "address": "旺角彌敦道 601 號創興廣場地下 A 舖",
+   "dishes": [
+    "金牌羔羊肉串"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.openrice.com.cn/zh-cn/hongkong/review/--e6673487"
+  },
+  {
+   "station": "銅鑼灣",
+   "name": "Bing Bing",
+   "address": "銅鑼灣霎東街15號OLIV 22字樓",
+   "dishes": [
+    "Question Bubble",
+    "Monkey Secret"
+   ],
+   "confidence": "medium",
+   "source_url": "http://www.facebook.com/hk.bingbing"
+  },
+  {
+   "station": "灣仔",
+   "name": "酒肉朋友",
+   "address": "灣仔堅尼地道15號 合和商場地下G06鋪",
+   "dishes": [
+    "法國鵪鶉髀",
+    "雞皮明太子蝦"
+   ],
+   "confidence": "high",
+   "source_url": "https://www.yujo.social/"
+  },
+  {
+   "station": "上環",
+   "name": "Paragon",
+   "address": "中環卑利街41號 祥興樓地下A部份",
+   "dishes": [
+    "和牛牛扒Comté芝士三文治",
+    "Blue Note"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.corner.inc/place/pLT9dN3gYUi6"
+  },
+  {
+   "station": "尖沙咀",
+   "name": "君怡酒店咖啡店",
+   "address": "金巴利道28號 第7層",
+   "dishes": [
+    "麻辣香鍋"
+   ],
+   "confidence": "medium",
+   "source_url": "https://diningtablehk.com/hotel/kimberley-hotel/"
+  },
+  {
+   "station": "灣仔",
+   "name": "神山麵屋",
+   "address": "灣仔堅尼地道15號 合和商場6樓6A鋪",
+   "dishes": [
+    "神山豚角沾汁麵"
+   ],
+   "confidence": "medium",
+   "source_url": "https://dw-media.tkww.hk/epaper/wwp/20210907/a23-0907.pdf"
+  },
+  {
+   "station": "尖沙咀",
+   "name": "和道屋",
+   "address": "尖沙咀加連威老道46-48號 恆隆銀行大廈地下及閣樓",
+   "dishes": [
+    "日本直送刺身塔",
+    "海膽拖羅千層塔"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.weekendhk.com/restaurant/%E4%B9%9D%E9%BE%8D%E5%B1%85%E9%85%92%E5%B1%8B%E5%BF%85%E9%A3%9F%E6%8E%A8%E4%BB%8B-2960122/"
+  },
+  {
+   "station": "灣仔",
+   "name": "鋒膳",
+   "address": "灣仔石水渠街69-71號年威閣2樓B舖",
+   "dishes": [
+    "宮崎快樂豬叉燒",
+    "爵士湯"
+   ],
+   "confidence": "high",
+   "source_url": "https://flowerdrum.com.hk/pdf/FD-lunch-2026_09_28_w.pdf"
+  },
+  {
+   "station": "觀塘",
+   "name": "富記燒味餐廳",
+   "address": "觀塘協和街109號地下",
+   "dishes": [
+    "燒乳豬",
+    "叉燒"
+   ],
+   "confidence": "high",
+   "source_url": "http://www.fukee.com/"
   }
  ]
 }
