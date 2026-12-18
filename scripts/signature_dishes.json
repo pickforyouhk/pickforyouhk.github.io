@@ -77430,17 +77430,6 @@
    "source_url": "https://ufood.com.hk/restaurant/gallery/%E8%8D%83%E7%81%A3/%E5%85%83%E6%B0%A3%E5%A3%BD%E5%8F%B8/10107100051"
   },
   {
-   "station": "旺角",
-   "name": "元氣壽司 (MOKO店)",
-   "address": "旺角太子道西193號MOKO新世紀廣場4樓416-417號舖",
-   "dishes": [
-    "蒲燒鰻魚芝士卷",
-    "吉列蝦壽司"
-   ],
-   "confidence": "medium",
-   "source_url": "https://www.openrice.com/zh/hongkong/review/genki-%E6%9C%83%E5%93%A1%E6%97%A5-e3551193"
-  },
-  {
    "station": "上環",
    "name": "星月樓",
    "address": "中環德輔道中267-275號龍記大廈2-5樓﹐1樓及 地下",
@@ -77850,6 +77839,17 @@
    ],
    "confidence": "high",
    "source_url": "http://www.fukee.com/"
+  },
+  {
+   "station": "旺角",
+   "name": "元氣壽司 (MOKO店)",
+   "address": "旺角太子道西193號MOKO新世紀廣場5樓505A號舖",
+   "dishes": [
+    "蒲燒鰻魚芝士卷",
+    "吉列蝦壽司"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.openrice.com/zh/hongkong/review/genki-%E6%9C%83%E5%93%A1%E6%97%A5-e3551193"
   }
  ]
 }
