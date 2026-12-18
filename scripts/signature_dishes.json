@@ -1,7 +1,7 @@
 {
  "_comment": "Pick For You 已核實招牌菜（逐間搜尋，2026-12-12）。只收錄有來源嘅 1-2 項招牌菜；未核實餐廳唔喺呢度，網站留空唔顯示。scripts/update_hk_restaurants.py 每週由呢個檔案生成 signature-dishes.js。",
  "updated_at": "2026-12-18",
- "verified_count": 7223,
+ "verified_count": 7234,
  "dishes": [
   {
    "station": "九龍灣",
@@ -77978,6 +77978,120 @@
    ],
    "confidence": "medium",
    "source_url": "https://blog.eatigo.com/hong-kong-en/cafe-bar-on-8/"
+  },
+  {
+   "station": "西營盤",
+   "name": "SERASA",
+   "address": "西營盤第二街32號地下C號舖",
+   "dishes": [
+    "牛尾湯",
+    "沙嗲串燒"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.afoodieworld.com/blog/2026/09/30/new-restaurants-hk-oct-2026/"
+  },
+  {
+   "station": "黃埔",
+   "name": "新鮮圍煮",
+   "address": "紅磡黃埔花園11期地下G26鋪",
+   "dishes": [
+    "花膠雞湯火鍋"
+   ],
+   "confidence": "medium",
+   "source_url": "https://score.bistrochat.com/hong-kong/新鮮圍煮"
+  },
+  {
+   "station": "南昌",
+   "name": "Cruising Specialty Coffee",
+   "address": "深水埗深旺道 28 號V WALK地下 G-9鋪",
+   "dishes": [
+    "巴斯克焦香芝士蛋糕",
+    "提拉米蘇"
+   ],
+   "confidence": "medium",
+   "source_url": "https://thehoneycombers.com/hong-kong/new-cafes-hong-kong-2023/"
+  },
+  {
+   "station": "鑽石山",
+   "name": "小玉台味",
+   "address": "鑽石山龍蟠街3號荷里活廣場3樓373號舖",
+   "dishes": [
+    "台式牛肉麵"
+   ],
+   "confidence": "high",
+   "source_url": "https://www.epicurean.com.hk/restaurant/xiao-yu-taiwan-taste/"
+  },
+  {
+   "station": "黃大仙",
+   "name": "元氣壽司",
+   "address": "黃大仙正德街103號 黃大仙中心南館地下G4C鋪",
+   "dishes": [
+    "元気卷",
+    "炸蝦卷"
+   ],
+   "confidence": "medium",
+   "source_url": "https://neditor.medium.com/live-the-genki-life-%E5%85%83%E6%B0%97%E5%AF%BF%E5%8F%B828%E9%80%B1%E5%B9%B4-10%E6%AC%BE%E7%B6%93%E5%85%B8%E7%9A%87%E7%89%8C-12-d09aa23349e0"
+  },
+  {
+   "station": "鰂魚涌",
+   "name": "Grove Sandwiches",
+   "address": "海灣街4至6號嘉榮大廈地下9號舖",
+   "dishes": [
+    "健康三文治"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.grove.hk/"
+  },
+  {
+   "station": "黃竹坑",
+   "name": "銀米雲野 / Oasis Food Social",
+   "address": "黃竹坑香葉道11號THE SOUTHSIDE 3樓302-303號舖",
+   "dishes": [
+    "雲南傳統過橋米線"
+   ],
+   "confidence": "medium",
+   "source_url": "https://gaiagroup.com.hk/yinmi/"
+  },
+  {
+   "station": "九龍塘",
+   "name": "千両",
+   "address": "九龍塘達之路80號又一城1樓L1-19A號舖",
+   "dishes": [
+    "千両特色四點盛",
+    "鵝肝壽司"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.weekendhk.com/restaurant/%e4%b9%9d%e9%be%8d%e5%a1%98%e7%be%8e%e9%a3%9f%e5%bf%85%e9%a3%9f%e6%8e%a8%e4%bb%8b-3314666/"
+  },
+  {
+   "station": "葵芳",
+   "name": "章魚無雙",
+   "address": "葵涌葵富路7號葵涌廣場3樓87B號舖",
+   "dishes": [
+    "招牌章魚小丸子"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.weekendhk.com/restaurant/%e8%91%b5%e8%8a%b3%e6%97%a5%e6%9c%ac%e8%8f%9c%e5%bf%85%e9%a3%9f%e6%8e%a8%e4%bb%8b-2897648/"
+  },
+  {
+   "station": "東涌",
+   "name": "Oolaa Tung Chung",
+   "address": "離島東涌大嶼山達東路18-20號 東薈城地下G30號舖",
+   "dishes": [
+    "Wagyu Beef Spaghetti Bolognaise（和牛牛肉醬意粉）"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.oolaagroup.com/uploads/1-Apr-2025-Group-Oolaa-A-La-Carte-Menu-ALC.pdf"
+  },
+  {
+   "station": "大圍",
+   "name": "芽莊越式料理",
+   "address": "沙田 車公廟路18號 圍方 4樓 425鋪",
+   "dishes": [
+    "芽莊招牌小食拼盤"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.openrice.com/en/hongkong/menu/806063/all"
   }
  ]
 }
