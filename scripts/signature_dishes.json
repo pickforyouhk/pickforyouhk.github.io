@@ -1,7 +1,7 @@
 {
  "_comment": "Pick For You 已核實招牌菜（逐間搜尋，2026-12-12）。只收錄有來源嘅 1-2 項招牌菜；未核實餐廳唔喺呢度，網站留空唔顯示。scripts/update_hk_restaurants.py 每週由呢個檔案生成 signature-dishes.js。",
- "updated_at": "2026-12-18",
- "verified_count": 7234,
+ "updated_at": "2026-12-19",
+ "verified_count": 7254,
  "dishes": [
   {
    "station": "九龍灣",
@@ -78092,6 +78092,214 @@
    ],
    "confidence": "medium",
    "source_url": "https://www.openrice.com/en/hongkong/menu/806063/all"
+  },
+  {
+   "station": "西營盤",
+   "name": "Ricos Tapas Restaurant",
+   "address": "高街46號楊華閣地下A舖",
+   "dishes": [
+    "炭烤羊架（Chuletas de Cordero）",
+    "招牌烤乳豬（Cochinillo Tostado）"
+   ],
+   "confidence": "medium",
+   "source_url": "https://menufans.com/place/ricos-019c93c585737edc8d44e0dc28b2f697"
+  },
+  {
+   "station": "旺角東",
+   "name": "芽莊(旺角)越式料理",
+   "address": "旺角太子道西193號新世紀廣場2樓269舖",
+   "dishes": [
+    "招牌乳豬"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.feehk.com/%E6%97%BA%E8%A7%92%E9%A4%90%E5%BB%B3/%E8%8A%BD%E8%8E%8A%E8%B6%8F%E5%BC%8F%E6%96%99%E7%90%86-21405"
+  },
+  {
+   "station": "筲箕灣",
+   "name": "好運燒臘飯店",
+   "address": "筲箕灣 金華街21號地下",
+   "dishes": [
+    "招牌金豬"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.facebook.com/skwhowin/"
+  },
+  {
+   "station": "寶琳",
+   "name": "蒲羅",
+   "address": "西貢將軍澳運亨路1號新都城中心1期地下G13-15號鋪",
+   "dishes": [
+    "大蝦喇沙",
+    "大蝦串燒"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.feehk.com/%E4%B8%AD%E7%92%B0%E9%A4%90%E5%BB%B3/Pulau-69896"
+  },
+  {
+   "station": "東涌",
+   "name": "元氣壽司",
+   "address": "大嶼山東涌達東路18-20號東薈城6樓602舖",
+   "dishes": [
+    "元気卷",
+    "炸蝦卷"
+   ],
+   "confidence": "medium",
+   "source_url": "https://neditor.medium.com/live-the-genki-life-%E5%85%83%E6%B0%97%E5%AF%BF%E5%8F%B828%E9%80%B1%E5%B9%B4-10%E6%AC%BE%E7%B6%93%E5%85%B8%E7%9A%87%E7%89%8C-12-d09aa23349e0"
+  },
+  {
+   "station": "牛頭角",
+   "name": "一粥麵",
+   "address": "牛頭角道297號觀塘花園大廈玉蓮臺3座 地下19-21號鋪",
+   "dishes": [
+    "皮蛋瘦肉粥"
+   ],
+   "confidence": "medium",
+   "source_url": "https://communedeleme.com/food/3642680/一粥麵12月限定優惠全日3市特價餐劃一價32連熱飲-額外送5煲仔飯現金券"
+  },
+  {
+   "station": "啟德",
+   "name": "麥當勞",
+   "address": "啟德協調道2號AIRSIDE地庫1樓B117號鋪",
+   "dishes": [
+    "巨無霸"
+   ],
+   "confidence": "medium",
+   "source_url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E9%BA%A5%E5%85%8B%E6%BC%A2%E5%A0%A1"
+  },
+  {
+   "station": "啟德",
+   "name": "Haagen Dazs",
+   "address": "啟德協調道2號 AIRSIDE 1樓L118舖",
+   "dishes": [
+    "Vanilla Ice Cream",
+    "Chocolate Ice Cream"
+   ],
+   "confidence": "medium",
+   "source_url": "https://marketech-apac.com/haagen-dazs-launches-art-of-richness-tram-to-showcase-ice-cream-craftsmanship-in-hong-kong/"
+  },
+  {
+   "station": "油麻地",
+   "name": "Jeonpo Meat Shop",
+   "address": "彌敦道560號譽發廣場1樓",
+   "dishes": [
+    "牛排骨",
+    "蒸蛋"
+   ],
+   "confidence": "medium",
+   "source_url": "https://wanderlog.com/place/details/8566231/jeonpo-meat-shop"
+  },
+  {
+   "station": "顯徑",
+   "name": "榮發燒味茶餐廳",
+   "address": "沙田車公廟路69號顯徑邨熟食檔1號",
+   "dishes": [
+    "絲襪奶茶"
+   ],
+   "confidence": "medium",
+   "source_url": "https://wingfatgroup.com/index.php/wingfatsiu/"
+  },
+  {
+   "station": "黃埔",
+   "name": "拉麵天王",
+   "address": "紅磡德民街17-27號地下B5B號舖",
+   "dishes": [
+    "豬骨湯拉麵"
+   ],
+   "confidence": "high",
+   "source_url": "https://m.facebook.com/tennoramenhk/"
+  },
+  {
+   "station": "筲箕灣",
+   "name": "Merci Minnie",
+   "address": "筲箕灣東大街28號地下",
+   "dishes": [
+    "Full English配燒豬肋骨飯"
+   ],
+   "confidence": "high",
+   "source_url": "https://www.timeout.hk/restaurant/the-best-restaurants-in-shau-kei-wan"
+  },
+  {
+   "station": "天后",
+   "name": "京香餃",
+   "address": "天后清風街4號地下",
+   "dishes": [
+    "北方風味手工水餃"
+   ],
+   "confidence": "high",
+   "source_url": "https://aandmdiary.com/category/hk-eat-and-play/%e9%a6%99%e6%b8%af%e7%be%8e%e9%a3%9f%e6%83%85%e5%a0%b1-hk-restaurants/districts-%e5%9c%b0%e5%8d%80-%e7%be%8e%e9%a3%9f-%e6%8e%a8%e4%bb%8b/hong-kong-%e6%b8%af%e5%b3%b6-%e7%be%8e%e9%a3%9f-%e6%8e%a8%e4%bb%8b/tin-hau-%e5%a4%a9%e5%90%8e-%e7%be%8e%e9%a3%9f-%e6%8e%a8%e4%bb%8b/"
+  },
+  {
+   "station": "葵興",
+   "name": "利華超級三文治",
+   "address": "葵涌九龍貿易中心一樓S2鋪A部份及OS2B號鋪A部份",
+   "dishes": [
+    "經典公司三文治"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.cedars.hku.hk/catering/menu/CCAMenu.pdf"
+  },
+  {
+   "station": "油塘",
+   "name": "元氣壽司",
+   "address": "油塘大本型1樓112號舖",
+   "dishes": [
+    "元気卷",
+    "炸蝦卷"
+   ],
+   "confidence": "medium",
+   "source_url": "https://neditor.medium.com/live-the-genki-life-%E5%85%83%E6%B0%97%E5%AF%BF%E5%8F%B828%E9%80%B1%E5%B9%B4-10%E6%AC%BE%E7%B6%93%E5%85%B8%E7%9A%87%E7%89%8C-12-d09aa23349e0"
+  },
+  {
+   "station": "將軍澳",
+   "name": "那個",
+   "address": "將軍澳唐德街9號將軍澳中心地庫1樓B03C舖",
+   "dishes": [
+    "招牌滷肉飯"
+   ],
+   "confidence": "medium",
+   "source_url": "https://restaurantguru.jp/NAGE-Tseung-Kwan-O-Hong-Kong/reviews?word=Shop+B03C"
+  },
+  {
+   "station": "堅尼地城",
+   "name": "KTM Bar + Kitchen",
+   "address": "西環堅尼地城加多近街71號先施西環大廈地下",
+   "dishes": [
+    "尼泊爾餃子（Momo）"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.tatlerasia.com/dining/food/momo-dumplings-hong-kong"
+  },
+  {
+   "station": "深水埗",
+   "name": "凱日宴會廳",
+   "address": "欽州街 西九龍中心 7 樓 701 號舖",
+   "dishes": [
+    "拔絲黑豚肉"
+   ],
+   "confidence": "medium",
+   "source_url": "https://dw-media.tkww.hk/epaper/hker/20211104/p22-1104.pdf"
+  },
+  {
+   "station": "深水埗",
+   "name": "明發茶室",
+   "address": "深水埗基隆街239號地下",
+   "dishes": [
+    "生菜魚肉",
+    "碗仔翅"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.facebook.com/Mingfaat.hk"
+  },
+  {
+   "station": "朗屏",
+   "name": "Milk Café & RUD",
+   "address": "元朗壽富街60號好順福大廈地下G26及G27號鋪",
+   "dishes": [
+    "牛奶炒滑蛋",
+    "雪糕紅豆冰"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.weekendhk.com/dining/%E5%BF%85%E5%90%83cafe-%E6%96%B0%E5%81%87%E6%9C%9F%E5%BF%85%E5%90%83%E9%A3%9F%E5%BA%97%E5%A4%A7%E7%8D%8E-2717515/"
   }
  ]
 }
