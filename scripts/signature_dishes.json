@@ -1,7 +1,7 @@
 {
  "_comment": "Pick For You 已核實招牌菜（逐間搜尋，2026-12-12）。只收錄有來源嘅 1-2 項招牌菜；未核實餐廳唔喺呢度，網站留空唔顯示。scripts/update_hk_restaurants.py 每週由呢個檔案生成 signature-dishes.js。",
  "updated_at": "2026-12-19",
- "verified_count": 7254,
+ "verified_count": 7265,
  "dishes": [
   {
    "station": "九龍灣",
@@ -78300,6 +78300,119 @@
    ],
    "confidence": "medium",
    "source_url": "https://www.weekendhk.com/dining/%E5%BF%85%E5%90%83cafe-%E6%96%B0%E5%81%87%E6%9C%9F%E5%BF%85%E5%90%83%E9%A3%9F%E5%BA%97%E5%A4%A7%E7%8D%8E-2717515/"
+  },
+  {
+   "station": "太古",
+   "name": "恆香冰室",
+   "address": "鰂魚涌英皇道1063號地下A鋪",
+   "dishes": [
+    "老婆餅"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.youtube.com/watch?v=5t_J8eOC7sc"
+  },
+  {
+   "station": "香港大學",
+   "name": "MOS Burger",
+   "address": "干諾道西188號香港商業中心地下17,19,21 22A & 23-25號鋪SW-9-003單位",
+   "dishes": [
+    "摩斯漢堡",
+    "照燒漢堡"
+   ],
+   "confidence": "medium",
+   "source_url": "https://mosburger-hk.com/news/77"
+  },
+  {
+   "station": "佐敦",
+   "name": "Shh Cafe",
+   "address": "尖沙咀柯士甸道144號祥景樓地下B及C舖",
+   "dishes": [
+    "藍莓鴨肝醬多士"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.openrice.com/en/hongkong/booking/menus/750557?period=All&bookingDate=2024-04-11&timeSlot=18%3A00&seat=2"
+  },
+  {
+   "station": "長沙灣",
+   "name": "百份百餐廳",
+   "address": "保安道255號寶熙苑寶熙苑商場地下3鋪",
+   "dishes": [
+    "咖喱牛坑腩"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.tasteofasia.com.hk/about-us"
+  },
+  {
+   "station": "奧運",
+   "name": "台風 R",
+   "address": "大角咀博文街22號地下",
+   "dishes": [
+    "魚介豚骨拉麵"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.ramen-taifu.com/"
+  },
+  {
+   "station": "朗屏",
+   "name": "壽司郎元朗廣場店",
+   "address": "元朗青山公路249-251號元朗廣場3樓 341-348號鋪",
+   "dishes": [
+    "壽司郎招牌布甸"
+   ],
+   "confidence": "medium",
+   "source_url": "https://restaurantguru.jp/Sushiro-Metro-City-Plaza-Hong-Kong/reviews/5"
+  },
+  {
+   "station": "大窩口",
+   "name": "悅來酒店 - 殷悅中菜廳",
+   "address": "荃灣荃華街3號悅來酒店30樓",
+   "dishes": [
+    "鹽焗蟹",
+    "北京烤鴨"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.openrice.com/en/hongkong/booking/menu/18728"
+  },
+  {
+   "station": "宋皇臺",
+   "name": "小曼谷",
+   "address": "九龍城衙前塱道1B號地下",
+   "dishes": [
+    "冬蔭功花螺",
+    "泰式薄餅"
+   ],
+   "confidence": "medium",
+   "source_url": "https://kowlooncitywalk.hk/en/story/mini-bangkok-seafood-and-grill/"
+  },
+  {
+   "station": "香港大學",
+   "name": "馬六",
+   "address": "皇后大道西513號尼斯花園地下B鋪",
+   "dishes": [
+    "海南雞飯"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.localiiz.com/post/food-drink-best-hainanese-chicken-rice-restaurants-hong-kong?PageSpeed=noscript"
+  },
+  {
+   "station": "沙田圍",
+   "name": "翠林餐廳",
+   "address": "沙田乙明邨街7號乙明邨一樓及鋪位前的坐位",
+   "dishes": [
+    "川味酸菜魚"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.instagram.com/cuilincantinggreenland"
+  },
+  {
+   "station": "上水",
+   "name": "海港酒家",
+   "address": "上水新豐路98號2樓",
+   "dishes": [
+    "招牌燒鵝皇"
+   ],
+   "confidence": "medium",
+   "source_url": "https://you.ctrip.com/food/38/18649064.html"
   }
  ]
 }
