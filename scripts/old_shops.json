@@ -7,13 +7,6 @@
   ]
  },
  {
-  "brand": "太平館餐廳",
-  "founded": "創於1860年",
-  "match": [
-   "太平館"
-  ]
- },
- {
   "brand": "蓮香樓",
   "founded": "創於1889年",
   "match": [
@@ -139,29 +132,6 @@
   ]
  },
  {
-  "brand": "翠華餐廳",
-  "founded": "創於1967年",
-  "match": [
-   "翠華"
-  ]
- },
- {
-  "brand": "大家樂",
-  "founded": "創於1968年",
-  "match": [
-   "大家樂",
-   "Café de Coral",
-   "Cafe de Coral"
-  ]
- },
- {
-  "brand": "麥奀雲吞麵世家",
-  "founded": "創於1968年",
-  "match": [
-   "麥奀"
-  ]
- },
- {
   "brand": "澳洲牛奶公司",
   "founded": "創於1970年",
   "match": [
@@ -176,25 +146,10 @@
   ]
  },
  {
-  "brand": "大快活",
-  "founded": "創於1972年",
-  "match": [
-   "大快活",
-   "Fairwood"
-  ]
- },
- {
   "brand": "富臨飯店",
   "founded": "創於1977年",
   "match": [
    "富臨飯店"
-  ]
- },
- {
-  "brand": "美心皇宮",
-  "founded": "創於1979年",
-  "match": [
-   "美心皇宮"
   ]
  },
  {
@@ -235,13 +190,6 @@
   ]
  },
  {
-  "brand": "稻香",
-  "founded": "創於1991年",
-  "match": [
-   "稻香"
-  ]
- },
- {
   "brand": "池記",
   "founded": "創於1994年",
   "match": [
@@ -256,102 +204,10 @@
   ]
  },
  {
-  "brand": "鳳城酒家",
-  "founded": "創於1954年",
-  "match": [
-   "鳳城1954",
-   "鳳城壹玖伍肆",
-   "鳳城酒家",
-   "*鳳城酒家",
-   "鳳城新鴻苑",
-   "鳳城@北角"
-  ]
- },
- {
-  "brand": "翠園",
-  "founded": "創於1971年",
-  "match": [
-   "翠園"
-  ]
- },
- {
-  "brand": "美心MX",
-  "founded": "創於1972年",
-  "match": [
-   "美心MX",
-   "美心快餐"
-  ]
- },
- {
-  "brand": "利苑酒家",
-  "founded": "創於1973年",
-  "match": [
-   "利苑"
-  ]
- },
- {
   "brand": "金華冰廳",
   "founded": "創於1973年",
   "match": [
    "金華冰廳"
-  ]
- },
- {
-  "brand": "北京樓",
-  "founded": "逾40年",
-  "match": [
-   "北京樓"
-  ]
- },
- {
-  "brand": "麥當勞",
-  "founded": "1975年登陸香港",
-  "match": [
-   "麥當勞",
-   "McDonald's",
-   "McDonalds"
-  ]
- },
- {
-  "brand": "意粉屋",
-  "founded": "創於1979年",
-  "match": [
-   "意粉屋"
-  ]
- },
- {
-  "brand": "南記粉麵",
-  "founded": "逾40年",
-  "match": [
-   "南記粉麵",
-   "*香港仔南記粉麵",
-   "南記"
-  ],
-  "exclude": [
-   "南記冰室"
-  ]
- },
- {
-  "brand": "潮江春",
-  "founded": "創於1981年",
-  "match": [
-   "潮江春"
-  ]
- },
- {
-  "brand": "必勝客",
-  "founded": "1981年登陸香港",
-  "match": [
-   "必勝客",
-   "Pizza Hut"
-  ]
- },
- {
-  "brand": "肯德基",
-  "founded": "1985年登陸香港",
-  "match": [
-   "肯德基",
-   "KFC"
   ]
  },
  {
@@ -363,101 +219,10 @@
   ]
  },
  {
-  "brand": "太興",
-  "founded": "創於1989年",
-  "match": [
-   "太興"
-  ]
- },
- {
-  "brand": "Dan Ryan's",
-  "founded": "創於1989年",
-  "match": [
-   "Dan Ryan"
-  ]
- },
- {
-  "brand": "吉野家",
-  "founded": "1991年登陸香港",
-  "match": [
-   "吉野家",
-   "Yoshinoya"
-  ]
- },
- {
   "brand": "California Pizza Kitchen",
   "founded": "逾30年",
   "match": [
    "California Pizza Kitchen"
-  ]
- },
- {
-  "brand": "元氣壽司",
-  "founded": "1995年登陸香港",
-  "match": [
-   "元氣壽司",
-   "元気寿司",
-   "Genki Sushi"
-  ]
- },
- {
-  "brand": "滿記甜品",
-  "founded": "創於1995年",
-  "match": [
-   "滿記"
-  ]
- },
- {
-  "brand": "Ruby Tuesday",
-  "founded": "1995年登陸香港",
-  "match": [
-   "Ruby Tuesday"
-  ]
- },
- {
-  "brand": "譚仔雲南米線",
-  "founded": "創於1996年",
-  "match": [
-   "譚仔雲南米線"
-  ],
-  "exclude": [
-   "譚仔三哥"
-  ]
- },
- {
-  "brand": "味千拉麵",
-  "founded": "1996年登陸香港",
-  "match": [
-   "味千"
-  ]
- },
- {
-  "brand": "正斗",
-  "founded": "創於1996年",
-  "match": [
-   "正斗"
-  ]
- },
- {
-  "brand": "海港酒家",
-  "founded": "創於1999年",
-  "match": [
-   "海港酒家",
-   "海港薈"
-  ]
- },
- {
-  "brand": "一粥麵",
-  "founded": "創於1999年",
-  "match": [
-   "一粥麵"
-  ]
- },
- {
-  "brand": "Outback Steakhouse",
-  "founded": "1999年登陸香港",
-  "match": [
-   "Outback"
   ]
  },
  {
@@ -468,57 +233,10 @@
   ]
  },
  {
-  "brand": "翡翠拉麵小籠包",
-  "founded": "2001年登陸香港",
-  "match": [
-   "翡翠拉麵"
-  ]
- },
- {
-  "brand": "PizzaExpress",
-  "founded": "2001年登陸香港",
-  "match": [
-   "PizzaExpress",
-   "Pizza Express"
-  ]
- },
- {
-  "brand": "和民",
-  "founded": "2001年登陸香港",
-  "match": [
-   "*和民"
-  ]
- },
- {
-  "brand": "陶源酒家",
-  "founded": "創於2002年",
-  "match": [
-   "陶源"
-  ]
- },
- {
-  "brand": "千両",
-  "founded": "創於2005年",
-  "match": [
-   "千両",
-   "千兩"
-  ]
- },
- {
   "brand": "煌府",
   "founded": "創於2006年",
   "match": [
    "煌府"
-  ]
- },
- {
-  "brand": "MOS Burger",
-  "founded": "2006年登陸香港",
-  "match": [
-   "MOS Burger",
-   "MOS Cafe",
-   "MOS Café",
-   "摩斯"
   ]
  },
  {
@@ -550,13 +268,6 @@
   ]
  },
  {
-  "brand": "沾仔記",
-  "founded": "創於1950年代",
-  "match": [
-   "沾仔記"
-  ]
- },
- {
   "brand": "民豐粉麵行",
   "founded": "創於1950年代",
   "match": [
@@ -576,20 +287,6 @@
   "founded": "創於1956年",
   "match": [
    "雪山冰廳"
-  ]
- },
- {
-  "brand": "維記咖啡粉麵",
-  "founded": "創於1957年",
-  "match": [
-   "維記"
-  ]
- },
- {
-  "brand": "永年士多",
-  "founded": "創於1962年",
-  "match": [
-   "永年"
   ]
  },
  {
@@ -613,13 +310,6 @@
   "match": [
    "安利魚蛋",
    "安利"
-  ]
- },
- {
-  "brand": "祥香園",
-  "founded": "創於1967年",
-  "match": [
-   "祥香園"
   ]
  },
  {
@@ -701,13 +391,6 @@
   ]
  },
  {
-  "brand": "地茂館",
-  "founded": "創於1990年",
-  "match": [
-   "地茂館"
-  ]
- },
- {
   "brand": "德記潮州菜館",
   "founded": "創於約1990年",
   "match": [
@@ -740,13 +423,6 @@
   "founded": "創於2003年",
   "match": [
    "華姐清湯腩"
-  ]
- },
- {
-  "brand": "甜姨姨",
-  "founded": "創於2005年",
-  "match": [
-   "甜姨姨"
   ]
  },
  {
@@ -783,20 +459,6 @@
   "founded": "創於1967年",
   "match": [
    "雅谷餐廳"
-  ]
- },
- {
-  "brand": "百樂潮州酒樓",
-  "founded": "創於1967年",
-  "match": [
-   "百樂潮州"
-  ]
- },
- {
-  "brand": "金鳳大餐廳",
-  "founded": "創於1969年",
-  "match": [
-   "金鳳大餐廳"
   ]
  },
  {
@@ -847,13 +509,6 @@
   "founded": "創於1981年",
   "match": [
    "Woodlands"
-  ]
- },
- {
-  "brand": "茜廊餐廳",
-  "founded": "創於1981年",
-  "match": [
-   "茜廊"
   ]
  },
  {
@@ -919,13 +574,6 @@
   "founded": "創於1999年",
   "match": [
    "扒王之王"
-  ]
- },
- {
-  "brand": "明星海鮮",
-  "founded": "創於2000年",
-  "match": [
-   "明星海鮮"
   ]
  },
  {
