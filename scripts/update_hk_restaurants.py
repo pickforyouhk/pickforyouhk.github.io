@@ -201,6 +201,22 @@ NAME_OVERRIDES = {
 }
 
 
+# Verified address corrections, keyed by FEHD licence address substring.
+# FEHD Chinese address can lag a relocation while the English address is current.
+ADDRESS_OVERRIDES = {
+    # 元氣壽司 (MOKO店): FEHD TC says 4/F 416-417, EN + HKTB say Shop 505A, Level 5.
+    "MOKO新世紀廣場4樓416-417號舖": "MOKO新世紀廣場5樓505A號舖",
+}
+
+
+def apply_address_override(address):
+    addr = str(address or "")
+    for old_part, new_part in ADDRESS_OVERRIDES.items():
+        if old_part in addr:
+            return addr.replace(old_part, new_part)
+    return addr
+
+
 def apply_name_override(name, address):
     for (source_name, address_part), display_name in NAME_OVERRIDES.items():
         if name == source_name and address_part in str(address or ""):
@@ -836,7 +852,7 @@ def write_opening_hours_js():
 
 def write_old_shops_js():
     """由 scripts/old_shops.json（20年以上老店，逐品牌核實開業年份）
-    生成 old-shops.js。連鎖全入，抽籤以品牌為單位均等。"""
+    生成 old-shops.js。只收池內3間分店或以下品牌（2026-12-19 Pick 定），抽籤以品牌為單位均等。"""
     brands = []
     if os.path.exists(OLD_SHOPS_PATH):
         try:
@@ -846,8 +862,8 @@ def write_old_shops_js():
             print(f"[WARN] Could not parse {OLD_SHOPS_PATH}: {e}", file=sys.stderr)
     out_path = os.path.join(REPO_DIR, "old-shops.js")
     with open(out_path, "w", encoding="utf-8") as f:
-        f.write("// Pick For You 老店分類（20年以上，逐品牌核實開業年份，2026-12-17）\n")
-        f.write("// 連鎖全入；抽籤以品牌為單位均等，分店多唔會提高抽中機率。\n")
+        f.write("// Pick For You 老店分類（20年以上，逐品牌核實開業年份，2026-12-17；2026-12-19 起只收池內3間分店或以下品牌）\n")
+        f.write("// 抽籤以品牌為單位均等，分店多唔會提高抽中機率。\n")
         f.write("// 由 scripts/update_hk_restaurants.py 根據 scripts/old_shops.json 生成，唔好手改。\n")
         f.write("window.PFY_OLD_SHOPS=" + json.dumps(brands, ensure_ascii=False, separators=(",", ":")) + ";\n")
     print(f"Wrote {out_path} ({len(brands)} old-shop brands)")
@@ -1322,6 +1338,7 @@ def main():
             expired_skipped += 1
             continue
 
+        addr_tc = apply_address_override(addr_tc)
         name = apply_name_override(clean_shop_name(tc_raw, en_raw), addr_tc)
         if not name or len(name) < 2:
             continue
