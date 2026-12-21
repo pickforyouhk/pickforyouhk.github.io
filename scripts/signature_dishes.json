@@ -1,7 +1,7 @@
 {
  "_comment": "Pick For You 已核實招牌菜（逐間搜尋，2026-12-12）。只收錄有來源嘅 1-2 項招牌菜；未核實餐廳唔喺呢度，網站留空唔顯示。scripts/update_hk_restaurants.py 每週由呢個檔案生成 signature-dishes.js。",
- "updated_at": "2026-12-20",
- "verified_count": 7280,
+ "updated_at": "2026-12-21",
+ "verified_count": 7287,
  "dishes": [
   {
    "station": "九龍灣",
@@ -78569,6 +78569,80 @@
    ],
    "confidence": "high",
    "source_url": "https://www.weekendhk.com/restaurant/%e6%96%b0%e7%95%8c%e8%a5%bf%e5%8f%b0%e7%81%a3%e8%8f%9c%e5%bf%85%e9%a3%9f%e6%8e%a8%e4%bb%8b-2967292/"
+  },
+  {
+   "station": "天水圍",
+   "name": "銘師傅",
+   "address": "元朗天水圍天瑞邨天瑞邨街市地下T46號鋪",
+   "dishes": [
+    "牛雜牛腩",
+    "手打魚蛋"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.instagram.com/kamming_congee_noodles"
+  },
+  {
+   "station": "上環",
+   "name": "Grove Sandwiches",
+   "address": "上環永樂街50號昌盛大廈地下",
+   "dishes": [
+    "招牌健康三文治"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.grove.hk/"
+  },
+  {
+   "station": "上環",
+   "name": "寶彩軒",
+   "address": "上環德輔道中279號豐和大廈2樓",
+   "dishes": [
+    "招牌雙喜咕嚕",
+    "招牌即燒厚切叉燒"
+   ],
+   "confidence": "medium",
+   "source_url": "https://veggiessky.wordpress.com/"
+  },
+  {
+   "station": "銅鑼灣",
+   "name": "壹番屋",
+   "address": "銅鑼灣軒尼詩道500號希慎廣場11樓1106號舖",
+   "dishes": [
+    "吉列豬扒咖哩飯"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.opentravelguide.com/japan/restaurants/coco-ichibanya-curry/"
+  },
+  {
+   "station": "尖沙咀",
+   "name": "肥仔記麵家",
+   "address": "加拿分道4B,4C,4D,6A,6B,6D,6E,6F 6G及6H號集友大廈地下4號舖 (加拿分道6A號)",
+   "dishes": [
+    "鮮蝦雲吞麵",
+    "手打墨魚丸麵"
+   ],
+   "confidence": "medium",
+   "source_url": "https://fatboykee.com/"
+  },
+  {
+   "station": "旺角",
+   "name": "倆仨杯x小薯茄主題店",
+   "address": "旺角亞皆老街8號朗豪坊12樓01A號鋪",
+   "dishes": [
+    "Peach Oolong Tea（白桃烏龍茶）"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.harbourcity.com.hk/en/article/must-try-tea-drinks-at-harbour-city/"
+  },
+  {
+   "station": "灣仔",
+   "name": "梅之味",
+   "address": "駱克道113-121號地下及一樓B舖",
+   "dishes": [
+    "新潮派左宗棠蝦",
+    "川椒汁老皮嫩肉"
+   ],
+   "confidence": "medium",
+   "source_url": "http://www.meicuisine.com/"
   }
  ]
 }
