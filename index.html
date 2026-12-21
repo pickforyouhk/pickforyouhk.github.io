@@ -991,8 +991,8 @@
 <style>.pfy-address-en{display:none}body.pfy-en .pfy-address-en{display:block}body.pfy-en .pfy-brand-en{display:none!important}body.pfy-en .pfy-brand-main{font-size:1.05rem!important;white-space:nowrap;letter-spacing:-0.01em}@media(max-width:400px){body.pfy-en .pfy-brand-main{font-size:.95rem!important}}</style>
 </head>
 <body class="min-h-screen flex flex-col">
-<!-- Pick For You website splash (v8 連續幀版) — 貼喺 index.html <body> 開頭。
-     資產 assets/splash-toss-anim.js（36幀 WebP base64，binary 經 connector 推唔到故用文字資產，首次載入先下載）：雙手捧骰連續向上拋、骰升空跌返頭頂，唔跳格。
+<!-- Pick For You website splash (v8 順滑版) — 貼喺 index.html <body> 開頭。
+     資產 assets/splash-toss-smooth.js（47幀原生30fps MP4 base64、720×1154、106K，硬件解碼，binary 經 connector 推唔到故用文字資產，首次載入先下載）：原片0.60–2.15秒原速，雙手捧骰連續向上拋、骰升空跌返頭頂。
      只首次載入（sessionStorage）、1.8秒自動消失、撳任何位跳過、reduced-motion 直接跳過。
      唔好改 signature-dishes.js/opening-hours.js 嘅 ?v=3。 -->
 <style>
@@ -1017,7 +1017,7 @@
 </style>
 <div id="pfy-splash" role="presentation" aria-hidden="true">
   <div class="pfy-brand">骰揀 <b>·</b> Pick For You</div>
-  <div class="pfy-stage"><img class="pfy-anim" id="pfy-anim" alt=""></div>
+  <div class="pfy-stage"><video class="pfy-anim" id="pfy-anim" autoplay muted playsinline preload="auto" disablepictureinpicture></video></div>
   <div class="pfy-bar-wrap"><div class="pfy-roll"><i></i><i></i><i></i><i></i></div>
     <div class="pfy-bar"><div class="pfy-bar-fill"></div></div></div>
   <div class="pfy-pct" id="pfy-pct">0%</div>
@@ -1030,8 +1030,8 @@
     if(sessionStorage.getItem('pfySplashSeen')||matchMedia('(prefers-reduced-motion: reduce)').matches){ kill(); return; }
     sessionStorage.setItem('pfySplashSeen','1');
   }catch(e){}
-  var s=document.createElement('script');s.src='assets/splash-toss-anim.js?v=1';
-  s.onload=function(){var im=document.getElementById('pfy-anim');if(im&&window.__PFY_SPLASH_ANIM)im.src=window.__PFY_SPLASH_ANIM;};
+  var s=document.createElement('script');s.src='assets/splash-toss-smooth.js?v=1';
+  s.onload=function(){var v=document.getElementById('pfy-anim');if(v&&window.__PFY_SPLASH_VIDEO){v.src=window.__PFY_SPLASH_VIDEO;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}};
   document.head.appendChild(s);
   var pct=document.getElementById('pfy-pct'),t0=performance.now(),done=false;
   function finish(){ if(done) return; done=true; el.classList.add('pfy-hide'); setTimeout(kill,280); }
