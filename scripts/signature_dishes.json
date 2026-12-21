@@ -1,7 +1,7 @@
 {
  "_comment": "Pick For You 已核實招牌菜（逐間搜尋，2026-12-12）。只收錄有來源嘅 1-2 項招牌菜；未核實餐廳唔喺呢度，網站留空唔顯示。scripts/update_hk_restaurants.py 每週由呢個檔案生成 signature-dishes.js。",
  "updated_at": "2026-12-21",
- "verified_count": 7287,
+ "verified_count": 7290,
  "dishes": [
   {
    "station": "九龍灣",
@@ -78643,6 +78643,38 @@
    ],
    "confidence": "medium",
    "source_url": "http://www.meicuisine.com/"
+  },
+  {
+   "station": "旺角",
+   "name": "nun",
+   "address": "旺角通菜街119號地下",
+   "dishes": [
+    "開心果焙茶雪奶",
+    "榴槤雪奶"
+   ],
+   "confidence": "medium",
+   "source_url": "https://thehoneycombers.com/hong-kong/shaved-ice-hong-kong/"
+  },
+  {
+   "station": "灣仔",
+   "name": "TABOO",
+   "address": "灣仔盧押道18號海德中心1樓A及B舖及地下A及C舖",
+   "dishes": [
+    "火烤漢堡"
+   ],
+   "confidence": "high",
+   "source_url": "https://www.taboowanchai.com/"
+  },
+  {
+   "station": "上環",
+   "name": "元氣壽司",
+   "address": "干諾道中２００號信德中心 ２樓２４１號鋪",
+   "dishes": [
+    "元気卷",
+    "炸蝦卷"
+   ],
+   "confidence": "medium",
+   "source_url": "https://neditor.medium.com/live-the-genki-life-%E5%85%83%E6%B0%97%E5%AF%BF%E5%8F%B828%E9%80%B1%E5%B9%B4-10%E6%AC%BE%E7%B6%93%E5%85%B8%E7%9A%87%E7%89%8C-12-d09aa23349e0"
   }
  ]
 }
