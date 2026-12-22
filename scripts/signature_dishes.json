@@ -1,7 +1,7 @@
 {
  "_comment": "Pick For You 已核實招牌菜（逐間搜尋，2026-12-12）。只收錄有來源嘅 1-2 項招牌菜；未核實餐廳唔喺呢度，網站留空唔顯示。scripts/update_hk_restaurants.py 每週由呢個檔案生成 signature-dishes.js。",
  "updated_at": "2026-12-22",
- "verified_count": 7294,
+ "verified_count": 7295,
  "dishes": [
   {
    "station": "九龍灣",
@@ -78718,6 +78718,16 @@
    ],
    "confidence": "medium",
    "source_url": "https://www.foodswinesfromspain.com/en/upcoming-events/trade-shows-detail-three/eat-spain-drink-spain-hong-kong-2026-chinese/restaurants/el_born"
+  },
+  {
+   "station": "尖沙咀",
+   "name": "HABITU",
+   "address": "尖沙咀彌敦道100號 THE ONE 5樓5A小食亭",
+   "dishes": [
+    "巴西莓玫瑰咖啡"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.habitu.com.hk/_files/ugd/53d4ab_1ae5090d0ba24f18834affa15f9a15f6.pdf"
   }
  ]
 }
