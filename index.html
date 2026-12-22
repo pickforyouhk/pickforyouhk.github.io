@@ -1,18 +1,24 @@
 <!DOCTYPE html>
-<html lang="zh-HK">
+<html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>骰揀 Pick For You — 香港第一手飲食資訊與盲盒抽籤平台</title>
+    <title>骰揀 Pick For You｜香港吃什么 — 按地铁站抽餐厅</title>
     <!-- Open Graph & SEO 社交預覽與 PWA 專屬圖示升級 -->
-    <meta name="description" content="專為香港人而設嘅一鍵抽餐廳與每日飲食情報網頁。涵蓋港九新界港鐵沿線持牌食肆、附近搜尋與最新飲食快訊。">
-    <meta property="og:title" content="骰揀 Pick For You — 香港第一手飲食資訊與盲盒抽籤平台">
-    <meta property="og:description" content="隨便、是但，不如骰揀。免費免登入，按港九新界港鐵沿線隨機抽持牌食肆，附步行路線、附近搜尋與每日香港飲食情報。">
+    <meta name="description" content="来香港不知道吃什么？骰揀 Pick For You 按地铁站抽餐厅：91个港铁站、菜系、价位、营业时间，一键决定。免費免登入，附每日香港飲食情報與真實食評。">
+    <meta property="og:title" content="骰揀 Pick For You｜香港吃什么 — 按地铁站抽餐厅">
+    <meta property="og:description" content="来香港不知道吃什么？按地铁站抽一家：尖沙咀、旺角、铜锣湾等91个港铁站，选菜系和价位，一键决定。免費免登入。">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="zh_HK">
+    <meta property="og:locale:alternate" content="zh_CN">
+    <meta property="og:locale:alternate" content="en_US">
     <meta property="og:site_name" content="骰揀 Pick For You">
     <link rel="canonical" href="https://pickforyouhk.github.io/">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"骰揀 Pick For You","url":"https://pickforyouhk.github.io/","inLanguage":"zh-HK","description":"按港鐵站隨機抽香港持牌食肆，免費免登入。"}</script>
+    <link rel="alternate" hreflang="zh-Hant" href="https://pickforyouhk.github.io/?lang=zh-Hant">
+    <link rel="alternate" hreflang="zh-Hans" href="https://pickforyouhk.github.io/?lang=zh-Hans">
+    <link rel="alternate" hreflang="en" href="https://pickforyouhk.github.io/?lang=en">
+    <link rel="alternate" hreflang="x-default" href="https://pickforyouhk.github.io/">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"骰揀 Pick For You","alternateName":"香港吃什么","url":"https://pickforyouhk.github.io/","inLanguage":["zh-Hant","zh-Hans","en"],"description":"来香港不知道吃什么？按地铁站抽餐厅，免費免登入。"},{"@type":"WebApplication","name":"骰揀 Pick For You","alternateName":"香港吃什么","url":"https://pickforyouhk.github.io/","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":["zh-Hant","zh-Hans","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"HKD"},"description":"按91個港鐵站、菜系同價位隨機抽香港持牌食肆，附招牌推介、營業時間同步行路線。"}]}</script>
     <meta property="og:url" content="https://pickforyouhk.github.io/">
     <meta property="og:image" content="https://pickforyouhk.github.io/og-banner.png?v=2">
     <meta property="og:image:secure_url" content="https://pickforyouhk.github.io/og-banner.png?v=2">
@@ -20,8 +26,8 @@
     <meta property="og:image:width" content="600">
     <meta property="og:image:height" content="600">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="骰揀 Pick For You — 香港第一手飲食資訊與盲盒抽籤平台">
-    <meta name="twitter:description" content="隨便、是但，不如骰揀。免費免登入，按港九新界港鐵沿線隨機抽持牌食肆與每日香港飲食情報。">
+    <meta name="twitter:title" content="骰揀 Pick For You｜香港吃什么 — 按地铁站抽餐厅">
+    <meta name="twitter:description" content="来香港不知道吃什么？按地铁站抽一家，91个港铁站一键决定。免費免登入。">
     <meta name="twitter:image" content="https://pickforyouhk.github.io/og-banner.png?v=2">
     <!-- 網頁縮圖、瀏覽器分頁圖示與 iOS / Android 主畫面 App Icon（統一採用左上角極簡骰仔標誌） -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%23E84A27%22/%3E%3Cg%20transform%3D%22translate%286.4%206.4%29%20scale%280.8%29%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%224%22/%3E%3Ccircle%20cx%3D%228.5%22%20cy%3D%228.5%22%20r%3D%221.2%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%228.5%22%20r%3D%221.2%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.3%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%228.5%22%20cy%3D%2215.5%22%20r%3D%221.2%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2215.5%22%20r%3D%221.2%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22none%22/%3E%3C/g%3E%3C/svg%3E">
@@ -988,7 +994,7 @@
         #module-swipe { scroll-margin-top: 84px; }
         .pfy-swipe-stage { margin-top: 12px; }
     </style>
-<style>.pfy-address-en{display:none}body.pfy-en .pfy-address-en{display:block}body.pfy-en .pfy-brand-en{display:none!important}body.pfy-en .pfy-brand-main{font-size:1.05rem!important;white-space:nowrap;letter-spacing:-0.01em}@media(max-width:400px){body.pfy-en .pfy-brand-main{font-size:.95rem!important}}</style>
+<style>.pfy-address-en{display:none}body.pfy-en .pfy-address-en{display:block}body.pfy-en .pfy-brand-en{display:none!important}body.pfy-en .pfy-brand-main{font-size:1.05rem!important;white-space:nowrap;letter-spacing:-0.01em}@media(max-width:480px){body.pfy-en .pfy-brand-main{font-size:.72rem!important}#pfy-lang-toggle button{padding-left:.3rem;padding-right:.3rem;font-size:10px}#header-auth-btn{padding-left:.55rem;padding-right:.55rem}}</style>
 </head>
 <body class="min-h-screen flex flex-col">
 <!-- Pick For You website splash (v8 順滑版) — 貼喺 index.html <body> 開頭。
@@ -1067,7 +1073,7 @@
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="#FFFFFF"/><circle cx="15.5" cy="8.5" r="1.2" fill="#FFFFFF"/><circle cx="12" cy="12" r="1.3" fill="#FFFFFF"/><circle cx="8.5" cy="15.5" r="1.2" fill="#FFFFFF"/><circle cx="15.5" cy="15.5" r="1.2" fill="#FFFFFF"/></svg>
                         </div>
                         <div class="flex items-baseline space-x-2 min-w-0">
-                            <span class="pfy-brand-main font-editorial text-xl sm:text-2xl font-bold tracking-tight text-white leading-none">骰揀</span>
+                            <span class="pfy-brand-main whitespace-nowrap font-editorial text-xl sm:text-2xl font-bold tracking-tight text-white leading-none">骰揀</span>
                             <span class="pfy-brand-en font-editorial hidden sm:inline text-xs font-semibold tracking-[0.14em] uppercase text-gray-400">Pick For You</span>
                         </div>
                     </div>
@@ -1100,9 +1106,13 @@
                         <span id="theme-label" class="hidden md:inline text-xs">深色</span>
                     </button>
 
-                    <button onclick="pfyToggleLang()" id="pfy-lang-toggle" class="whitespace-nowrap px-3 py-2 rounded-full border border-gray-800 hover:bg-gray-800 text-xs font-semibold transition shrink-0" title="切換語言 / Switch language" aria-label="切換語言 / Switch language">EN</button>
+                    <div id="pfy-lang-toggle" class="flex items-center rounded-full border border-gray-800 overflow-hidden shrink-0" role="group" aria-label="切換語言 / 切换语言 / Switch language">
+                        <button type="button" data-pfy-lang="zh-Hant" onclick="pfySetLang('zh-Hant')" class="px-1.5 py-2 text-[11px] font-semibold whitespace-nowrap transition">繁體</button>
+                        <button type="button" data-pfy-lang="zh-Hans" onclick="pfySetLang('zh-Hans')" class="px-1.5 py-2 text-[11px] font-semibold whitespace-nowrap transition">简体</button>
+                        <button type="button" data-pfy-lang="en" onclick="pfySetLang('en')" class="px-1.5 py-2 text-[11px] font-semibold whitespace-nowrap transition">EN</button>
+                    </div>
 
-                    <button onclick="handleAuthClick()" id="header-auth-btn" class="whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition shrink-0 bg-zinc-900 text-white hover:opacity-90">
+                    <button onclick="handleAuthClick()" id="header-auth-btn" class="whitespace-nowrap px-3 sm:px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition shrink-0 bg-zinc-900 text-white hover:opacity-90">
                         登入
                     </button>
                 </div>
@@ -2650,6 +2660,7 @@
                                 <span class="font-editorial text-[10px] font-semibold tracking-[0.14em] uppercase text-gray-400">Pick For You</span>
                             </div>
                             <div class="text-[11px] text-gray-400">港九新界港鐵沿線一鍵抽餐廳 · 免費免登入</div>
+                        <p id="pfy-seo-intro" class="text-[11px] text-gray-400 leading-relaxed">来香港不知道吃什么？按地铁站抽一家：尖沙咀、旺角、铜锣湾等91个港铁站，选菜系和价位，一键决定。</p>
                         </div>
                     </div>
 
@@ -2673,7 +2684,7 @@
                     <span class="shrink-0">© 2026 骰揀 Pick For You</span>
                 </div>
             </footer>
-            <noscript><p>骰揀 Pick For You：按港鐵站隨機抽香港持牌食肆。請啟用 JavaScript 使用抽籤功能。</p></noscript>
+            <noscript><p>骰揀 Pick For You：来香港不知道吃什么？按地铁站抽餐厅，91个港铁站一键决定。請啟用 JavaScript 使用抽籤功能。</p></noscript>
         </main>
     </div>
 
@@ -14927,7 +14938,7 @@ function doPost(e) {
   };
 
   var PATTERNS = [
-    [/^人均估算\s*約\s*\$?([\d,]+)$/, 'Est. ~HK$$$1 per person'],
+    [/營業時間未核實/, '营业时间未核实'], [/^人均估算\s*約\s*\$?([\d,]+)$/, 'Est. ~HK$$$1 per person'],
     [/^人均估算\s*\$?([\d,]+\+?)$/, 'Est. HK$$$1 per person'],
     [/^人均預算（估算）\s*\$?([\d,]+)$/, 'Budget (est.) HK$$$1 per person'],
     [/^剩餘\s*([\d,]+)\s*\/\s*([\d,]+)$/, '$1 / $2 draws left'],
@@ -15054,15 +15065,119 @@ function doPost(e) {
     }
     return null;
   }
+  /* Simplified Chinese (zh-Hans): convert known UI strings only.
+     Restaurant names, addresses, news headlines and reviews stay original. */
+  var HANS_PAIRS = '恆恒車车臺台東东並并乾干亞亚來来個个備备傳传價价優优儲储冊册刪删剛刚創创匯汇區区參参員员啟启單单國国圍围園园圓圆圖图堅坚報报場场壽寿奧奥婦妇學学寫写寶宝將将專专尋寻對对導导層层崗岗嶺岭幣币幫帮廈厦廟庙廣广廳厅強强彌弥徑径從从惡恶應应戀恋戶户掃扫換换擇择擊击擔担據据擲掷攝摄數数斷断時时暱昵會会條条楊杨業业榮荣樂乐樓楼標标機机檔档檢检權权歡欢氣气決决涼凉淺浅測测湯汤準准滬沪滷卤滾滚漢汉潤润濃浓瀏浏灣湾燒烧營营爾尔牆墙獨独現现環环當当發发盤盘確确碼码禮礼種种稱称窩窝節节範范篩筛簡简籠笼籤签粵粤紀纪約约紅红純纯級级細细組组結结絕绝給给統统絲丝綠绿網网線线編编續续羅罗聲声腳脚臘腊與与興兴舉举舊旧莊庄華华萬万薦荐藍蓝蘇苏蘭兰蘿萝號号蝦虾蠔蚝裝装製制複复襪袜規规視视覽览觀观訂订計计訊讯討讨記记訪访設设診诊註注評评試试詩诗話话該该詳详語语誤误調调請请論论諾诺謝谢議议護护讀读變变讚赞豐丰豬猪貢贡責责費费貼贴貿贸資资質质載载輕轻輯辑輸输轉转迴回連连遊游運运過过達达適适選选邊边郵邮鄰邻醬酱鈕钮銀银銅铜錦锦錯错鍋锅鍵键鎖锁鎮镇鐘钟鐵铁鑊镬鑼锣鑽钻長长門门閉闭開开間间關关際际隨随隱隐雙双雜杂雞鸡離离雲云電电靈灵麵面韓韩頁页順顺預预頓顿頭头題题類类顯显風风飯饭飲饮餃饺餅饼館馆馬马驗验體体魚鱼鮮鲜鴨鸭鵝鹅麗丽黃黄點点齊齐龍龙隻只髮发後后裡里裏里麼么這这還还進进遠远樣样們们傷伤僅仅傾倾兒儿兌兑兩两凍冻凱凯劃划劉刘劍剑勵励勁劲勞劳勢势協协卻却厲厉叢丛嚐尝嚴严團团壓压壘垒壯壮壺壶夢梦奮奋奪夺妝妆孫孙寧宁實实寵宠審审寬宽屆届屬属島岛峽峡巒峦幹干幾几庫库彈弹彥彦彎弯彙汇復复徵征徹彻慶庆憂忧憑凭懶懒懷怀懸悬戲戏拋抛撐撑撥拨撲扑攜携攪搅敗败敵敌斂敛斃毙於于曬晒曉晓書书朧胧棄弃棗枣楓枫歸归殘残殼壳毀毁沒没沖冲況况溝沟滅灭滿满濕湿濟济為为烏乌煙烟熱热燉炖爭争牽牵犧牺狀状獎奖獻献瓊琼產产疊叠盜盗盧卢眾众睜睁矯矫磚砖祕秘禱祷窮穷竄窜紗纱紋纹納纳紐纽綁绑維维緣缘緩缓緯纬練练總总縱纵織织繼继纏缠罰罚罵骂義义習习聖圣職职肅肃脈脉腦脑膚肤臉脸舖铺艱艰葉叶蒼苍蓋盖薑姜處处螢萤蠟蜡衛卫見见許许誠诚說说諸诸讓让賽赛贊赞贈赠贏赢趙赵趨趋跡迹踐践踴踊軍军軒轩辭辞農农遺遗邏逻鄉乡醫医釀酿鈴铃閒闲閣阁閱阅險险難难靜静飛飞麥麦龜龟';
+  var HANS_CHAR = {};
+  for (var hi = 0; hi + 1 < HANS_PAIRS.length; hi += 2) HANS_CHAR[HANS_PAIRS[hi]] = HANS_PAIRS[hi + 1];
+  var HANS_PHRASES = [
+    ['隨便、是但', '随便、都行'], ['今晚食咩好', '今晚吃什么好'], ['著數優惠', '优惠'],
+    ['飲食情報', '美食资讯'], ['飯腳場景', '饭搭子场景'], ['飯腳', '饭搭子'],
+    ['拍拖約會', '约会'], ['朋友吹水', '朋友小聚'], ['揀好地區同條件，按上面抽一間', '选好地区和条件，点上面抽一家'],
+    ['抽 3 間群組投票', '抽 3 家群组投票'], ['招牌推介', '招牌推荐'], ['營業時間未核實', '营业时间未核实'], ['營業時間', '营业时间'], ['已結業／報錯', '已结业／报错'], ['讀取位置計路線', '读取位置算路线'], ['今餐拍板', '这餐就它'], ['招牌必點推介', '招牌必点推荐'],
+    ['食肆', '餐厅'], ['茶記', '茶餐厅'], ['著數', '优惠'], ['中伏', '踩雷'], ['打手', '水军'],
+    ['搵食', '找吃的'], ['搵', '找'], ['睇', '看'], ['登入', '登录'], ['帳號', '账号'],
+    ['電郵', '邮箱'], ['私隱', '隐私'], ['搜尋', '搜索'], ['篩選', '筛选'], ['載入', '加载'],
+    ['上載', '上传'], ['上傳', '上传'], ['下載', '下载'], ['匯出', '导出'], ['匯入', '导入'],
+    ['複製', '复制'], ['貼上', '粘贴'], ['點擊', '点击'], ['按鈕', '按钮'], ['推介', '推荐'],
+    ['情報', '资讯'], ['唔使', '不用'], ['唔好', '不要'], ['唔想', '不想'], ['唔食', '不吃'],
+    ['唔買', '不买'], ['有啲', '有些'], ['啱啱', '刚刚'], ['揀好', '选好'], ['間餐廳', '家餐厅'],
+    ['一間', '一家'], ['兩間', '两家'], ['三間', '三家'], ['幾間', '几家'], ['邊間', '哪家'],
+    ['呢間', '这家'], ['嗰間', '那家'], ['揀', '选'], ['唔', '不'], ['咩', '什么'], ['嘅', '的'],
+    ['啲', '些'], ['喺', '在'], ['咗', '了'], ['冇', '没有'], ['嚟', '来'], ['俾', '给'], ['攞', '拿']
+  ];
+  function toHans(s) {
+    var out = String(s).split('骰揀').join('\uE000');
+    HANS_PHRASES.forEach(function (p) { out = out.split(p[0]).join(p[1]); });
+    out = out.replace(/[\u4e00-\u9fff]/g, function (ch) { return HANS_CHAR[ch] || ch; });
+    return out.split('\uE000').join('骰揀');
+  }
+  var HANS_KNOWN = {};
+  Object.keys(DICT).forEach(function (k) { HANS_KNOWN[k] = 1; });
+  Object.keys(HOOK_PREFIX).forEach(function (k) { HANS_KNOWN[k] = 1; });
+  function hansKnown(t) { return HANS_KNOWN[t] ? toHans(t) : null; }
+  var HANS_PATTERNS = [
+    [/營業時間未核實/, '营业时间未核实'], [/^人均估算\s*約\s*\$?([\d,]+)$/, '人均估算 约 $$$1'],
+    [/^人均估算\s*\$?([\d,]+\+?)$/, '人均估算 $$$1'],
+    [/^剩餘\s*([\d,]+)\s*\/\s*([\d,]+)$/, '剩余 $1 / $2'],
+    [/^剩餘：([\d,]+)\/([\d,]+)\s*抽$/, '剩余：$1/$2 抽'],
+    [/^第\s*([\d,]+)\s*\/\s*([\d,]+)\s*頁$/, '第 $1 / $2 页'],
+    [/^步行約\s*([\d.]+)\s*分鐘$/, '步行约 $1 分钟'],
+    [/^距離\s*([\d,.]+)\s*(米|m)$/, '距离 $1 米'],
+    [/^([\d,.]+)\s*米$/, '$1 米'],
+    [/^(\d+)\s*分鐘前$/, '$1 分钟前'],
+    [/^(\d+)\s*小時前$/, '$1 小时前'],
+    [/^共\s*([\d,]+)\s*間$/, '共 $1 家'],
+    [/^([\d,]+)\s*間餐廳$/, '$1 家餐厅'],
+    [/^招牌推介[:：]\s*(.+)$/, '招牌推荐：$1'],
+    [/^招牌必點推介[:：]\s*(.+)$/, '招牌必点推荐：$1'],
+    [/^來源[:：]\s*(.+)$/, '来源：$1'],
+    [/^地址[:：]\s*(.+)$/, '地址：$1'],
+    [/^電話[:：]\s*(.+)$/, '电话：$1'],
+    [/^適合[:：]\s*(.+)$/, function (m, g) { return '适合：' + g.split('·').map(function (x) { x = x.trim(); return hansKnown(x) || x; }).join(' · '); }],
+    [/^商場／街區[:：]\s*(.+)$/, function (m, g) { return '商场／街区：' + (hansKnown(g.trim()) || g.trim()); }],
+    [/^HK · (.+)站$/, function (m, g) { return 'HK · ' + toHans(g.trim()) + '站'; }],
+    [/^🚇\s*(.+?)\s*•\s*(.+)$/, function (m, a, b) { return '🚇 ' + toHans(a.trim()) + ' • ' + (hansKnown(b.trim()) || b.trim()); }],
+    [/^(.+?)\s*·\s*(港式茶記\/冰室|米線\/粉麵|日本料理|台灣菜\/小食|西餐\/Cafe|火鍋\/燒肉|中菜\/點心|東南亞菜|酒吧|甜品糖水|特色食肆)$/, function (m, a, b) { return toHans(a.trim()) + ' · ' + toHans(b); }],
+    [/^顯示更多餐廳（目前顯示\s*([\d,]+)\s*\/\s*共\s*([\d,]+)\s*間）$/, '显示更多餐厅（目前显示 $1 / 共 $2 家）'],
+    [/^顯示更多附近餐廳（尚有\s*([\d,]+)\s*間）$/, '显示更多附近餐厅（还有 $1 家）'],
+    [/^搜尋「(.+?)」結果(.*)$/, '搜索「$1」结果$2'],
+    [/^抽(.+?)餐廳\s*→$/, function (m, a) { a = a.trim(); return '抽' + (hansKnown(a) || toHans(a)) + '餐厅 →'; }],
+    [/^瀏覽(.+?)站餐廳$/, function (m, a) { return '浏览' + toHans(a.trim()) + '站餐厅'; }],
+    [/^📍\s*由\s*(.+?)站\s*出發$/, function (m, a) { return '📍 从' + toHans(a.trim()) + '站出发'; }],
+    [/^🟢\s*已鎖定[:：](.+?)站附近$/, function (m, a) { return '🟢 已锁定：' + toHans(a) + '站附近'; }],
+    [/^📡\s*已定位至最近港鐵站[:：](.+)$/, function (m, a) { return '📡 已定位到最近港铁站：' + toHans(a.trim()); }],
+    [/^已抽出菜系[:：](.+)$/, function (m, g) { return '已抽出菜系：' + (hansKnown(g.trim()) || g.trim()); }],
+    [/^訪客模式\s*[(（]每日免費\s*(\d+)\s*抽[)）]$/, '游客模式（每日免费 $1 抽）'],
+    [/^(👤\s*)?訪客模式\s*[(（]每日免費\s*(\d+)\s*抽[)）]$/, function (m, a, b) { return (a || '') + '游客模式（每日免费 ' + b + ' 抽）'; }],
+    [/^有用\s+(\d+)$/, '有用 $1'],
+    [/^參與討論\s*\((\d+)\)$/, '参与讨论 ($1)'],
+    [/^(\d+)\s*日前$/, '$1 日前'],
+    [/^步行直達\s*·\s*約\s*([\d,]+)\s*米（步行約\s*(\d+)\s*分鐘）$/, '步行直达 · 约 $1 米（步行约 $2 分钟）'],
+    [/^·\s*出站步行約\s*(\d+)\s*分鐘$/, '· 出站步行约 $1 分钟'],
+    [/^🚶\s*步行約\s*(\d+)\s*分鐘\s*\((\d+)m\)$/, '🚶 步行约 $1 分钟 ($2m)'],
+    [/^步行約\s*(\d+)\s*分鐘\s*\((\d+)m\)$/, '步行约 $1 分钟 ($2m)'],
+    [/^距離約\s*(\d+)m$/, '距离约 $1m'],
+    [/^(.+?)站\s*·\s*(.+)$/, function (m, a, b) { var bb = hansKnown(b.trim()); return bb ? toHans(a.trim()) + '站 · ' + bb : null; }]
+  ];
+  function translateHans(raw) {
+    var t = raw.trim();
+    if (!t || !/[\u4e00-\u9fff]/.test(t)) return null;
+    var exact = hansKnown(t);
+    if (exact !== null) return raw.replace(t, exact);
+    for (var i = 0; i < HANS_PATTERNS.length; i++) {
+      var m = t.match(HANS_PATTERNS[i][0]);
+      if (m) {
+        var rep = HANS_PATTERNS[i][1];
+        var out = (typeof rep === 'function') ? rep.apply(null, m) : t.replace(HANS_PATTERNS[i][0], rep);
+        if (out !== null && out !== undefined) return raw.replace(t, out);
+      }
+    }
+    var sm = t.match(/^(.+?)站$/);
+    if (sm && STATIONS[sm[1]]) return raw.replace(t, toHans(sm[1]) + '站');
+    return null;
+  }
   var originals = new WeakMap();
   var attrOriginals = new WeakMap();
-  var lang = 'zh';
-  try { lang = localStorage.getItem('pfy-lang') === 'en' ? 'en' : 'zh'; } catch (e) {}
+  var lang = 'zh-Hant';
+  function normLang(v) {
+    if (!v) return null;
+    v = String(v).toLowerCase();
+    if (v === 'en' || v.indexOf('en-') === 0) return 'en';
+    if (v === 'zh-hans' || v === 'zh-cn' || v === 'zh-sg' || v === 'hans') return 'zh-Hans';
+    if (v === 'zh-hant' || v === 'zh-hk' || v === 'zh-tw' || v === 'zh' || v === 'hant') return 'zh-Hant';
+    return null;
+  }
+  try {
+    var qLang = normLang(new URLSearchParams(window.location.search).get('lang'));
+    lang = qLang || normLang(localStorage.getItem('pfy-lang')) || 'zh-Hant';
+  } catch (e) {}
   function skipNode(node) {
     var p = node.parentElement;
     while (p) {
       var tag = p.tagName;
       if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'NOSCRIPT' || p.isContentEditable) return true;
+      if (p.id === 'pfy-seo-intro') return true;
       if (p.classList && (p.classList.contains('pfy-hero-lead') || p.classList.contains('pfy-hero-end'))) return true;
       p = p.parentElement;
     }
@@ -15074,11 +15189,12 @@ function doPost(e) {
     while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(function (node) {
       if (skipNode(node)) return;
-      if (lang === 'en') {
+      if (lang === 'en' || lang === 'zh-Hans') {
         if (!originals.has(node)) originals.set(node, node.nodeValue);
         var src = originals.get(node);
-        var out = translateText(src);
+        var out = lang === 'en' ? translateText(src) : translateHans(src);
         if (out !== null && node.nodeValue !== out) node.nodeValue = out;
+        else if (out === null && node.nodeValue !== src) node.nodeValue = src;
       } else if (originals.has(node)) {
         node.nodeValue = originals.get(node);
       }
@@ -15088,10 +15204,11 @@ function doPost(e) {
       ['placeholder', 'title', 'aria-label'].forEach(function (attr) {
         if (!el.hasAttribute(attr)) return;
         var store = attrOriginals.get(el) || {};
-        if (lang === 'en') {
+        if (lang === 'en' || lang === 'zh-Hans') {
           if (!(attr in store)) { store[attr] = el.getAttribute(attr); attrOriginals.set(el, store); }
-          var out = translateText(store[attr]);
+          var out = lang === 'en' ? translateText(store[attr]) : translateHans(store[attr]);
           if (out !== null) el.setAttribute(attr, out);
+          else if (el.getAttribute(attr) !== store[attr]) el.setAttribute(attr, store[attr]);
         } else if (attr in store) {
           el.setAttribute(attr, store[attr]);
         }
@@ -15099,34 +15216,60 @@ function doPost(e) {
     });
   }
   var observer = null;
-  function setLang(next) {
-    lang = next === 'en' ? 'en' : 'zh';
+  var PFY_TITLES = {
+    'zh-Hant': '骰揀 Pick For You｜香港吃什么 — 按地铁站抽餐厅',
+    'zh-Hans': '骰揀 Pick For You｜香港吃什么 — 按地铁站抽餐厅',
+    'en': 'Pick For You — Hong Kong Restaurant Draw by MTR Station'
+  };
+  var PFY_INTRO = {
+    'zh-Hant': '來香港不知道吃什麼？按港鐵站抽一間：尖沙咀、旺角、銅鑼灣等91個港鐵站，揀菜式同價位，一鍵決定。',
+    'zh-Hans': '来香港不知道吃什么？按地铁站抽一家：尖沙咀、旺角、铜锣湾等91个港铁站，选菜系和价位，一键决定。',
+    'en': 'Visiting Hong Kong and cannot decide what to eat? Draw a restaurant by MTR station — 91 stations, cuisine and budget filters, one tap to decide.'
+  };
+  function setLang(next, updateUrl) {
+    lang = normLang(next) || 'zh-Hant';
     try { localStorage.setItem('pfy-lang', lang); } catch (e) {}
-    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-HK'; document.body.classList.toggle('pfy-en', lang === 'en');
-    var btn = document.getElementById('pfy-lang-toggle');
-    if (btn) btn.textContent = lang === 'en' ? '中文' : 'EN';
+    document.documentElement.lang = lang;
+    document.body.classList.toggle('pfy-en', lang === 'en');
+    document.title = PFY_TITLES[lang];
+    document.querySelectorAll('[data-pfy-lang]').forEach(function (btn) {
+      var active = btn.getAttribute('data-pfy-lang') === lang;
+      btn.style.backgroundColor = active ? '#111827' : '';
+      btn.style.color = active ? '#FFFFFF' : '';
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    var intro = document.getElementById('pfy-seo-intro');
+    if (intro) intro.textContent = PFY_INTRO[lang];
     document.querySelectorAll('.pfy-hero-lead').forEach(function (el) { el.textContent = lang === 'en' ? 'Let ' : '不如'; });
     document.querySelectorAll('.pfy-hero-end').forEach(function (el) { el.textContent = lang === 'en' ? ' decide.' : '。'; });
+    if (updateUrl) {
+      try {
+        var url = new URL(window.location.href);
+        url.searchParams.set('lang', lang);
+        window.history.replaceState(null, '', url.toString());
+      } catch (e) {}
+    }
     applyTo(document.body);
   }
-  window.pfyToggleLang = function () { setLang(lang === 'en' ? 'zh' : 'en'); };
+  window.pfySetLang = function (next) { setLang(next, true); };
+  window.pfyToggleLang = function () { setLang(lang === 'en' ? 'zh-Hant' : 'en', true); };
   function init() {
     setLang(lang);
     observer = new MutationObserver(function (mutations) {
-      if (lang !== 'en') return;
+      if (lang === 'zh-Hant') return;
       mutations.forEach(function (mu) {
         mu.addedNodes.forEach(function (n) {
           if (n.nodeType === 1) applyTo(n);
           else if (n.nodeType === 3 && !skipNode(n)) {
             if (!originals.has(n)) originals.set(n, n.nodeValue);
-            var out = translateText(originals.get(n));
+            var out = lang === 'en' ? translateText(originals.get(n)) : translateHans(originals.get(n));
             if (out !== null) n.nodeValue = out;
           }
         });
         if (mu.type === 'characterData' && !skipNode(mu.target)) {
           var cur = mu.target.nodeValue;
           if (originals.get(mu.target) !== cur) {
-            var out2 = translateText(cur);
+            var out2 = lang === 'en' ? translateText(cur) : translateHans(cur);
             if (out2 !== null && out2 !== cur) { originals.set(mu.target, cur); mu.target.nodeValue = out2; }
           }
         }
