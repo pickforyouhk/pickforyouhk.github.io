@@ -1,7 +1,7 @@
 {
  "_comment": "Pick For You 已核實招牌菜（逐間搜尋，2026-12-12）。只收錄有來源嘅 1-2 項招牌菜；未核實餐廳唔喺呢度，網站留空唔顯示。scripts/update_hk_restaurants.py 每週由呢個檔案生成 signature-dishes.js。",
- "updated_at": "2026-12-21",
- "verified_count": 7290,
+ "updated_at": "2026-12-22",
+ "verified_count": 7294,
  "dishes": [
   {
    "station": "九龍灣",
@@ -78675,6 +78675,49 @@
    ],
    "confidence": "medium",
    "source_url": "https://neditor.medium.com/live-the-genki-life-%E5%85%83%E6%B0%97%E5%AF%BF%E5%8F%B828%E9%80%B1%E5%B9%B4-10%E6%AC%BE%E7%B6%93%E5%85%B8%E7%9A%87%E7%89%8C-12-d09aa23349e0"
+  },
+  {
+   "station": "尖沙咀",
+   "name": "新東記",
+   "address": "尖沙咀加拿芬道25-31號國際商業信貸銀行大廈15樓",
+   "dishes": [
+    "手切本地牛頸脊",
+    "手切本地牛白肉"
+   ],
+   "confidence": "high",
+   "source_url": "https://www.sontungkee.com/"
+  },
+  {
+   "station": "中環",
+   "name": "麥當勞",
+   "address": "中環 皇后大道中37號 余道生行地庫",
+   "dishes": [
+    "巨無霸"
+   ],
+   "confidence": "medium",
+   "source_url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E9%BA%A5%E5%85%8B%E6%BC%A2%E5%A0%A1"
+  },
+  {
+   "station": "灣仔",
+   "name": "世華茶餐廳",
+   "address": "灣仔譚臣道25-29號 樹發大樓地下A及B鋪",
+   "dishes": [
+    "世華鮮茄焗豬扒飯",
+    "咖喱雜菜雙蛋飯"
+   ],
+   "confidence": "high",
+   "source_url": "https://saiwah.hk/"
+  },
+  {
+   "station": "銅鑼灣",
+   "name": "El born",
+   "address": "銅鑼灣百德新街58-64號名店坊地下D號舖 及鋪前的露天座位",
+   "dishes": [
+    "海鮮伊比利亞煙腩肉西班牙飯",
+    "油封西班牙鴨肉牛肝菌西班牙飯"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.foodswinesfromspain.com/en/upcoming-events/trade-shows-detail-three/eat-spain-drink-spain-hong-kong-2026-chinese/restaurants/el_born"
   }
  ]
 }
