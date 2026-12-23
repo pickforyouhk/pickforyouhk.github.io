@@ -1,7 +1,7 @@
 {
  "_comment": "Pick For You 已核實招牌菜（逐間搜尋，2026-12-12）。只收錄有來源嘅 1-2 項招牌菜；未核實餐廳唔喺呢度，網站留空唔顯示。scripts/update_hk_restaurants.py 每週由呢個檔案生成 signature-dishes.js。",
- "updated_at": "2026-12-22",
- "verified_count": 7295,
+ "updated_at": "2026-12-23",
+ "verified_count": 7305,
  "dishes": [
   {
    "station": "九龍灣",
@@ -78728,6 +78728,111 @@
    ],
    "confidence": "medium",
    "source_url": "https://www.habitu.com.hk/_files/ugd/53d4ab_1ae5090d0ba24f18834affa15f9a15f6.pdf"
+  },
+  {
+   "station": "旺角",
+   "name": "90S Lazy",
+   "address": "旺角山東街50號一樓及二樓",
+   "dishes": [
+    "美國安格斯肉眼扒",
+    "安格斯牛肉芝士漢堡"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.weekendhk.com/restaurant/%e6%97%ba%e8%a7%92%e6%97%a9%e9%a4%90%e5%bf%85%e9%a3%9f%e6%8e%a8%e4%bb%8b-2829059/"
+  },
+  {
+   "station": "中環",
+   "name": "美心MX",
+   "address": "中環 愛丁堡廣場大會堂高座入口",
+   "dishes": [
+    "咖喱牛肉飯",
+    "咖喱豬扒飯"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.openrice.com/en/hongkong/menu/801488/all"
+  },
+  {
+   "station": "尖沙咀",
+   "name": "夜首爾",
+   "address": "尖沙咀寶勒巷13-15號寶力大廈地下及1樓",
+   "dishes": [
+    "醬油蟹"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.openrice.com.cn/en/hongkong/review/%E5%BB%B6%E5%9D%AA%E5%B3%B6%E7%9B%B4%E9%80%81%E9%86%AC%E6%B2%B9%E8%9F%B9%E7%88%86%E8%86%8F%E9%86%AC%E6%B2%B9%E8%9F%B9-e6684320"
+  },
+  {
+   "station": "中環",
+   "name": "Chocolate",
+   "address": "中環蘭桂芳2號地下",
+   "dishes": [
+    "Chocolate Shot"
+   ],
+   "confidence": "high",
+   "source_url": "https://chocolatelkf.com/"
+  },
+  {
+   "station": "灣仔",
+   "name": "JOM",
+   "address": "大王東街7,7A,9&11號及 大王西街7,7A,9&11號 銳興樓地下A鋪",
+   "dishes": [
+    "辣椒蟹饅頭",
+    "咖啡骨"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.afoodieworld.com/blog/2025/04/01/jordan-lee-jom-singapore-food/"
+  },
+  {
+   "station": "上環",
+   "name": "Chueca",
+   "address": "中環歌賦街8及10號 中山樓地下G及H鋪及閣樓",
+   "dishes": [
+    "Chef's Canelón（主廚焗肉卷）",
+    "西班牙大紅蝦飯"
+   ],
+   "confidence": "medium",
+   "source_url": "https://happyhourasia.com/new-weekend-brunch-tapas-haven-chueca-hong-kong/"
+  },
+  {
+   "station": "中環",
+   "name": "圓貝",
+   "address": "中環蘭桂坊1號地下低層及地下高層",
+   "dishes": [
+    "武后珍珠（Empress Wu）",
+    "The Price of Time"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.marketing-interactive.com/mother-pearl-launches-lan-kwai-fong-flagship-store"
+  },
+  {
+   "station": "中環",
+   "name": "金木犀",
+   "address": "中環威靈頓街33號 THE LOOP 17樓",
+   "dishes": [
+    "熟成深海池魚壽司"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.am730.com.hk/article/1070357"
+  },
+  {
+   "station": "灣仔",
+   "name": "Sky BAR",
+   "address": "灣仔皇后大道東246號29樓",
+   "dishes": [
+    "Dirty Martini"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.ihg.com/hotelindigo/hotels/us/en/hong-kong/hkgin/hoteldetail/dining"
+  },
+  {
+   "station": "尖沙咀",
+   "name": "Ku-suya En",
+   "address": "尖沙咀金馬倫道38-40號金龍中心1字樓",
+   "dishes": [
+    "招牌涮涮鍋放題（宮崎和牛、沖繩豬肉）"
+   ],
+   "confidence": "medium",
+   "source_url": "https://en-tst.com.hk/"
   }
  ]
 }
