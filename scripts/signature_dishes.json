@@ -1,7 +1,7 @@
 {
  "_comment": "Pick For You 已核實招牌菜（逐間搜尋，2026-12-12）。只收錄有來源嘅 1-2 項招牌菜；未核實餐廳唔喺呢度，網站留空唔顯示。scripts/update_hk_restaurants.py 每週由呢個檔案生成 signature-dishes.js。",
  "updated_at": "2026-12-23",
- "verified_count": 7307,
+ "verified_count": 7309,
  "dishes": [
   {
    "station": "九龍灣",
@@ -78853,6 +78853,27 @@
    ],
    "confidence": "medium",
    "source_url": "https://www.scmp.com/lifestyle/food-drink/article/3271644/hong-kong-bar-founders-channel-their-former-english-home-bring-london-house-party-vibes"
+  },
+  {
+   "station": "中環",
+   "name": "Draftland",
+   "address": "中環雲咸街63號巴力大廈地下",
+   "dishes": [
+    "Guk Bou",
+    "Oolong Tea Collins"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.tatlerasia.com/dining/draft-land-hong-kong"
+  },
+  {
+   "station": "灣仔",
+   "name": "Noc Coffee",
+   "address": "灣仔港灣道6-8號 瑞安中心1樓101號鋪",
+   "dishes": [
+    "Fizzpresso"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.cathaypacific.com/cx/en_IE/inspiration/hong-kong/best-indie-coffee-shops-hong-kong.html"
   }
  ]
 }
