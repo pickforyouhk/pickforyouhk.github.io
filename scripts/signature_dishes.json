@@ -1,7 +1,7 @@
 {
  "_comment": "Pick For You 已核實招牌菜（逐間搜尋，2026-12-12）。只收錄有來源嘅 1-2 項招牌菜；未核實餐廳唔喺呢度，網站留空唔顯示。scripts/update_hk_restaurants.py 每週由呢個檔案生成 signature-dishes.js。",
  "updated_at": "2026-12-23",
- "verified_count": 7305,
+ "verified_count": 7307,
  "dishes": [
   {
    "station": "九龍灣",
@@ -78833,6 +78833,26 @@
    ],
    "confidence": "medium",
    "source_url": "https://en-tst.com.hk/"
+  },
+  {
+   "station": "旺角",
+   "name": "唂咕",
+   "address": "旺角山東街32B號 U CORNER 1樓1-3號鋪",
+   "dishes": [
+    "冷萃可可"
+   ],
+   "confidence": "high",
+   "source_url": "http://www.cucooland.com/"
+  },
+  {
+   "station": "上環",
+   "name": "Holywell Hill",
+   "address": "中環荷李活道140號 地下B鋪",
+   "dishes": [
+    "Club Orange雞尾酒"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.scmp.com/lifestyle/food-drink/article/3271644/hong-kong-bar-founders-channel-their-former-english-home-bring-london-house-party-vibes"
   }
  ]
 }
