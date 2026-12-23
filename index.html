@@ -5746,46 +5746,14 @@
                         if (selectedHomeCuisine === '全部菜式' && filterBudgetOccasionState.home.occasion !== '掃街' && filterBudgetOccasionState.home.occasion !== '老店') {
                             pool = pool.filter(r => !NON_MAIN_MEAL_CUISINES.has(r.cuisine));
                         }
-                        let relaxedMsg = '';
-                        if (targetStation !== '全港隨機') {
-                            const bySt = pool.filter(r => r.station === targetStation);
-                            if (bySt.length > 0) pool = bySt;
-                        }
-                        if (selectedHomeCuisine && selectedHomeCuisine !== '全部菜式') {
-                            const byCuisine = pool.filter(r => r.cuisine === selectedHomeCuisine);
-                            if (byCuisine.length > 0) pool = byCuisine;
-                            else if (NON_MAIN_MEAL_CUISINES.has(selectedHomeCuisine)) {
-                                const hkSame = (activeDbPool.length > 0 ? activeDbPool : restaurantsDB).filter(r => r.cuisine === selectedHomeCuisine);
-                                if (hkSame.length > 0) {
-                                    pool = hkSame;
-                                    relaxedMsg = `（${targetStation === '全港隨機' ? '該區' : targetStation}暫無「${selectedHomeCuisine}」，已改為全港抽選）`;
-                                } else {
-                                    relaxedMsg = `（${targetStation === '全港隨機' ? '該區' : targetStation}暫無「${selectedHomeCuisine}」，已放寬菜式）`;
-                                }
-                            } else {
-                                relaxedMsg = `（${targetStation === '全港隨機' ? '該區' : targetStation}暫無「${selectedHomeCuisine}」，已放寬菜式）`;
-                            }
-                        }
                         const hState = filterBudgetOccasionState.home;
-                        if (hState.min > 0 || hState.max < 1000) {
-                            const byPrice = pool.filter(r => {
-                                const p = getRestaurantAvgPrice(r);
-                                return p >= hState.min && (hState.max >= 1000 || p <= hState.max);
-                            });
-                            if (byPrice.length > 0) pool = byPrice;
-                            else if (!relaxedMsg) relaxedMsg = '（已放寬預算範圍）';
+                        const builtHome = buildStrictBudgetPool(pool, targetStation, selectedHomeCuisine, hState, 1);
+                        pool = builtHome.pool;
+                        let relaxedMsg = builtHome.relaxed.length > 0 ? `（${builtHome.relaxed.join('、')}）` : '';
+                        if (pool.length === 0) {
+                            showToast('此價位範圍暫無候選餐廳，請拉闊價位再試');
+                            return;
                         }
-                        if (hState.occasion && hState.occasion !== '全部場景') {
-                            const byOcc = pool.filter(r => getRestaurantOccasions(r).includes(hState.occasion));
-                            if (byOcc.length > 0) pool = byOcc;
-                            else if (hState.occasion === '老店') {
-                                const oldAtStation = targetStation !== '全港隨機' ? activeDbPool.filter(r => r.station === targetStation && isOldShop(r)) : [];
-                                pool = oldAtStation.length > 0 ? oldAtStation : activeDbPool.filter(r => isOldShop(r));
-                                relaxedMsg = oldAtStation.length > 0 ? '（已放寬菜式／預算，只抽老店）' : '（該區暫無老店，已改為全港老店）';
-                            }
-                            else if (!relaxedMsg) relaxedMsg = '（已放寬場景條件）';
-                        }
-                        if (pool.length === 0) pool = activeDbPool.length > 0 ? activeDbPool : restaurantsDB;
                         const winR = pickNonRepeatingRestaurant(pool);
                         _lastHomeWinnerForRoute = winR;
                         if (typeof window.trackPfyEvent === 'function') {
@@ -5938,10 +5906,33 @@
             return `${base}?poll=${pollCode}`;
         }
 
+        // 價位係硬條件，永不放寬：唔夠候選先擴大地區、再放寬菜式、最後放寬場景（老店/掃街場景保留）
+        function buildStrictBudgetPool(basePool, station, cuisine, state, minCount) {
+            const priceOk = r => { const pr = getRestaurantAvgPrice(r); return pr >= state.min && (state.max >= 1000 || pr <= state.max); };
+            const occOk = r => !state.occasion || state.occasion === '全部場景' || getRestaurantOccasions(r).includes(state.occasion);
+            const cuiOk = r => !cuisine || cuisine === '全部菜式' || r.cuisine === cuisine;
+            const stOk = r => !station || station === '全港隨機' || r.station === station;
+            const relaxed = [];
+            let pool = basePool.filter(r => stOk(r) && cuiOk(r) && priceOk(r) && occOk(r));
+            if (pool.length < minCount && station && station !== '全港隨機') {
+                pool = basePool.filter(r => cuiOk(r) && priceOk(r) && occOk(r));
+                relaxed.push('該站符合條件不足，改全港抽選（價位不變）');
+            }
+            if (pool.length < minCount && cuisine && cuisine !== '全部菜式') {
+                pool = basePool.filter(r => priceOk(r) && occOk(r));
+                relaxed.push('已放寬菜式（價位不變）');
+            }
+            if (pool.length < minCount && state.occasion && state.occasion !== '全部場景' && state.occasion !== '老店' && state.occasion !== '掃街') {
+                pool = basePool.filter(r => priceOk(r));
+                relaxed.push('已放寬場景（價位不變）');
+            }
+            return { pool, relaxed };
+        }
+
         function pickThreeDiverseRestaurants(pool) {
-            const cleanPool = (Array.isArray(pool) && pool.length > 0 ? pool : restaurantsDB)
+            const cleanPool = (Array.isArray(pool) ? pool : [])
                 .filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)));
-            let source = cleanPool.length > 0 ? [...cleanPool] : [...restaurantsDB];
+            let source = [...cleanPool];
             if (isAllOldShopPool(source)) {
                 // 老店群組投票：每品牌只出一間代表，品牌均等，唔俾分店數佔便宜
                 const byBrand = new Map();
@@ -5978,17 +5969,7 @@
                     usedNames.add(r.name);
                 }
             }
-            // 第三輪：若該篩選池總數少於 3 間，從全港候選池補足至 3 間
-            if (picked.length < 3) {
-                for (const r of restaurantsDB) {
-                    if (picked.length >= 3) break;
-                    if (typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)) continue;
-                    if (!usedNames.has(r.name)) {
-                        picked.push(r);
-                        usedNames.add(r.name);
-                    }
-                }
-            }
+            // 篩選池少於 3 間就出少啲，唔用唔符條件嘅餐廳補足
             return picked;
         }
 
@@ -6147,49 +6128,17 @@
                     homeQuickDrawTimer = null;
                     homeQuickDrawRolling = false;
 
-                    let pool = basePoolForMode;
-                    let relaxedParts = [];
-                    if (targetStation !== '全港隨機') {
-                        const bySt = pool.filter(r => r.station === targetStation);
-                        if (bySt.length > 0) pool = bySt;
-                    }
-                    if (targetCuisine && targetCuisine !== '全部菜式') {
-                        const byCui = pool.filter(r => r.cuisine === targetCuisine);
-                        if (byCui.length > 0) pool = byCui;
-                        else if (NON_MAIN_MEAL_CUISINES.has(targetCuisine)) {
-                            const hkCui = activePoolAll.filter(r => r.cuisine === targetCuisine);
-                            if (hkCui.length > 0) {
-                                pool = hkCui;
-                                relaxedParts.push(`暫無「${targetCuisine}」（改全港抽選）`);
-                            } else {
-                                relaxedParts.push(`暫無「${targetCuisine}」`);
-                            }
-                        } else {
-                            relaxedParts.push(`暫無「${targetCuisine}」`);
-                        }
-                    }
                     const hSt = filterBudgetOccasionState.home;
-                    if (hSt.min > 0 || hSt.max < 1000) {
-                        const byPrice = pool.filter(r => {
-                            const p = getRestaurantAvgPrice(r);
-                            return p >= hSt.min && (hSt.max >= 1000 || p <= hSt.max);
-                        });
-                        if (byPrice.length > 0) pool = byPrice;
-                        else relaxedParts.push('已放寬預算');
-                    }
-                    if (hSt.occasion && hSt.occasion !== '全部場景') {
-                        const byOcc = pool.filter(r => getRestaurantOccasions(r).includes(hSt.occasion));
-                        if (byOcc.length > 0) pool = byOcc;
-                        else if (hSt.occasion === '老店') {
-                            const oldAtStation = targetStation !== '全港隨機' ? activePoolAll.filter(r => r.station === targetStation && isOldShop(r)) : [];
-                            pool = oldAtStation.length > 0 ? oldAtStation : activePoolAll.filter(r => isOldShop(r));
-                            relaxedParts.push(oldAtStation.length > 0 ? '已放寬菜式／預算，只抽老店' : '該區暫無老店，改全港老店');
-                        }
-                        else relaxedParts.push('已放寬場景');
-                    }
-
+                    const built = buildStrictBudgetPool(basePoolForMode, targetStation, targetCuisine, hSt, 3);
+                    const pool = built.pool;
+                    const relaxedParts = built.relaxed;
                     const candidates = pickThreeDiverseRestaurants(pool);
-                    const areaParts = [targetStation];
+                    if (candidates.length === 0) {
+                        stage.innerHTML = '';
+                        showToast('此價位範圍暫無候選餐廳，請拉闊價位再試');
+                        return;
+                    }
+                    const areaParts = [relaxedParts.some(x => x.includes('改全港')) ? '全港' : targetStation];
                     if (targetCuisine !== '全部菜式' && !relaxedParts.some(p => p.includes('暫無'))) areaParts.push(targetCuisine);
                     if (hSt.min > 0 || hSt.max < 1000) areaParts.push(formatBudgetRangeLabel(hSt.min, hSt.max));
                     if (hSt.occasion && hSt.occasion !== '全部場景') areaParts.push(hSt.occasion);
@@ -6207,32 +6156,17 @@
             if (!checkAndConsumeQuota('group_poll')) return;
 
             let pool = getFilteredGachaPool();
-            if (pool.length === 0 && filterBudgetOccasionState.gacha.occasion === '老店') {
-                const activeOld = restaurantsDB.filter(r => isOldShop(r) && !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)) && !window.isDrawTemporarilyExcluded(r) && !window.isVerifiedClosedNow(r));
-                const oldAtStation = currentGachaStation !== '全港隨機' ? activeOld.filter(r => r.station === currentGachaStation) : [];
-                pool = oldAtStation.length > 0 ? oldAtStation : activeOld;
-                showToast(oldAtStation.length > 0 ? '已放寬商場／菜式／價位，只抽老店' : '該區暫無老店，已改為全港老店');
+            if (pool.length < 3) {
+                const activeAll = restaurantsDB.filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)) && !window.isDrawTemporarilyExcluded(r) && !window.isVerifiedClosedNow(r));
+                const builtGacha = buildStrictBudgetPool(activeAll, currentGachaStation, currentGachaCuisine, filterBudgetOccasionState.gacha, 3);
+                if (builtGacha.pool.length > pool.length) {
+                    pool = builtGacha.pool;
+                    showToast(`${builtGacha.relaxed.join('、') || '已擴大範圍'}，價位條件保留`);
+                }
             }
             if (pool.length === 0) {
-                const activeAll = restaurantsDB.filter(r => !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)) && !window.isDrawTemporarilyExcluded(r) && !window.isVerifiedClosedNow(r));
-                if (currentGachaCuisine !== '全部菜式') {
-                    const stSameCui = activeAll.filter(r => (currentGachaStation === '全港隨機' || r.station === currentGachaStation) && r.cuisine === currentGachaCuisine);
-                    if (stSameCui.length > 0) {
-                        pool = stSameCui;
-                    } else if (NON_MAIN_MEAL_CUISINES.has(currentGachaCuisine)) {
-                        const hkSameCui = activeAll.filter(r => r.cuisine === currentGachaCuisine);
-                        pool = hkSameCui.length > 0 ? hkSameCui : activeAll;
-                    } else {
-                        const stMain = activeAll.filter(r => (currentGachaStation === '全港隨機' || r.station === currentGachaStation) && !NON_MAIN_MEAL_CUISINES.has(r.cuisine));
-                        pool = stMain.length > 0 ? stMain : activeAll;
-                    }
-                } else {
-                    const stPool = currentGachaStation === '全港隨機'
-                        ? activeAll.filter(r => !NON_MAIN_MEAL_CUISINES.has(r.cuisine))
-                        : activeAll.filter(r => r.station === currentGachaStation && !NON_MAIN_MEAL_CUISINES.has(r.cuisine));
-                    pool = stPool.length > 0 ? stPool : activeAll;
-                }
-                showToast('當前條件組合候選較少，已自動放寬範圍抽選');
+                showToast('此價位範圍暫無候選餐廳，請拉闊價位再試');
+                return;
             }
 
             isGachaRolling = true;
