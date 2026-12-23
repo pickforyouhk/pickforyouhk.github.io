@@ -1,0 +1,36 @@
+# Pick For You（骰揀）
+
+> Pick For You（骰揀）係一個香港餐廳決定工具，幫諗唔到食咩嘅人做決定。用戶揀港鐵站、菜式、人均預算同飯腳場景，再一鍵隨機抽一間餐廳。免費使用，唔使登入。
+
+## 點運作
+
+- 揀港鐵站地區、菜式類型、人均預算同飯腳場景，按「一鍵抽餐廳」隨機抽一間符合條件嘅餐廳。
+- 抽中結果附餐廳地址、招牌推介、營業時間同由港鐵站步行路線。
+- 餐廳資料來自食物環境衞生署（食環署）持牌食肆名單；招牌推介同營業時間經逐間核實，未核實嘅會標明「營業時間未核實」。
+- 抽籤係隨機，付費宣傳唔會影響抽中機率；付費內容會清楚標示，同抽籤分開。
+- 其他功能：一日三餐抽抽樂、餐廳盲盒、滑卡配對、附近餐廳雷達、多人連線抽籤房、全港餐廳名單、每日飲食情報同街坊食評。
+
+## 常見問題摘要
+
+- 諗唔到食咩點算？揀好港鐵站同條件，一鍵抽一間，抽到咩食咩，唔使拗。
+- 資料來源？食環署持牌食肆名單，招牌菜同營業時間逐間核實。
+- 營業時間準唔準？已核實嘅會顯示營業狀態；未核實嘅會標明，唔會亂估。
+- 免費嗎？免費使用，唔使登入。
+- 一班人點算？可以用多人連線抽籤房一齊投票決定。
+
+## 官方連結
+
+- 網站：https://pickforyouhk.github.io/
+- Instagram：https://www.instagram.com/pickforyouhk
+- Threads：https://www.threads.com/@pickforyouhk
+- 私隱：https://pickforyouhk.github.io/privacy.html
+- 條款：https://pickforyouhk.github.io/terms.html
+- 支援：https://pickforyouhk.github.io/support.html
+
+## English
+
+Pick For You is a Hong Kong restaurant decision tool for people who cannot decide what to eat. Choose an MTR station, cuisine, budget per person and dining scene, then draw one matching restaurant at random with one tap. Results include the address, signature dishes, opening hours and walking route from the station. Restaurant data comes from the Food and Environmental Hygiene Department licensed food premises list; signature dishes and opening hours are verified individually, and unverified hours are labelled as such. The draw is random and paid promotion never affects draw odds. Free to use, no login required.
+
+- Website: https://pickforyouhk.github.io/?lang=en
+- Instagram: https://www.instagram.com/pickforyouhk
+- Threads: https://www.threads.com/@pickforyouhk
