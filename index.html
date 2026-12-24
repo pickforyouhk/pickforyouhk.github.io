@@ -996,13 +996,14 @@
         .pfy-swipe-stage { margin-top: 12px; }
     </style>
 <style>.pfy-address-en{display:none}body.pfy-en .pfy-address-en{display:block}body.pfy-en .pfy-brand-en{display:none!important}body.pfy-en .pfy-brand-main{font-size:1.05rem!important;white-space:nowrap;letter-spacing:-0.01em}@media(max-width:480px){body.pfy-en .pfy-brand-main{font-size:.72rem!important}#pfy-lang-toggle button{padding-left:.3rem;padding-right:.3rem;font-size:10px}#header-auth-btn{padding-left:.55rem;padding-right:.55rem}}</style>
+<link rel="preload" as="script" href="assets/splash-take2.js?v=2" fetchpriority="high">
 </head>
 <body class="min-h-screen flex flex-col">
-<!-- Pick For You website splash (AI take2 毛氈植絨版，Pick 2026-12-24 批准）資產 assets/splash-take2.js（1.8秒 MP4 base64、720x1280、152K，首次載入先下載）：雙手托骰拋起跌返頭頂，公司名同進度喺片入面。只首次載入（sessionStorage）、1.8秒自動消失、撳任何位跳過、reduced-motion 直接跳過。 -->
+<!-- Pick For You website splash (AI take2 毛氈植絨版，Pick 2026-12-24 批准）資產 assets/splash-take2.js（1.8秒 MP4 base64、720x1560 手機比例同色延伸、218K，首次載入先下載）：雙手托骰拋起跌返頭頂，公司名同進度喺片入面。只首次載入（sessionStorage）、1.8秒自動消失、撳任何位跳過、reduced-motion 直接跳過。 -->
 <style>
-#pfy-splash{position:fixed;inset:0;z-index:9999;background:#f5e7d0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .25s ease}
+#pfy-splash{position:fixed;inset:0;height:100dvh;z-index:9999;background:#f4eade;cursor:pointer;transition:opacity .45s ease}
 #pfy-splash.pfy-hide{opacity:0;pointer-events:none}
-#pfy-splash video{width:100%;height:100%;object-fit:contain;display:block}
+#pfy-splash video{width:100%;height:100%;object-fit:cover;object-position:center;display:block;background:#f4eade}
 @media (prefers-reduced-motion:reduce){#pfy-splash{display:none}}
 </style>
 <div id="pfy-splash" role="presentation" aria-hidden="true"><video id="pfy-anim" autoplay muted playsinline preload="auto" disablepictureinpicture></video></div>
@@ -1014,11 +1015,11 @@
     if(sessionStorage.getItem('pfySplashSeen')||matchMedia('(prefers-reduced-motion: reduce)').matches){ kill(); return; }
     sessionStorage.setItem('pfySplashSeen','1');
   }catch(e){}
-  var s=document.createElement('script');s.src='assets/splash-take2.js?v=1';
+  var s=document.createElement('script');s.src='assets/splash-take2.js?v=2';
   s.onload=function(){var v=document.getElementById('pfy-anim');if(v&&window.__PFY_SPLASH_VIDEO){v.src=window.__PFY_SPLASH_VIDEO;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}};
   document.head.appendChild(s);
   var done=false;
-  function finish(){ if(done) return; done=true; el.classList.add('pfy-hide'); setTimeout(kill,280); }
+  function finish(){ if(done) return; done=true; el.classList.add('pfy-hide'); setTimeout(kill,480); }
   el.addEventListener('pointerdown',finish);
   setTimeout(finish,1800);
 })();
