@@ -1,7 +1,7 @@
 {
  "_comment": "Pick For You 已核實招牌菜（逐間搜尋，2026-12-12）。只收錄有來源嘅 1-2 項招牌菜；未核實餐廳唔喺呢度，網站留空唔顯示。scripts/update_hk_restaurants.py 每週由呢個檔案生成 signature-dishes.js。",
- "updated_at": "2026-12-23",
- "verified_count": 7309,
+ "updated_at": "2026-12-24",
+ "verified_count": 7314,
  "dishes": [
   {
    "station": "九龍灣",
@@ -78874,6 +78874,58 @@
    ],
    "confidence": "medium",
    "source_url": "https://www.cathaypacific.com/cx/en_IE/inspiration/hong-kong/best-indie-coffee-shops-hong-kong.html"
+  },
+  {
+   "station": "中環",
+   "name": "SOLSTICE",
+   "address": "中環擺花街2-10號 擺花街8號 5樓-6樓",
+   "dishes": [
+    "Jeonbok（濟州鮑魚配海藻）"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.afoodieworld.com/blog/2025/10/07/sol-restaurant-gwanju-kim/"
+  },
+  {
+   "station": "尖沙咀",
+   "name": "王子飯店",
+   "address": "尖沙咀 海港城海洋中心第一層113A,113B及115號舖",
+   "dishes": [
+    "北京片皮鴨",
+    "西班牙伊比利亞黑毛豬叉燒"
+   ],
+   "confidence": "medium",
+   "source_url": "http://www.princerestaurant.com.hk/"
+  },
+  {
+   "station": "上環",
+   "name": "Bella Lee",
+   "address": "中環卑利街37號地下",
+   "dishes": [
+    "Aperol Spritz"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.localiiz.com/post/food-drink-best-restaurants-bars-peel-street-soho-hong-kong"
+  },
+  {
+   "station": "中環",
+   "name": "Maggie Choos",
+   "address": "中環荷李活道1-13號 華懋荷李活中心地下1鋪",
+   "dishes": [
+    "Driven by Her Dreams",
+    "Delusion"
+   ],
+   "confidence": "medium",
+   "source_url": "https://above.guide/hong-kong/things-to-do/after-dark/maggie-choos"
+  },
+  {
+   "station": "中環",
+   "name": "RACKS",
+   "address": "中環雲咸街46-48號雲明行2樓A及B室",
+   "dishes": [
+    "RACKS A.M.F"
+   ],
+   "confidence": "medium",
+   "source_url": "https://concreteplayground.com/sydney/feature/where-to-dance-and-drink-at-night-in-hong-kong"
   }
  ]
 }
