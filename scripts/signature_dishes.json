@@ -1,7 +1,7 @@
 {
  "_comment": "Pick For You 已核實招牌菜（逐間搜尋，2026-12-12）。只收錄有來源嘅 1-2 項招牌菜；未核實餐廳唔喺呢度，網站留空唔顯示。scripts/update_hk_restaurants.py 每週由呢個檔案生成 signature-dishes.js。",
  "updated_at": "2026-12-24",
- "verified_count": 7314,
+ "verified_count": 7319,
  "dishes": [
   {
    "station": "九龍灣",
@@ -78926,6 +78926,57 @@
    ],
    "confidence": "medium",
    "source_url": "https://concreteplayground.com/sydney/feature/where-to-dance-and-drink-at-night-in-hong-kong"
+  },
+  {
+   "station": "上環",
+   "name": "ZIGGYS",
+   "address": "中環卑利街28號地下",
+   "dishes": [
+    "House Hash"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.afoodieworld.com/blog/2026/10/07/top-breakfast-central-hk/"
+  },
+  {
+   "station": "中環",
+   "name": "天與地",
+   "address": "中環亞畢諾道2號 地下低層及地下",
+   "dishes": [
+    "麻婆豆腐（慢煮和牛牛筋、花膠）"
+   ],
+   "confidence": "high",
+   "source_url": "https://stories.hilton.com/releases/the-lan-kwai-fong-tapestry-collection-by-hilton-opens-in-hong-kong"
+  },
+  {
+   "station": "上環",
+   "name": "Dead Poets",
+   "address": "中環鴨巴甸街41-49號 金豪大廈地下上層1號鋪A部份",
+   "dishes": [
+    "Off Wave（招牌雞尾酒，飲品）"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.scmp.com/lifestyle/100-top-tables/article/3343265/drink-focus-wave-dead-poets"
+  },
+  {
+   "station": "上環",
+   "name": "Ousia",
+   "address": "中環嘉咸街41-43號 天安城商業大廈地下B鋪",
+   "dishes": [
+    "The Hangover Cure（招牌特調，飲品）",
+    "The Recovery Bone Brew（招牌特調，飲品）"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.littlestepsasia.com/hong-kong/dine/takeaway-and-delivery/juice-stores/"
+  },
+  {
+   "station": "上環",
+   "name": "本原純素",
+   "address": "中環 威靈頓街112-114號 新威大廈 1樓102及103室",
+   "dishes": [
+    "黑松露漢堡"
+   ],
+   "confidence": "medium",
+   "source_url": "https://yumchanow.com/articles/best-vegetarian-restaurants-hong-kong-2026.html"
   }
  ]
 }
