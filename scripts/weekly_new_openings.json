@@ -1,224 +1,224 @@
 {
-  "updated_date": "2026-12-21",
-  "total_new": 137,
+  "updated_date": "2026-12-28",
+  "total_new": 65,
   "shown_count": 30,
   "top_districts": [
-    "中環",
+    "銅鑼灣",
+    "尖沙咀",
     "上環",
-    "灣仔",
-    "奧運",
-    "炮台山"
+    "旺角",
+    "灣仔"
   ],
   "new_restaurants": [
     {
-      "name": "Kopitiam By Saya",
+      "name": "洞庭土菜館",
+      "station": "銅鑼灣",
+      "cuisine": "中菜/點心",
+      "mall": "澳門逸園中心",
+      "address": "銅鑼灣軒尼詩道525號澳門逸園中心地下及地庫"
+    },
+    {
+      "name": "Niku Naku Wagyu",
       "station": "荃灣西",
       "cuisine": "西餐/Cafe",
       "mall": "海之戀商場",
-      "address": "荃灣大河道100號海之戀商場2樓 2027-2028號鋪"
+      "address": "荃灣大河道100號海之戀商場2樓2025號鋪"
     },
     {
-      "name": "366 SAN ROKU ROKU PAN/麻吉",
-      "station": "九龍",
-      "cuisine": "特色食肆",
-      "mall": "圓方",
-      "address": "尖沙咀柯士甸道西1號圓方1樓1080-82號舖"
-    },
-    {
-      "name": "發記",
-      "station": "尖沙咀",
-      "cuisine": "特色食肆",
-      "mall": "樂道",
-      "address": "尖沙咀樂道36-50號華源大廈地下1A & 9B鋪"
-    },
-    {
-      "name": "三才魚旦粉麵",
-      "station": "寶琳",
-      "cuisine": "米線/粉麵",
-      "mall": "新都城中心",
-      "address": "西貢將軍澳欣景路8號新都城中心地下 G29-G30號鋪"
-    },
-    {
-      "name": "The Salfee Bar",
-      "station": "尖東",
-      "cuisine": "酒吧",
-      "mall": "中間道",
-      "address": "尖沙咀中間道15號 H ZENTRE地下5號鋪"
-    },
-    {
-      "name": "Caviar House",
-      "station": "中環",
+      "name": "GYUFATHER",
+      "station": "黃埔",
       "cuisine": "西餐/Cafe",
-      "mall": "置地廣場",
-      "address": "中環皇后大道中15號 置地廣場1樓 109號舖"
+      "mall": "黃埔花園",
+      "address": "紅磡黃埔花園第11期(聚寶坊)地下G1及G3 號舖"
     },
     {
-      "name": "夏銘記天后",
-      "station": "天后",
-      "cuisine": "特色食肆",
-      "mall": "英皇道",
-      "address": "北角英皇道14號 僑興大廈地下F舖"
-    },
-    {
-      "name": "潮敘",
-      "station": "鑽石山",
-      "cuisine": "特色食肆",
-      "mall": "荷里活廣場",
-      "address": "鑽石山荷里活廣場第3層312A號舖"
-    },
-    {
-      "name": "如富上海麵館",
-      "station": "葵興",
-      "cuisine": "米線/粉麵",
-      "mall": "葵涌中心",
-      "address": "葵涌 葵興路102號 葵涌中心地下A21及A22號鋪"
-    },
-    {
-      "name": "赤木",
-      "station": "北角",
-      "cuisine": "特色食肆",
-      "mall": "錦屏街",
-      "address": "北角錦屏街21號東發大廈地下"
-    },
-    {
-      "name": "灃味館",
+      "name": "湖南軒湘菜酒樓",
       "station": "銅鑼灣",
-      "cuisine": "特色食肆",
-      "mall": "京都商業中心",
-      "address": "駱克道491-499號京都商業中心七樓"
-    },
-    {
-      "name": "淘米漁",
-      "station": "坑口",
-      "cuisine": "特色食肆",
-      "mall": "東港城",
-      "address": "西貢將軍澳重華路8號東港城第一層160鋪"
-    },
-    {
-      "name": "新滔記",
-      "station": "深水埗",
-      "cuisine": "特色食肆",
-      "mall": "北河街",
-      "address": "深水埗北河街129號地下"
-    },
-    {
-      "name": "千両",
-      "station": "旺角東",
-      "cuisine": "日本料理",
-      "mall": "新世紀廣場",
-      "address": "旺角太子道西193號新世紀廣場3樓362號舖"
-    },
-    {
-      "name": "老北京家常菜",
-      "station": "灣仔",
       "cuisine": "中菜/點心",
-      "mall": "駱克道",
-      "address": "灣仔駱克道１１７號興邦大廈地下 １號鋪及１樓Ａ號鋪"
+      "mall": "永光商業大廈",
+      "address": "銅鑼灣軒尼詩道497-499號永光商業大廈4-5樓"
     },
     {
-      "name": "Peko Peko Eatery",
-      "station": "元朗",
-      "cuisine": "西餐/Cafe",
-      "mall": "朗樂路",
-      "address": "元朗朗樂路1號元點1樓 B141-B142號舖"
-    },
-    {
-      "name": "曉月",
+      "name": "八方台式麵屋",
       "station": "寶琳",
       "cuisine": "日本料理",
-      "mall": "新都城中心",
-      "address": "將軍澳新都城中心2期地下G10鋪"
+      "mall": "寶琳街區",
+      "address": "西貢將軍澳新都城第2期一層1146號鋪"
     },
     {
-      "name": "湊湊 • 茶米茶",
-      "station": "元朗",
-      "cuisine": "火鍋/燒肉",
-      "mall": "元朗街區",
-      "address": "元朗YOHO MIX第一層B121-B126號鋪"
-    },
-    {
-      "name": "點心客棧",
-      "station": "佐敦",
-      "cuisine": "中菜/點心",
-      "mall": "油尖彌敦道",
-      "address": "油尖彌敦道312號美明大廈地下"
-    },
-    {
-      "name": "The Bait",
-      "station": "黃竹坑",
-      "cuisine": "西餐/Cafe",
-      "mall": "香葉道",
-      "address": "黃竹坑香葉道2號ONE ISLAND SOUTH 地下G06舖"
-    },
-    {
-      "name": "家嫂",
-      "station": "柴灣",
-      "cuisine": "特色食肆",
-      "mall": "東貿廣場",
-      "address": "柴灣利眾街24號東貿廣場6樓A,B及C室"
-    },
-    {
-      "name": "天府悅•川菜餐廳",
-      "station": "灣仔",
-      "cuisine": "中菜/點心",
-      "mall": "軒尼詩道",
-      "address": "灣仔軒尼詩道199號東華大廈 2樓201,202及203舖"
-    },
-    {
-      "name": "鳥庭",
-      "station": "銅鑼灣",
-      "cuisine": "特色食肆",
-      "mall": "亨利中心",
-      "address": "銅鑼灣恩平道42號亨利中心7樓"
-    },
-    {
-      "name": "SAKAKIBARA",
-      "station": "天后",
-      "cuisine": "西餐/Cafe",
-      "mall": "電氣道",
-      "address": "天后電氣道68號樹林銀座20樓"
-    },
-    {
-      "name": "Brewed",
+      "name": "一日一咖啡",
       "station": "上環",
       "cuisine": "西餐/Cafe",
-      "mall": "富輝商業中心",
-      "address": "中環禧利街27號富輝商業中心地下E號舖"
+      "mall": "文咸東街",
+      "address": "上環文咸東街60號地下A舖"
     },
     {
-      "name": "聰嫂私房甜品",
-      "station": "炮台山",
-      "cuisine": "甜品糖水",
-      "mall": "英皇道",
-      "address": "北角英皇道101號地下G09號舖"
-    },
-    {
-      "name": "DALLOYAU",
+      "name": "Check In Taipei (World Trade Centre)",
       "station": "銅鑼灣",
       "cuisine": "西餐/Cafe",
-      "mall": "告士打道",
-      "address": "銅鑼灣告士打道281號港島壹號中心1樓112號鋪"
+      "mall": "世界貿易中心",
+      "address": "銅鑼灣告士打道280號 世界貿易中心第4層L4-07號舖"
     },
     {
-      "name": "秋田冰室",
-      "station": "坑口",
-      "cuisine": "港式茶記/冰室",
-      "mall": "將軍澳常寧路",
-      "address": "西貢將軍澳常寧路厚德邨TKO GATEWAY 東翼1樓E164號鋪"
-    },
-    {
-      "name": "良作食堂",
-      "station": "長沙灣",
+      "name": "潮人食堂",
+      "station": "灣仔",
       "cuisine": "特色食肆",
-      "mall": "睿峰商場",
-      "address": "長沙灣東京街29號睿峰商場1樓1F-05號鋪"
+      "mall": "謝斐道",
+      "address": "灣仔謝斐道130-146號 建利大廈地下2號鋪"
     },
     {
-      "name": "一人一鍋 / 千両",
-      "station": "奧運",
+      "name": "GOO",
+      "station": "銅鑼灣",
+      "cuisine": "特色食肆",
+      "mall": "駱克道",
+      "address": "銅鑼灣駱克道487-489號 駱克駅25樓"
+    },
+    {
+      "name": "娜吧",
+      "station": "炮台山",
+      "cuisine": "酒吧",
+      "mall": "友邦廣場",
+      "address": "北角電器道183號友邦廣場地下17號鋪"
+    },
+    {
+      "name": "和牛燒肉 一郎",
+      "station": "佐敦",
       "cuisine": "火鍋/燒肉",
-      "mall": "奧海城",
-      "address": "旺角海庭道18號奧海城2期 高層地下UG08E及UG09號鋪"
+      "mall": "佐敦道",
+      "address": "佐敦佐敦道31-37號及白加士街75號 百誠大廈3樓"
+    },
+    {
+      "name": "紅萍果冰室",
+      "station": "銅鑼灣",
+      "cuisine": "港式茶記/冰室",
+      "mall": "謝斐道",
+      "address": "銅鑼灣謝斐道483-499號新城大廈 地下A1,B,C及D舖"
+    },
+    {
+      "name": "APT.",
+      "station": "尖東",
+      "cuisine": "特色食肆",
+      "mall": "K11 MUSEA",
+      "address": "尖沙咀梳士巴利道18號 VICTORIA DOCKSIDE K11 MUSEA 地庫2樓B247 B247A & B249A舖"
+    },
+    {
+      "name": "新興粉麵",
+      "station": "佐敦",
+      "cuisine": "米線/粉麵",
+      "mall": "吳松街",
+      "address": "吳松街100號地下C D E及F舖"
+    },
+    {
+      "name": "越南會館",
+      "station": "柯士甸",
+      "cuisine": "東南亞菜",
+      "mall": "匯民道",
+      "address": "尖沙咀匯民道1號環球匯地下G44-45號鋪"
+    },
+    {
+      "name": "香港仔南記粉麵",
+      "station": "上水",
+      "cuisine": "米線/粉麵",
+      "mall": "新都廣場",
+      "address": "上水龍運街8號新都廣場2樓241-243及244B號舖"
+    },
+    {
+      "name": "靜思書軒",
+      "station": "香港",
+      "cuisine": "中菜/點心",
+      "mall": "干諾道",
+      "address": "中環干諾道中41號 盈置大廈1樓104-106號舖"
+    },
+    {
+      "name": "瘋狂串甜記",
+      "station": "深水埗",
+      "cuisine": "特色食肆",
+      "mall": "欽州街",
+      "address": "深水埗欽州街96號地下"
+    },
+    {
+      "name": "新成記潮洲牛雜粉麵",
+      "station": "旺角",
+      "cuisine": "米線/粉麵",
+      "mall": "亞皆老街",
+      "address": "旺角亞皆老街64-70號 偉基樓地下D鋪"
+    },
+    {
+      "name": "柚子冰室",
+      "station": "旺角",
+      "cuisine": "港式茶記/冰室",
+      "mall": "通菜街",
+      "address": "旺角通菜街139A號地下C舖"
+    },
+    {
+      "name": "Cordi Resto",
+      "station": "中環",
+      "cuisine": "西餐/Cafe",
+      "mall": "利源西街",
+      "address": "中環利源西街7號利源大廈9樓"
+    },
+    {
+      "name": "蠔之神定食屋",
+      "station": "筲箕灣",
+      "cuisine": "西餐/Cafe",
+      "mall": "筲箕灣東大街",
+      "address": "筲箕灣筲箕灣東大街4至10號東寶大廈地下3A鋪"
+    },
+    {
+      "name": "人生有限杯",
+      "station": "尖沙咀",
+      "cuisine": "特色食肆",
+      "mall": "赫德道",
+      "address": "尖沙咀赫德道4號3樓"
+    },
+    {
+      "name": "Bear By Years",
+      "station": "荔枝角",
+      "cuisine": "西餐/Cafe",
+      "mall": "億京廣場",
+      "address": "長沙灣長裕街10A號億京廣場2期地下2鋪"
+    },
+    {
+      "name": "A Poele",
+      "station": "鰂魚涌",
+      "cuisine": "西餐/Cafe",
+      "mall": "城太裕路",
+      "address": "太古城太裕路5號興安閣G514鋪地下"
+    },
+    {
+      "name": "二號廚房",
+      "station": "柯士甸",
+      "cuisine": "特色食肆",
+      "mall": "上海街",
+      "address": "上海街55號海景閣地下及1樓A室"
+    },
+    {
+      "name": "Oasis",
+      "station": "堅尼地城",
+      "cuisine": "西餐/Cafe",
+      "mall": "吉席街",
+      "address": "吉席街19號昌輝大廈地下"
+    },
+    {
+      "name": "八月茶室",
+      "station": "長沙灣",
+      "cuisine": "港式茶記/冰室",
+      "mall": "元州街",
+      "address": "長沙灣元州街350號家壹地下1-3舖"
+    },
+    {
+      "name": "Quench K-Town",
+      "station": "堅尼地城",
+      "cuisine": "西餐/Cafe",
+      "mall": "堅尼地城街區",
+      "address": "堅尼地城山市街1H號地下"
+    },
+    {
+      "name": "太上漁村海鮮火鍋",
+      "station": "太子",
+      "cuisine": "火鍋/燒肉",
+      "mall": "西洋菜街",
+      "address": "西洋菜街北197-209號地下B及C舖"
     }
   ]
 }
