@@ -1,7 +1,7 @@
 {
  "source": "Snapshot of founder Google Sheet curated restaurants reconstructed 2026-12-14 from committed pool rows absent from a CSDI+seed rebuild (Sheet is Restricted; weekly updater must not depend on reading it). Edit this file to change curated rows.",
  "snapshot_date": "2026-12-14",
- "count": 385,
+ "count": 386,
  "restaurants": [
   {
    "station": "荃灣",
@@ -4622,6 +4622,18 @@
    "avgPrice": 85,
    "promoBadge": "",
    "addressEn": ""
+  },
+  {
+   "station": "兆康",
+   "name": "麵屋水木",
+   "mall": "建生商場",
+   "cuisine": "日本料理",
+   "address": "屯門良運街3號建生商場地下124號舖",
+   "phone": "",
+   "dist": 1030,
+   "avgPrice": 120,
+   "promoBadge": "",
+   "addressEn": "Shop 124, G/F, Kin Sang Shopping Centre, 3 Leung Wan Street, Tuen Mun, New Territories"
   }
  ]
 }
