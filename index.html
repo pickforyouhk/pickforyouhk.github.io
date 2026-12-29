@@ -2946,7 +2946,7 @@
     <script src="restaurants-data.js?v=13"></script>
     <script src="signature-dishes.js?v=9"></script>
     <script src="contacts.js?v=7"></script>
-    <script src="opening-hours.js?v=9"></script>
+    <script src="opening-hours.js?v=10"></script>
     <script src="old-shops.js?v=2"></script>
     <script src="auto-news.js?v=202612171300"></script>
     <script>
@@ -3090,6 +3090,8 @@
             { name: "金喜餐廳", station: "葵芳", mall: "新都會廣場", cuisine: "港式茶記/冰室", address: "葵芳興芳路223號新都會廣場4樓488-490號舖", phone: "3188 1012", dist: 150, avgPrice: 100 },
             { name: "t2P 第二人生", station: "觀塘", mall: "The ANGLE", cuisine: "日本料理", address: "觀塘巧明街98號The ANGLE 1樓118B號舖", phone: "", dist: 400, avgPrice: 85 },
             { name: "Dairy Queen", station: "東涌", mall: "東薈城名店倉", cuisine: "甜品糖水", address: "東涌達東路20號東薈城名店倉3樓307A號舖", phone: "", dist: 100, avgPrice: 45 },
+            { name: "Dairy Queen (港島壹號中心)", station: "銅鑼灣", mall: "港島壹號中心", cuisine: "甜品糖水", address: "銅鑼灣告士打道281號港島壹號中心1樓113號舖", phone: "", dist: 400, avgPrice: 45 },
+            { name: "Dairy Queen (The ANGLE)", station: "觀塘", mall: "The ANGLE", cuisine: "甜品糖水", address: "觀塘巧明街98號The ANGLE 1樓Kiosk 116號舖", phone: "", dist: 400, avgPrice: 45 },
             { name: "新明苑海鮮酒家", station: "兆康", mall: "海麗花園購物商場", cuisine: "中菜/點心", address: "屯門良德街12號海麗花園購物商場UG層11-13, 15-18號舖", phone: "", dist: 1300, avgPrice: 150 },
             { name: "食為鮮", station: "大埔墟", mall: "舊墟直街", cuisine: "火鍋/燒肉", address: "大埔舊墟直街4-20號美新大廈地下A1號舖", phone: "", dist: 900, avgPrice: 120 },
             { name: "富記餐廳", station: "朗屏", mall: "朗天商場", cuisine: "港式茶記/冰室", address: "元朗青山公路屏山段130號朗天苑商場地下G02號舖", phone: "", dist: 1100, avgPrice: 62 },
@@ -8816,7 +8818,8 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
             const stPills = document.getElementById('dir-station-pills');
             if (stPills) {
                 const stations = mtrLines[dirLine] || [];
-                stPills.innerHTML = stations.map(s => `
+                const allStationsBtn = `<button onclick="selectDirStation('全部')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${dirStation === '全部' ? 'bg-amber-400 text-black font-black' : 'bg-gray-800 text-gray-300'}">全部</button>`;
+                stPills.innerHTML = allStationsBtn + stations.map(s => `
                     <button onclick="selectDirStation('${s}')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${s === dirStation ? 'bg-amber-400 text-black font-black' : 'bg-gray-800 text-gray-300'}">${s}</button>
                 `).join('');
             }
@@ -8868,7 +8871,7 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
                            r.address.toLowerCase().includes(kw) ||
                            occStr.includes(kw);
                 }
-                const matchSt = r.station === dirStation;
+                const matchSt = dirStation === '全部' || r.station === dirStation;
                 const matchCui = dirCuisine === '全部菜式' || r.cuisine === dirCuisine;
                 return matchSt && matchCui;
             });
@@ -8882,10 +8885,22 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
                 const adminCountTag = isAdminLoggedIn ? `（🛡️ Admin：共 ${list.length} 間）` : '';
                 summary.textContent = kw
                     ? `🔍 搜尋「${kw}」結果${extraStr}${adminCountTag}`
-                    : `🚇 ${dirStation}站 • ${dirCuisine}${extraStr}${adminCountTag}`;
+                    : (dirStation === '全部'
+                        ? `🌏 全港 • ${dirCuisine} • 共 ${list.length} 間${extraStr}`
+                        : `🚇 ${dirStation}站 • ${dirCuisine}${extraStr}${adminCountTag}`);
             }
 
             if (!container) return;
+            if (list.length === 0 && dirStation === '全部') {
+                container.innerHTML = `
+                    <div class="col-span-full p-6 rounded-2xl bg-gray-900 border border-dashed border-gray-700 text-center space-y-3">
+                        <div class="text-3xl">🗺️</div>
+                        <div class="text-sm font-black text-white">全港暫未有符合條件嘅餐廳</div>
+                        <p class="text-xs text-gray-400">試下改菜式、預算或者場景，再搜尋全港。</p>
+                    </div>
+                `;
+                return;
+            }
             if (list.length === 0) {
                 container.innerHTML = `
                     <div class="col-span-full p-6 rounded-2xl bg-gray-900 border border-dashed border-gray-700 text-center space-y-3">
@@ -10557,6 +10572,10 @@ function doPost(e) {
                 return;
             }
             const st = targetStationOverride || currentNearbyStation || '荃灣';
+            if (st === '全部') {
+                showToast('請先揀一個港鐵站，先可以掃描此站食肆');
+                return;
+            }
             const coord = stationCoords[st] || stationCoords['荃灣'];
             const radiusMeters = Math.min(1000, Math.max(350, currentNearbyDistance || 500));
 
@@ -14896,6 +14915,10 @@ function doPost(e) {
     [/^顯示更多餐廳（目前顯示\s*([\d,]+)\s*\/\s*共\s*([\d,]+)\s*間）$/, 'Show more restaurants ($1 / $2 shown)'],
     [/^顯示更多附近餐廳（尚有\s*([\d,]+)\s*間）$/, 'Show more nearby restaurants ($1 more)'],
     [/^搜尋「(.+?)」結果(.*)$/, function (m, a) { return 'Results for “' + a + '”'; }],
+    [/^🌏 全港 • (.+?) • 共 ([\d,]+) 間(.*)$/, function (m, a, b) { return '🌏 All Hong Kong • ' + (DICT[a.trim()] || a.trim()) + ' • ' + b + ' restaurants'; }],
+    [/^全港暫未有符合條件嘅餐廳$/, 'No restaurants in Hong Kong match these filters yet'],
+    [/^試下改菜式、預算或者場景，再搜尋全港。$/, 'Try another cuisine, budget or occasion, then search all of Hong Kong again.'],
+    [/^請先揀一個港鐵站，先可以掃描此站食肆$/, 'Choose an MTR station first to scan restaurants near that station'],
     [/^「(.+?)站」\((.+?)\)\s*暫未有手動收錄食肆$/, function (m, a, b) { return 'No hand-listed restaurants at ' + stationEn(a) + ' Station (' + (DICT[b] || b) + ') yet'; }],
     [/^點擊下方按鈕即可免費從地圖即時抓取「(.+?)站」周邊真實餐廳並加入候選池！$/, function (m, a) { return 'Tap below to fetch real restaurants near ' + stationEn(a) + ' Station from the map, free.'; }],
     [/^掃描「(.+?)站」周邊食肆$/, function (m, a) { return 'Scan restaurants near ' + stationEn(a) + ' Station'; }],
@@ -15042,6 +15065,10 @@ function doPost(e) {
     [/^顯示更多餐廳（目前顯示\s*([\d,]+)\s*\/\s*共\s*([\d,]+)\s*間）$/, '显示更多餐厅（目前显示 $1 / 共 $2 家）'],
     [/^顯示更多附近餐廳（尚有\s*([\d,]+)\s*間）$/, '显示更多附近餐厅（还有 $1 家）'],
     [/^搜尋「(.+?)」結果(.*)$/, '搜索「$1」结果$2'],
+    [/^🌏 全港 • (.+?) • 共 ([\d,]+) 間(.*)$/, function (m, a, b) { return '🌏 全港 • ' + toHans(a.trim()) + ' • 共 ' + b + ' 家'; }],
+    [/^全港暫未有符合條件嘅餐廳$/, '全港暂未有符合条件的餐厅'],
+    [/^試下改菜式、預算或者場景，再搜尋全港。$/, '试下改菜式、预算或者场景，再搜索全港。'],
+    [/^請先揀一個港鐵站，先可以掃描此站食肆$/, '请先选一个港铁站，才可以扫描此站食肆'],
     [/^抽(.+?)餐廳\s*→$/, function (m, a) { a = a.trim(); return '抽' + (hansKnown(a) || toHans(a)) + '餐厅 →'; }],
     [/^瀏覽(.+?)站餐廳$/, function (m, a) { return '浏览' + toHans(a.trim()) + '站餐厅'; }],
     [/^📍\s*由\s*(.+?)站\s*出發$/, function (m, a) { return '📍 从' + toHans(a.trim()) + '站出发'; }],
