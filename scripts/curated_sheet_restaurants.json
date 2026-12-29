@@ -1,7 +1,7 @@
 {
   "source": "Snapshot of founder Google Sheet curated restaurants reconstructed 2026-12-14 from committed pool rows absent from a CSDI+seed rebuild (Sheet is Restricted; weekly updater must not depend on reading it). Edit this file to change curated rows.",
-  "snapshot_date": "2026-12-28",
-  "count": 399,
+  "snapshot_date": "2026-12-29",
+  "count": 401,
   "restaurants": [
     {
       "station": "荃灣",
@@ -4790,6 +4790,30 @@
       "avgPrice": 250,
       "promoBadge": "",
       "addressEn": "Shop 210, 2/F, One Causeway Bay, 281 Gloucester Road, Causeway Bay, Hong Kong Island"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "Dairy Queen (港島壹號中心)",
+      "mall": "港島壹號中心",
+      "cuisine": "甜品糖水",
+      "address": "銅鑼灣告士打道281號港島壹號中心1樓113號舖",
+      "phone": "",
+      "dist": 400,
+      "avgPrice": 45,
+      "promoBadge": "",
+      "addressEn": "Shop 113, 1/F, One Causeway Bay, 281 Gloucester Road, Causeway Bay, Hong Kong Island"
+    },
+    {
+      "station": "觀塘",
+      "name": "Dairy Queen (The ANGLE)",
+      "mall": "The ANGLE",
+      "cuisine": "甜品糖水",
+      "address": "觀塘巧明街98號The ANGLE 1樓Kiosk 116號舖",
+      "phone": "",
+      "dist": 400,
+      "avgPrice": 45,
+      "promoBadge": "",
+      "addressEn": "Kiosk 116, 1/F, The ANGLE, 98 How Ming Street, Kwun Tong, Kowloon"
     }
   ]
 }
