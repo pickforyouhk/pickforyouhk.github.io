@@ -1,7 +1,7 @@
 {
  "_comment": "Pick For You 已核實招牌菜（逐間搜尋，2026-12-12）。只收錄有來源嘅 1-2 項招牌菜；未核實餐廳唔喺呢度，網站留空唔顯示。scripts/update_hk_restaurants.py 每週由呢個檔案生成 signature-dishes.js。",
- "updated_at": "2026-12-24",
- "verified_count": 7319,
+ "updated_at": "2026-12-25",
+ "verified_count": 7389,
  "dishes": [
   {
    "station": "九龍灣",
@@ -78977,6 +78977,744 @@
    ],
    "confidence": "medium",
    "source_url": "https://yumchanow.com/articles/best-vegetarian-restaurants-hong-kong-2026.html"
+  },
+  {
+   "station": "銅鑼灣",
+   "name": "炭火 dining 炎",
+   "address": "灣仔謝斐道392-402號維新大廈地下B及C舖",
+   "dishes": [
+    "蟹膏甲羅燒",
+    "免治雞肉棒"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.foodyas.com/HK/Wan-Chai/980397455157495/%E7%82%AD%E7%81%AB%E7%82%8E-Sumibidining-En"
+  },
+  {
+   "station": "上環",
+   "name": "KINSMAN",
+   "address": "中環卑利街65-65A號地下",
+   "dishes": [
+    "Milk & Honey",
+    "Bloody Boat Maggi"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.tatlerasia.com/dining/drinks/tatler-best-20-bars-hong-kong-2026"
+  },
+  {
+   "station": "上環",
+   "name": "YEON-SOOL",
+   "address": "中環嘉咸街45,47,51,51A及53A號 嘉利大廈地下F及H舖",
+   "dishes": [
+    "California Dream",
+    "3 Jang Old Fashioned"
+   ],
+   "confidence": "medium",
+   "source_url": "https://asianitinerary.com/yeon-sool-korean-cocktail-bar-soho-hong-kong/"
+  },
+  {
+   "station": "上環",
+   "name": "Soul",
+   "address": "中環嘉咸街30號地下",
+   "dishes": [
+    "Matcha Strawberry",
+    "French Caramelised Banana Toast"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.timeout.hk/things-to-do/events/urban-brew-summit-brings-global-coffee-brands-under-one-roof-at-the-mills-092426"
+  },
+  {
+   "station": "上環",
+   "name": "好易食",
+   "address": "中環伊利近街23號地下",
+   "dishes": [
+    "叉燒墨西哥夾餅",
+    "烤八爪魚"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.localiiz.com/post/food-drink-most-instagrammable-neon-bars-restaurants-hong-kong?PageSpeed=noscript"
+  },
+  {
+   "station": "荃灣",
+   "name": "海底撈火鍋 (荃灣店)",
+   "address": "荃灣大河道100號海之戀商場地下G07-G08號舖",
+   "dishes": [
+    "招牌蝦滑",
+    "撈派毛肚"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.kkday.com/zh-tw/blog/262795/asia-taiwan-haidilao-hot-pot-menu"
+  },
+  {
+   "station": "觀塘",
+   "name": "醉桃園",
+   "address": "觀塘駿業街44號銀八3樓",
+   "dishes": [
+    "藥膳花雕醉雞鍋"
+   ],
+   "confidence": "medium",
+   "source_url": "https://dw-media.tkww.hk/epaper/hker/20230331/p07-0331.pdf"
+  },
+  {
+   "station": "九龍",
+   "name": "瓊芳冰廳",
+   "address": "尖沙咀柯士甸道西一號 圓方地下 G004號舖和G004號舖之座位地區及G004對面座位地區",
+   "dishes": [
+    "瓊芳黯然銷魂飯"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.taihing.com/?route=brands-detail&id=11"
+  },
+  {
+   "station": "九龍塘",
+   "name": "花好月圓王家沙",
+   "address": "九龍塘達之路80號又一城G層G-23舖",
+   "dishes": [
+    "招牌蟹粉小籠包",
+    "上海話梅骨"
+   ],
+   "confidence": "medium",
+   "source_url": "https://gaiagroup.com.hk/wp-content/uploads/2025/01/BCC-by-WJS-Mothers-Day-2025_compressed.pdf"
+  },
+  {
+   "station": "會展",
+   "name": "明閣",
+   "address": "灣仔港灣道23號鷹君中心2樓",
+   "dishes": [
+    "焗釀鮮蟹蓋",
+    "明閣炸子雞"
+   ],
+   "confidence": "medium",
+   "source_url": "https://mingcourt.com.hk/wp-content/uploads/2021/01/Ming-Court-Wanchai-Website-promotion-information-Jan-2021.pdf"
+  },
+  {
+   "station": "將軍澳",
+   "name": "Agnes b. cafe L.P.G.",
+   "address": "西貢將軍澳唐賢街9號POPCORN G14號鋪",
+   "dishes": [
+    "Valérie栗子慕斯蛋糕",
+    "Mont Blanc栗子蛋糕"
+   ],
+   "confidence": "medium",
+   "source_url": "https://timessquare.com.hk/stories/agnes-b-cafe-rings-in-the-french-may/"
+  },
+  {
+   "station": "西營盤",
+   "name": "Brut!",
+   "address": "西營盤第二街1-11號 東祥大廈地下C舖",
+   "dishes": [
+    "Grandma's Rolls",
+    "Sichuan Tiger Prawns"
+   ],
+   "confidence": "medium",
+   "source_url": "https://stage.lifestyleasia.com/hk/dining/food/cheat-day-gavin-chin-head-chef-brut/"
+  },
+  {
+   "station": "旺角東",
+   "name": "Haagen Dazs",
+   "address": "旺角太子道西193號新世紀廣場港鐵樓層M16鋪",
+   "dishes": [
+    "雲呢拿雪糕",
+    "比利時朱古力雪糕"
+   ],
+   "confidence": "medium",
+   "source_url": "https://marketech-apac.com/haagen-dazs-launches-art-of-richness-tram-to-showcase-ice-cream-craftsmanship-in-hong-kong/"
+  },
+  {
+   "station": "太子",
+   "name": "The Site",
+   "address": "西洋菜北街161A號恒安大樓地下",
+   "dishes": [
+    "Tiramisu",
+    "Basque cheesecake"
+   ],
+   "confidence": "medium",
+   "source_url": "https://southeastasiatoday.com/asian/10-aesthetic-cafes-in-mong-kok-hong-kong/"
+  },
+  {
+   "station": "天后",
+   "name": "石記廚房",
+   "address": "天后 銀幕街15-17號 輝漢洋樓地下A1鋪",
+   "dishes": [
+    "脆皮雞"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.novacircle.com/spots/hk/tin-hau/shek-kee-kitchen-798b44"
+  },
+  {
+   "station": "牛頭角",
+   "name": "I-O-N",
+   "address": "觀塘KTIL433創業街38號九龍東如心酒店2樓",
+   "dishes": [
+    "南法龍蝦海鮮湯"
+   ],
+   "confidence": "medium",
+   "source_url": "https://restaurant.eatsmart.gov.hk/eng/content.aspx?content_id=1374"
+  },
+  {
+   "station": "尖東",
+   "name": "Red Room By Lubuds",
+   "address": "尖沙咀梳士巴利道18號 VICTORIA DOCKSIDE K11 MUSEA 6樓606號舖",
+   "dishes": [
+    "Hong Kong Island Iced Tea"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.timeout.hk/hong-kong/bars-and-pubs/red-room"
+  },
+  {
+   "station": "柴灣",
+   "name": "薯仔屋電影餐廳",
+   "address": "柴灣柴灣道333號永利中心地下J舖B1&B2部份",
+   "dishes": [
+    "魁北克鋪天薯條配醬燒豬仔全骨"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.smallpotato.com.hk/image/data/pdf/n_SmallPotatoMenu_Snack.pdf"
+  },
+  {
+   "station": "荔枝角",
+   "name": "飲食男女餐廳",
+   "address": "青山道682-684號潮流工貿中心地下A舖",
+   "dishes": [
+    "咖喱",
+    "喇沙"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.instagram.com/cateringmanlck"
+  },
+  {
+   "station": "啟德",
+   "name": "那個",
+   "address": "啟德協調道2號AIRSIDE地下G005鋪",
+   "dishes": [
+    "招牌總匯蛋餅"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.tripadvisor.co.nz/ShowUserReviews-g294217-d28046928-r976710456-NAGE_Taiwanese_Cuisine_Square_Mile-Hong_Kong.html"
+  },
+  {
+   "station": "尖東",
+   "name": "金牛苑",
+   "address": "尖沙咀漆咸道南9號高層地下,低層地下及閣樓",
+   "dishes": [
+    "咖喱釀焗蟹蓋",
+    "南乳脆皮燒雞"
+   ],
+   "confidence": "medium",
+   "source_url": "https://portal.sina.com.hk/lifestyle/v1paper/2026/12/11/2013157/%E9%87%91%E7%89%9B%E8%8B%91%E6%89%BF%E5%82%B3%E5%9B%9B%E5%8D%81%E5%85%AD%E8%BC%89%E6%B3%95%E8%B6%8A%E9%A2%A8%E5%91%B3-%E5%91%88%E7%8D%BB%E8%81%96%E8%AA%95%E6%B3%95%E8%B6%8A%E6%9A%96%E8%81%9A%E7%9B%9B/"
+  },
+  {
+   "station": "土瓜灣",
+   "name": "薄餅怪獸",
+   "address": "馬頭圍道418號 樂意居地下二號鋪",
+   "dishes": [
+    "怪獸多寶",
+    "招牌炸雞"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.openrice.com.cn/zh/hongkong/review/--e6690169"
+  },
+  {
+   "station": "北角",
+   "name": "POKEGREEN",
+   "address": "北角渣華道188-194號 僑華大廈地下A鋪",
+   "dishes": [
+    "Korean Spice",
+    "Aloha Poke"
+   ],
+   "confidence": "medium",
+   "source_url": "https://thehoneycombers.com/hong-kong/poke-bowl-hong-kong/"
+  },
+  {
+   "station": "啟德",
+   "name": "Ucc Coffee Shop",
+   "address": "啟德協調道12號雙子匯1期4樓6號鋪",
+   "dishes": [
+    "UCC招牌咖啡"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.weekendhk.com/dining/%e5%95%9f%e5%be%b7-%e9%9b%99%e5%ad%90%e5%8c%af-thetwins-%e9%81%8e%e6%b1%9f%e9%be%8d-%e9%a4%90%e5%bb%b3-%e7%be%8e%e9%a3%9f-2107047/"
+  },
+  {
+   "station": "西營盤",
+   "name": "本炭火燒鳥",
+   "address": "西營盤忠正街1號 藝里坊2號地下8-11鋪",
+   "dishes": [
+    "炭火燒雞髀肉"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.afoodieworld.com/blog/2026/08/12/best-yakitori-hong-kong/"
+  },
+  {
+   "station": "太古",
+   "name": "銀杏館",
+   "address": "鰂魚涌基利路7號太吉樓地下4號及5號鋪",
+   "dishes": [
+    "自家烘焙酸種包"
+   ],
+   "confidence": "high",
+   "source_url": "https://www.gingkohouse.hk/single-post/christmas-gingkohouse"
+  },
+  {
+   "station": "太子",
+   "name": "潮.悅",
+   "address": "彌敦道750號始創中心(新翼)4樓及6樓",
+   "dishes": [
+    "醬油長腳蟹炒腸粉",
+    "避風塘炒肉蟹"
+   ],
+   "confidence": "high",
+   "source_url": "https://www.eternalwide.com.hk/222-2/"
+  },
+  {
+   "station": "深水埗",
+   "name": "三不館",
+   "address": "深水埗北河街185-187號地下",
+   "dishes": [
+    "金牌麻辣汁車仔麵"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.openrice.com.cn/en/hongkong/r-i-don-t-care-cart-noodles-sham-shui-po-hong-kong-style-food-stall-noodles-r1016552"
+  },
+  {
+   "station": "太子",
+   "name": "Bound",
+   "address": "界限街32號地下",
+   "dishes": [
+    "Wah-Lah!"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.afoodieworld.com/blog/2026/09/10/the-32-best-bars-in-hong-kong/"
+  },
+  {
+   "station": "荔枝角",
+   "name": "金酒屋",
+   "address": "長沙灣道909號地下1號舖",
+   "dishes": [
+    "海膽燒和牛海老鱈魚乾脆脆",
+    "金龍珠海膽吞拿魚蓉卷"
+   ],
+   "confidence": "medium",
+   "source_url": "https://tx1.zsga.cc/restaurant/news/detail/20122534/%E9%87%91%E9%85%92%E5%B1%8B%E8%A7%80%E5%A1%98%E6%96%B0%E5%BA%97%E7%99%BB%E5%A0%B4-%E6%9C%88%E7%90%83%E6%98%9F%E7%A9%BA%E4%B8%8B%E5%93%81%E5%9A%90%E8%9F%B9%E9%BB%83%E7%B3%BB%E5%88%97-%E9%87%91%E7%84%B1%E4%B8%BC%E9%A3%AF%E7%84%A6-%E4%BA%94%E6%AC%BE%E7%9A%87%E7%89%8C%E8%84%86%E8%84%86"
+  },
+  {
+   "station": "西營盤",
+   "name": "和光咖啡屋",
+   "address": "西營盤忠正街8號藝里坊一號 地下2及2A號舖",
+   "dishes": [
+    "水果三文治"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.instagram.com/wako2ffee_house/"
+  },
+  {
+   "station": "九龍灣",
+   "name": "靠得住/一橋拉麵",
+   "address": "九龍灣德福廣場二期5樓528-529號鋪",
+   "dishes": [
+    "招牌豚骨玉子叉燒拉麵",
+    "海老濃湯玉子叉燒拉麵"
+   ],
+   "confidence": "medium",
+   "source_url": "https://tx1.zsga.cc/restaurant/news/detail/20118914/%E4%BA%BA%E5%9D%87-%E6%9C%89%E6%89%BE-%E4%B8%8B%E6%A9%8B%E6%8B%89%E9%BA%B5-%E8%B1%AA%E8%8F%AF%E4%BA%8C%E4%BA%BA%E9%A4%90-%E4%BB%BB%E9%81%B8-%E6%AC%BE%E4%B8%BB%E9%A3%9F-%E5%B0%8F%E9%A3%9F-%E9%A3%B2%E5%93%81-%E6%8C%87%E5%AE%9A%E5%88%86%E5%BA%97%E6%99%9A%E5%B8%82-%E4%B8%80%E4%BA%BA%E9%A4%90"
+  },
+  {
+   "station": "太古",
+   "name": "Pick Coffee",
+   "address": "港島東太古城太古城道18號太古城中心地下G016舖",
+   "dishes": [
+    "穀飼西冷/肉眼牛扒"
+   ],
+   "confidence": "medium",
+   "source_url": "https://pickcoffee.com.hk/"
+  },
+  {
+   "station": "尖東",
+   "name": "Ukiyo",
+   "address": "尖沙咀梳士巴利道18號 VICTORIA DOCKSIDE K11 MUSEA 第6層610鋪",
+   "dishes": [
+    "香橙伯爵茶開心果麻糬窩夫",
+    "和風煙熏辣茄汁配慢煮澳洲和牛面頰手工意大利寬帶麵"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.weekendhk.com/restaurant/%e4%b9%9d%e9%be%8dcafe%e5%bf%99%e9%a3%9f%e6%8e%a8%e4%bb%8b-2961086/"
+  },
+  {
+   "station": "尖東",
+   "name": "Dog House TST",
+   "address": "尖沙咀麼地道62號永安廣場地下7至13號舖",
+   "dishes": [
+    "Singapore Noodles（星洲炒米）",
+    "Ribs（燒排骨）"
+   ],
+   "confidence": "medium",
+   "source_url": "http://thedoghousekowloon.com/"
+  },
+  {
+   "station": "柯士甸",
+   "name": "HARA",
+   "address": "佐敦 官涌街3,3A及5號及廣東道308A 310及310A號 煒亨大廈 地下E及F室",
+   "dishes": [
+    "西班牙辣肉腸海鮮飯",
+    "HARA招牌拼盤"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.hara-kitchen.co/_files/ugd/6a627e_fde102e67966479dbce1b21c1b920089.pdf"
+  },
+  {
+   "station": "柯士甸",
+   "name": "大胃燒",
+   "address": "佐敦渡船角文英街20號地下",
+   "dishes": [
+    "烤魚"
+   ],
+   "confidence": "high",
+   "source_url": "https://www.facebook.com/DavidsBBQ2013/"
+  },
+  {
+   "station": "奧運",
+   "name": "利華超級三文治",
+   "address": "奧海城奧海城一期地下高層UG06號舖",
+   "dishes": [
+    "經典公司三文治"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.cedars.hku.hk/catering/menu/CCAMenu.pdf"
+  },
+  {
+   "station": "太子",
+   "name": "職人酒室",
+   "address": "深水埗白楊街32號地下及閣樓",
+   "dishes": [
+    "蘋果聖木高杯 Palo Apple Highball",
+    "墨染白蘭 Ink Wash Orchid"
+   ],
+   "confidence": "high",
+   "source_url": "https://www.handshaken.co/menus?location=%E8%81%B7%E4%BA%BA%E9%85%92%E5%AE%A4+-+%E5%A4%AA%E5%AD%90+%E7%99%BD%E6%A5%8A%E8%A1%97%E5%BA%97"
+  },
+  {
+   "station": "柯士甸",
+   "name": "台北人",
+   "address": "文苑街31號 文輝樓地下",
+   "dishes": [
+    "招牌滷肉",
+    "鹹酥雞"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.scmp.com/lifestyle/food-drink/article/3232792/17-best-new-restaurants-and-bars-try-hong-kong-september-2023-roman-pizza-michelin-star-sushi-japan?module=further_reading_RM&pgtype=article"
+  },
+  {
+   "station": "奧運",
+   "name": "元氣壽司",
+   "address": "西九龍海庭道18號奧海城二期1樓107號鋪",
+   "dishes": [
+    "元気卷",
+    "炸蝦卷"
+   ],
+   "confidence": "medium",
+   "source_url": "https://neditor.medium.com/live-the-genki-life-%E5%85%83%E6%B0%97%E5%AF%BF%E5%8F%B828%E9%80%B1%E5%B9%B4-10%E6%AC%BE%E7%B6%93%E5%85%B8%E7%9A%87%E7%89%8C-12-d09aa23349e0"
+  },
+  {
+   "station": "炮台山",
+   "name": "NOC Coffee",
+   "address": "北角水星街23號THE MERCURY地下",
+   "dishes": [
+    "Fizzpresso"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.cathaypacific.com/cx/en_BE/inspiration/hong-kong/best-indie-coffee-shops-hong-kong.html"
+  },
+  {
+   "station": "鑽石山",
+   "name": "三不館",
+   "address": "新蒲崗大有街3號萬廸廣場1樓C舖",
+   "dishes": [
+    "金牌麻辣汁車仔麵"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.openrice.com.cn/en/hongkong/r-i-don-t-care-cart-noodles-mong-kok-hong-kong-style-food-stall-noodles-r759862"
+  },
+  {
+   "station": "朗屏",
+   "name": "Accro Coffee",
+   "address": "元朗元朗安寧路162-168號金城樓地下D鋪",
+   "dishes": [
+    "自家製蛋糕"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.getreadyhk.com/lifestyle/cafes/item/2778-accro-coffee"
+  },
+  {
+   "station": "柯士甸",
+   "name": "職人酒室",
+   "address": "佐敦文苑街41號文輝樓地下",
+   "dishes": [
+    "蘋果聖木高杯 Palo Apple Highball",
+    "墨染白蘭 Ink Wash Orchid"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.handshaken.co/en/menus?menu=%E9%9B%9E%E5%B0%BE%E9%85%92-signature"
+  },
+  {
+   "station": "會展",
+   "name": "Uncle Ming'S",
+   "address": "灣仔謝斐道239號 香港明怡美憬閣精選酒店 二十五樓(A部份及B部份)",
+   "dishes": [
+    "Around the World whisky flight",
+    "Oolongtini"
+   ],
+   "confidence": "high",
+   "source_url": "https://www.aki-hongkong-mgallery.com/blogs/top-3-must-try-restaurants-and-bars-in-wan-chai-hong-kong/"
+  },
+  {
+   "station": "坑口",
+   "name": "牧羊少年咖啡館",
+   "address": "西貢將軍澳寶康路105-107號G53鋪",
+   "dishes": [
+    "鮮忌廉黑松露野菌意粉",
+    "避風塘炒蟹肉意粉"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.weekendhk.com/dining/%e5%bf%85%e5%90%83cafe-%e5%bf%85%e5%90%83%e9%a3%9f%e5%ba%97%e5%a4%a7%e7%8d%8e2026-3443757/"
+  },
+  {
+   "station": "長沙灣",
+   "name": "新寧茶記",
+   "address": "深水埗青山道152號地下",
+   "dishes": [
+    "台山黃鱔飯",
+    "台山特式炆鵝"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.instagram.com/sunningchakee"
+  },
+  {
+   "station": "牛頭角",
+   "name": "How To Live Well",
+   "address": "觀塘巧明街98號三布目 地下G01號鋪",
+   "dishes": [
+    "和牛漢堡",
+    "帶子意粉"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.afoodieworld.com/blog/2021/06/30/new-restaurants-amp-pop-ups-july-2021/"
+  },
+  {
+   "station": "柯士甸",
+   "name": "新合成燒臘飯店",
+   "address": "油麻地廣東道589號地下B1-B2舖",
+   "dishes": [
+    "燒腩仔",
+    "叉燒"
+   ],
+   "confidence": "medium",
+   "source_url": "https://hketms.com/article/3630433/"
+  },
+  {
+   "station": "香港大學",
+   "name": "御饌",
+   "address": "西區干諾道西181號 ONE-EIGHT-ONE HOTEL & SERVICED RESIDENCES 3樓及3樓 平台露天座位間",
+   "dishes": [
+    "御饌寶貝雞",
+    "御饌烤鴨"
+   ],
+   "confidence": "high",
+   "source_url": "https://www.oasisaurum181.com.hk/neighbourhood/discover-aurum-dining-new-hong-kong-cantonese-restaurant.html"
+  },
+  {
+   "station": "黃埔",
+   "name": "肯德基",
+   "address": "紅磡馬頭圍道44-46號家維商場地下低層LG4及LG5號",
+   "dishes": [
+    "家鄉雞",
+    "巴辣雞腿包"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.hanglungmalls.com/en/amoy-plaza/dining/kfc"
+  },
+  {
+   "station": "葵芳",
+   "name": "雲桂香",
+   "address": "葵涌信芳街10號地下",
+   "dishes": [
+    "酸辣小鍋米線"
+   ],
+   "confidence": "medium",
+   "source_url": "https://dw-media.tkww.hk/epaper/hker/20250430/p05-0430.pdf"
+  },
+  {
+   "station": "葵興",
+   "name": "樂園麵家",
+   "address": "葵涌葵興邨葵興商場地下13-14號鋪",
+   "dishes": [
+    "手工魚皮餃"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.lokyuenhk.com/"
+  },
+  {
+   "station": "何文田",
+   "name": "三河屋",
+   "address": "紅磡明安街7號地下",
+   "dishes": [
+    "鰻魚飯",
+    "天婦羅定食"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.weekendhk.com/restaurant/%e7%b4%85%e7%a3%a1%e6%99%9a%e9%a4%90%e5%bf%85%e9%a3%9f%e6%8e%a8%e4%bb%8b-2894570/"
+  },
+  {
+   "station": "深水埗",
+   "name": "SO",
+   "address": "深水埗荔枝角道221號地下及閣樓",
+   "dishes": [
+    "So Gin（Espresso Gin & Tonic）"
+   ],
+   "confidence": "medium",
+   "source_url": "https://wanderlog.com/place/details/1255635"
+  },
+  {
+   "station": "佐敦",
+   "name": "厚福館",
+   "address": "尖沙咀柯士甸路20號保發商業大廈地下及閣樓",
+   "dishes": [
+    "雞油花雕蛋白蒸水晶蟹拌烏冬"
+   ],
+   "confidence": "medium",
+   "source_url": "https://news.tvb.com/tc/1209612-%E7%BE%8E%E9%A3%9F%E6%96%B0%E8%81%9E%E5%A0%B1%E9%81%93%E5%B0%96%E6%B2%99%E5%92%80%E8%80%81%E5%AD%97%E8%99%9F%E7%81%AB%E9%8D%8B%E5%BA%97%E7%A7%81%E6%88%BF%E4%B8%AD%E8%8F%9C%E4%BD%9B%E8%B7%B3%E7%89%86%E7%81%AB%E9%8D%8B%E5%98%86%E9%AE%91%E9%AD%9A%E8%8A%B1%E8%86%A0"
+  },
+  {
+   "station": "佐敦",
+   "name": "ARKA",
+   "address": "諾士佛臺6號 MIRA STUDIO HOTEL 1樓",
+   "dishes": [
+    "Pani is the Puri",
+    "Lao Gan Ma Chicken"
+   ],
+   "confidence": "medium",
+   "source_url": "https://thehoneycombers.com/hong-kong/new-restaurants-in-hong-kong-2025/"
+  },
+  {
+   "station": "柯士甸",
+   "name": "My Italian Father Reeti Riwaz Griha",
+   "address": "油麻地炮台街87號地下A及B鋪",
+   "dishes": [
+    "尼泊爾素菜餃子"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.guidefong.org/blog/meet-kamala-rai-the-heartwarming-soul-behind-reeti-riwaz-griha-nepals-cozy-corner-in-jordan"
+  },
+  {
+   "station": "西營盤",
+   "name": "貓員外",
+   "address": "中環荷李活道238號地下",
+   "dishes": [
+    "星仔（三倍乾投渾濁IPA）"
+   ],
+   "confidence": "medium",
+   "source_url": "https://88bamboo.co/blogs/craft-beer/taste-testing-richkat-brewings-hazy-ipa-chocolate-imperial-stout-%E8%B2%93%E5%93%A1%E5%A4%96%E7%B2%BE%E9%87%80%E5%95%A4%E9%85%92-%E6%98%9F%E4%BB%94-%E4%B8%89%E5%80%8D%E4%B9%BE%E6%8A%95%E6%B8%BE%E6%B8%BEipa-%E4%BE%8D%E9%83%8E-%E6%91%A9%E5%8D%A1%E5%B8%9D%E5%9C%8B%E4%B8%96%E6%BF%A4"
+  },
+  {
+   "station": "紅磡",
+   "name": "MISTRAL",
+   "address": "尖沙咀東麼地道70號 海景嘉福酒店第2層地庫MISTRAL",
+   "dishes": [
+    "Signature Giant Veal Milanese"
+   ],
+   "confidence": "high",
+   "source_url": "https://www.hongkong.intercontinental.com/dining/the-mistral"
+  },
+  {
+   "station": "天后",
+   "name": "名廚",
+   "address": "銅鑼灣摩頓臺5號百富中心地下及1樓舖",
+   "dishes": [
+    "鹹蛋黃脆粟米",
+    "九肚魚煎蠔餅"
+   ],
+   "confidence": "medium",
+   "source_url": "https://newstage.lifestyleasia.com/hk/dining/lsa-reviews-local-celebrity-hotspot-ming-house-steps-into-the-spotlight/"
+  },
+  {
+   "station": "荃灣西",
+   "name": "嘉樂",
+   "address": "荃灣新村街40號地下B舖",
+   "dishes": [
+    "超厚蛋牛治"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.weekendhk.com/dining/%e8%8d%83%e7%81%a3%e7%be%8e%e9%a3%9f-%e8%8d%83%e7%81%a3-%e5%b9%b3%e5%83%b9-%e5%bf%85%e9%a3%9f%e9%a4%90%e5%bb%b3-ww01-853842/"
+  },
+  {
+   "station": "尖東",
+   "name": "Number 9",
+   "address": "尖沙咀加連威老道96號希爾頓大廈地下9號舖",
+   "dishes": [
+    "AeroPress咖啡",
+    "冷萃咖啡（Cold Brew）"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.localiiz.com/post/food-drink-best-hidden-cafes-coffee-shops-yau-tsim-mong-hong-kong"
+  },
+  {
+   "station": "朗屏",
+   "name": "hive",
+   "address": "元朗康業街8號朗壹廣場1樓108號鋪",
+   "dishes": [
+    "開放式多士（open-faced toasts）",
+    "佛陀碗（Buddha bowls）"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.localiiz.com/post/new-cafes-coffee-shops-hong-kong-april-2024?PageSpeed=noscript"
+  },
+  {
+   "station": "宋皇臺",
+   "name": "浜滝",
+   "address": "九龍城福佬村道59號地下A舖",
+   "dishes": [
+    "半熟龍蝦配海膽"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.discoverhongkong.com/eng/place-to-go/travel.guide-hamataki.html"
+  },
+  {
+   "station": "鰂魚涌",
+   "name": "Grove",
+   "address": "鰂魚涌英皇道728號 K11 ATELIER KING'S ROAD 地下G02號舖",
+   "dishes": [
+    "招牌健康三文治"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.grove.hk/"
+  },
+  {
+   "station": "朗屏",
+   "name": "April Coffee",
+   "address": "元朗裕榮徑11號好旺洋樓地下22號鋪",
+   "dishes": [
+    "Yoghurt Bowl"
+   ],
+   "confidence": "medium",
+   "source_url": "https://medium.com/@subbautshav/the-5-best-caf%C3%A9s-and-coffee-shops-in-yuen-long-hong-kong-6b4d0dc80b03"
+  },
+  {
+   "station": "荃灣西",
+   "name": "3A Kitchen",
+   "address": "荃灣楊屋道88號PLAZA 88 16樓 18-20號鋪",
+   "dishes": [
+    "長腳蟹三吃"
+   ],
+   "confidence": "medium",
+   "source_url": "https://rss.with.hk/i/?a=normal&get=f_20&rid=6b266c76bea40&sort=rand"
+  },
+  {
+   "station": "粉嶺",
+   "name": "BITTERSWEET",
+   "address": "粉嶺聯和墟和豐街59號地下D舖",
+   "dishes": [
+    "全日早餐"
+   ],
+   "confidence": "medium",
+   "source_url": "https://www.facebook.com/bittersweercafehk"
   }
  ]
 }
