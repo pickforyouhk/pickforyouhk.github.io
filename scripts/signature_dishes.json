@@ -1,7 +1,7 @@
 {
  "_comment": "Pick For You 已核實招牌菜（逐間搜尋，2026-12-12）。只收錄有來源嘅 1-2 項招牌菜；未核實餐廳唔喺呢度，網站留空唔顯示。scripts/update_hk_restaurants.py 每週由呢個檔案生成 signature-dishes.js。",
- "updated_at": "2026-12-25",
- "verified_count": 7389,
+ "updated_at": "2027-01-01",
+ "verified_count": 7388,
  "dishes": [
   {
    "station": "九龍灣",
@@ -69758,16 +69758,6 @@
    ],
    "confidence": "medium",
    "source_url": "https://www.instagram.com/explore/locations/104806344279093"
-  },
-  {
-   "station": "銅鑼灣",
-   "name": "魚雷",
-   "address": "灣仔駱克道389號地下",
-   "dishes": [
-    "濃厚魚介豚骨沾麵"
-   ],
-   "confidence": "high",
-   "source_url": "https://www.instagram.com/gyorai_hk"
   },
   {
    "station": "銅鑼灣",

@@ -1,6 +1,6 @@
 {
   "_comment": "Pick For You (骰揀) 永久排除／已結業餐廳名單。scripts/update_hk_restaurants.py 每週自動同步時會優先讀取並永久排除此名單中的所有條目。2026-12-12 逐間核實後加入：已確認結業 + 明確非餐廳（卡拉OK/零售/酒店本身/活動場地/佔位名稱等）；POSSIBLE-CLOSED 待覆核個案唔喺呢度。 2026-12-13 POSSIBLE-CLOSED 覆核：496 間中 67 間有明確結業證據加入（附 evidence/source_url）；181 間確認仍營業、248 間證據不足保留（其中 126 間因搜尋限流未完成覆核，待補查）。 2026-12-14 補查先前因搜尋限流未完成嘅126間：7間有明確結業證據加入（附 evidence/source_url）；20間確認仍營業、99間證據不足保留。",
-  "updated_at": "2026-12-30",
+  "updated_at": "2027-01-01",
   "closed_exact": [
     {
       "station": "上環",
@@ -1500,6 +1500,14 @@
       "address": "大角咀博文街16號地下東舖及西舖",
       "reason": "closed",
       "evidence": "店外手寫通知「2026年12月30日正式光榮結業」，HK01/信報報道；池記錄地址博文街16號地下東舖及西舖吻合。Pick 2026-12-30 批准併入補漏上站包移除。"
+    },
+    {
+      "station": "銅鑼灣",
+      "name": "魚雷",
+      "address": "灣仔駱克道389號地下",
+      "reason": "closed",
+      "evidence": "官方 IG @gyorai_hk 宣布 2026-12-31 最終營業日永久結業；池記錄地址灣仔駱克道389號地下吻合。Pick 2026-12-17 指示結業後移除，2027-01-01 執行。",
+      "source_url": "https://www.instagram.com/p/DhCLUyMPV_h/"
     }
   ],
   "closed_name_keywords": [
