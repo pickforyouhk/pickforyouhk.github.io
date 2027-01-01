@@ -4086,16 +4086,50 @@
         }
 
         // 已核實價位覆寫：估算桶標錯嘅名店，覆寫優先過資料欄位，唔手改 restaurants-data.js
+        // 第三項可選：指定港鐵站（同名分店只有一間核實到高價時用）。
+        // 2027-01-01 Pick 批准：OpenRice 標 $801+、池估算 ≤$220 嘅 26 間覆寫做 $850。
         const PFY_PRICE_OVERRIDES = [
             [/雪下覓炙/, 600],
             [/鏞記/, 600],
             [/otto\s*e\s*mezzo/i, 1680],
-            [/outback/i, 250]
+            [/outback/i, 250],
+            [/^螢雪$/, 850],
+            [/^甬府$/, 850],
+            [/^櫓杏$/, 850],
+            [/^東煮友喜$/, 850],
+            [/^雅谷餐廳$/, 850],
+            [/^富臨飯店/, 850],
+            [/^bochord$/i, 850],
+            [/epure/i, 850],
+            [/^arbor$/i, 850],
+            [/^zuma$/i, 850],
+            [/^hansik goo$/i, 850],
+            [/^whey$/i, 850],
+            [/^beefbar$/i, 850],
+            [/^feuille$/i, 850],
+            [/^l'envol$/i, 850],
+            [/^tosca di angelo$/i, 850],
+            [/^belon$/i, 850],
+            [/^estro$/i, 850],
+            [/^plaisance/i, 850],
+            [/^chesa \//i, 850],
+            [/^carna$/i, 850],
+            [/^louise$/i, 850],
+            [/^bo innovation$/i, 850],
+            [/^ebauche$/i, 850],
+            [/^鮨逸$/, 850],
+            [/^瀧宴日本料理$/, 850, '銅鑼灣']
         ];
+        function priceOverrideFor(r) {
+            if (!r) return null;
+            const _ovName = String(r.name || '');
+            for (const [_re, _pr, _st] of PFY_PRICE_OVERRIDES) { if (_re.test(_ovName) && (!_st || r.station === _st)) return _pr; }
+            return null;
+        }
         function getRestaurantAvgPrice(r) {
             if (!r) return 90;
-            const _ovName = String(r.name || '');
-            for (const [_re, _pr] of PFY_PRICE_OVERRIDES) { if (_re.test(_ovName)) return _pr; }
+            const _ov = priceOverrideFor(r);
+            if (_ov !== null) return _ov;
             const explicit = parseRawPriceValue(r.avgPrice !== undefined ? r.avgPrice : (r.price !== undefined ? r.price : r.budget));
             if (explicit !== null) return explicit;
 
@@ -4156,21 +4190,30 @@
 
         // 同品牌分店統一估算價（Pick 2027-01-01）：譚仔還譚仔、麥當勞還麥當勞，
         // 唔同品牌唔同價。分店之前因地區/分類訊號唔同出現唔同估算
-        // （例如山東小城旺角 $85、大角咀 $65），而家同名同菜式全線
-        // 統一做該品牌估算中位數。updater 同步做同一規則，週更後一致。
+        // （例如山東小城旺角 $85、大角咀 $65），全線統一做該品牌估算中位數。
+        // ≥3 間分店嘅品牌只用店名分組：個別分店菜式誤分（例如譚仔一間
+        // 誤分火鍋 $260）唔再令嗰間同全線唔同價，58 間改價。2 間分店維持
+        // 同名同菜式先統一，避開同名唔同店被迫平均。updater 同步同一規則。
         (function unifyBrandPrices() {
+            const brandName = r => String(r.name || '').replace(/[（(][^）)]*[）)]/g, '').replace(/[\s\-·・'’.,，。/\\]+/g, '').toLowerCase();
+            const brandCounts = new Map();
+            for (const r of restaurantsDB) brandCounts.set(brandName(r), (brandCounts.get(brandName(r)) || 0) + 1);
             const groups = new Map();
             for (const r of restaurantsDB) {
-                const key = String(r.name || '').replace(/[（(][^）)]*[）)]/g, '').replace(/[\s\-·・'’.,，。/\\]+/g, '').toLowerCase() + '|' + String(r.cuisine || '');
+                const name = brandName(r);
+                const key = brandCounts.get(name) >= 3 ? name : name + '|' + String(r.cuisine || '');
                 if (!groups.has(key)) groups.set(key, []);
                 groups.get(key).push(r);
             }
             for (const rows of groups.values()) {
-                if (rows.length < 2) continue;
-                const prices = rows.map(r => getRestaurantAvgPrice(r)).sort((a, b) => a - b);
+                // 已核實覆寫價嘅分店唔入中位數，亦唔俾中位數覆蓋
+                // （例如瀧宴銅鑼灣 $850，尖沙咀維持 $220，唔拉平均）。
+                const plain = rows.filter(r => priceOverrideFor(r) === null);
+                if (plain.length < 2) continue;
+                const prices = plain.map(r => getRestaurantAvgPrice(r)).sort((a, b) => a - b);
                 const mid = Math.floor(prices.length / 2);
                 const median = prices.length % 2 ? prices[mid] : Math.round((prices[mid - 1] + prices[mid]) / 2);
-                for (const r of rows) r.avgPrice = median;
+                for (const r of plain) r.avgPrice = median;
             }
         })();
 

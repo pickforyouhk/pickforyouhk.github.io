@@ -1252,22 +1252,74 @@ def parse_curated_sources(mtr_stations, html_txt):
 
 
 
+# Verified high-price overrides (Pick 2027-01-01): OpenRice lists these
+# 26 at $801+ while the pool estimate was <=$220. Mirrors
+# PFY_PRICE_OVERRIDES in index.html; third item optionally pins a station.
+PRICE_OVERRIDES = [
+    (r"^螢雪$", 850, None),
+    (r"^甬府$", 850, None),
+    (r"^櫓杏$", 850, None),
+    (r"^東煮友喜$", 850, None),
+    (r"^雅谷餐廳$", 850, None),
+    (r"^富臨飯店", 850, None),
+    (r"^bochord$", 850, None),
+    (r"epure", 850, None),
+    (r"^arbor$", 850, None),
+    (r"^zuma$", 850, None),
+    (r"^hansik goo$", 850, None),
+    (r"^whey$", 850, None),
+    (r"^beefbar$", 850, None),
+    (r"^feuille$", 850, None),
+    (r"^l'envol$", 850, None),
+    (r"^tosca di angelo$", 850, None),
+    (r"^belon$", 850, None),
+    (r"^estro$", 850, None),
+    (r"^plaisance", 850, None),
+    (r"^chesa /", 850, None),
+    (r"^carna$", 850, None),
+    (r"^louise$", 850, None),
+    (r"^bo innovation$", 850, None),
+    (r"^ebauche$", 850, None),
+    (r"^鮨逸$", 850, None),
+    (r"^瀧宴日本料理$", 850, "銅鑼灣"),
+]
+
+
+def apply_price_overrides(records):
+    changed = 0
+    for r in records:
+        for pattern, price, station in PRICE_OVERRIDES:
+            if re.search(pattern, r.get("name", ""), re.I) and (station is None or r.get("station") == station):
+                if int(r["avgPrice"]) != price:
+                    r["avgPrice"] = price
+                    changed += 1
+                break
+    return changed
+
+
 def unify_brand_prices(records):
     """Same brand, same estimated price (Pick 2027-01-01).
 
     Branches of one brand previously got different avgPrice estimates
     because classification depended on branch-level signals (e.g.
-    山東小城 旺角 $85 vs 大角咀 $65). Group by normalised name +
-    cuisine and set every branch to the group's median estimate.
-    Different brands keep their own price.
+    山東小城 旺角 $85 vs 大角咀 $65). Brands with >=3 branches group by
+    normalised name only, so one branch misclassified into another
+    cuisine (e.g. a 譚仔 branch as hotpot $260) no longer splits the
+    brand price; 2-branch brands still require same cuisine, avoiding
+    forced averaging of same-name different shops. Every branch is set
+    to the group's median estimate. Different brands keep their price.
     """
-    def brand_key(r):
+    def brand_name(r):
         name = re.sub(r"[（(].*?[)）]", "", r.get("name", ""))
-        name = re.sub(r"[\s\-·・'’.,，。/\\]+", "", name).lower()
-        return (name, r.get("cuisine", ""))
+        return re.sub(r"[\s\-·・'’.,，。/\\]+", "", name).lower()
+    counts = defaultdict(int)
+    for r in records:
+        counts[brand_name(r)] += 1
     groups = defaultdict(list)
     for r in records:
-        groups[brand_key(r)].append(r)
+        name = brand_name(r)
+        key = name if counts[name] >= 3 else (name, r.get("cuisine", ""))
+        groups[key].append(r)
     changed = 0
     for rows in groups.values():
         if len(rows) < 2:
@@ -1441,6 +1493,8 @@ def main():
 
     unified = unify_brand_prices(final_list)
     print(f"Brand price unification: {unified} branch prices aligned to brand median")
+    overridden = apply_price_overrides(final_list)
+    print(f"Verified high-price overrides: {overridden} branch prices set to $850")
 
     if len(final_list) < 10000:
         print(f"[ERROR] Filtered restaurant count {len(final_list)} < 10000 safety floor. Aborting.", file=sys.stderr)
