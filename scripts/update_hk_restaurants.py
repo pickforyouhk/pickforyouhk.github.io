@@ -1251,6 +1251,36 @@ def parse_curated_sources(mtr_stations, html_txt):
     return curated
 
 
+
+def unify_brand_prices(records):
+    """Same brand, same estimated price (Pick 2027-01-01).
+
+    Branches of one brand previously got different avgPrice estimates
+    because classification depended on branch-level signals (e.g.
+    山東小城 旺角 $85 vs 大角咀 $65). Group by normalised name +
+    cuisine and set every branch to the group's median estimate.
+    Different brands keep their own price.
+    """
+    def brand_key(r):
+        name = re.sub(r"[（(].*?[)）]", "", r.get("name", ""))
+        name = re.sub(r"[\s\-·・'’.,，。/\\]+", "", name).lower()
+        return (name, r.get("cuisine", ""))
+    groups = defaultdict(list)
+    for r in records:
+        groups[brand_key(r)].append(r)
+    changed = 0
+    for rows in groups.values():
+        if len(rows) < 2:
+            continue
+        prices = sorted(int(r["avgPrice"]) for r in rows)
+        median = prices[len(prices) // 2] if len(prices) % 2 else round((prices[len(prices)//2 - 1] + prices[len(prices)//2]) / 2)
+        for r in rows:
+            if int(r["avgPrice"]) != median:
+                r["avgPrice"] = median
+                changed += 1
+    return changed
+
+
 def main():
     print("Loading MTR stations from index.html...")
     coords, mtr_stations, html_txt = load_station_coords()
@@ -1408,6 +1438,9 @@ def main():
 
         if existing_keys and (st, nk) not in existing_keys and not ck:
             newly_opened.append(rec)
+
+    unified = unify_brand_prices(final_list)
+    print(f"Brand price unification: {unified} branch prices aligned to brand median")
 
     if len(final_list) < 10000:
         print(f"[ERROR] Filtered restaurant count {len(final_list)} < 10000 safety floor. Aborting.", file=sys.stderr)
