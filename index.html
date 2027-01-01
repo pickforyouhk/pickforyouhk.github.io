@@ -4154,6 +4154,26 @@
             return 95;
         }
 
+        // 同品牌分店統一估算價（Pick 2027-01-01）：譚仔還譚仔、麥當勞還麥當勞，
+        // 唔同品牌唔同價。分店之前因地區/分類訊號唔同出現唔同估算
+        // （例如山東小城旺角 $85、大角咀 $65），而家同名同菜式全線
+        // 統一做該品牌估算中位數。updater 同步做同一規則，週更後一致。
+        (function unifyBrandPrices() {
+            const groups = new Map();
+            for (const r of restaurantsDB) {
+                const key = String(r.name || '').replace(/[（(][^）)]*[）)]/g, '').replace(/[\s\-·・'’.,，。/\\]+/g, '').toLowerCase() + '|' + String(r.cuisine || '');
+                if (!groups.has(key)) groups.set(key, []);
+                groups.get(key).push(r);
+            }
+            for (const rows of groups.values()) {
+                if (rows.length < 2) continue;
+                const prices = rows.map(r => getRestaurantAvgPrice(r)).sort((a, b) => a - b);
+                const mid = Math.floor(prices.length / 2);
+                const median = prices.length % 2 ? prices[mid] : Math.round((prices[mid - 1] + prices[mid]) / 2);
+                for (const r of rows) r.avgPrice = median;
+            }
+        })();
+
         const PFY_NON_DATE_VENUE_RE = /(美心|maxim|大家樂|cafe\s*de\s*coral|大快活|fairwood|麥當勞|mcdonald|肯德基|\bkfc\b|吉野家|yoshinoya|sukiya|すき家|食其家|松屋|matsuya|mos\s*(burger|caf[eé])|摩斯|jollibee|快樂蜂|subway|賽百味|\bpret\b|薩莉亞|saizeriya|必勝客|pizza\s*hut|薄餅博士|\bphd\b|爭鮮|元氣壽司|元気寿司|genki\s*sushi|壽司郎|sushiro|藏壽司|丸龜|味千|一蘭|譚仔|南記|永年|一粥麵|太興|意樂|百份百|八方雲集|袁記|遇見小麵|胡椒廚房|pepper\s*lunch|yakiniku\s*like|焼肉ライク|一人一鍋|一人鍋|一人燒肉|大戶屋|和民|麻辣燙|張亮|楊國福|牛奶冰室|敏華|紅茶冰室|^紅茶$|華嫂|華星|金華|金鳳|澳牛|牛奶公司|翠華|銀龍|金記|四寶食堂|榮式|勝香園|蘭芳園|嘉樂|大排檔|熟食中心|街市|美食廣場|food\s*court|food\s*republic|food\s*opera|大食代|茶餐廳|冰室|冰廳|茶記|茶檔|茶室|餐室|茶座|快餐|外賣|小食|兩餸飯|飯餸|碟頭飯|燒味|燒臘|燒鵝|車仔麵|雲吞|粉麵|米線|米綫|牛肉粉|越式粉|湯粉|牛腩|牛雜|魚蛋|粥|腸粉|餃|鍋貼|生煎|煲仔飯|滷肉飯|便當|飯糰|飯堂|食堂|士多|麵家|麵館|麵店|麵屋|麺屋|麵匠|麺匠|麵檔|拉麵|\bramen\b|烏冬|\budon\b|沾麵|包點|麵包|西餅|餅店|三文治|多士|漢堡包|burger\s*king|five\s*guys|shake\s*shack|texas\s*burger|kabo\s*burger|嘉寶|canadian\s*pizza|薄餅叔叔|利華超級三文治|oliver'?s\s*super|toast\s*box|土司工坊|bakehouse|bhc\s*chicken|puradak|chicken\s*factory|n\+\s*burger|沙嗲王|船麵|\bdeli\b|\bsandwich\b|\bexpress\b|\bespresso\b|酒樓|酒家|茶樓|茶居|點心|點出色|翠園|稻香|廚房佬|婆婆廚房|素食|齋|華御結)/i;
 
         function isNonDateVenueFrontend(r) {
