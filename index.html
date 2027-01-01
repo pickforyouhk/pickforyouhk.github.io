@@ -7383,7 +7383,7 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
                 _lastNearbyFilterKey = filterKey;
             }
 
-            const candidates = restaurantsDB.filter(r => r.station === currentNearbyStation && (r.dist || 350) <= currentNearbyDistance && matchesBudgetAndOccasion(r, 'nearby') && !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)) && !window.isVerifiedClosedNow(r));
+            const candidates = restaurantsDB.filter(r => r.station === currentNearbyStation && (r.dist || 350) <= currentNearbyDistance && matchesBudgetAndOccasion(r, 'nearby') && !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)) && !window.isDrawTemporarilyExcluded(r) && !window.isVerifiedClosedNow(r) && (filterBudgetOccasionState.nearby.occasion === '掃街' || filterBudgetOccasionState.nearby.occasion === '老店' || !NON_MAIN_MEAL_CUISINES.has(r.cuisine)));
 
             if (stEl) stEl.textContent = currentNearbyStation;
             if (distEl) distEl.textContent = `${currentNearbyDistance}米`;
@@ -7436,7 +7436,7 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
 
         function spinNearbyRestaurant() {
             if (isNearbyRolling) return;
-            const candidates = restaurantsDB.filter(r => r.station === currentNearbyStation && (r.dist || 350) <= currentNearbyDistance && matchesBudgetAndOccasion(r, 'nearby') && !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)) && !window.isVerifiedClosedNow(r));
+            const candidates = restaurantsDB.filter(r => r.station === currentNearbyStation && (r.dist || 350) <= currentNearbyDistance && matchesBudgetAndOccasion(r, 'nearby') && !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(r)) && !window.isDrawTemporarilyExcluded(r) && !window.isVerifiedClosedNow(r) && (filterBudgetOccasionState.nearby.occasion === '掃街' || filterBudgetOccasionState.nearby.occasion === '老店' || !NON_MAIN_MEAL_CUISINES.has(r.cuisine)));
             if (candidates.length === 0) {
                 showToast('⚠️ 此範圍／價位／場景內暫無候選食肆，請拉闊步行距離或價位');
                 return;
@@ -9831,7 +9831,23 @@ Instagram: https://www.instagram.com/pickforyouhk/`;
                 showToast('口袋名單暫時未有餐廳，請先收藏心水食店');
                 return;
             }
-            const pick = favoritesList[Math.floor(Math.random() * favoritesList.length)];
+            // 同首頁抽籤池一致：暫停（如預約爆滿）、已核實休息、非正餐（酒吧／甜品）唔入收藏抽；
+            // 收藏只存 name/station/address，先對返 restaurantsDB 先判到。對唔到嘅收藏照抽（無資料唔估）。
+            const favPool = favoritesList.filter(f => {
+                const sameName = restaurantsDB.filter(r => r.name === f.name);
+                const match = sameName.find(r => r.station === f.station) || (sameName.length === 1 ? sameName[0] : null);
+                if (!match) return !(typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(f));
+                if (typeof window.isRestaurantHiddenClosed === 'function' && window.isRestaurantHiddenClosed(match)) return false;
+                if (window.isDrawTemporarilyExcluded(match)) return false;
+                if (window.isVerifiedClosedNow(match)) return false;
+                if (NON_MAIN_MEAL_CUISINES.has(match.cuisine)) return false;
+                return true;
+            });
+            if (favPool.length === 0) {
+                showToast('口袋名單暫時無符合餐廳（已避開暫停／休息／非正餐），試下收藏多幾間');
+                return;
+            }
+            const pick = favPool[Math.floor(Math.random() * favPool.length)];
             if (winBox) {
                 winBox.classList.remove('hidden');
                 winBox.innerHTML = `
